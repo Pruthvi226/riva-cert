@@ -1,3 +1,3 @@
-experiment_id,dataset_version,method,seed,status,hardware,artifact,details
-audit-seed42,synthetic-fixed-loss-v1,rectangular-and-paired,42,COMPLETED,CPU,artifacts/paired_audit/seed42.json,1000 replicates per scenario and audit size
-audit-seed42-joint,synthetic-fixed-loss-v1,switch-sensitive-combination,42,COMPLETED,CPU,artifacts/paired_audit/seed42_joint.json,1000 replicates per scenario and audit size
+experiment_id,dataset_version,method,seed,status,hardware,artifact,details,artifact_review_2026_11_30
+audit-seed42,synthetic-fixed-loss-v1,rectangular-and-paired,42,COMPLETED,CPU,artifacts/paired_audit/seed42.json,1000 replicates per scenario and audit size,MISSING_AT_RECORDED_PATH
+audit-seed42-joint,synthetic-fixed-loss-v1,switch-sensitive-combination,42,COMPLETED,CPU,artifacts/paired_audit/seed42_joint.json,1000 replicates per scenario and audit size,MISSING_AT_RECORDED_PATH

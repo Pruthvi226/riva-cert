@@ -1,5 +1,5 @@
 # Progress
 
-Phase 0 environment and mount inventory complete for this session. Initial equation and primary-source review recorded in NOVELTY_MATRIX.md. Broader citation closure and data availability remain open. No training, pilot, locked evaluation or manuscript results.
+The 30 November 2026 UTC Phase 0 audit is ready for review. The existing suite passed all 13 tests. Two T4 GPUs were visible, the dataset mount was empty, and the documented local datasets and historical artifacts were absent. See [current state](CURRENT_STATE_AUDIT.md) for evidence and [decisions](DECISION_LOG.md) for the gate.
 
-The reiterated end-to-end prompt superseded the earlier Phase 0-only execution limit for eligible development work. Implemented two paired-audit variants and channel-ambiguity minimization, ran controlled simulations, and built exploratory OfficeHome held-out-domain folds without reading labels. See RESEARCH_STATUS.md and BLOCKERS.md for remaining gates.
+Earlier development left paired and switch-sensitive audit bounds, channel ambiguity minimization, a fixed-soft-target refit component, dataset preparation scripts and exploratory OfficeHome split code. The controlling protocol and workspace instructions require review before later phases. This session ran existing unit tests only.

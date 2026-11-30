@@ -1,5 +1,11 @@
 # Research status · 30 November 2026 UTC
 
+**Phase 0 review gate reached.** Robust point EER is established. Audit novelty and real-data feasibility remain unresolved. The audit and fixed-soft-target refit components passed the existing suite. The protocol is draft and unlocked. Later-phase execution is paused for review.
+
+Current evidence is recorded in [the audit](CURRENT_STATE_AUDIT.md) and [completion matrix](COMPLETION_MATRIX.md). The dataset and run paths referenced in the earlier status below are absent from this session. Prior numerical summaries and real-data claims are historical reports awaiting their original artifacts.
+
+## Historical status snapshot
+
 | Workstream | Status |
 |---|---|
 | Phase 0 prior art | IN PROGRESS. Switch-aware point rule equivalent to generalized EER. New certificate claim unestablished. |

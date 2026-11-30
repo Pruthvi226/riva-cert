@@ -1,0 +1,14 @@
+# Scientific risk register · 30 November 2026 UTC
+
+| Risk | Consequence | Evidence needed to retire or limit it |
+|---|---|---|
+| Point objective equivalent to generalized EER | Algorithm novelty claim fails | Classify robust point EER as an established comparator. Specify any narrower contribution and compare estimands and access assumptions against active testing, selection and sequential decision work. |
+| Historical artifacts absent from this session | Simulation frequencies, real dataset totals and split counts cannot be independently verified here | Recover original JSONs, manifests, hashes and run provenance or record a separately identified reproduction after review. |
+| Audit shard scarcity and dependence | Bounds may be vacuous or miscalibrated | Establish justified independent sampling units, count eligible clusters after partitioning, and quantify detectable gains and sequential shard needs. OfficeHome duplicate groups and pathology nuclei or patches cannot establish independence on their own. |
+| Audit selection and reuse | Applying the fixed-model concentration argument after adaptive sampling or refitting can invalidate coverage | Fix models, shortlist and probability sets before opening fresh audit evidence. Preallocate round error or establish a valid adaptive design. |
+| Estimated or dependent rater channels | The ambiguity set may miss the true observation law | Validate channel fit on disjoint evidence, account for dependence and missing votes, and report sensitivity when coverage cannot be supported. |
+| Data leakage and duplicate overlap | Selection or evaluation can exploit hidden labels or linked examples | Isolate label storage at runtime and test planner access. Verify class-encoded paths, quotas, duplicate groups, patient/FOV/slide overlap and encoder pretraining provenance. |
+| Real data availability and terms | Training, pathology validation and replay may be blocked | Recover authorized, fingerprinted inputs. Verify expanded CAMELYON17 space and complete NuCLS multi-rater assets. Review terms before persistence, display or redistribution. |
+| Refit and approximation mismatch | Branch rankings and any certificate may describe updates different from deployment | Test exact numerical reference and measure utility and ranking errors. Limit claims to the actual verified updates. |
+| Unfair costs, baseline tuning or test access | Apparent performance gains cannot be attributed to the policy | Match total budget and access, log initial and audit costs, pair draws, document baseline adaptations, and lock the protocol before evaluation. |
+| Product and publication claims exceed evidence | Users may infer clinical benefit, operational readiness or novelty | Trace displayed metrics to run artifacts, identify replay and simulated costs, restrict inference to research use, and review the three acceptance levels independently. |
