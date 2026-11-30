@@ -1,0 +1,3 @@
+experiment_id,dataset_version,method,seed,status,hardware,artifact,details
+audit-seed42,synthetic-fixed-loss-v1,rectangular-and-paired,42,COMPLETED,CPU,artifacts/paired_audit/seed42.json,1000 replicates per scenario and audit size
+audit-seed42-joint,synthetic-fixed-loss-v1,switch-sensitive-combination,42,COMPLETED,CPU,artifacts/paired_audit/seed42_joint.json,1000 replicates per scenario and audit size

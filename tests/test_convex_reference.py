@@ -1,0 +1,25 @@
+import numpy as np
+import pytest
+
+from riva_cert.models.convex_reference import fit, refit_branches, risk_vectors
+
+
+def test_repeat_identity_updates_one_target_exactly():
+    x = np.array([[1, -1], [1, 1]], dtype=float)
+    evidence = {0: np.array([0.3, 0.7]), 1: np.array([0.0, 1.0])}
+    branches = refit_branches(x, evidence, 0, evidence[0], np.eye(2), 1.0)
+    assert branches[0].probability == pytest.approx(0.3)
+    expected = fit(x, np.eye(2), 1.0)
+    np.testing.assert_allclose(branches[0].weights, expected)
+    assert len(evidence) == 2 and evidence[0][0] == 0.3
+
+
+def test_uninformative_repeat_preserves_refit_and_risks():
+    x = np.array([[1, -1], [1, 1]], dtype=float)
+    q = np.array([[0.8, 0.2], [0.1, 0.9]])
+    baseline = fit(x, q, 1.0)
+    branches = refit_branches(x, dict(enumerate(q)), 0, q[0], np.full((2, 2), 0.5), 1.0)
+    for branch in branches.values():
+        np.testing.assert_allclose(branch.weights, baseline)
+    risk = risk_vectors(baseline, [(x, np.eye(2))])
+    assert 0 <= risk.item() <= 1

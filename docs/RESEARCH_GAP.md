@@ -1,0 +1,9 @@
+# Research gap and decision
+
+Outcome-wise robust EER is an adaptation of generalized EER. Same-cluster comparisons and empirical Bernstein concentration are established. The proposed research question is whether valid branch-aware certification changes acquisition decisions under realistic audit budgets and channel uncertainty. The paired prototype provides a benchmark and already exhibits a structural worst-domain-switch failure. Compare future redesigns to both proof-backed reference bounds, and verify whether enough independent clusters exist before testing the certificate on real data.
+
+Kremer, Sha and Igel explicitly use class-conditional label noise and expected gradient change to choose corrections, with the clean or more accurate label obtained after selecting the item. This places re-annotation, noise modeling and approximate update scoring in prior work. Their score targets model change, while the audit prototype targets post-update risk in named development domains. [Robust Active Label Correction, AISTATS 2018, §2](https://proceedings.mlr.press/v84/kremer18a/kremer18a.pdf)
+
+The larger prior-art review remains open, including 2026 active label verification and adaptive validation, equation and code checks, and citation coverage. Test outcomes remain locked; no confirmatory results are available.
+
+Related work also establishes empirical Bernstein bounds for counterfactual performance analysis and simultaneous performance inference after model selection. A claim for the acquisition-specific construction will require a direct comparison of estimands and confidence sets with those methods. [Counterfactual Reasoning and Learning Systems](https://jmlr.org/papers/volume14/bottou13a/bottou13a.pdf) · [Post-selection confidence bounds for prediction performance](https://doi.org/10.1007/s10994-024-06632-w)
