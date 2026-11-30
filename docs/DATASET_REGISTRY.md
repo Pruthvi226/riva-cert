@@ -13,3 +13,7 @@
 Acquired sources reside in /kaggle/working/datasets under nucls-single, nucls-multi-reference, and officehome. Release fingerprints are the archive SHA-256 or reference SHA-256 in the validation reports. No persistent Kaggle copy was created. See DATASET_LICENSES.md for terms and DATA_QUALITY_REPORT.md for annotation types and limitations. NuCLS enables nuclei classification and label replay when the complete assets are available. OfficeHome supports non-pathology cross-domain classification.
 
 [WILDS official loader](https://raw.githubusercontent.com/p-lambda/wilds/main/wilds/datasets/camelyon17_dataset.py) · [NuCLS single-rater](https://sites.google.com/view/nucls/single-rater) · [NuCLS multi-rater](https://sites.google.com/view/nucls/multi-rater) · [PACS](https://dali-dl.github.io/project_iccv2017.html) · [OfficeHome](https://www.hemanthdv.org/officeHomeDataset.html) · [Full CAMELYON17](https://camelyon17.grand-challenge.org/Data/) · [CR-PathNarratives](https://ir.pku.edu.cn/handle/20.500.11897/671227)
+
+## Recovered OfficeHome release
+
+The author archive was recovered to the ignored workspace path `datasets/officehome/OfficeHomeDataset_10072016.zip`. Its SHA-256 is `4b3ee939c181e508109064c484d59bcff0386bdf15960e8d11305ee5c4bb81ff`. Decoding verified 15,588 images and 65 classes across four domains. The seed-42 fold report excluded 21 images from nine cross-domain exact-hash groups. The generated manifests and labels remain local under `artifacts/data_manifests`. Session persistence is pending.

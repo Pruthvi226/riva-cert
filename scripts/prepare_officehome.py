@@ -1,4 +1,5 @@
 """Decode OfficeHome images and materialize label-free paths for the planner."""
+import argparse
 from collections import Counter
 import hashlib
 from io import BytesIO
@@ -19,21 +20,27 @@ DOMAINS = {"Art", "Clipart", "Product", "Real World"}
 
 
 def main() -> None:
-    archive = ROOT / "OfficeHomeDataset_10072016.zip"
-    output = Path("artifacts/data_manifests")
-    release = ROOT / "images"
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--archive", type=Path, default=ROOT / "OfficeHomeDataset_10072016.zip")
+    parser.add_argument("--image-root", type=Path)
+    parser.add_argument("--output", type=Path, default=Path("artifacts/data_manifests"))
+    args = parser.parse_args()
+    archive, output = args.archive, args.output
+    image_root = args.image_root or archive.parent
+    image_root.mkdir(parents=True, exist_ok=True)
+    release = image_root / "images"
     version = "archive-sha256:" + checksum(archive)
     labels, manifest = [], []
     classes_by_domain = {domain: set() for domain in DOMAINS}
     image_hashes = Counter()
-    with ZipFile(archive) as zipped, tempfile.TemporaryDirectory(dir=ROOT) as temporary:
+    with ZipFile(archive) as zipped, tempfile.TemporaryDirectory(dir=image_root) as temporary:
         entries = [
             item for item in zipped.infolist()
             if PurePosixPath(item.filename).suffix.lower() in {".jpg", ".jpeg", ".png"}
             and len(PurePosixPath(item.filename).parts) == 4
             and PurePosixPath(item.filename).parts[0] == "OfficeHomeDataset_10072016"
         ]
-        if not release.exists() and sum(item.file_size for item in entries) + 256 * 1024**2 > shutil.disk_usage(ROOT).free:
+        if not release.exists() and sum(item.file_size for item in entries) + 256 * 1024**2 > shutil.disk_usage(image_root).free:
             raise OSError("Insufficient disk for OfficeHome images")
         staged = Path(temporary) / "images"
         staged.mkdir()
@@ -67,6 +74,10 @@ def main() -> None:
     (output / "restricted").mkdir(mode=0o700, exist_ok=True)
     pool = pd.DataFrame(manifest)
     pool.to_parquet(output / "officehome_manifest.parquet", index=False)
+    taxonomy = sorted(classes_by_domain["Art"])
+    if any(classes != set(taxonomy) for classes in classes_by_domain.values()):
+        raise ValueError("OfficeHome domain taxonomies differ")
+    (output / "officehome_classes.json").write_text(json.dumps(taxonomy, indent=2) + "\n")
     pd.DataFrame(labels).to_parquet(output / "restricted/officehome_labels.parquet", index=False)
     report = {"samples": len(manifest), "domain_counts": dict(Counter(row["domain_id"] for row in manifest)),
               "classes": len(classes_by_domain["Art"]), "bytes": archive.stat().st_size,

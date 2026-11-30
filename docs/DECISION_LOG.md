@@ -10,3 +10,7 @@
 - Stop at Phase 0 under AGENTS.md and protocol §10. The switch-aware point rule falls within generalized EER. The remaining research question concerns audit value and reliability under shared budgets and realistic cluster counts.
 - The prior OfficeHome availability decision applied to an earlier environment. Restore verified assets before using OfficeHome for development. Leave historical run entries intact with an explicit missing-artifact status.
 - Review options are an empirical study of established methods or a revised contribution with explicit novelty and feasibility criteria. Confirmation of either path belongs to this gate.
+
+## Empirical study authorized
+
+The Phase 0 review approved the empirical path. Treat switch-aware point EER as an established comparator and evaluate acquisition under a common budget. OfficeHome is the first development dataset. Outer-domain outcomes remain locked.
