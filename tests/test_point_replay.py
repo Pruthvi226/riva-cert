@@ -27,7 +27,7 @@ def test_entropy_does_not_request_audit_risks():
     assert selected == 1
 
 
-@pytest.mark.parametrize("method", ["gradient", "newton"])
+@pytest.mark.parametrize("method", ["gradient", "newton", "newton_cg"])
 def test_matching_channel_updates_cancel_at_first_order(method):
     from riva_cert.acquisition.approximation import approximate_branches
 
@@ -36,3 +36,17 @@ def test_matching_channel_updates_cancel_at_first_order(method):
     branches = approximate_branches(weights, design, np.array([0.5, 1.]), 0.1, method)
     expected = sum(branch.probability * branch.weights for branch in branches.values())
     np.testing.assert_allclose(expected, weights, atol=1e-12)
+
+
+def test_matrix_free_and_dense_newton_match_on_nonuniform_multiclass_problem():
+    from riva_cert.acquisition.approximation import approximate_branches
+
+    rng = np.random.default_rng(42)
+    weights = rng.normal(size=(8, 5))
+    design = rng.normal(size=(13, 8))
+    candidate = rng.normal(size=8)
+    dense = approximate_branches(weights, design, candidate, 0.08, "newton", damping=0.01)
+    matrix_free = approximate_branches(weights, design, candidate, 0.08, "newton_cg", damping=0.01)
+    for outcome, branch in dense.items():
+        assert matrix_free[outcome].probability == branch.probability
+        np.testing.assert_allclose(matrix_free[outcome].weights, branch.weights, atol=1e-9)

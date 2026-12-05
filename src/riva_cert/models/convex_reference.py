@@ -35,8 +35,17 @@ def fit(features: Vector, targets: Vector, penalty: float) -> Vector:
 
     result = minimize(objective, np.zeros(np.prod(shape)), jac=True, method="L-BFGS-B",
                       options={"gtol": 1e-9, "ftol": 1e-14})
-    if not result.success or np.linalg.norm(result.jac, ord=np.inf) > 1e-5:
-        raise RuntimeError(f"Reference optimization failed: {result.message}")
+    # A line search may stop at machine precision even at a stationary solution.
+    value, gradient = (result.fun, result.jac) if result.success else objective(result.x)
+    residual = np.linalg.norm(gradient, ord=np.inf)
+    if np.isfinite(value) and np.isfinite(residual) and residual > 1e-5:
+        # Recover when the relative objective tolerance fires before stationarity.
+        result = minimize(objective, result.x, jac=True, method="L-BFGS-B",
+                          options={"gtol": 1e-8, "ftol": 0.0, "maxls": 50})
+        value, gradient = objective(result.x)
+        residual = np.linalg.norm(gradient, ord=np.inf)
+    if not np.isfinite(value) or not np.isfinite(residual) or residual > 1e-5:
+        raise RuntimeError(f"Reference optimization failed: {result.message} (gradient residual {residual:g})")
     return result.x.reshape(shape)
 
 

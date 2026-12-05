@@ -1,6 +1,6 @@
 # RIVA-Cert
 
-Phase 0 research scaffold. The [controlling protocol](docs/RESEARCH_PROTOCOL.md) and [gate decision](docs/DECISIONS.md) govern further work. The [VS Code agent prompt](MASTER_AGENT_PROMPT.md) is ready to paste. The [experiment plan](docs/EXPERIMENT_PLAN.md) remains a draft.
+Research repository for budgeted annotation under distribution shift. The [research protocol](docs/RESEARCH_PROTOCOL.md) and [decision log](docs/DECISION_LOG.md) govern development and the outer evaluation lock. See the [checkpoint and reproduction commands](docs/RESUME.md) and the [verified findings](docs/EXPERIMENTAL_FINDINGS.md).
 
 ## OfficeHome development runs
 
@@ -19,8 +19,21 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python scripts/run_officehome_developme
   --classes artifacts/data_manifests/officehome_classes.json \
   --labels artifacts/data_manifests/restricted/officehome_labels.parquet \
   --features artifacts/officehome_resnet50 --held-out Art \
-  --audit-per-domain 4 --rounds 3 --audit-free-controls --benchmark \
+  --scoring-per-domain 4 --rounds 3 --audit-free-controls --benchmark \
   --output runs/officehome_art_42.json
 ```
 
-The runner measures development-only metrics. The optional audit-free controls spend their unused audit allocation on extra pool labels. Exact and approximate scores use a clean replay channel and a fixed seeded projection. EER policies can reuse their development scoring set, so their scores have no statistical certificate. Process-level isolation remains pending.
+The runner measures development-domain outcomes. With `--audit-free-controls`, random and entropy use the scoring allocation to purchase training labels. Exact and approximate scores use a clean replay channel and a fixed seeded projection. The EER arms reuse their purchased scoring set across rounds. Process-level isolation remains pending.
+
+## Local research workbench
+
+Build the frontend and launch the loopback server after producing `runs/recovery_officehome/low/art_42.json` and its matching feature and split artifacts.
+
+```bash
+python -m pip install -e '.[prototype]'
+npm --prefix frontend ci
+npm --prefix frontend run build
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 riva-workbench
+```
+
+Open `http://127.0.0.1:8721`. Choose a policy and an additional-label budget to replay a purchase, refit the loaded model and measure development risk. The workbench persists rounds in SQLite and exports run reports. Start the server using a separate `--database` for browser tests, then run `npm --prefix frontend run test:e2e` with Playwright Chromium installed.

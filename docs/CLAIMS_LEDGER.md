@@ -1,5 +1,19 @@
 # Claims ledger
 
+## 5 December 2026 UTC
+
+| Claim | Status | Evidence |
+|---|---|---|
+| Charging 24 scoring labels reverses the small low-budget OfficeHome robust-EER advantage at equal training count | Reproduced on 20 fold–seed pairs in development | At 70 training labels robust EER was +0.38 points against random and +0.17 against entropy. At 94 total units the differences were −1.45 and −1.33 points. `runs/recovery_officehome/low_summary.json` and [analysis](EXPERIMENTAL_FINDINGS.md). |
+| Reusing purchased labels improves on paid robust EER in CAMELYON17 development | Observed, with entropy ahead at equal total cost | At 68 total units, mean worst-hospital patient-macro Brier was 0.27131 for paid robust EER, 0.17775 for cross-fitted robust EER, and 0.11279 for entropy. `runs/camelyon17_development/comparison.json` and [analysis](EXPERIMENTAL_FINDINGS.md). |
+| Matrix-free and dense Newton agree numerically while runtime changes with feature width | Measured for one four-candidate OfficeHome benchmark | At width 96, matrix-free used 6.02 s and 349 MiB versus 26.24 s and 942 MiB for dense. Matrix-free was slower at width 32. `runs/officehome_newton/comparison.json`. |
+| A calibration acquisition can become beneficial after an observation couples predictive and nuisance parameters | Exact in the stated linear-Gaussian information model | `artifacts/local_information/complementarity.json` and [derivation](EXPERIMENTAL_FINDINGS.md). Acquisition priority and empirical annotation benefit remain open. |
+| NuCLS evaluation anchors show sufficient independent variation for site-specific rater calibration | Unsupported | The recovered data have only five patients across five sites with one per site. `artifacts/nucls_anchor_inventory.json`. |
+| Budgeted clean replay works in the local RIVA AI workbench | Verified in Chromium and at the API | [End-to-end checks](../frontend/tests/workbench.spec.ts) and [setup](../README.md). |
+| Confirmatory predictive superiority, unseen-hospital robustness or practical audit certification | Unestablished | [Blockers](BLOCKERS.md) and [draft protocol](PREREGISTRATION_DRAFT.md). |
+
+## 30 November historical snapshot
+
 | Claim | Status | Evidence |
 |---|---|---|
 | Outcome ordering can reverse rankings | Analytic | NOVELTY_MATRIX.md |

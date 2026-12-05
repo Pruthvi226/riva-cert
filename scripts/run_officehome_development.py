@@ -4,17 +4,19 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
+import sys
 from time import perf_counter
+from importlib.metadata import version
 
 import numpy as np
 import pandas as pd
+from scipy.special import softmax
 from scipy.stats import spearmanr
 from sklearn.metrics import balanced_accuracy_score
 
 from riva_cert.acquisition.approximation import approximate_branches
 from riva_cert.acquisition.point import fit_evidence, select
 from riva_cert.models.convex_reference import refit_branches, risk_vectors
-from scipy.special import softmax
 from riva_cert.oracle.replay import ReplayOracle
 
 
@@ -34,7 +36,8 @@ def main():
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--initial", type=int, default=32)
     parser.add_argument("--rounds", type=int, default=3)
-    parser.add_argument("--audit-per-domain", type=int, default=32)
+    parser.add_argument("--scoring-per-domain", "--audit-per-domain", dest="audit_per_domain",
+                        type=int, default=32, help="Purchased scoring labels per development domain")
     parser.add_argument("--benchmark", action="store_true")
     parser.add_argument("--audit-free-controls", action="store_true")
     parser.add_argument("--shortlist", type=int, default=4)
@@ -42,7 +45,9 @@ def main():
                         choices=["random", "entropy", "eer", "robust_eer"])
     args = parser.parse_args()
     if min(args.initial, args.rounds, args.audit_per_domain, args.shortlist) <= 0:
-        parser.error("All budget components and shortlist size must be positive")
+        parser.error("Initial size, rounds, scoring per domain, and shortlist must be positive")
+    if len(set(args.policies)) != len(args.policies):
+        parser.error("Policies must be unique")
 
     started = perf_counter()
     rng = np.random.default_rng(args.seed)
@@ -50,6 +55,10 @@ def main():
                                                 ("split", "in", ["pool", "audit", "fit"])])
     if folds.empty or (folds.domain_id == args.held_out).any():
         raise ValueError("Require valid development records and an excluded outer domain")
+    if (not folds.sample_id.is_unique or folds.checksum.isna().any()
+            or folds.groupby("checksum").split.nunique().gt(1).any()
+            or folds.groupby("checksum").domain_id.nunique().gt(1).any()):
+        raise ValueError("Development roles must have unique IDs and disjoint image-hash groups")
     folds = folds.sort_values("sample_id").drop_duplicates(["split", "checksum"])
     pool = folds[folds.split == "pool"].sample_id.tolist()
     audit = {
@@ -106,6 +115,8 @@ def main():
     audit_inputs = list(evaluator_inputs(audit).values())
     fit_inputs = evaluator_inputs(fit)
     initial = rng.permutation(len(pool))[:args.initial].tolist()
+    initial_ids = [pool[i] for i in initial]
+    initial_observations = None
     candidate_orders = [rng.permutation(len(pool)).tolist() for _ in range(control_rounds)]
     penalty = 0.1
     results = {}
@@ -113,9 +124,16 @@ def main():
     for policy in args.policies:
         audit_free = args.audit_free_controls and policy in {"random", "entropy"}
         rounds = control_rounds if audit_free else args.rounds
-        audit_cost = 0 if audit_free else len(audit_ids)
+        scoring_cost = 0 if audit_free else len(audit_ids)
         oracle = ReplayOracle({sample: truth[sample] for sample in pool}, args.initial + rounds)
-        evidence = {i: one_hot[oracle.purchase(pool[i])] for i in initial}
+        initial_labels = [oracle.purchase(sample) for sample in initial_ids]
+        evidence = {i: one_hot[label] for i, label in zip(initial, initial_labels, strict=True)}
+        if initial_observations is None:
+            initial_observations = [
+                {"sample_id": sample, "observed_label": label, "cost": 1}
+                for sample, label in zip(initial_ids, initial_labels, strict=True)
+            ]
+        classes_seen = set(initial_labels)
         rows = []
         acquisitions = []
 
@@ -134,8 +152,11 @@ def main():
                 accuracy[domain] = float(np.mean(predictions == actual))
                 balanced[domain] = float(balanced_accuracy_score(actual, predictions))
             # Point policies may reuse development scores. No certificate is computed.
-            rows.append({"train_cost": oracle.spent, "audit_cost": audit_cost,
-                         "total_cost": oracle.spent + audit_cost, "development_accuracy": accuracy,
+            rows.append({"train_cost": oracle.spent, "audit_cost": scoring_cost,
+                         "scoring_cost": scoring_cost, "initial_cost": args.initial,
+                         "new_training_cost": round_index, "reannotation_cost": 0,
+                         "total_cost": oracle.spent + scoring_cost, "training_classes_seen": len(classes_seen),
+                         "development_accuracy": accuracy,
                          "development_balanced_accuracy": balanced, "development_brier": dict(zip(fit_inputs, brier.tolist(), strict=True))})
             if round_index == rounds:
                 break
@@ -178,20 +199,27 @@ def main():
             choice, utility = select(policy, x[:len(pool)], evidence, candidates, weights, penalty, score)
             label = oracle.purchase(pool[choice])
             evidence[choice] = one_hot[label]
+            classes_seen.add(label)
             acquisitions.append({"sample_id": pool[choice], "observed_label": label, "class_name": list(classes)[label],
                                  "utility": utility, "cost": 1, "selection_seconds": perf_counter() - step_start})
         results[policy] = {"metrics": rows, "acquisitions": acquisitions,
                            "final_weights": weights.tolist()}
 
     artifact = {
+        "schema_version": 2,
         "git_sha": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
         "git_dirty": bool(subprocess.check_output(["git", "status", "--porcelain"], text=True).strip()),
+        "runner_sha256": digest(Path(__file__)),
+        "runtime": {"python": sys.version.split()[0],
+                    **{pkg: version(pkg) for pkg in ("numpy", "scipy", "pandas", "pyarrow", "scikit-learn")}},
         "fold_sha256": digest(args.folds), "feature_provenance": json.loads((args.features / "provenance.json").read_text()),
         "feature_chunk_sha256": {path.name: digest(path) for path in cache_chunks},
         "held_out_domain": args.held_out, "seed": args.seed, "initial": args.initial, "rounds": args.rounds,
         "audit_per_domain": args.audit_per_domain, "shortlist": args.shortlist, "penalty": penalty,
-        "audit_free_controls": args.audit_free_controls, "classes": taxonomy, "projection_seed": 0, "initial_sample_ids": [pool[i] for i in initial],
+        "audit_free_controls": args.audit_free_controls, "classes": taxonomy, "projection_seed": 0,
+        "initial_sample_ids": initial_ids, "initial_observations": initial_observations,
         "audit_sample_ids": audit, "offline_evaluation_label_count": sum(map(len, fit.values())),
+        "evaluation_label_role": "fixed offline development outcome measurement, unavailable to policies",
         "cost_kind": "simulated unit label costs", "status": "completed", "elapsed_seconds": perf_counter() - started,
         "results": results, "approximation_benchmark": benchmark,
     }

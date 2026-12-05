@@ -1,5 +1,13 @@
 # Progress
 
+## 5 December 2026 UTC
+
+Confirmed the recorded Phase 0 empirical decision and recovered from `263846e`. The subsequent raw bundle described in the supplied prompts is absent from this workspace and the configured Git refs. Restored and fingerprinted OfficeHome, WILDS CAMELYON17 and the public NuCLS anchors. Recreated the historical fixed-loss simulation in a distinct output path. Built cost-ledger validation, ran new paired development replays and tested a cross-fitted scoring proxy that reuses purchased labels on the pathology subset.
+
+Verified the matrix-free Newton implementation against dense branch updates on measured cases at three feature widths. Built and launched the local workbench, verified replay and report export in Chromium, and built and invoked the installed package CLI. See [results and limitations](EXPERIMENTAL_FINDINGS.md), [reproduction](RESUME.md), [remaining work](NEXT_ACTIONS.md) and the [submission draft](../paper/manuscript.md).
+
+## 30 November historical snapshot
+
 The 30 November 2026 UTC Phase 0 audit is ready for review. The existing suite passed all 13 tests. Two T4 GPUs were visible, the dataset mount was empty, and the documented local datasets and historical artifacts were absent. See [current state](CURRENT_STATE_AUDIT.md) for evidence and [decisions](DECISION_LOG.md) for the gate.
 
 Earlier development left paired and switch-sensitive audit bounds, channel ambiguity minimization, a fixed-soft-target refit component, dataset preparation scripts and exploratory OfficeHome split code. The controlling protocol and workspace instructions require review before later phases. This session ran existing unit tests only.

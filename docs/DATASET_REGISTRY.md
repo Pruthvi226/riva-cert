@@ -17,3 +17,9 @@ Acquired sources reside in /kaggle/working/datasets under nucls-single, nucls-mu
 ## Recovered OfficeHome release
 
 The author archive was recovered to the ignored workspace path `datasets/officehome/OfficeHomeDataset_10072016.zip`. Its SHA-256 is `4b3ee939c181e508109064c484d59bcff0386bdf15960e8d11305ee5c4bb81ff`. Decoding verified 15,588 images and 65 classes across four domains. The seed-42 fold report excluded 21 images from nine cross-domain exact-hash groups. The generated manifests and labels remain local under `artifacts/data_manifests`. Session persistence is pending.
+
+## Recovery on 5 December 2026 UTC
+
+OfficeHome was restored to the same fingerprint and encoded with ImageNet ResNet-50 V2 in 31 checked feature shards. The WILDS-pinned CAMELYON17 archive was restored to `datasets/wilds/camelyon17_v1.0.tar.gz` with publisher SHA-256 `9895fa1f425cf4bc3454ca48dc18bd0a861c893d22df2b80cbd0d0e6d9cfe0b0`. A metadata-sampled development subset from official training hospitals contains 3,328 decoded patches, 26 patients and 30 slides, with two disjoint scoring and two disjoint outcome patients in each hospital. See `artifacts/camelyon17_development/subset.json`. [WILDS loader](https://raw.githubusercontent.com/p-lambda/wilds/main/wilds/datasets/camelyon17_dataset.py) · [Publisher checksum](https://huggingface.co/datasets/pangwei/wilds-camelyon17/blob/main/camelyon17_v1.0.tar.gz)
+
+The public NuCLS anchor table was recovered to `datasets/nucls-multi-reference/anchors.csv` with SHA-256 `c648f5efa8c1461624721d5b1810fc5d233f89171aa6f69e67a37c4df6c8af9c`. The aggregate inventory covers 1,358 anchors, 54 fields of view, five patients and 38 rater columns. The full correspondence and independent reference evidence for replay remain open. [Experimental findings](EXPERIMENTAL_FINDINGS.md)

@@ -1,0 +1,52 @@
+# Scoring-label expenditure in active learning under distribution shift
+
+Development study · manuscript draft
+
+## Abstract
+
+Expected error reduction (EER) can use purchased scoring labels to choose training examples. At a fixed annotation budget, those labels displace training examples. We study this trade-off with frozen image embeddings, explicit budget ledgers and development-only outcomes on OfficeHome and CAMELYON17-WILDS. We compare equal-training and equal-total-cost estimates and evaluate reusing previously purchased labels through cross-fitting. A separate solver study measures the accuracy, runtime and memory of counterfactual updates. The experimental scope is limited to the recorded development partitions and simulated annotation costs.
+
+## Introduction
+
+Deployment-Aware Annotation Planning (DAPA) posed the problem of allocating scarce annotation effort across heterogeneous image sources. This follow-up asks whether paying for risk estimates improves acquisition enough to offset the training labels forgone. The evidence from the former project remains historical where raw predictions, split definitions and code are missing. This study uses one-step generalized EER, with risks evaluated on each annotation outcome after refitting. The worst-domain objective wraps the terminal risk in a standard decision rule. [Prior-art review](../docs/NOVELTY_MATRIX.md)
+
+## Methods
+
+Let \(r_d(w)\) be normalized Brier loss in development domain \(d\) and \(\rho\) be the mean or maximum across domains. A candidate \(a\) receives the score \(\rho(r(w)) - \sum_y p_w(y\mid a)\rho(r(w_{a,y}))\), where \(w_{a,y}\) is the regularized head refit under hypothetical clean label \(y\). For the worst-domain score, the maximizing domain can change with \(y\). EER and robust EER buy their scoring labels before the first acquisition. A common scoring comparison attributes the full 24-unit allocation to methods that use it and lets controls spend those units on training.
+
+For a baseline \(b\) and a scoring policy \(s\), let \(V\) denote the outcome where higher values are preferable, \(B\) be total available units, and \(c\) be scoring units. The paired difference at equal total cost decomposes into
+
+\[
+  V_s(B-c) - V_b(B) =
+  [V_s(B-c) - V_b(B-c)] - [V_b(B)-V_b(B-c)] .
+\]
+
+\(V_s\) is indexed by training units and its score allocation is fixed at \(c\). The second term measures the change in control performance from additional training purchases. The decomposition is descriptive for the recorded histories and policies. Its components are not assumed monotone in the amount purchased.
+
+An additional CAMELYON17 policy reuses its purchased random initial labels. It partitions them in two folds by hospital, fits a proxy excluding each fold's validation examples, and averages the branch risks over validation observations within each hospital before taking the worst hospital. It uses the deployed head's probabilities to weight candidate outcomes, then deploys a head trained on all purchased evidence. The fixed validation observations are used adaptively across rounds. This is a low-cost proxy for acquisition, and its score has no independent-audit coverage.
+
+## Data and outcomes
+
+- **OfficeHome.** Label-blind hash-based roles with one excluded domain per configuration. The recorded outcomes cover the three development domains. We report the minimum of domain-level balanced accuracies, class coverage and normalized area under the curve on the shared total-cost window. The same representation and candidate-shortlist rule are used within each cohort. [Author release](https://www.hemanthdv.org/officeHomeDataset.html)
+- **CAMELYON17-WILDS.** The publisher-pinned patch archive is restricted to its official training split and hospitals 0, 3 and 4. We cap sampling at 128 patches per patient using metadata and assign whole patients to replay, scoring or outcome roles. Outcome loss is first averaged over patches per patient, then patients within hospital. We report the maximum of these three hospital means. [Official loader](https://raw.githubusercontent.com/p-lambda/wilds/main/wilds/datasets/camelyon17_dataset.py)
+- **NuCLS.** An exploratory inventory of rater status, votes and independent patients from the public anchor table. The reference is expectation-maximization pathologist consensus. [Author release](https://sites.google.com/view/nucls/multi-rater)
+
+## Numerical optimization
+
+A matrix-free conjugate-gradient update uses the same multinomial Hessian as the dense Newton update, including regularization and damping. It applies the softmax covariance to projected directions and uses a diagonal preconditioner. Each benchmark computes every positive-probability branch of the same four OfficeHome candidates. Gradient and Newton rankings are also compared with exact branch refits. Runtime measurements apply to these implementations, feature widths and runtime.
+
+## Development results
+
+At 94 total units, OfficeHome mean worst-development balanced accuracy was 13.44% for random, 13.32% for entropy, 11.81% for EER and 11.99% for robust EER across 20 fold–seed pairs. Robust EER held a 0.38-point advantage over random and a 0.17-point advantage over entropy at an equal count of 70 training labels, but each control improved when its remaining 24 units bought additional training labels. [OfficeHome development results](../docs/EXPERIMENTAL_FINDINGS.md)
+
+On CAMELYON17, over five seeds at 68 total units, the paid robust EER arm reached mean worst-hospital patient-macro Brier of 0.27131. Reusing initial scoring evidence through two-fold cross-fitting reduced this to 0.17775, while shortlist entropy reached 0.11279 and full-pool entropy reached 0.11512. The cross-fit proxy improved on paid robust EER in four seeds and on shortlist entropy in one. These results favor simple entropy acquisition in this setup. [Validation and results](../docs/EXPERIMENTAL_FINDINGS.md)
+
+At projection width 96, the matrix-free solver used 6.02 seconds and 349 MiB peak process RSS for four candidates. The dense solver used 26.24 seconds and 942 MiB. At width 32, the matrix-free solver was slower. Utility differences between the two implementations remained below `2e-13` across the tested widths. [Numerical findings](../docs/EXPERIMENTAL_FINDINGS.md)
+
+## Statistical scope
+
+This draft reports paired descriptive development outcomes and exposes per-patient and per-seed data in the run reports. Seeds and overlapping folds are not independent observations about future domains. There are two outcome and two scoring patients in each CAMELYON17 development hospital. There are five NuCLS patients with one patient per site. Planned confirmatory analysis requires a practical effect threshold, independent evaluation units and supervisor authorization. Development scoring reuse precludes a fresh-audit certificate.
+
+## Reproducibility
+
+[Findings and artifact provenance](../docs/EXPERIMENTAL_FINDINGS.md) · [Exact continuation commands](../docs/RESUME.md) · [Experiment ledger](../docs/EXPERIMENT_LEDGER.csv)

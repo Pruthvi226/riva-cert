@@ -1,4 +1,10 @@
-# Research status · 30 November 2026 UTC
+# Research status
+
+## 5 December 2026 UTC
+
+**Development study active under the recorded empirical approval.** The matched-cost study now has recoverable real-image development evidence, a tested low-cost scoring proxy, an exact complementarity example and a measured numerical optimization crossover. Generalized EER and goal-oriented information design have established formulations. Evidence for novelty, broad superiority and unseen-hospital robustness remains open. The working local prototype replays clean-channel labels and measures research-domain risk. The protocol is still a draft and the outer evaluation lock remains closed. [Artifact-backed findings](EXPERIMENTAL_FINDINGS.md) · [Current completion matrix](COMPLETION_MATRIX.md)
+
+## 30 November historical snapshot
 
 **Phase 0 review gate reached.** Robust point EER is established. Audit novelty and real-data feasibility remain unresolved. The audit and fixed-soft-target refit components passed the existing suite. The protocol is draft and unlocked. Later-phase execution is paused for review.
 

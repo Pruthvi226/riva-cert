@@ -1,5 +1,16 @@
 # Blockers
 
+## Open after 5 December recovery
+
+- **Historical checkpoint.** The later 20-pair OfficeHome results, five-seed pathology results, audit JSONs and installed report CLI cited in the prompts lack their original run bundles and later Git revision. The recovered study is a new evidence set with its own configurations and hashes.
+- **Identifiable real rater channels.** NuCLS anchor votes are scoped to five patients across five sites, with inferred reference labels. Independent references, patient counts, raw rater correspondence and dependence checks constrain calibration and re-annotation claims.
+- **Independent verification.** CAMELYON17 has two scoring and two outcome patients per participating development hospital. OfficeHome exact hashes prevent byte-identical leakage and provide no assurance of independent clusters. Existing scoring labels are reused. Real audit validity and power remain open.
+- **Scientific contribution.** Robust point EER, inverse-information design, low-rank updates and nuisance adjustment have existing analogues. The tested acquisition proxy and controlled greedy counterexample leave algorithmic novelty and robust improvements open.
+- **Outer evaluation.** Preregistration, fixed analysis choices and supervisor authorization are required. The [draft](PREREGISTRATION_DRAFT.md) is available for review once the final policy and estimand are selected.
+- **Persistence and prototype scope.** The recovered datasets and raw runs are in ignored Kaggle workspace paths. Persistent storage and the original DAPA logs remain unavailable. The local workbench supports a bounded clean replay. Live multi-rater acquisition and hosted operation remain open.
+
+## 30 November historical snapshot
+
 - Novelty review remains open. Generalized EER already contains the switch-aware point objective. Audit methods and post-selection inference also have substantial prior art.
 - Data availability is documented in DATASET_REGISTRY.md and DATA_BLOCKERS.md. CAMELYON17 capacity and complete NuCLS multi-rater assets remain unresolved.
 - NuCLS has 1–18 identified patients per site before partitioning, with a median of 6. Treating nuclei or patches as independent would inflate effective sample size. Available patient counts are far below the controlled examples.

@@ -1,4 +1,19 @@
-# Completion matrix · 30 November 2026 UTC
+# Completion matrix
+
+## 5 December 2026 UTC
+
+| Deliverable | State | Evidence |
+|---|---|---|
+| Phase 0 empirical review | Approved in decision log | Established robust EER chosen as a comparator. [Decision log](DECISION_LOG.md) |
+| Methodology and mathematical checks | Verified components, broader contribution open | Exact cost decomposition and complementary local design example. New low-cost cross-fit policy tested in pathology development. [Findings](EXPERIMENTAL_FINDINGS.md) |
+| Real-data experimentation | Two completed development experiment families | Fingerprinted OfficeHome and CAMELYON17 subsets, paired budget ledgers and stored model parameters. Confirmatory transfer and original DAPA comparison remain open. [Ledger](EXPERIMENT_LEDGER.csv) |
+| Numerical optimization | Measured under stated configurations | Gradient and Newton versus exact refits. Dense and matrix-free agreement, timing and memory at widths 32, 64 and 96. [Findings](EXPERIMENTAL_FINDINGS.md) |
+| Working prototype | Local clean-channel workflow verified | FastAPI, React and SQLite. Browser and API tests exercise purchased labels, refitting, metric reporting and budget limits. [Setup](../README.md) |
+| Reproducibility | Development commands and local source package verified | [Resume](RESUME.md). External artifact persistence and independent clean-environment reproduction remain open. |
+| Applied scientist portfolio | Case-study draft | [Portfolio](PORTFOLIO.md) |
+| Journal submission | Draft only | [Manuscript](../paper/manuscript.md) and [confirmatory protocol draft](PREREGISTRATION_DRAFT.md). Outer authorization and confirmatory experiments remain open. |
+
+## 30 November historical snapshot
 
 | Deliverable | State | Evidence or remaining work |
 |---|---|---|
