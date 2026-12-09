@@ -30,3 +30,7 @@ Reproduced the previously approved empirical study because its local raw bundle 
 ## 9 December 2026 UTC · complementary acquisition review submission
 
 The user explicitly authorized routine local development, lawful data acquisition, mathematical investigation, development-only experiments and private research storage within the research gates. Separate Phase 0 review and outer supervisor authorization still apply. The private reproduction bundle was restored and checked. For the proposed extension, the single-target trace is established goal-oriented A-optimal design. The review package narrows the candidate to screening affordable calibration partners with an exact rank-one ordering under stated assumptions. The Phase 0 review remains pending. [Reviewer package](NOVELTY_VERIFICATION.md) · [Private recovery check](ARTIFACT_RECOVERY.md)
+
+## 9 December 2026 UTC · complementary acquisition development approval
+
+The user approved the narrower Phase 0 computational and empirical research direction for development-only implementation and experiments. This records the review decision for the restricted rank-one partner retrieval and the development studies in its review package. Protocol §10 assigns supervisor sign-off to the outer evaluation. The preregistration and outer lock remain closed. [Reviewer package](NOVELTY_VERIFICATION.md) · [Outer evaluation lock](PROTOCOL_LOCK.md)

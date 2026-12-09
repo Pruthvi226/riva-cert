@@ -1,0 +1,53 @@
+import numpy as np
+import pytest
+
+from riva_cert.acquisition.partners import PartnerDesign, scalar_residual
+
+
+def test_general_search_and_heterogeneous_costs():
+    rng = np.random.default_rng(31)
+    factor = rng.normal(size=(9, 9))
+    precision = factor @ factor.T + np.eye(9)
+    targets = (rng.normal(size=(2, 9)), rng.normal(size=(3, 9)))
+    actions = rng.normal(size=(217, 9))
+    costs = rng.integers(1, 6, len(actions))
+    design = PartnerDesign(precision, targets, actions, costs)
+    for _ in range(10):
+        query = rng.normal(size=9)
+        risks = np.array([scalar_residual(precision, targets, query, a) for a in actions])
+        np.testing.assert_allclose(design.residuals(query, np.arange(len(actions))), risks)
+        viable = np.flatnonzero(costs <= 3)
+        expected = viable[np.argmin(risks[viable])]
+        for method in (design.exhaustive, design.screened):
+            result = method(query, 5, 2, chunk_size=8)
+            assert result.index == expected
+            assert result.risk == pytest.approx(risks[expected])
+            assert method(query, 1, 2) is None
+        with pytest.raises(ValueError, match="zero direct"):
+            design.restricted(query, 5, 2)
+
+
+def test_restricted_partner_sign_ties_and_flat_domain():
+    query = np.array([1., 0., 1.])
+    partners = [[0, 0, 4], [0, 0, 2], [0, 0, -2], [0, 0, 0]]
+    design = PartnerDesign(np.eye(3), [[1, 0, 0], [0, 1, 0]], partners, [3, 1, 1, 1])
+    best = design.restricted(query, 2, 1)
+    assert best.index == 1
+    assert best.risk == design.exhaustive(query, 2, 1).risk == 1
+    assert design.training_risk(query) == 1
+    assert design.interaction(query, [1, 3])[0, 0] > 0
+    assert design.interaction(query, [1, 3])[0, 1] == pytest.approx(0)
+    assert design.restricted(query, 1, 1) is None
+    redundant = PartnerDesign(np.eye(2), [[1, 0]], [[1, 0]], [1])
+    assert redundant.interaction([1, 0], [0])[0, 0] == pytest.approx(-1/3)
+
+
+def test_nearly_parallel_whitened_actions():
+    precision = np.diag([1e-12, 0.1, 1.0])
+    target = np.array([[1e-6, 1., 0], [0, 0, 1]])
+    query = np.array([1., 0, 0])
+    partners = np.array([[1., 0.02, 0], [-1., 0.01, 0], [0., 0, 1]])
+    design = PartnerDesign(precision, [target], partners, [1, 1, 1])
+    risks = [scalar_residual(precision, [target], query, p) for p in partners]
+    np.testing.assert_allclose(design.residuals(query, [0, 1, 2]), risks, rtol=1e-12)
+    assert design.screened(query, 2, chunk_size=1).index == int(np.argmin(risks))

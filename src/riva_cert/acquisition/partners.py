@@ -1,0 +1,174 @@
+"""Fixed-information partner selection for grouped predictive variance."""
+
+from dataclasses import dataclass
+
+import numpy as np
+from scipy.linalg import cholesky, solve_triangular
+
+
+@dataclass(frozen=True)
+class PartnerChoice:
+    index: int
+    risk: float
+    evaluated: int
+
+
+class PartnerDesign:
+    """Cache row-wise rank-one actions and target factors W_d = T_d.T @ T_d."""
+
+    def __init__(self, precision, targets, partners, costs):
+        precision = np.asarray(precision, dtype=float)
+        partners = np.asarray(partners, dtype=float)
+        costs = np.asarray(costs, dtype=float)
+        if (precision.ndim != 2 or precision.shape[0] != precision.shape[1]
+                or not np.isfinite(precision).all()
+                or not np.allclose(precision, precision.T, rtol=1e-12, atol=0)):
+            raise ValueError("Precision must be symmetric and finite")
+        if (partners.ndim != 2 or partners.shape[1] != len(precision)
+                or not np.isfinite(partners).all()):
+            raise ValueError("Partners must be finite compatible row vectors")
+        if costs.shape != (len(partners),) or not np.isfinite(costs).all() or (costs < 0).any():
+            raise ValueError("Costs must be finite nonnegative values")
+        self.factor = cholesky(precision, lower=True)
+        self.costs = costs.copy()
+        self.vectors = solve_triangular(self.factor, partners.T, lower=True).T.copy()
+        self.scales = np.sqrt(1 + np.einsum("ij,ij->i", self.vectors, self.vectors))
+        self.normalized = self.vectors / self.scales[:, None]
+        self.targets = tuple(solve_triangular(self.factor, np.atleast_2d(t).T, lower=True).T
+                             for t in targets)
+        if not self.targets or any(t.size == 0 for t in self.targets):
+            raise ValueError("Supply at least one nonempty target factor")
+        self.prior = np.array([np.sum(t * t) for t in self.targets])
+        self.projections = tuple(self.normalized @ t.T for t in self.targets)
+        self.magnitudes = np.stack([np.linalg.norm(g, axis=1) for g in self.projections])
+        tolerance = 32 * np.finfo(float).eps * len(self.factor)
+        self.zero_target = np.all(self.magnitudes <= tolerance * np.sqrt(self.prior[:, None]), axis=0)
+
+    def _query(self, training):
+        query = solve_triangular(self.factor, np.asarray(training, dtype=float), lower=True)
+        if query.ndim != 1:
+            raise ValueError("Training action must be a single vector")
+        return query
+
+    def _eligible(self, budget, training_cost):
+        if not np.isfinite([budget, training_cost]).all() or min(budget, training_cost) < 0:
+            raise ValueError("Budget and training cost must be finite nonnegative values")
+        return np.flatnonzero(self.costs + training_cost <= budget)
+
+    def _reductions(self, query, indices):
+        alpha = 1 + query @ query
+        coupling = self.normalized[indices] @ query
+        denominator = 1 - coupling**2 / alpha
+        # The equivalent positive sum avoids subtracting nearly parallel directions.
+        unstable = denominator < 1e-5
+        if unstable.any():
+            unit = query / np.linalg.norm(query)
+            block = self.normalized[indices[unstable]]
+            parallel = block @ unit
+            residual = block - parallel[:, None] * unit
+            denominator[unstable] = (self.scales[indices[unstable]]**-2
+                                     + np.einsum("ij,ij->i", residual, residual)
+                                     + parallel**2 / alpha)
+            conditional = residual + (parallel / alpha)[:, None] * unit
+        for target, projected in zip(self.targets, self.projections, strict=True):
+            direct = target @ query
+            residual = projected[indices] - (coupling / alpha)[:, None] * direct
+            if unstable.any():
+                residual[unstable] = conditional @ target.T
+            yield direct @ direct / alpha + np.einsum("ij,ij->i", residual, residual) / denominator
+
+    def _scores(self, query, indices):
+        worst = np.zeros(len(indices))
+        for prior, reduction in zip(self.prior, self._reductions(query, indices), strict=True):
+            worst = np.maximum(worst, prior - reduction)
+        return worst
+
+    def residuals(self, training, indices):
+        """Return worst-domain residual variances in input index order."""
+        return self._scores(self._query(training), np.asarray(indices, dtype=int))
+
+    def training_risk(self, training):
+        query = self._query(training)
+        alpha = 1 + query @ query
+        reductions = [np.linalg.norm(target @ query)**2 / alpha for target in self.targets]
+        return float(np.maximum(0, self.prior - reductions).max())
+
+    def interaction(self, training, indices):
+        """Return domain-by-partner reductions beyond both singleton reductions."""
+        query = self._query(training)
+        indices = np.asarray(indices, dtype=int)
+        alpha = 1 + query @ query
+        training_gain = np.array([np.linalg.norm(target @ query)**2 / alpha for target in self.targets])
+        return (np.stack(tuple(self._reductions(query, indices))) - training_gain[:, None]
+                - self.magnitudes[:, indices]**2)
+
+    def exhaustive(self, training, budget, training_cost=0, *, chunk_size=None):
+        """Exact vectorized search. Use a chunk size to bound temporary memory."""
+        eligible = self._eligible(budget, training_cost)
+        if chunk_size is not None and chunk_size <= 0:
+            raise ValueError("Chunk size must be positive")
+        if not len(eligible):
+            return None
+        query = self._query(training)
+        size = chunk_size or len(eligible)
+        winner = None
+        for start in range(0, len(eligible), size):
+            block = eligible[start:start + size]
+            scores = self._scores(query, block)
+            position = int(np.argmin(scores))
+            proposal = PartnerChoice(int(block[position]), float(scores[position]), len(eligible))
+            if winner is None or proposal.risk < winner.risk:
+                winner = proposal
+        return winner
+
+    def restricted(self, training, budget, training_cost=0):
+        """Maximize absolute normalized coupling for zero-target partners.
+
+        Equal coupling selects the first pool index. A constant worst-domain
+        trace can also make smaller couplings optimal.
+        """
+        eligible = self._eligible(budget, training_cost)
+        if not len(eligible):
+            return None
+        if not self.zero_target[eligible].all():
+            raise ValueError("Restricted retrieval requires zero direct target value")
+        query = self._query(training)
+        scores = np.abs((self.normalized @ query)[eligible])
+        index = int(eligible[np.argmax(scores)])
+        return PartnerChoice(index, float(self._scores(query, [index])[0]), 1)
+
+    def screened(self, training, budget, training_cost=0, *, chunk_size=1024):
+        """Apply a per-pair Cauchy lower bound and score survivors exactly."""
+        if chunk_size <= 0:
+            raise ValueError("Chunk size must be positive")
+        eligible = self._eligible(budget, training_cost)
+        if not len(eligible):
+            return None
+        query = self._query(training)
+        scaled_query = query / np.sqrt(1 + query @ query)
+        direct = np.array([np.linalg.norm(t @ scaled_query) for t in self.targets])[:, None]
+        evaluated = 0
+        index, risk = int(eligible[0]), np.inf
+        tolerance = 64 * np.finfo(float).eps * len(query) * max(1, self.prior.max())
+        for start in range(0, len(eligible), chunk_size):
+            block = eligible[start:start + chunk_size]
+            coupling = np.minimum(np.abs(self.normalized[block] @ scaled_query), 1)
+            other = self.magnitudes[:, block]
+            denominator = np.maximum(1 - coupling**2, np.finfo(float).tiny)
+            bound = (direct**2 + other**2 + 2 * coupling * direct * other) / denominator
+            lower = np.max(self.prior[:, None] - bound, axis=0)
+            survivors = block[(lower <= risk + tolerance) | (denominator < 1e-5)]
+            if len(survivors):
+                values = self._scores(query, survivors)
+                position = int(np.argmin(values))
+                if values[position] < risk:
+                    index, risk = int(survivors[position]), float(values[position])
+                evaluated += len(survivors)
+        return PartnerChoice(index, risk, evaluated)
+
+
+def scalar_residual(precision, targets, training, partner):
+    """Direct solve reference, independent of the two-action rank-one formula."""
+    updated = precision + np.outer(training, training) + np.outer(partner, partner)
+    return float(max(np.sum(factor * np.linalg.solve(updated, factor.T).T)
+                     for factor in (np.atleast_2d(t) for t in targets)))
