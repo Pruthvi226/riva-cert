@@ -13,9 +13,8 @@ import numpy as np
 from riva_cert.acquisition.partners import PartnerDesign, scalar_residual
 
 
-def run(size, scenario, seed, queries, chunk_size):
+def run(size, scenario, seed, queries, chunk_size, dimension):
     rng = np.random.default_rng(seed)
-    dimension = 48
     variance = np.geomspace(.2, 5, dimension)
     precision = np.diag(variance)
     targets = rng.normal(size=(3, 8, dimension)) / np.sqrt(dimension)
@@ -31,7 +30,8 @@ def run(size, scenario, seed, queries, chunk_size):
     setup_seconds = perf_counter() - started
     methods = {"dense": design.exhaustive,
                "chunked": lambda q, b, c: design.exhaustive(q, b, c, chunk_size=chunk_size),
-               "screened": lambda q, b, c: design.screened(q, b, c, chunk_size=chunk_size)}
+               "screened": lambda q, b, c: design.screened(q, b, c, chunk_size=chunk_size),
+               "screened_batch": design.screened_batch}
     if scenario == "restricted":
         methods["restricted"] = design.restricted
 
@@ -50,7 +50,7 @@ def run(size, scenario, seed, queries, chunk_size):
                 raise AssertionError((size, scenario, step, name, chosen, reference))
             if partner_costs[chosen["index"]] > 3:
                 raise AssertionError("Budget violation")
-        if size <= 1_000:
+        if size <= 1_000 and dimension <= 48:
             start = perf_counter()
             values = [scalar_residual(precision, targets, query, partners[index]) for index in eligible]
             pos = int(np.argmin(values))
@@ -67,6 +67,8 @@ def run(size, scenario, seed, queries, chunk_size):
                                         for a, b in zip(rows, results["dense"], strict=True)]),
         "dense_index_match": np.mean([a["index"] == b["index"]
                                      for a, b in zip(rows, results["dense"], strict=True)]),
+        "max_objective_error": max(abs(a["risk"] - b["risk"])
+                                   for a, b in zip(rows, results["dense"], strict=True)),
     } for name, rows in results.items()}
     return {"size": size, "scenario": scenario, "seed": seed, "eligible": len(eligible),
             "dimension": dimension, "target_ranks": [len(t) for t in targets],
@@ -80,14 +82,16 @@ def main():
     parser.add_argument("--seeds", type=int, nargs="+", default=[42, 43, 44])
     parser.add_argument("--queries", type=int, default=12)
     parser.add_argument("--chunk-size", type=int, default=512)
+    parser.add_argument("--dimensions", type=int, nargs="+", default=[48])
     args = parser.parse_args()
     data = {
         "git_sha": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
         "python": platform.python_version(), "platform": platform.platform(),
         "numpy": np.__version__, "chunk_size": args.chunk_size,
         "cases": [
-            run(size, scenario, seed, args.queries, args.chunk_size)
-            for size in args.sizes for scenario in ("restricted", "general") for seed in args.seeds
+            run(size, scenario, seed, args.queries, args.chunk_size, dimension)
+            for dimension in args.dimensions for size in args.sizes
+            for scenario in ("restricted", "general") for seed in args.seeds
         ],
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)

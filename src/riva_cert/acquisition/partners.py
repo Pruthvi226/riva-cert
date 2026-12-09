@@ -137,6 +137,14 @@ class PartnerDesign:
         index = int(eligible[np.argmax(scores)])
         return PartnerChoice(index, float(self._scores(query, [index])[0]), 1)
 
+    def _bound(self, direct, coupling, indices):
+        coupling = np.minimum(np.abs(coupling), 1)
+        denominator = np.maximum(1 - coupling**2, np.finfo(float).tiny)
+        other = self.magnitudes[:, indices]
+        with np.errstate(over="ignore", invalid="ignore"):
+            gain = (direct**2 + other**2 + 2 * coupling * direct * other) / denominator
+        return np.max(self.prior[:, None] - gain, axis=0), denominator < 1e-5
+
     def screened(self, training, budget, training_cost=0, *, chunk_size=1024):
         """Apply a per-pair Cauchy lower bound and score survivors exactly."""
         if chunk_size <= 0:
@@ -152,12 +160,8 @@ class PartnerDesign:
         tolerance = 64 * np.finfo(float).eps * len(query) * max(1, self.prior.max())
         for start in range(0, len(eligible), chunk_size):
             block = eligible[start:start + chunk_size]
-            coupling = np.minimum(np.abs(self.normalized[block] @ scaled_query), 1)
-            other = self.magnitudes[:, block]
-            denominator = np.maximum(1 - coupling**2, np.finfo(float).tiny)
-            bound = (direct**2 + other**2 + 2 * coupling * direct * other) / denominator
-            lower = np.max(self.prior[:, None] - bound, axis=0)
-            survivors = block[(lower <= risk + tolerance) | (denominator < 1e-5)]
+            lower, unstable = self._bound(direct, self.normalized[block] @ scaled_query, block)
+            survivors = block[(lower <= risk + tolerance) | unstable]
             if len(survivors):
                 values = self._scores(query, survivors)
                 position = int(np.argmin(values))
@@ -165,6 +169,32 @@ class PartnerDesign:
                     index, risk = int(survivors[position]), float(values[position])
                 evaluated += len(survivors)
         return PartnerChoice(index, risk, evaluated)
+
+    def screened_batch(self, training, budget, training_cost=0, *, seed_size=32):
+        """Batch the bounds and seed the incumbent with the strongest lower bounds."""
+        if seed_size <= 0:
+            raise ValueError("Seed size must be positive")
+        eligible = self._eligible(budget, training_cost)
+        if not len(eligible):
+            return None
+        query = self._query(training)
+        scaled = query / np.sqrt(1 + query @ query)
+        direct = np.array([np.linalg.norm(t @ scaled) for t in self.targets])[:, None]
+        lower, unstable = self._bound(direct, (self.normalized @ scaled)[eligible], eligible)
+        size = min(seed_size, len(eligible))
+        seed = np.sort(np.argpartition(lower, size - 1)[:size])
+        values = self._scores(query, eligible[seed])
+        pos = int(np.argmin(values))
+        winner = (float(values[pos]), int(eligible[seed[pos]]))
+        tolerance = 64 * np.finfo(float).eps * len(query) * max(1, self.prior.max())
+        retain = (lower <= winner[0] + tolerance) | unstable
+        retain[seed] = False
+        survivors = eligible[retain]
+        if len(survivors):
+            values = self._scores(query, survivors)
+            pos = int(np.argmin(values))
+            winner = min(winner, (float(values[pos]), int(survivors[pos])))
+        return PartnerChoice(winner[1], winner[0], size + len(survivors))
 
 
 def scalar_residual(precision, targets, training, partner):

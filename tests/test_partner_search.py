@@ -23,6 +23,8 @@ def test_general_search_and_heterogeneous_costs():
             assert result.index == expected
             assert result.risk == pytest.approx(risks[expected])
             assert method(query, 1, 2) is None
+        batched = design.screened_batch(query, 5, 2, seed_size=3)
+        assert (batched.index, batched.risk) == (expected, pytest.approx(risks[expected]))
         with pytest.raises(ValueError, match="zero direct"):
             design.restricted(query, 5, 2)
 
