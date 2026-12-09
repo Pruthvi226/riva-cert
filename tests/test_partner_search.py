@@ -25,6 +25,8 @@ def test_general_search_and_heterogeneous_costs():
             assert method(query, 1, 2) is None
         batched = design.screened_batch(query, 5, 2, seed_size=3)
         assert (batched.index, batched.risk) == (expected, pytest.approx(risks[expected]))
+        cascade = design.screened_domains(query, 5, 2, seed_size=3, cascade_min=1)
+        assert (cascade.index, cascade.risk) == (expected, pytest.approx(risks[expected]))
         with pytest.raises(ValueError, match="zero direct"):
             design.restricted(query, 5, 2)
 
@@ -53,3 +55,20 @@ def test_nearly_parallel_whitened_actions():
     risks = [scalar_residual(precision, [target], query, p) for p in partners]
     np.testing.assert_allclose(design.residuals(query, [0, 1, 2]), risks, rtol=1e-12)
     assert design.screened(query, 2, chunk_size=1).index == int(np.argmin(risks))
+    assert design.screened_domains(query, 2, seed_size=1, cascade_min=1).index == int(np.argmin(risks))
+
+
+def test_domain_cascade_prunes_loose_unsigned_bounds_and_preserves_ties():
+    x = np.r_[np.linspace(1., 4., 255), [5., 5.]]
+    partners = np.column_stack([x, np.zeros((len(x), 2))])
+    targets = ([[1., 0., 0.]], [[0., .01, 0.]], [[0., 0., .01]])
+    design = PartnerDesign(np.eye(3), targets, partners, np.ones(len(x)))
+    training = np.array([5., 0., 0.])
+    exact = design.exhaustive(training, 2, 1)
+    batch = design.screened_batch(training, 2, 1)
+    cascade = design.screened_domains(training, 2, 1)
+    assert cascade.index == exact.index == 255
+    assert cascade.risk == exact.risk
+    assert cascade.evaluated < batch.evaluated / 2
+    assert cascade.domain_evaluations < batch.evaluated * len(targets)
+    assert design.screened_domains(training, 1, 1) is None

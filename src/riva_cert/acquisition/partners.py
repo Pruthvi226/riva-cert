@@ -13,6 +13,12 @@ class PartnerChoice:
     evaluated: int
 
 
+@dataclass(frozen=True)
+class DomainCascadeChoice(PartnerChoice):
+    domain_evaluations: int
+    bound_survivors: int
+
+
 class PartnerDesign:
     """Cache row-wise rank-one actions and target factors W_d = T_d.T @ T_d."""
 
@@ -195,6 +201,56 @@ class PartnerDesign:
             pos = int(np.argmin(values))
             winner = min(winner, (float(values[pos]), int(survivors[pos])))
         return PartnerChoice(winner[1], winner[0], size + len(survivors))
+
+    def screened_domains(self, training, budget, training_cost=0, *, seed_size=32, cascade_min=128):
+        """Tighten batched bounds with exact residuals from a subset of domains."""
+        if min(seed_size, cascade_min) <= 0:
+            raise ValueError("Seed size and cascade threshold must be positive")
+        eligible = self._eligible(budget, training_cost)
+        if not len(eligible):
+            return None
+        query = self._query(training)
+        alpha = 1 + query @ query
+        coupling = (self.normalized @ query)[eligible]
+        direct = tuple(target @ query for target in self.targets)
+        gain = np.array([g @ g for g in direct]) / alpha
+        lower, unstable = self._bound(np.sqrt(gain)[:, None], coupling / np.sqrt(alpha), eligible)
+        size = min(seed_size, len(eligible))
+        seed = np.sort(np.argpartition(lower, size - 1)[:size])
+        values = self._scores(query, eligible[seed])
+        pos = int(np.argmin(values))
+        winner = (float(values[pos]), int(eligible[seed[pos]]))
+        tolerance = 128 * np.finfo(float).eps * len(query) * max(1, self.prior.max())
+        retain = (lower <= winner[0] + tolerance) | unstable | ~np.isfinite(lower)
+        retain[seed] = False
+        bound_survivors = int(retain.sum())
+        candidates = np.flatnonzero(retain & ~unstable)
+        domain_evaluations = size * len(direct)
+        if len(candidates) >= cascade_min:
+            # Any exact domain residual lower-bounds the worst-domain residual.
+            order = np.argsort(-(self.prior - gain), kind="stable")
+            denom = 1 - (coupling / np.sqrt(alpha))**2
+            for domain in order[:-1]:
+                block = self.projections[domain][eligible[candidates]]
+                h = coupling[candidates]
+                residual = block - (h / alpha)[:, None] * direct[domain]
+                reduction = np.einsum("ij,ij->i", residual, residual) / denom[candidates]
+                loss = self.prior[domain] - gain[domain] - reduction
+                threshold = winner[0] + tolerance / denom[candidates]
+                keep = (loss <= threshold) | ~np.isfinite(loss)
+                domain_evaluations += len(candidates)
+                retain[candidates[~keep]] = False
+                candidates = candidates[keep]
+                if len(candidates) < cascade_min:
+                    break
+        survivors = eligible[retain]
+        if len(survivors):
+            values = self._scores(query, survivors)
+            pos = int(np.argmin(values))
+            winner = min(winner, (float(values[pos]), int(survivors[pos])))
+            domain_evaluations += len(survivors) * len(direct)
+        return DomainCascadeChoice(winner[1], winner[0], size + len(survivors),
+                                   domain_evaluations, bound_survivors)
 
 
 def scalar_residual(precision, targets, training, partner):
