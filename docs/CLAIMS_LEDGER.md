@@ -1,5 +1,13 @@
 # Claims ledger
 
+## 9 December 2026 UTC · reproduction
+
+| Claim | Status | Evidence |
+|---|---|---|
+| Scoring expenditure reverses the small robust-EER advantage on the recorded low-budget OfficeHome comparisons | Reproduced | At matched total cost, robust EER was 1.45 points behind random and 1.33 points behind entropy. [Aggregate evidence](evidence/development_reproduction_2026_12_09.json) |
+| Cross-fitting reuses purchased initial labels to improve on paid robust EER in the CAMELYON17 design | Reproduced within the recorded development cohort | Cross-fitted robust EER beat paid robust EER in four paired seeds, and shortlist entropy in one. [Aggregate evidence](evidence/development_reproduction_2026_12_09.json) |
+| The local workbench spends its bounded budget and recomputes development risk on restored inputs | Verified | Chromium and API tests exercised the reproduced OfficeHome head and exported their session reports. [Verification](REPRODUCIBILITY_REPORT.md) |
+
 ## 9 December 2026 UTC
 
 | Claim | Status | Evidence |

@@ -1,8 +1,19 @@
 # Experimental findings
 
-## Artifact availability · 9 December 2026 UTC
+## Development reproduction · 9 December 2026 UTC
 
-GitHub commit `05f6edd` preserves the recovery source and the report below. The 5 December raw runs, inputs, caches and model checkpoints are absent from the current Kaggle workspace. The numeric results below retain their 5 December provenance and could not be independently recomputed in this session. In particular, the brief's 2,880-patch CAMELYON17 study and the 3,328-patch recovery study refer to different subsets. All 23 existing Python tests pass on the recovered source checkout. [Experiment ledger](EXPERIMENT_LEDGER.csv) · [Resume checkpoint](RESUME.md)
+The original 5 December raw bundle was unavailable at the start of the session. The approved low-budget comparisons were reproduced from verified releases with source `d941369`, restored ResNet-50 features and new run IDs. All 20 OfficeHome fold–seed pairs and five CAMELYON17 seeds completed. The recorded means reproduced at the precision shown below. The brief's historical 2,880-patch CAMELYON17 study uses a different subset and still lacks its raw bundle. [Reproducibility report](REPRODUCIBILITY_REPORT.md) · [Aggregate evidence](evidence/development_reproduction_2026_12_09.json)
+
+| Development endpoint | Random | Entropy | EER | Robust EER | Cross-fitted robust EER |
+|---|---:|---:|---:|---:|---:|
+| OfficeHome worst-domain balanced accuracy at 94 units | 13.44% | 13.32% | 11.81% | 11.99% | — |
+| CAMELYON17 worst-hospital patient-macro Brier at 68 units | 0.24319 | 0.11279 | 0.26280 | 0.27131 | 0.17775 |
+
+At 70 OfficeHome training labels, robust EER led random by 0.38 points and entropy by 0.17 points. At the same total cost of 94 units it trailed them by 1.45 and 1.33 points, respectively. On CAMELYON17, the cross-fitted policy beat paid robust EER in four paired seeds and shortlist entropy in one. Full-pool entropy reached 0.11512 mean Brier. These are descriptive outcomes from the same development data, using simulated annotation units. [OfficeHome cost comparison](../paper/figures/officehome_cost_matching.pdf) · [CAMELYON17 seed results](../paper/figures/camelyon17_development_brier.pdf)
+
+In the reproduced exact-refit comparison, Newton achieved median Spearman correlation 0.80 and median top-three recall 1.00 across four first-round shortlists. Gradient achieved 0.40 and 0.67. Median speedups against exact were 7.53× for Newton and 104.17× for gradient. In the separate dense-versus-matrix-free comparison, timings were 1.25 versus 2.14 seconds at width 32, 6.29 versus 2.85 at width 64, and 17.47 versus 3.84 at width 96. The largest differences across the three widths were `2.48e-10` in branch weights and `1.91e-13` in utility. The timings apply to four candidates and one thread per fit on a shared Kaggle runtime. [Numerical evidence](evidence/development_reproduction_2026_12_09.json)
+
+The existing 23 Python tests and both Chromium and API tests passed. The workbench loaded saved OfficeHome weights, matched the recorded outcome Brier scores across all three development domains, and exported updated reports after purchases under entropy and random policies. [Verification details](REPRODUCIBILITY_REPORT.md)
 
 ## Checkpoint recovery · 5 December 2026 UTC
 

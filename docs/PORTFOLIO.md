@@ -9,7 +9,7 @@ The experimental implementation uses frozen ResNet-50 features, exact counterfac
 ## Resume bullets
 
 - Implemented reproducible, matched-budget active-learning studies on OfficeHome and a 3,328-patch, 26-patient CAMELYON17-WILDS development subset, tracking labels used for training and acquisition scoring separately.
-- Implemented matrix-free conjugate gradient for multinomial Newton updates. On a four-candidate OfficeHome benchmark at 96 projected features, wall time fell from 26.24 to 6.02 seconds and peak process memory from 942 to 349 MiB, with branch weights agreeing within `2.5e-10`.
+- Implemented matrix-free conjugate gradient for multinomial Newton updates. At 96 projected features, the reproduced four-candidate benchmark took 3.84 seconds and 348 MiB peak process RSS versus 17.47 seconds and 941 MiB for the dense solver, with branch weights agreeing within `2.5e-10`. [Measured configuration](evidence/development_reproduction_2026_12_09.json)
 - Built a FastAPI, React and SQLite research workbench linking trained models, budgeted annotation replay, measured domain risk and exportable experiment reports. Verified the end-to-end workflow in Chromium.
 
 ## Interview walkthrough

@@ -2,7 +2,7 @@
 
 ## Kaggle availability and candidate releases · 9 December 2026 UTC
 
-The current working copy has no dataset files or embeddings, and `/kaggle/input` is empty. The entries below describe release metadata. Archived inputs and reported counts from 5 December are recorded in the historical sections.
+The Kaggle input mount was empty when the 9 December recovery started. The current working copy contains checksum-verified OfficeHome and CAMELYON17-WILDS archives and features, plus the verified NuCLS anchor CSV. The candidate entries below describe release metadata. [Reproduction report](REPRODUCIBILITY_REPORT.md)
 
 | Dataset | Release and terms | Implication for the review |
 |---|---|---|

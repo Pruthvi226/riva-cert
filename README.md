@@ -2,6 +2,8 @@
 
 Research repository for budgeted annotation under distribution shift. The proposed joint calibration and adaptive scoring extensions are at the Phase 0 review gate. Outer evaluation remains locked. [Research protocol](docs/RESEARCH_PROTOCOL.md) · [Decision log](docs/DECISION_LOG.md) · [Resume checkpoint](docs/RESUME.md) · [Reported findings and artifact availability](docs/EXPERIMENTAL_FINDINGS.md)
 
+The approved OfficeHome and CAMELYON17 development comparisons and the local clean-label workbench were reproduced on Kaggle. [Reproducibility report](docs/REPRODUCIBILITY_REPORT.md) · [Verified aggregate evidence](docs/evidence/development_reproduction_2026_12_09.json)
+
 ## OfficeHome development runs
 
 Use the author's OfficeHome archive on the remote machine. The prepared dataset, weights, embeddings and raw runs are ignored by Git. The restricted label input is owned by the trusted development runner. The ranking function receives only pool features, purchased training evidence, and a scorer that returns an aggregate development risk.

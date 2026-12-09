@@ -1,5 +1,16 @@
 # Completion matrix
 
+## Master prompt gates · 9 December 2026 UTC
+
+| Gate | Status | Evidence or blocker |
+|---|---|---|
+| A · Scientific foundation | IN PROGRESS | The existing empirical study has explicit acquisition and evaluation roles. Shared training and validation budgets have close precedents. The proposed extensions await the Phase 0 review. [Novelty matrix](NOVELTY_MATRIX.md) |
+| B · Real experimental system | VERIFIED | Restored data and encoders, real model fitting, exact EER, paired baseline replays and validated artifact outputs at 94 and 68 units. [Reproducibility report](REPRODUCIBILITY_REPORT.md) |
+| C · Strong applied science contribution | BLOCKED | Development comparisons, numerical benchmarks and conditional checks are verified. The original planner and matched DAPA logs are missing, and the new methods require review. [Blockers](BLOCKERS.md) |
+| D · Working prototype | TESTED | Local OfficeHome clean-label acquisition and report export verified against a reproduced model. Human and multi-rater acquisition remain outside the tested workflow. [Verification](REPRODUCIBILITY_REPORT.md) |
+| E · Applied Scientist portfolio | IN PROGRESS | Existing case study and resume bullets are linked to measured results. [Portfolio](PORTFOLIO.md) |
+| F · Journal submission | BLOCKED | Development manuscript draft and figures available. Confirmatory evaluation and final methodological claims remain open. [Manuscript](../paper/manuscript.md) · [Protocol lock](PROTOCOL_LOCK.md) |
+
 ## 9 December 2026 UTC
 
 | Deliverable | State | Evidence |

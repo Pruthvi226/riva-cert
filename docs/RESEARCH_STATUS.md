@@ -1,5 +1,9 @@
 # Research status
 
+## 9 December 2026 UTC · development reproduction
+
+**The approved empirical study is reproducible at its documented low budgets.** The new raw outputs cover 20 OfficeHome fold–seed pairs and five CAMELYON17 seeds. The local workbench passed its browser and API checks on a reproduced model. The original DAPA matched-budget comparison, distinct new acquisition methods and confirmatory evaluation remain open. [Findings](EXPERIMENTAL_FINDINGS.md) · [Completion gates](COMPLETION_MATRIX.md)
+
 ## 9 December 2026 UTC
 
 **Phase 0 review pending for the new extensions.** The published source checkpoint passes its existing Python tests. The 5 December development results retain their recorded provenance, but the raw run bundle is unavailable in this Kaggle session. The new directions have literature comparisons and analytic checks. Evidence for novelty, stronger empirical performance and end-to-end prototype behavior is pending for the proposed methods. [Decision log](DECISION_LOG.md) · [Experiment ledger](EXPERIMENT_LEDGER.csv) · [Completion matrix](COMPLETION_MATRIX.md)

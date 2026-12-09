@@ -1,33 +1,30 @@
 # Resume checkpoint
 
-## Current workspace
+The latest development reproduction started from `d9413693605f55bac60dd4094700dcd4bb868688`. Its measured outputs are under `runs/reproduction_2026_12_09` and its verified assets are in `datasets/`, `artifacts/` and `checkpoints/`. Those paths are ignored by Git. The 5 December raw bundle remains unavailable. The 9 December reproduction has separate run IDs and fingerprints. [Reproducibility report](REPRODUCIBILITY_REPORT.md) · [Experiment ledger](EXPERIMENT_LEDGER.csv)
 
-The 9 December 2026 continuation started from `05f6edd1855f86c71fad606b60f0ed0a07722e54`, verified against GitHub `main`. That commit contains the source and reports from the 5 December recovery. The ignored `runs/`, `artifacts/`, `datasets/` and `checkpoints/` directories are absent in this checkout, and `/kaggle/input` is empty. The [experiment ledger](EXPERIMENT_LEDGER.csv) records both the historical reviews and current artifact availability. The [decision log](DECISION_LOG.md) records the empirical approval and the review gate for the proposed extensions. [Outer evaluation remains locked](PROTOCOL_LOCK.md).
+The earlier approval covers the reproduced empirical study. The proposed adaptive allocation and joint calibration methods remain at the [Phase 0 review gate](DECISION_LOG.md). [Outer evaluation remains locked](PROTOCOL_LOCK.md).
 
-## Restore and verify
+## Reproduce the verified 94- and 68-unit comparisons
 
-Run the existing test suite from the repository root. The 5 December experiments used single-threaded BLAS, Python 3.13.16, PyTorch 2.11.0+cu130 and torchvision 0.26.0+cu130. Use those revisions when reproducing that study.
+Run from the repository root in Kaggle. The source checkpoint used Python 3.13.16, PyTorch 2.11.0+cu130 and torchvision 0.26.0+cu130. Use the fingerprints in the [dataset registry](DATASET_REGISTRY.md) to verify archives before preparation. Reuse an existing cache only when its manifest and encoder fingerprints match.
 
 ```bash
 export PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1
-export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 export TORCH_HOME="$PWD/checkpoints/torch"
+export RIVA_REPRO="runs/reproduction_2026_12_09"
+
 python -m pytest -q -p no:cacheprovider
-```
-
-The following commands document the earlier study's reproduction workflow. Restore the original artifacts first where possible. Use a separate run ID for reproductions and follow the applicable review decision before starting data preparation or experiments.
-
-```bash
-python scripts/run_theory_checks.py --seed 42 --replicates 1000 --output artifacts/paired_audit/seed42_recheck_263846e.json
-python scripts/run_complementarity_check.py --output artifacts/local_information/complementarity.json
-python scripts/audit_nucls_reference.py datasets/nucls-multi-reference/anchors.csv --output artifacts/nucls_anchor_inventory.json
-```
-
-The OfficeHome archive, CAMELYON17 archive and NuCLS anchors were recovered on 5 December. Use the artifact hashes in [experimental findings](EXPERIMENTAL_FINDINGS.md) and the [dataset registry](DATASET_REGISTRY.md) to verify copies. The grid runner skips existing output files and logs each newly executed case.
-
-```bash
-python scripts/run_officehome_recovery_grid.py --workers 3
-python scripts/summarize_officehome_development.py runs/recovery_officehome/{low,larger}/*.json --output runs/recovery_officehome/comparison.json
+python -c 'from pathlib import Path; from scripts.download_domainbed import download_officehome; print(download_officehome(Path("datasets")))'
+printf '%s\n' '4b3ee939c181e508109064c484d59bcff0386bdf15960e8d11305ee5c4bb81ff  datasets/officehome/OfficeHomeDataset_10072016.zip' | sha256sum -c -
+python scripts/prepare_officehome.py --archive datasets/officehome/OfficeHomeDataset_10072016.zip
+python scripts/build_data_manifests.py
+python scripts/extract_officehome_features.py \
+  --manifest artifacts/data_manifests/officehome_manifest.parquet \
+  --image-root datasets/officehome --output artifacts/officehome_resnet50 --device cuda:0
+python scripts/run_officehome_recovery_grid.py --output "$RIVA_REPRO/officehome" --regimes low --workers 3
+python scripts/summarize_officehome_development.py "$RIVA_REPRO/officehome"/low/*.json \
+  --output "$RIVA_REPRO/officehome/low_summary.json"
 
 python scripts/download_camelyon17.py
 python scripts/prepare_camelyon17_development.py
@@ -35,12 +32,39 @@ python scripts/extract_officehome_features.py \
   --manifest artifacts/camelyon17_development/manifest.parquet \
   --image-root datasets/wilds/subset --output artifacts/camelyon17_resnet50 --device cuda:1
 for seed in 42 43 44 45 46; do
-  run="runs/camelyon17_development/seed_$seed.json"
-  test -f "$run" || python scripts/run_camelyon17_development.py --features artifacts/camelyon17_resnet50 --seed "$seed" --output "$run" || break
+  run="$RIVA_REPRO/camelyon17/seed_$seed.json"
+  test -f "$run" || python scripts/run_camelyon17_development.py \
+    --features artifacts/camelyon17_resnet50 --seed "$seed" --output "$run" || break
 done
-python scripts/summarize_camelyon17_development.py runs/camelyon17_development/seed_*.json --output runs/camelyon17_development/comparison.json
-python scripts/plot_development_evidence.py --officehome runs/recovery_officehome/comparison.json \
-  --camelyon17 runs/camelyon17_development/comparison.json --output runs/publication_figures
+python scripts/summarize_camelyon17_development.py "$RIVA_REPRO/camelyon17"/seed_*.json \
+  --output "$RIVA_REPRO/camelyon17/comparison.json"
+python scripts/verify_development_roles.py "$RIVA_REPRO"
+python scripts/plot_development_evidence.py --officehome "$RIVA_REPRO/officehome/low_summary.json" \
+  --camelyon17 "$RIVA_REPRO/camelyon17/comparison.json" --output "$RIVA_REPRO/figures"
 ```
 
-Use the [README](../README.md) to start the local workbench and run Chromium tests. On this Kaggle image, Chromium needed `libatk1.0-0t64`, `libatk-bridge2.0-0t64`, `libatspi2.0-0t64` and `libxcomposite1`. The tests used Ubuntu packages unpacked under `/tmp` with that directory on `LD_LIBRARY_PATH`. A new session may need to restore the cache, raw outputs and downloaded libraries.
+The grid runner skips finished files. Restore into the existing reproduction path to continue an interrupted run on the same source revision. Use a distinct run path for a fresh execution and record the Git revision. The CAMELYON17 recipe uses the second T4. On a machine with a single compatible GPU, use `cuda:0` and allow the encoder manifest to record that change.
+
+## Controlled checks and workbench
+
+```bash
+python scripts/run_theory_checks.py --seed 42 --replicates 1000 --output "$RIVA_REPRO/paired_audit.json"
+python scripts/run_complementarity_check.py --output artifacts/local_information/complementarity.json
+mkdir -p datasets/nucls-multi-reference
+gdown --continue --no-cookies 'https://drive.google.com/uc?id=1HhNDlk0xgk4VS4H9gTGe593m7JHhQTVW' \
+  -O datasets/nucls-multi-reference/anchors.csv
+printf '%s\n' 'c648f5efa8c1461624721d5b1810fc5d233f89171aa6f69e67a37c4df6c8af9c  datasets/nucls-multi-reference/anchors.csv' | sha256sum -c -
+python scripts/audit_nucls_reference.py datasets/nucls-multi-reference/anchors.csv \
+  --output artifacts/nucls_anchor_inventory.json
+
+for dimension in 32 64 96; do
+  for method in newton newton_cg; do
+    python scripts/benchmark_officehome_newton.py "$RIVA_REPRO/officehome/low/art_42.json" \
+      --features artifacts/officehome_resnet50 --labels artifacts/data_manifests/restricted/officehome_labels.parquet \
+      --dimension "$dimension" --method "$method" --output "$RIVA_REPRO/newton/${dimension}_${method}.json"
+  done
+done
+python scripts/summarize_officehome_newton.py --directory "$RIVA_REPRO/newton"
+```
+
+The [workbench setup](../README.md) uses `runs/recovery_officehome/low/art_42.json` under its workspace argument. The reproduction tests gave the workbench a separate workspace with its `artifacts` directory linked to the verified repository artifacts and its `runs/recovery_officehome/low` directory linked to `$RIVA_REPRO/officehome/low`. The tests used a separate SQLite database. On this Kaggle image, Chromium needed `libatk1.0-0t64`, `libatk-bridge2.0-0t64`, `libatspi2.0-0t64` and `libxcomposite1`. The packages were unpacked under `checkpoints/chromium-libs` and their library directory was added to the browser test process's `LD_LIBRARY_PATH`.

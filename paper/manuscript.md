@@ -49,4 +49,6 @@ This draft reports paired descriptive development outcomes and exposes per-patie
 
 ## Reproducibility
 
-[Findings and artifact provenance](../docs/EXPERIMENTAL_FINDINGS.md) · [Exact continuation commands](../docs/RESUME.md) · [Experiment ledger](../docs/EXPERIMENT_LEDGER.csv)
+The 9 December reproduction matched the reported low-budget means after restoring the original dataset releases and rerunning the approved designs. Separate evidence records preserve the configuration fingerprints and all paired endpoints. [Reproducibility report](../docs/REPRODUCIBILITY_REPORT.md) · [Aggregate evidence](../docs/evidence/development_reproduction_2026_12_09.json)
+
+The OfficeHome figure links each control's equal-training endpoint to its equal-total-cost endpoint, with robust EER held at its observed endpoint. The CAMELYON17 figure shows each seed as a circle and the mean as an outlined diamond. [OfficeHome figure](figures/officehome_cost_matching.pdf) · [CAMELYON17 figure](figures/camelyon17_development_brier.pdf) · [Experiment ledger](../docs/EXPERIMENT_LEDGER.csv)

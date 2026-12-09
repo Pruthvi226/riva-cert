@@ -1,7 +1,7 @@
 # Next actions
 
 1. Review the proposed extensions at the [Phase 0 gate](DECISION_LOG.md). The earlier development replay approval and the outer evaluation lock are recorded separately.
-2. Locate the original run bundles in an authorized persistent Kaggle location and reconcile them against the [ledger](EXPERIMENT_LEDGER.csv) and [recorded fingerprints](DATASET_REGISTRY.md). Source and reports are already in GitHub.
+2. Retain the reproduced raw bundle in an authorized persistent Kaggle location. Locate the original DAPA planner and run bundle for a direct comparison. [Ledger](EXPERIMENT_LEDGER.csv) · [Resume checkpoint](RESUME.md)
 
 ## Development follow-up after review
 

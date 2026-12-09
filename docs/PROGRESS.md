@@ -1,5 +1,9 @@
 # Progress
 
+## 9 December 2026 UTC · development reproduction
+
+Restored and verified the OfficeHome and CAMELYON17 archives, NuCLS anchors and frozen encoder, then ran the approved 20-pair OfficeHome and five-seed CAMELYON17 comparisons. Reproduced the recorded endpoints, Newton benchmark crossover and controlled audit simulation. An independent manifest check verified purchase and outcome roles across all 25 raw runs. Both workbench browser and API tests passed on the reproduced OfficeHome model. The new review of shared training and audit budgets is pending a Phase 0 decision. [Reproducibility report](REPRODUCIBILITY_REPORT.md) · [Findings](EXPERIMENTAL_FINDINGS.md) · [Decision log](DECISION_LOG.md)
+
 ## 9 December 2026 UTC
 
 Verified the starting GitHub checkpoint `05f6edd` and passed all 23 existing Python tests. Recorded the absence of the raw run bundle, datasets, embeddings and trained checkpoints in the current Kaggle session. Extended the Phase 0 prior-art comparison for joint calibration and adaptive scoring, including exact tests for repeat-vote dependence, channel identifiability and complementarity in the local information objective. Catalogued candidate dataset releases and working capacity. The new methods are at the review gate. [Resume checkpoint](RESUME.md) · [Novelty matrix](NOVELTY_MATRIX.md) · [Decision log](DECISION_LOG.md)

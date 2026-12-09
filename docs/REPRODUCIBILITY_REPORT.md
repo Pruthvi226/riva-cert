@@ -1,0 +1,35 @@
+# Development reproduction · 9 December 2026 UTC
+
+The reproduced experiments use source commit `d9413693605f55bac60dd4094700dcd4bb868688`. The starting Kaggle mount was empty, and the 5 December raw bundles were absent. GitHub had no release or Actions artifact for either research repository. These are fresh executions of the approved development study at the documented 94- and 68-unit budgets. The aggregate evidence includes source and input fingerprints, configuration hashes, all fold–seed or seed endpoints, and raw run checksums. [Aggregate evidence](evidence/development_reproduction_2026_12_09.json) · [Historical and reproduced runs](EXPERIMENT_LEDGER.csv)
+
+## Inputs and isolation
+
+| Input | Verification |
+|---|---|
+| OfficeHome | Author SHA-256 matched. The archive yielded 15,588 images, 65 classes and four domains. Exact-hash grouping removed 21 cross-domain images in nine groups. The four label-blind folds each excluded their designated domain from acquisition and outcome measurement. |
+| CAMELYON17-WILDS | The WILDS-pinned archive matched its publisher SHA-256. The development subset used 3,328 patches, 26 patients and 30 slides from official training hospitals 0, 3 and 4. Patient and slide roles were disjoint. |
+| NuCLS | The public anchor CSV matched the recorded hash. It contains 1,358 anchors, 54 fields of view and 20,380 class votes from five patients across five sites. The inventory used identifiers and vote columns. |
+| Frozen encoder | ImageNet ResNet-50 V2 with the recorded torchvision transform, float32 features and a checksum-verified checkpoint. Kaggle used two Tesla T4 GPUs with PyTorch 2.11.0+cu130. The classifier fits used single-threaded CPU BLAS. |
+
+The existing summarizers verified the simulated purchase ledgers and recomputed endpoints. An independent check matched every purchased item and CAMELYON17 outcome cohort against the label-free role manifests. It rejected modified copies that tried to substitute an OfficeHome outer-domain item or a CAMELYON17 outcome item as a purchase. The OfficeHome development outcome partitions represented 65 classes in Clipart, Product and Real World, and 64 in Art. Balanced accuracy averages the recalls of classes present in each partition. [Role checks](../scripts/verify_development_roles.py) · [Dataset registry](DATASET_REGISTRY.md)
+
+## Validation
+
+- All 23 existing Python tests passed. In an additional scalar logistic check, the maximum clean-branch logit difference against an independent root solve was `1.89e-12`. A direct latent-class enumeration matched the model's repeat-vote probabilities within `5.55e-17`.
+- Both Chromium and API tests passed against a model from the reproduced Art fold. The loaded Brier scores matched the saved model's measurements exactly across three development domains. Three successful test sessions, using entropy and random, each purchased one additional annotation and exported an updated report. The test also exercised budget rejection and idempotent retry. The Python package built from the source snapshot and its installed CLI displayed help.
+- The audit simulation at 512 independent synthetic clusters per domain reproduced positive-bound frequencies of 0%, 100% and 100% for the rectangular, paired and combined rules under shared noise. The corresponding switch-scenario frequencies were 39.7%, 0% and 3.3%. All three bounds covered in the simulated runs at that size. These frequencies are specific to the fixed-loss simulation.
+- The original public Minor_Project history has two commits on one branch. Its latest tree contains a setup and data-access notebook and a README. The original DAPA planner, prediction logs and matched allocation data are still needed for a direct comparison. [Original checkpoint](https://github.com/Pruthvi226/Minor_Project/tree/b578921c16739618c8ecb183e784c23994b27fd5)
+
+## Outputs
+
+| Evidence | Kaggle run location |
+|---|---|
+| OfficeHome raw replays, worker logs and paired summary | `runs/reproduction_2026_12_09/officehome/` |
+| CAMELYON17 raw replays and patient-macro summary | `runs/reproduction_2026_12_09/camelyon17/` |
+| Newton branch outputs and comparison | `runs/reproduction_2026_12_09/newton/` |
+| Controlled audit and workbench tests | `runs/reproduction_2026_12_09/` |
+| Datasets, manifests, embedding caches and encoder | `datasets/`, `artifacts/` and `checkpoints/` |
+
+The GitHub evidence contains aggregate scores and digests. Raw replays, purchased labels, patient identifiers, feature caches and trained weights live in ignored Kaggle paths. A separately authorized persistent Kaggle destination is needed to preserve those files across resets. See the exact [reproduction and resume commands](RESUME.md).
+
+The comparison concerns development groups and simulated unit costs. The fixed scoring sets are reused across rounds. The CAMELYON17 outcome groups contain only two patients per hospital, and the NuCLS sites each have one patient. Novelty, unseen-hospital benefit, independent audit validity and journal readiness remain open. [Phase 0 decision](DECISION_LOG.md) · [Outer evaluation lock](PROTOCOL_LOCK.md)
