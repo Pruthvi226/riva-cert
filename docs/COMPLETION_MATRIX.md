@@ -1,5 +1,18 @@
 # Completion matrix
 
+## Complementarity master prompt gates · 9 December 2026 UTC
+
+| Gate | Status | Evidence or blocker |
+|---|---|---|
+| A · Mathematical correctness | IN PROGRESS | The fixed-precision pair identity passed its Phase 0 checks. A full joint method and general channel conditions await review. [Mathematical distinctions](MATHEMATICAL_DISTINCTIONS.md) |
+| B · Scientific originality | IN PROGRESS | The broad information objective has established equivalents. A narrower computational hypothesis and its failure criteria are documented. [Reviewer package](NOVELTY_VERIFICATION.md) |
+| C · Strong experimental evidence | IN PROGRESS | The 25 prior cost-matched development runs are verified. A new algorithm comparison and valid real reference replay require review and data. [Results](EXPERIMENTAL_FINDINGS.md) |
+| D · Algorithm superiority | BLOCKED | Confirmatory evaluation requires an approved final method, a frozen preregistration and supervisor authorization. [Outer lock](PROTOCOL_LOCK.md) |
+| E · Working prototype | TESTED | The existing clean-label replay is browser-tested with real fitted weights. The new method integration awaits review. [Reproducibility report](REPRODUCIBILITY_REPORT.md) |
+| F · Reproducibility | VERIFIED for the approved development evidence | A private Kaggle version restored 117 files by manifest hash, and the restored input passed all 25 role checks. [Artifact recovery](ARTIFACT_RECOVERY.md) |
+| G · Publication | IN PROGRESS | Development draft reconciled with current measurements. Figures and tables derive from existing runs. A final scientific submission awaits method and confirmatory evidence. [Manuscript](../paper/manuscript.md) |
+| H · Applied Scientist portfolio | IN PROGRESS | Case study, verified metrics and a development workbench demonstration are available. [Portfolio](PORTFOLIO.md) |
+
 ## Master prompt gates · 9 December 2026 UTC
 
 | Gate | Status | Evidence or blocker |

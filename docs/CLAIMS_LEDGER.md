@@ -1,5 +1,14 @@
 # Claims ledger
 
+## Complementarity review · 9 December 2026 UTC
+
+| Claim | Status | Evidence |
+|---|---|---|
+| Fixed one-group predictive covariance trace with nuisance adjustment is a different design objective from goal-oriented A-optimality | Equivalent under the stated linearized assumptions | The projection identity directly gives the goal covariance trace. [Mathematical distinctions](MATHEMATICAL_DISTINCTIONS.md) |
+| A zero-direct-value rank-one action can amplify the contribution of a training query | Verified conditionally | The two-by-two Woodbury identity determines magnitude and sign. A group-level gain can leave worst-domain uncertainty unchanged. [Derivation and checks](MATHEMATICAL_DISTINCTIONS.md) |
+| CrowdGleason supports independent expert calibration in its public development split | Unsupported | The inspected train and validation CSVs contain trainee votes and aggregations, without a trusted expert reference field. [Registry](DATASET_REGISTRY.md) |
+| The approved replay has a verified persistent copy | Verified | Pinned private version 1 restored 117 files matching the original manifest, and the 25 role checks passed on those files. [Recovery](ARTIFACT_RECOVERY.md) |
+
 ## 9 December 2026 UTC · reproduction
 
 | Claim | Status | Evidence |

@@ -26,3 +26,7 @@ This checkpoint checked the existing unit tests, workspace artifacts and public 
 ## 9 December 2026 UTC · master prompt continuation
 
 Reproduced the previously approved empirical study because its local raw bundle had been lost. The reproduction covers the reported low-budget OfficeHome and CAMELYON17 runs, the existing numerical and conditional audit checks, and the local clean-replay workflow. Several prior methods explicitly allocate a common label budget to training and evaluation. A new TRAIN, REQUERY, AUDIT and ABSTAIN policy must show a narrower distinction, identifiable channels and a feasible independent audit design before advancing beyond Phase 0. [Reproduction evidence](REPRODUCIBILITY_REPORT.md) · [Prior-art comparison](NOVELTY_MATRIX.md)
+
+## 9 December 2026 UTC · complementary acquisition review submission
+
+The user explicitly authorized routine local development, lawful data acquisition, mathematical investigation, development-only experiments and private research storage within the research gates. Separate Phase 0 review and outer supervisor authorization still apply. The private reproduction bundle was restored and checked. For the proposed extension, the single-target trace is established goal-oriented A-optimal design. The review package narrows the candidate to screening affordable calibration partners with an exact rank-one ordering under stated assumptions. The Phase 0 review remains pending. [Reviewer package](NOVELTY_VERIFICATION.md) · [Private recovery check](ARTIFACT_RECOVERY.md)

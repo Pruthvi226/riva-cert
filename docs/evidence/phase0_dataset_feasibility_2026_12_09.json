@@ -1,0 +1,82 @@
+{
+  "scope": "Phase 0 dataset availability and development-only annotation-coverage audit",
+  "crowdgleason": {
+    "source": "https://zenodo.org/records/14178894",
+    "member_allowlist": [
+      "train.csv",
+      "val.csv"
+    ],
+    "splits": {
+      "train.csv": {
+        "rows": 13824,
+        "unique_filenames": 13824,
+        "observed_marker_votes": 30343,
+        "observations_per_patch": {
+          "1": 4873,
+          "2": 4860,
+          "3": 1889,
+          "4": 1257,
+          "5": 658,
+          "6": 244,
+          "7": 43
+        },
+        "all_marker_pairs_with_overlap": 21,
+        "minimum_nonzero_pair_overlap": 1317,
+        "reference_columns": []
+      },
+      "val.csv": {
+        "rows": 2327,
+        "unique_filenames": 2327,
+        "observed_marker_votes": 4789,
+        "observations_per_patch": {
+          "1": 963,
+          "2": 752,
+          "3": 306,
+          "4": 177,
+          "5": 84,
+          "6": 39,
+          "7": 6
+        },
+        "all_marker_pairs_with_overlap": 21,
+        "minimum_nonzero_pair_overlap": 165,
+        "reference_columns": []
+      }
+    },
+    "deposit": "10.5281/zenodo.14178894",
+    "version": "v1",
+    "annotation_zip_md5": "7dc40c923f77a251ae564977647938b1"
+  },
+  "camelyon17": {
+    "scope": "Official training hospitals, split 0. Patient and slide metadata only.",
+    "hospitals": {
+      "0": {
+        "official_training_patches": 53425,
+        "official_training_patients": 7,
+        "official_training_slides": 10,
+        "reproduced_patients": 7,
+        "reproduced_slides": 10
+      },
+      "3": {
+        "official_training_patches": 116959,
+        "official_training_patients": 10,
+        "official_training_slides": 10,
+        "reproduced_patients": 10,
+        "reproduced_slides": 10
+      },
+      "4": {
+        "official_training_patches": 132052,
+        "official_training_patients": 9,
+        "official_training_slides": 10,
+        "reproduced_patients": 9,
+        "reproduced_slides": 10
+      }
+    }
+  },
+  "midogpp": {
+    "source": "https://springernature.figshare.com/articles/dataset/MIDOG_database_as_JSON_format/23531121",
+    "file_id": 41265615,
+    "bytes": 2759851,
+    "md5": "686c91bcabcc079a000a5be13cc2f542",
+    "license": "CC0"
+  }
+}

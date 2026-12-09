@@ -4,6 +4,18 @@
 
 The Kaggle input mount was empty when the 9 December recovery started. The current working copy contains checksum-verified OfficeHome and CAMELYON17-WILDS archives and features, plus the verified NuCLS anchor CSV. The candidate entries below describe release metadata. [Reproduction report](REPRODUCIBILITY_REPORT.md)
 
+### Feasibility audit for the proposed extensions
+
+[Aggregate audit output](evidence/phase0_dataset_feasibility_2026_12_09.json)
+
+| Release | Verified feasibility |
+|---|---|
+| CAMELYON17-WILDS 1.0 (CC0) | Metadata-only counts in official split 0 give hospitals 0, 3 and 4 respectively 7, 10 and 9 patients, with ten slides each. All 26 patients and all 30 slides appear in the existing 3,328-patch development subset. The full permitted input has 302,436 patches. No outer labels were read. [Official loader](https://raw.githubusercontent.com/p-lambda/wilds/main/wilds/datasets/camelyon17_dataset.py) |
+| CrowdGleason v1 (CC BY 4.0) | Publisher MD5 `7dc40c923f77a251ae564977647938b1` matched `Annotations.zip`. Only `train.csv` and `val.csv` were opened. The 13,824 and 2,327 unique patch filenames have 30,343 and 4,789 recorded trainee votes, respectively. All 21 rater pairs co-occur in both splits, with minimum pair overlap 1,317 in training and 165 in validation. Neither development member has a trusted reference field. The author reports 783 WSIs jointly across the two development partitions. Patient grouping and dependence of assignment still need validation before a replay. [Deposit and annotation definitions](https://zenodo.org/records/14178894) |
+| MIDOG++ | The CC0 reference JSON (2,759,851 bytes) was downloaded and matched publisher MD5 `686c91bcabcc079a000a5be13cc2f542`. A representative image shard is also CC0 and has 138,145,400 bytes. The full collection is approximately 65 GB. A feasible staged experiment needs a predeclared specimen-level split and detection candidate definition independent of held-out object locations. [JSON release](https://springernature.figshare.com/articles/dataset/MIDOG_database_as_JSON_format/23531121) · [Representative image shard](https://springernature.figshare.com/articles/dataset/Untitled_Item/22691488) |
+| CIFAR-10N | The CC BY-NC 4.0 annotation release documents three human submissions per training image, an original reference label, and batch-level encrypted worker IDs and work durations. Verify role isolation and image-order correspondence before replay. This can serve as a supplementary annotation study with a separately declared domain structure if needed. [Author release](https://github.com/UCSC-REAL/cifar-10-100n) · [License](https://github.com/UCSC-REAL/cifar-10-100n/blob/main/LICENSE.md) |
+| Gleason2019 | The challenge's data page lists separate training and test tissue microarray cores and up to six pathologist maps. Review original registration and release terms, patient grouping and map correspondence before acquisition. [Official data page](https://gleason2019.grand-challenge.org/Register/) |
+
 | Dataset | Release and terms | Implication for the review |
 |---|---|---|
 | CAMELYON17-WILDS | WILDS 1.0, CC0 per the official loader. [Pinned archive and split definition](https://raw.githubusercontent.com/p-lambda/wilds/main/wilds/datasets/camelyon17_dataset.py) | Primary pathology classification benchmark. Restore or stream only through authorized Kaggle sources and preserve the official-role and patient boundaries. |

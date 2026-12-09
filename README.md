@@ -4,6 +4,8 @@ Research repository for budgeted annotation under distribution shift. The propos
 
 The approved OfficeHome and CAMELYON17 development comparisons and the local clean-label workbench were reproduced on Kaggle. [Reproducibility report](docs/REPRODUCIBILITY_REPORT.md) · [Verified aggregate evidence](docs/evidence/development_reproduction_2026_12_09.json)
 
+The private replay checkpoint passed download and restoration. The proposed complementarity extension has a separate Phase 0 decision package. [Artifact recovery](docs/ARTIFACT_RECOVERY.md) · [Reviewer package](docs/NOVELTY_VERIFICATION.md)
+
 ## OfficeHome development runs
 
 Use the author's OfficeHome archive on the remote machine. The prepared dataset, weights, embeddings and raw runs are ignored by Git. The restricted label input is owned by the trusted development runner. The ranking function receives only pool features, purchased training evidence, and a scorer that returns an aggregate development risk.

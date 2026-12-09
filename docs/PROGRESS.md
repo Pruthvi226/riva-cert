@@ -1,5 +1,9 @@
 # Progress
 
+## 9 December 2026 UTC · persistence and complementarity review
+
+Created private Kaggle version 1 and verified a fresh download of all 117 files and all 25 run roles. Audited CrowdGleason development vote overlap without opening the curated test member, restored the official MIDOG++ JSON, and verified that current WILDS development sampling already covers every permitted training patient and slide. Added deterministic Phase 0 equation checks and the reviewer package. Generated draft figures and tables from known evidence, and reconciled the historical and reproduced Newton results. [Backup](ARTIFACT_RECOVERY.md) · [Reviewer package](NOVELTY_VERIFICATION.md) · [Manuscript](../paper/manuscript.md)
+
 ## 9 December 2026 UTC · development reproduction
 
 Restored and verified the OfficeHome and CAMELYON17 archives, NuCLS anchors and frozen encoder, then ran the approved 20-pair OfficeHome and five-seed CAMELYON17 comparisons. Reproduced the recorded endpoints, Newton benchmark crossover and controlled audit simulation. An independent manifest check verified purchase and outcome roles across all 25 raw runs. Both workbench browser and API tests passed on the reproduced OfficeHome model. The new review of shared training and audit budgets is pending a Phase 0 decision. [Reproducibility report](REPRODUCIBILITY_REPORT.md) · [Findings](EXPERIMENTAL_FINDINGS.md) · [Decision log](DECISION_LOG.md)

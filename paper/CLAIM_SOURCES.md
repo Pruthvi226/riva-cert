@@ -1,0 +1,11 @@
+# Source register for the development manuscript draft
+
+| Quantitative claim in the draft | Source of record | Reproduction and interpretation |
+|---|---|---|
+| OfficeHome at 94 total units and the equal-training comparison at 70 labels | `officehome-reproduction-20261209`, office aggregate `mean_endpoints` and `mean_paired_deltas` | Twenty fold–seed pairs, 24 scoring units for the paid methods. The paired differences are descriptive. [Evidence](../docs/evidence/development_reproduction_2026_12_09.json) · [CSV](tables/officehome_matched_budget.csv) |
+| CAMELYON17 worst-hospital patient-macro Brier at 68 units and paired win counts | `camelyon17-reproduction-20261209`, pathology aggregate `means`, `runs` and `paired_deltas_to_entropy` | Five paired seeds. Each endpoint uses patient means within hospital before taking the worst hospital. [Evidence](../docs/evidence/development_reproduction_2026_12_09.json) · [CSV](tables/camelyon17_matched_budget.csv) |
+| CAMELYON17 sampling cap, patient and slide coverage, and outcome patient counts | Same reproduction, aggregate `configuration.subset` | Cap 128 patches per patient, 26 patients, 30 slides, three training hospitals and two outcome patients in each. [Evidence](../docs/evidence/development_reproduction_2026_12_09.json) |
+| Newton timings, process RSS and maximum utility difference | `officehome-newton-reproduction-20261209`, aggregate `newton.rows` | Width-specific settings, four candidates, and separate dense and matrix-free per-width hashes. The 5 December timings remain a separate historical entry. [Reproduced CSV](tables/newton_resources.csv) · [Historical record](../docs/EXPERIMENTAL_FINDINGS.md) |
+| NuCLS has five recovered evaluation patients, one per site | `nucls-inventory-reproduction-20261209`, aggregate `nucls` | Counts describe the public anchor CSV and do not extend to the full dataset. [Evidence](../docs/evidence/development_reproduction_2026_12_09.json) · [Inventory method](../scripts/audit_nucls_reference.py) |
+
+Paths to the raw outputs, configuration hashes and run checksums are in the [aggregate evidence](../docs/evidence/development_reproduction_2026_12_09.json). The archived development files are available through the [private Kaggle restore](../docs/ARTIFACT_RECOVERY.md).

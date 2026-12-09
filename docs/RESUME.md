@@ -4,6 +4,8 @@ The latest development reproduction started from `d9413693605f55bac60dd4094700dc
 
 The earlier approval covers the reproduced empirical study. The proposed adaptive allocation and joint calibration methods remain at the [Phase 0 review gate](DECISION_LOG.md). [Outer evaluation remains locked](PROTOCOL_LOCK.md).
 
+For a fresh Kaggle session, restore private version 1 into a new directory and verify its file manifest first. This restores the completed replays and encoder caches. Reacquire source archives and re-create any restricted label tables through the original preparation workflow when needed. [Verified recovery commands](ARTIFACT_RECOVERY.md)
+
 ## Reproduce the verified 94- and 68-unit comparisons
 
 Run from the repository root in Kaggle. The source checkpoint used Python 3.13.16, PyTorch 2.11.0+cu130 and torchvision 0.26.0+cu130. Use the fingerprints in the [dataset registry](DATASET_REGISTRY.md) to verify archives before preparation. Reuse an existing cache only when its manifest and encoder fingerprints match.
@@ -65,6 +67,18 @@ for dimension in 32 64 96; do
   done
 done
 python scripts/summarize_officehome_newton.py --directory "$RIVA_REPRO/newton"
+```
+
+Generate the draft figures in all three formats and the traceable tables from the restored development evidence. Run the figure command from a workspace where the artifact paths recorded in the two summaries resolve.
+
+```bash
+python scripts/plot_development_evidence.py \
+  --officehome "$RIVA_REPRO/officehome/low_summary.json" \
+  --camelyon17 "$RIVA_REPRO/camelyon17/comparison.json" \
+  --newton "$RIVA_REPRO/newton/comparison.json" --learning-curves \
+  --formats pdf svg png --output paper/figures
+python scripts/export_development_tables.py \
+  docs/evidence/development_reproduction_2026_12_09.json paper/tables
 ```
 
 The [workbench setup](../README.md) uses `runs/recovery_officehome/low/art_42.json` under its workspace argument. The reproduction tests gave the workbench a separate workspace with its `artifacts` directory linked to the verified repository artifacts and its `runs/recovery_officehome/low` directory linked to `$RIVA_REPRO/officehome/low`. The tests used a separate SQLite database. On this Kaggle image, Chromium needed `libatk1.0-0t64`, `libatk-bridge2.0-0t64`, `libatspi2.0-0t64` and `libxcomposite1`. The packages were unpacked under `checkpoints/chromium-libs` and their library directory was added to the browser test process's `LD_LIBRARY_PATH`.

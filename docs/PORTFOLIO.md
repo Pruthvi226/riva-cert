@@ -19,3 +19,5 @@ The experimental implementation uses frozen ResNet-50 features, exact counterfac
 3. Derive the Hessian-vector product from the softmax class covariance. Discuss when matrix-free iteration loses to dense factorization and compare runtime and peak RSS at each measured width.
 4. Explain why errors are averaged within patient before hospital aggregation and why stochastic seeds measure algorithm variability. Discuss the two-patient outcome groups and the five-patient NuCLS limit.
 5. In the workbench, run one purchase each under random and entropy starting from the same archived model. Compare the new domain losses and download the reports that record the transactions.
+
+[Verified demonstration script](../portfolio/DEMO_SCRIPT.md) · [Contribution and evidence register](MAJOR_RESEARCH_CONTRIBUTIONS.md)

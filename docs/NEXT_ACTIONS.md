@@ -1,7 +1,7 @@
 # Next actions
 
-1. Review the proposed extensions at the [Phase 0 gate](DECISION_LOG.md). The earlier development replay approval and the outer evaluation lock are recorded separately.
-2. Retain the reproduced raw bundle in an authorized persistent Kaggle location. Locate the original DAPA planner and run bundle for a direct comparison. [Ledger](EXPERIMENT_LEDGER.csv) · [Resume checkpoint](RESUME.md)
+1. Review the restricted partner-screening hypothesis and falsification criteria. [Phase 0 decision package](NOVELTY_VERIFICATION.md)
+2. Locate the original DAPA planner and run bundle for a direct comparison. The approved development reproduction can be recovered from verified private Kaggle version 1. [Ledger](EXPERIMENT_LEDGER.csv) · [Recovery checkpoint](ARTIFACT_RECOVERY.md)
 
 ## Development follow-up after review
 

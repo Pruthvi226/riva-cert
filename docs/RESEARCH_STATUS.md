@@ -1,5 +1,9 @@
 # Research status
 
+## 9 December 2026 UTC · complementarity review
+
+The private reproduction bundle passed a pinned restore. The new Phase 0 package identifies the overlap with established goal-oriented design and a restricted partner-screening question. The comparison still needs a reviewer decision and suitable development label access. [Recovery](ARTIFACT_RECOVERY.md) · [Completion gates](COMPLETION_MATRIX.md)
+
 ## 9 December 2026 UTC · development reproduction
 
 **The approved empirical study is reproducible at its documented low budgets.** The new raw outputs cover 20 OfficeHome fold–seed pairs and five CAMELYON17 seeds. The local workbench passed its browser and API checks on a reproduced model. The original DAPA matched-budget comparison, distinct new acquisition methods and confirmatory evaluation remain open. [Findings](EXPERIMENTAL_FINDINGS.md) · [Completion gates](COMPLETION_MATRIX.md)

@@ -41,7 +41,7 @@ At 94 total units, OfficeHome mean worst-development balanced accuracy was 13.44
 
 On CAMELYON17, over five seeds at 68 total units, the paid robust EER arm reached mean worst-hospital patient-macro Brier of 0.27131. Reusing initial scoring evidence through two-fold cross-fitting reduced this to 0.17775, while shortlist entropy reached 0.11279 and full-pool entropy reached 0.11512. The cross-fit proxy improved on paid robust EER in four seeds and on shortlist entropy in one. These results favor simple entropy acquisition in this setup. [Validation and results](../docs/EXPERIMENTAL_FINDINGS.md)
 
-At projection width 96, the matrix-free solver used 6.02 seconds and 349 MiB peak process RSS for four candidates. The dense solver used 26.24 seconds and 942 MiB. At width 32, the matrix-free solver was slower. Utility differences between the two implementations remained below `2e-13` across the tested widths. [Numerical findings](../docs/EXPERIMENTAL_FINDINGS.md)
+In the 9 December reproduction, the width-96 matrix-free solver used 3.84 seconds and 348 MiB peak process RSS for four candidates. The dense solver used 17.47 seconds and 941 MiB. At width 32, matrix-free took 2.14 seconds versus 1.25 seconds dense. The largest utility difference across widths was `1.91e-13`. The separate 5 December record reports 6.02 seconds and 349 MiB versus 26.24 seconds and 942 MiB at width 96. These timings refer to their respective runs. [Reproduced solver table](tables/newton_resources.md) · [Historical source and reproduced findings](../docs/EXPERIMENTAL_FINDINGS.md)
 
 ## Statistical scope
 
@@ -52,3 +52,7 @@ This draft reports paired descriptive development outcomes and exposes per-patie
 The 9 December reproduction matched the reported low-budget means after restoring the original dataset releases and rerunning the approved designs. Separate evidence records preserve the configuration fingerprints and all paired endpoints. [Reproducibility report](../docs/REPRODUCIBILITY_REPORT.md) · [Aggregate evidence](../docs/evidence/development_reproduction_2026_12_09.json)
 
 The OfficeHome figure links each control's equal-training endpoint to its equal-total-cost endpoint, with robust EER held at its observed endpoint. The CAMELYON17 figure shows each seed as a circle and the mean as an outlined diamond. [OfficeHome figure](figures/officehome_cost_matching.pdf) · [CAMELYON17 figure](figures/camelyon17_development_brier.pdf) · [Experiment ledger](../docs/EXPERIMENT_LEDGER.csv)
+
+The plotted learning curves use the intersection of spend checkpoints shared across the included policies and replicates. The CSV tables carry the experiment IDs and source digests. Published results under their original protocols are documented separately. [Learning curves](figures/matched_budget_learning_curves.pdf) · [Solver resources](figures/officehome_newton_resources.pdf) · [OfficeHome table](tables/officehome_matched_budget.md) · [CAMELYON17 table](tables/camelyon17_matched_budget.md) · [Hospital table](tables/camelyon17_hospital_brier.md) · [Published comparison](../docs/RELATED_WORK_MATRIX.md)
+
+See the manuscript [claim source register](CLAIM_SOURCES.md) for the artifact and configuration behind each quantitative result.
