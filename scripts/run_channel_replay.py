@@ -16,6 +16,7 @@ from riva_cert.models.binary_channel import fit, noisy_rows, precision, predicti
 
 
 POLICIES = ("random", "entropy", "fixed", "greedy", "pair_dense", "pair_screened")
+ABLATIONS = ("pair_myopic", "pair_no_nuisance")
 BUDGETS = (48, 68, 96, 130)
 SHORTLIST = 12
 INITIAL_TRAIN = 24
@@ -31,13 +32,15 @@ def digest(path):
 class Observations:
     """Expose acquired evidence through chargeable actions on replay-eligible items."""
 
-    def __init__(self, votes, references, initial, calibration):
+    def __init__(self, votes, references, initial, calibration, reference_cost):
         self._votes = votes
         self._reference = references
         self.calibration = frozenset(calibration)
+        self.reference_cost = reference_cost
         self.votes = np.full(len(votes), -1)
         self.references = self.votes.copy()
         self.ledger = []
+        self.spent = 0
         for i in initial:
             self.purchase("vote", i)
         for i in calibration:
@@ -57,7 +60,9 @@ class Observations:
             value = self.references[index]
         else:
             raise ValueError("Invalid or repeated annotation action")
-        self.ledger.append({"action": action, "index": int(index), "value": int(value), "cost": 1})
+        cost = self.reference_cost if action == "reference" else 1
+        self.spent += cost
+        self.ledger.append({"action": action, "index": int(index), "value": int(value), "cost": cost})
 
 
 def group_targets(features, domains, units):
@@ -94,12 +99,15 @@ def evaluator(features, reference, domains, units):
     return evaluate
 
 
-def choose(method, features, votes, references, parameters, targets, eligible, remaining, rng, step):
+def choose(method, features, votes, references, parameters, targets, eligible, remaining, rng, step,
+           reference_cost):
     if method == "random":
         return [("vote", int(rng.choice(eligible)))], None
     calibrated = np.flatnonzero((votes >= 0) & (references < 0))
     # The last INITIAL_VOTES feature rows are the fixed calibration candidates.
     calibrated = calibrated[calibrated >= len(features) - INITIAL_VOTES]
+    if remaining < reference_cost:
+        calibrated = calibrated[:0]
     vote, training = noisy_rows(parameters, features[eligible])
     entropy_order = np.argsort(abs(vote - .5), kind="stable")
     if method == "entropy":
@@ -113,18 +121,31 @@ def choose(method, features, votes, references, parameters, targets, eligible, r
     matrix = precision(parameters, features[paid], votes[paid], references[paid])
     factors = predictive_targets(parameters, targets)
     _, calibration = reference_rows(parameters, features[calibrated], votes[calibrated])
-    if method == "greedy" or not len(calibrated) or remaining == 1:
+    if method == "pair_no_nuisance":
+        matrix = matrix[:-2, :-2]
+        factors = [f[:, :-2] for f in factors]
+        training, calibration = training[:, :-2], calibration[:, :-2]
+    if method == "greedy" or not len(calibrated) or remaining <= reference_cost:
         actions = np.vstack((training, calibration))
-        design = PartnerDesign(matrix, factors, actions, np.ones(len(actions)))
-        choice = design.exhaustive(np.zeros(len(parameters)), 1)
-        action = (("vote", int(eligible[choice.index])) if choice.index < len(eligible)
-                  else ("reference", int(calibrated[choice.index - len(eligible)])))
-        return [action], {"predicted_gain": float(design.prior.max() - choice.risk),
-                          "evaluated": choice.evaluated}
+        costs = np.r_[np.ones(len(training)), np.full(len(calibration), reference_cost)]
+        design = PartnerDesign(matrix, factors, actions, costs)
+        gains = design.prior.max() - design.residuals(np.zeros(len(matrix)), np.arange(len(actions)))
+        index = int(np.argmax(gains / costs))
+        action = (("vote", int(eligible[index])) if index < len(eligible)
+                  else ("reference", int(calibrated[index - len(eligible)])))
+        return [action], {"predicted_gain": float(gains[index]), "evaluated": len(actions)}
 
     design = PartnerDesign(matrix, factors, calibration, np.ones(len(calibration)))
     selector = design.screened if method == "pair_screened" else design.exhaustive
     shortlist = entropy_order[:SHORTLIST]
+    if method == "pair_myopic":
+        zero = np.zeros(len(matrix))
+        i = min(shortlist, key=lambda j: design.training_risk(training[j]))
+        j = design.exhaustive(zero, 1).index
+        gain = design.prior.max() - design.residuals(training[i], [j])[0]
+        return [("vote", int(eligible[i])), ("reference", int(calibrated[j]))], {
+            "predicted_gain": float(gain), "evaluated": len(shortlist) + len(calibrated),
+        }
     candidates = [selector(training[i], 2, 1, chunk_size=4) for i in shortlist]
     pos = int(np.argmin([v.risk for v in candidates]))
     choice = candidates[pos]
@@ -134,9 +155,9 @@ def choose(method, features, votes, references, parameters, targets, eligible, r
     }
 
 
-def replay(method, seed, features, votes, references, targets, initial, calibration, evaluate):
+def replay(method, seed, features, votes, references, targets, initial, calibration, evaluate, reference_cost):
     start_time = perf_counter()
-    obs = Observations(votes, references, initial, calibration)
+    obs = Observations(votes, references, initial, calibration, reference_cost)
     if not np.array_equal(np.sort(calibration), np.arange(len(features) - INITIAL_VOTES, len(features))):
         raise ValueError("Calibration design and replay roles disagree")
     rng = np.random.default_rng(seed)
@@ -148,20 +169,20 @@ def replay(method, seed, features, votes, references, targets, initial, calibrat
             parameters = fit(features[paid], obs.votes[paid], obs.references[paid], parameters)
             outcomes, probabilities = evaluate(parameters)
             worst = max(value["brier"] for value in outcomes.values())
-            if previous is not None and decisions[-1]["actual_brier_change"] is None:
+            if decisions and decisions[-1]["actual_brier_change"] is None:
                 decisions[-1]["actual_brier_change"] = previous - worst
             previous = worst
-            spent = len(obs.ledger)
+            spent = obs.spent
             if spent == budget:
                 checkpoints.append({"budget": budget, "outcomes": outcomes,
                                     "references": int(np.sum(obs.references >= 0))})
                 break
             eligible = np.flatnonzero(obs.votes < 0)
             chosen, detail = choose(method, features, obs.votes, obs.references, parameters, targets,
-                                    eligible, budget - spent, rng, len(decisions))
+                                    eligible, budget - spent, rng, len(decisions), reference_cost)
             for action, index in chosen:
                 obs.purchase(action, index)
-            decisions.append({"before": spent, "after": len(obs.ledger),
+            decisions.append({"before": spent, "after": obs.spent,
                               "actual_brier_change": None, **(detail or {})})
     evidence = obs.references[obs.references >= 0]
     return {"checkpoints": checkpoints, "ledger": obs.ledger, "decisions": decisions,
@@ -210,16 +231,30 @@ def load_cifar():
                 obs["reference"].astype(int), obs["votes"][:, 0].astype(int), source)
 
 
+def load_midog():
+    root = Path("artifacts/midog25_channel")
+    source = json.loads((root / "provenance.json").read_text())
+    if source["cache_sha256"] != digest(root / "features.npz"):
+        raise ValueError("MIDOG cache checksum failed")
+    with np.load(root / "features.npz") as cache, np.load(root / "restricted/observations.npz") as obs:
+        ids = cache["ids"]
+        if not np.array_equal(ids, obs["ids"]):
+            raise ValueError("MIDOG cached observation alignment failed")
+        return (cache["features"], ids, cache["role"], cache["domain"], cache["specimen"],
+                obs["reference"].astype(int), obs["votes"].astype(int), source)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dataset", choices=["camelyon17", "cifar10n"], required=True)
+    loaders = {"camelyon17": load_camelyon, "cifar10n": load_cifar, "midog25": load_midog}
+    parser.add_argument("--dataset", choices=loaders, required=True)
     parser.add_argument("--seed", type=int, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--methods", nargs="+", choices=POLICIES, default=POLICIES)
+    parser.add_argument("--methods", nargs="+", choices=POLICIES + ABLATIONS, default=POLICIES)
     parser.add_argument("--dimensions", type=int, default=32)
     args = parser.parse_args()
     rng = np.random.default_rng(args.seed)
-    source = load_camelyon() if args.dataset == "camelyon17" else load_cifar()
+    source = loaders[args.dataset]()
     x, ids, roles, domains, units, truth, votes, provenance = source
     projection = np.random.default_rng(0).normal(0, args.dimensions**-.5, (x.shape[1], args.dimensions))
     x = x @ projection
@@ -236,17 +271,20 @@ def main():
     evaluate = evaluator(x[outcome], truth[outcome], domains[outcome], units[outcome])
     initial = rng.choice(len(pool) - INITIAL_VOTES, INITIAL_TRAIN, replace=False)
     calibration = np.arange(len(pool) - INITIAL_VOTES, len(pool))
+    reference_cost = 2 if args.dataset == "midog25" else 1
+    scopes = {"camelyon17": "simulated votes on official training hospitals",
+              "cifar10n": "released real first votes and original CIFAR benchmark references",
+              "midog25": "expert one votes and held-back panel decisions on known mitoses"}
     result = {
         "git_sha": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
         "source_sha256": digest(Path(__file__)), "provenance": provenance,
         "dataset": args.dataset, "seed": args.seed, "dimensions": args.dimensions,
-        "scope": "simulated votes on official training hospitals" if args.dataset == "camelyon17"
-        else "released real first votes and original CIFAR benchmark references",
+        "scope": scopes[args.dataset], "reference_cost": reference_cost,
         "simulated_rates": error_rates.tolist() if args.dataset == "camelyon17" else None,
         "outcome_ids": ids[outcome].tolist(), "pool_ids": ids[pool].tolist(), "initial": initial.tolist(),
         "target_ids": ids[target_rows].tolist(), "calibration": calibration.tolist(), "budgets": BUDGETS,
         "results": {p: replay(p, args.seed, x[pool], votes[pool], truth[pool], targets, initial, calibration,
-                              evaluate) for p in args.methods},
+                              evaluate, reference_cost) for p in args.methods},
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     tmp = args.output.with_suffix(".tmp")
