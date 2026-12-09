@@ -2,23 +2,28 @@
 
 ## Current workspace
 
-The checked-out commit and the remote tip are `263846ea4de4ab18a3e9cdd5decfff8ea8c31843`. Subsequent work is in this working tree and the ignored `runs/`, `artifacts/`, `datasets/` and `checkpoints/` paths. Use the [experiment ledger](EXPERIMENT_LEDGER.csv) to distinguish recovered evidence from the missing earlier run bundle. The [Phase 0 empirical approval](DECISION_LOG.md) covers the development study. Outer evaluation requires preregistration and supervisor approval.
+The 9 December 2026 continuation started from `05f6edd1855f86c71fad606b60f0ed0a07722e54`, verified against GitHub `main`. That commit contains the source and reports from the 5 December recovery. The ignored `runs/`, `artifacts/`, `datasets/` and `checkpoints/` directories are absent in this checkout, and `/kaggle/input` is empty. The [experiment ledger](EXPERIMENT_LEDGER.csv) records both the historical reviews and current artifact availability. The [decision log](DECISION_LOG.md) records the empirical approval and the review gate for the proposed extensions. [Outer evaluation remains locked](PROTOCOL_LOCK.md).
 
 ## Restore and verify
 
-Run from the repository root. The CPU experiments use single-threaded BLAS. The recovered Python environment is 3.13.16, PyTorch 2.11.0+cu130 and torchvision 0.26.0+cu130. Use the installed CUDA-compatible PyTorch build for extraction.
+Run the existing test suite from the repository root. The 5 December experiments used single-threaded BLAS, Python 3.13.16, PyTorch 2.11.0+cu130 and torchvision 0.26.0+cu130. Use those revisions when reproducing that study.
 
 ```bash
 export PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 export TORCH_HOME="$PWD/checkpoints/torch"
 python -m pytest -q -p no:cacheprovider
+```
+
+The following commands document the earlier study's reproduction workflow. Restore the original artifacts first where possible. Use a separate run ID for reproductions and follow the applicable review decision before starting data preparation or experiments.
+
+```bash
 python scripts/run_theory_checks.py --seed 42 --replicates 1000 --output artifacts/paired_audit/seed42_recheck_263846e.json
 python scripts/run_complementarity_check.py --output artifacts/local_information/complementarity.json
 python scripts/audit_nucls_reference.py datasets/nucls-multi-reference/anchors.csv --output artifacts/nucls_anchor_inventory.json
 ```
 
-The OfficeHome archive and the NuCLS anchors are already recovered in this session. Use the artifact hashes in [experimental findings](EXPERIMENTAL_FINDINGS.md) and the registry to verify copies. The grid runner skips existing output files and logs each newly executed case.
+The OfficeHome archive, CAMELYON17 archive and NuCLS anchors were recovered on 5 December. Use the artifact hashes in [experimental findings](EXPERIMENTAL_FINDINGS.md) and the [dataset registry](DATASET_REGISTRY.md) to verify copies. The grid runner skips existing output files and logs each newly executed case.
 
 ```bash
 python scripts/run_officehome_recovery_grid.py --workers 3

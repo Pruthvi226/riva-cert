@@ -1,5 +1,9 @@
 # Experimental findings
 
+## Artifact availability · 9 December 2026 UTC
+
+GitHub commit `05f6edd` preserves the recovery source and the report below. The 5 December raw runs, inputs, caches and model checkpoints are absent from the current Kaggle workspace. The numeric results below retain their 5 December provenance and could not be independently recomputed in this session. In particular, the brief's 2,880-patch CAMELYON17 study and the 3,328-patch recovery study refer to different subsets. All 23 existing Python tests pass on the recovered source checkout. [Experiment ledger](EXPERIMENT_LEDGER.csv) · [Resume checkpoint](RESUME.md)
+
 ## Checkpoint recovery · 5 December 2026 UTC
 
 The locally available checkpoint and the configured Git remote both resolve to `263846ea4de4ab18a3e9cdd5decfff8ea8c31843`. The checkpoint has a clean-channel OfficeHome runner, a development split builder, fixed-soft-target and noisy marginal-likelihood references, and conditional audit code. Git refs, history, ignored workspace paths and the Kaggle input mount did not contain the later runs described by the accompanying prompts, their report tool or a later source revision. The recovered checkout passed all 19 of its original tests. The new OfficeHome run independently reproduces the four reported low-budget averages at the published precision. The original WILDS numbers, real-data certificate frequencies, detailed timings and original test log remain historical reports.
