@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 import platform
+import resource
 from statistics import median
 import subprocess
 from time import perf_counter
@@ -13,7 +14,7 @@ import numpy as np
 from riva_cert.acquisition.partners import PartnerDesign, scalar_residual
 
 
-def run(size, scenario, seed, queries, chunk_size, dimension):
+def run(size, scenario, seed, queries, chunk_size, dimension, profile_method=None):
     rng = np.random.default_rng(seed)
     variance = np.geomspace(.2, 5, dimension)
     precision = np.diag(variance)
@@ -34,6 +35,11 @@ def run(size, scenario, seed, queries, chunk_size, dimension):
                "screened_batch": design.screened_batch}
     if scenario == "restricted":
         methods["restricted"] = design.restricted
+    if profile_method:
+        choice = methods[profile_method](training[0], 5, 2)
+        return {"size": size, "scenario": scenario, "seed": seed, "dimension": dimension,
+                "method": profile_method, "choice": vars(choice),
+                "peak_rss_kib": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss}
 
     results = {name: [] for name in methods}
     scalar = []
@@ -83,7 +89,27 @@ def main():
     parser.add_argument("--queries", type=int, default=12)
     parser.add_argument("--chunk-size", type=int, default=512)
     parser.add_argument("--dimensions", type=int, nargs="+", default=[48])
+    parser.add_argument("--profile-method", choices=["dense", "chunked", "screened", "screened_batch", "restricted"])
+    parser.add_argument("--profile-worker", choices=["general", "restricted"])
     args = parser.parse_args()
+    if args.profile_worker:
+        print(json.dumps(run(args.sizes[0], args.profile_worker, args.seeds[0], 1, args.chunk_size,
+                             args.dimensions[0], args.profile_method)))
+        return
+    if args.profile_method:
+        import sys
+
+        scenario = "restricted" if args.profile_method == "restricted" else "general"
+        records = []
+        for dimension in args.dimensions:
+            for size in args.sizes:
+                command = [sys.executable, __file__, "--sizes", str(size), "--dimensions", str(dimension),
+                           "--profile-worker", scenario, "--profile-method", args.profile_method,
+                           "--output", str(args.output)]
+                records.append(json.loads(subprocess.check_output(command, text=True)))
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(json.dumps(records, indent=2) + "\n")
+        return
     data = {
         "git_sha": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
         "python": platform.python_version(), "platform": platform.platform(),

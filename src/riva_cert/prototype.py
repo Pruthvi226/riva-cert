@@ -151,6 +151,11 @@ class NextRound(BaseModel):
     expected_round: int = Field(ge=1, le=MAX_ADDITIONAL_PURCHASES, strict=True)
 
 
+class PartnerQuery(BaseModel):
+    scenario: Literal["zero_target", "direct_target"]
+    budget: int = Field(ge=1, le=5, strict=True)
+
+
 def create_app(workspace: Path, database: Path, frontend: Path | None = None):
     data = ReplayData(workspace)
     database.parent.mkdir(parents=True, exist_ok=True)
@@ -195,9 +200,27 @@ def create_app(workspace: Path, database: Path, frontend: Path | None = None):
             "newton": workspace / "runs/officehome_newton/comparison.json",
             "nucls": workspace / "artifacts/nucls_anchor_inventory.json",
             "complementarity": workspace / "artifacts/local_information/complementarity.json",
+            "cps": workspace / "docs/evidence/cps_development_2026_12_09.json",
         }
         return {"dataset": data.inventory, "model_domain_brier": initial_brier,
                 "reports": {key: read_json(path) for key, path in reports.items() if path.is_file()}}
+
+    @app.post("/api/partner-search")
+    def partner_search(body: PartnerQuery):
+        from riva_cert.acquisition.partners import PartnerDesign
+
+        training = np.array([1., 0., 1.])
+        zero_target = body.scenario == "zero_target"
+        candidates = np.array([[0., 0., 1.], [0. if zero_target else .9, 0., 2.],
+                               [0., 0., -3.], [0. if zero_target else 1., 0., 0.]])
+        costs = [1, 2, 3, 1]
+        design = PartnerDesign(np.eye(3), [[1., 0., 0.], [0., .5, 0.]], candidates, costs)
+        exact = design.exhaustive(training, body.budget, 1)
+        select = design.restricted if zero_target else design.screened_batch
+        screened = select(training, body.budget, 1)
+        return {"training_cost": 1, "training_risk": design.training_risk(training),
+                "budget": body.budget, "costs": costs, "dense": vars(exact) if exact else None,
+                "screened": vars(screened) if screened else None}
 
     @app.get("/api/replays")
     def history():

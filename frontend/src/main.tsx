@@ -42,6 +42,11 @@ type Replay = {
   initial_domain_brier: Brier;
   rounds: { sample_id: string; class_name: string; unit_cost: number; domain_brier: Brier }[];
 };
+type Partner = { index: number; risk: number; evaluated: number };
+type PartnerResult = {
+  training_cost: number; training_risk: number; budget: number; costs: number[];
+  dense: Partner | null; screened: Partner | null;
+};
 
 const names: Record<string, string> = {
   random: "Random", entropy: "Entropy", entropy_full: "Full-pool entropy",
@@ -112,6 +117,54 @@ function Reports({ reports }: { reports: Research["reports"] }) {
   </div>;
 }
 
+function PartnerLab() {
+  const [scenario, setScenario] = useState("zero_target");
+  const [budget, setBudget] = useState(3);
+  const [result, setResult] = useState<PartnerResult>();
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  async function run(event: FormEvent) {
+    event.preventDefault();
+    setBusy(true);
+    setResult(undefined);
+    setError("");
+    try {
+      setResult(await request<PartnerResult>("/api/partner-search", { scenario, budget }));
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "Partner search failed.");
+    } finally {
+      setBusy(false);
+    }
+  }
+  return <section id="partners" className="paper laboratory">
+    <h2>Calibration partner search</h2>
+    <p>Compare exact searches for a fixed training action in a controlled information model.</p>
+    <form onSubmit={run}>
+      <label>Calibration action<select value={scenario} onChange={event => setScenario(event.target.value)}>
+        <option value="zero_target">Zero direct target value</option>
+        <option value="direct_target">Direct target value allowed</option>
+      </select></label>
+      <label>Pair budget<input type="number" required min={1} max={5} value={budget}
+        onChange={event => setBudget(Number(event.target.value))} /></label>
+      <button disabled={busy}>Compare partner searches</button>
+    </form>
+    {error && <p role="alert">{error}</p>}
+    {result && <div className="session">
+      {!result.dense || !result.screened ? <p role="status">No affordable calibration partner.</p> : <>
+        <p>Training action costs {result.training_cost} unit and leaves a worst-target variance of {result.training_risk.toFixed(4)}.</p>
+        <table><thead><tr><th>Search</th><th>Calibration partner</th><th>Total units</th>
+          <th>Joint residual variance</th><th>Exact scores</th></tr></thead>
+          <tbody>{([["Dense", result.dense], ["Screened", result.screened]] as [string, Partner][]).map(([method, row]) =>
+            <tr key={method}><th>{method}</th><td>{row.index + 1}</td>
+              <td>{result.training_cost + result.costs[row.index]} / {result.budget}</td>
+              <td>{row.risk.toFixed(4)}</td><td>{row.evaluated}</td></tr>)}</tbody>
+        </table>
+      </>}
+    </div>}
+  </section>;
+}
+
 function App() {
   const [data, setData] = useState<Research>();
   const [history, setHistory] = useState<Replay[]>([]);
@@ -150,7 +203,7 @@ function App() {
   return <>
     <header className="site-header"><a className="wordmark" href="#">RIVA <span>AI</span></a>
       <nav aria-label="Workbench"><a href="#dataset">Data and model</a>
-        <a href="#lab">Replay lab</a><a href="#evidence">Evidence</a></nav></header>
+        <a href="#lab">Replay lab</a><a href="#partners">Partner search</a><a href="#evidence">Evidence</a></nav></header>
     <main>
       <div className="intro"><div><h1>Research workbench</h1>
         <p>Annotation budgets, development-domain risk, and reproducible acquisition results.</p></div>
@@ -198,6 +251,7 @@ function App() {
               {names[item.policy]} · {item.spent_additional_units}/{item.additional_units} units
             </button>)}</div>}
         </section>
+        <PartnerLab />
         <section id="evidence"><h2 className="section-heading">Experiment evidence</h2><Reports reports={data.reports} /></section>
       </>}
     </main>

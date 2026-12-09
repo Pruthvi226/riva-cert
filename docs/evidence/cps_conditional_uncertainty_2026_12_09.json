@@ -1,0 +1,164 @@
+{
+  "budget": 130,
+  "replicates": 4000,
+  "scope": "conditional on fitted models and observed domains; unadjusted descriptive intervals",
+  "results": {
+    "camelyon17": {
+      "sources": [
+        "runs/cps_development_2026_12_09/replay/camelyon17-42.json",
+        "runs/cps_development_2026_12_09/replay/camelyon17-43.json",
+        "runs/cps_development_2026_12_09/replay/camelyon17-44.json",
+        "runs/cps_development_2026_12_09/replay/camelyon17-45.json",
+        "runs/cps_development_2026_12_09/replay/camelyon17-46.json"
+      ],
+      "comparisons": [
+        {
+          "pair_minus": "entropy",
+          "mean_difference": 0.020411327307253258,
+          "paired_values": [
+            0.0011719369502521948,
+            0.0191348212908915,
+            0.10222249154940488,
+            0.056368043812328295,
+            -0.07684065706661058
+          ],
+          "conditional_interval": [
+            0.004595746360499653,
+            0.06665201503639859
+          ],
+          "evaluation_clusters_per_domain": [
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "pair_minus": "fixed",
+          "mean_difference": 0.02723573223093756,
+          "paired_values": [
+            -0.03841951793948928,
+            0.05309411839468636,
+            0.08750086851550132,
+            0.06249839696480386,
+            -0.028495204780814465
+          ],
+          "conditional_interval": [
+            0.01902886288926838,
+            0.05581730683848522
+          ],
+          "evaluation_clusters_per_domain": [
+            2,
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    "cifar10n": {
+      "sources": [
+        "runs/cps_development_2026_12_09/replay/cifar10n-42.json",
+        "runs/cps_development_2026_12_09/replay/cifar10n-43.json",
+        "runs/cps_development_2026_12_09/replay/cifar10n-44.json",
+        "runs/cps_development_2026_12_09/replay/cifar10n-45.json",
+        "runs/cps_development_2026_12_09/replay/cifar10n-46.json"
+      ],
+      "comparisons": [
+        {
+          "pair_minus": "entropy",
+          "mean_difference": -0.009539968122516718,
+          "paired_values": [
+            -0.012578560544115325,
+            -0.022938632798503555,
+            -0.004189238617165997,
+            -0.009122988064794474,
+            0.0011295794119957625
+          ],
+          "conditional_interval": [
+            -0.015150608627839611,
+            -0.003319247911136328
+          ],
+          "evaluation_clusters_per_domain": [
+            2000
+          ]
+        },
+        {
+          "pair_minus": "greedy",
+          "mean_difference": 0.003090553539042212,
+          "paired_values": [
+            0.016003484302178572,
+            0.003941054830224999,
+            -0.020661991624695508,
+            0.00925341169511118,
+            0.006916808492391818
+          ],
+          "conditional_interval": [
+            0.00016477762643176975,
+            0.0060876193443728365
+          ],
+          "evaluation_clusters_per_domain": [
+            2000
+          ]
+        }
+      ]
+    },
+    "midog25": {
+      "sources": [
+        "runs/cps_development_2026_12_09/midog/midog25-42.json",
+        "runs/cps_development_2026_12_09/midog/midog25-43.json",
+        "runs/cps_development_2026_12_09/midog/midog25-44.json",
+        "runs/cps_development_2026_12_09/midog/midog25-45.json",
+        "runs/cps_development_2026_12_09/midog/midog25-46.json"
+      ],
+      "comparisons": [
+        {
+          "pair_minus": "entropy",
+          "mean_difference": 0.010582578169934987,
+          "paired_values": [
+            0.015093161695463708,
+            0.033697762134463405,
+            0.0003017931029886123,
+            0.015730368545759654,
+            -0.011910194629000448
+          ],
+          "conditional_interval": [
+            -0.004141699818464123,
+            0.024156005396991035
+          ],
+          "evaluation_clusters_per_domain": [
+            13,
+            11,
+            14,
+            25,
+            34,
+            12,
+            12
+          ]
+        },
+        {
+          "pair_minus": "greedy",
+          "mean_difference": 0.00291001288471624,
+          "paired_values": [
+            -0.0009567344720434745,
+            0.021921432306999,
+            -0.010701330136245746,
+            0.011652489890375983,
+            -0.007365793165504564
+          ],
+          "conditional_interval": [
+            -0.00551575313582835,
+            0.008820112660586903
+          ],
+          "evaluation_clusters_per_domain": [
+            13,
+            11,
+            14,
+            25,
+            34,
+            12,
+            12
+          ]
+        }
+      ]
+    }
+  }
+}

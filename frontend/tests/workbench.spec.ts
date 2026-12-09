@@ -36,3 +36,23 @@ test("rejects unbounded replay and makes retrying a purchase idempotent", async 
   const exhausted = await request.post(`/api/replays/${session.id}/round`, { data: { expected_round: 2 } });
   expect(exhausted.status()).toBe(409);
 });
+
+test("compares exact partners and reports when the budget is insufficient", async ({ page }) => {
+  await page.goto("/");
+  const lab = page.locator("#partners");
+  const budget = lab.getByLabel("Pair budget");
+  const compare = lab.getByRole("button", { name: "Compare partner searches" });
+  await budget.fill("1");
+  await compare.click();
+  await expect(lab.getByRole("status")).toHaveText("No affordable calibration partner.");
+  await budget.fill("3");
+  await compare.click();
+  const dense = lab.getByRole("row").filter({ hasText: "Dense" });
+  const screened = lab.getByRole("row").filter({ hasText: "Screened" });
+  await expect(dense.getByRole("cell").nth(1)).toHaveText("3 / 3");
+  await expect(screened.getByRole("cell").nth(2)).toHaveText(await dense.getByRole("cell").nth(2).innerText());
+  await expect(screened.getByRole("cell").nth(3)).toHaveText("1");
+  await lab.getByLabel("Calibration action").selectOption("direct_target");
+  await compare.click();
+  await expect(screened.getByRole("cell").nth(2)).toHaveText(await dense.getByRole("cell").nth(2).innerText());
+});
