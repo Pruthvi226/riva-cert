@@ -30,6 +30,6 @@ The existing summarizers verified the simulated purchase ledgers and recomputed 
 | Controlled audit and workbench tests | `runs/reproduction_2026_12_09/` |
 | Datasets, manifests, embedding caches and encoder | `datasets/`, `artifacts/` and `checkpoints/` |
 
-The GitHub evidence contains aggregate scores and digests. Raw replays, purchased labels, patient identifiers, feature caches and trained weights live in ignored Kaggle paths. A separately authorized persistent Kaggle destination is needed to preserve those files across resets. See the exact [reproduction and resume commands](RESUME.md).
+The GitHub evidence contains aggregate scores and digests. The raw replays, fitted heads, label-free feature caches and working manifests are in a verified private Kaggle version. Oracle-label tables and source images are recovered from the original releases. See the [private restore check](ARTIFACT_RECOVERY.md) and [reproduction commands](RESUME.md).
 
 The comparison concerns development groups and simulated unit costs. The fixed scoring sets are reused across rounds. The CAMELYON17 outcome groups contain only two patients per hospital, and the NuCLS sites each have one patient. Novelty, unseen-hospital benefit, independent audit validity and journal readiness remain open. [Phase 0 decision](DECISION_LOG.md) · [Outer evaluation lock](PROTOCOL_LOCK.md)
