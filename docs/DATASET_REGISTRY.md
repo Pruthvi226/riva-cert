@@ -1,5 +1,23 @@
 # Dataset acquisition registry · 30 November 2026
 
+## Kaggle availability and candidate releases · 9 December 2026 UTC
+
+The current working copy has no dataset files or embeddings, and `/kaggle/input` is empty. The entries below describe release metadata. Archived inputs and reported counts from 5 December are recorded in the historical sections.
+
+| Dataset | Release and terms | Implication for the review |
+|---|---|---|
+| CAMELYON17-WILDS | WILDS 1.0, CC0 per the official loader. [Pinned archive and split definition](https://raw.githubusercontent.com/p-lambda/wilds/main/wilds/datasets/camelyon17_dataset.py) | Primary pathology classification benchmark. Restore or stream only through authorized Kaggle sources and preserve the official-role and patient boundaries. |
+| NuCLS | Author releases for single- and multi-rater data. [Recorded terms](DATASET_LICENSES.md) | The five-patient multi-rater anchor release supports exploratory agreement analysis. Check original vote correspondence and assignment before choosing an identifiable model. |
+| OfficeHome | Author archive with noncommercial research and education terms. [Author release](https://www.hemanthdv.org/officeHomeDataset.html) | Supplementary classification benchmark for cost and class-coverage comparisons. |
+| MIDOG++ | Author Figshare distribution via `Setup.ipynb`. The full image collection is about 65 GB per the repository. Check terms on the selected Figshare items. [Authors' repository](https://github.com/DeepMicroscopy/MIDOGpp) | The full image collection exceeds the current 20 G working capacity. This is a detection benchmark with consensus annotations. Assess staged case selection and access to individual votes before considering replay. |
+| MIDOG 2025 atypical classification | The CC BY-NC 4.0 training deposit lists a 426.1 MB ZIP and a separate CSV. [Versioned release](https://zenodo.org/records/15188326) | It covers MIDOG++ objects with a blinded majority-vote result. Group overlapping cases across releases and check whether individual votes are available before assigning a calibration role. [Challenge datasets](https://midog2025.deepmicroscopy.org/datasets) |
+| BRACS ROI | The paper describes registration, acceptance of dataset terms and FTP access. Confirm the current terms at registration. [Data availability](https://academic.oup.com/database/article/doi/10.1093/database/baac093/6762252) | Candidate for patient-grouped ROI classification. BRACS filenames can encode the class, so neutralize planner-visible identifiers before using them for selection. |
+| PACS | The original project and DomainBed list the benchmark. Image redistribution terms remain open. [Author project](https://dali-dl.github.io/project_iccv2017.html) · [DomainBed](https://github.com/facebookresearch/DomainBed) | Supplementary domain-generalization classification once the release and terms are verified. |
+| RxRx1-WILDS | WILDS 1.0, 7,407,885,783 compressed bytes, CC BY-NC-SA 4.0 per its loader. [Pinned archive and split definition](https://raw.githubusercontent.com/p-lambda/wilds/main/wilds/datasets/rxrx1_dataset.py) | Supplementary shifted microscopy classification. The experimental units have experiment, plate, well and site metadata. |
+| iWildCam-WILDS | WILDS 2.0, 11,957,415,473 compressed bytes, CDLA-Permissive-1.0 per its loader. [Pinned archive and split definition](https://raw.githubusercontent.com/p-lambda/wilds/main/wilds/datasets/iwildcam_dataset.py) | Optional transfer benchmark with camera-trap locations and sequences. Check working capacity on its own before staging. |
+
+## Historical acquisition status
+
 | Dataset | Downloaded | Verified | Samples | Domains | Storage | Research-ready |
 |---|---|---|---:|---:|---:|---|
 | CAMELYON17-WILDS 1.0 | No | Official URL and archive size checked | — | — | 0 acquired | BLOCKED |

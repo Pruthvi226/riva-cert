@@ -14,3 +14,11 @@
 ## Empirical study authorized
 
 The Phase 0 review approved the empirical path. Treat switch-aware point EER as an established comparator and evaluate acquisition under a common budget. OfficeHome is the first development dataset. Outer-domain outcomes remain locked.
+
+## 9 December 2026 UTC · Phase 0 review of proposed extensions
+
+The recorded empirical approval covers the earlier matched-budget study. The proposed RIVA-JOINT and RIVA-ACE extensions are at the Phase 0 review gate under AGENTS.md and protocol §10. Joint calibration may make existing training evidence more informative. Paid scoring may earn back the training labels it displaces. The current literature comparison establishes precedents for both mechanisms at the level of general optimal design and value of information. A distinct annotation acquisition contribution remains open. [Novelty matrix](NOVELTY_MATRIX.md)
+
+The review decision is whether to authorize an empirical extension of the matched-budget study or proceed with a narrower methods investigation. For the empirical option, use the same paid evidence and budget across fixed and adaptive policies, adapting the earlier study's controls. For the methods option, require an identifiable observation model and a criterion that can distinguish the proposed selection rule from established goal-oriented design under the same costs. The current real multi-rater assets do not support that comparison until their provenance, correspondence and independent sampling units are established. [Dataset registry](DATASET_REGISTRY.md) · [Blockers](BLOCKERS.md)
+
+This checkpoint checked the existing unit tests, workspace artifacts and public source material. New acquisition implementation and experiments await the Phase 0 decision. Outer evaluation still requires a frozen preregistration and supervisor approval. [Outer evaluation lock](PROTOCOL_LOCK.md)

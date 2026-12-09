@@ -1,5 +1,15 @@
 # Claims ledger
 
+## 9 December 2026 UTC
+
+| Claim | Status | Evidence |
+|---|---|---|
+| A pure nuisance measurement can yield greater predictive variance reduction after a coupled training measurement | Analytic under fixed additive information | Schur complement update and exact two-action variances. [Novelty matrix](NOVELTY_MATRIX.md) |
+| Single noisy votes can identify a classifier intercept and an unconstrained binary annotation channel | Refuted by example | Two distinct parameter triples induce the same observable vote law. [Novelty matrix](NOVELTY_MATRIX.md) |
+| RIVA-JOINT or RIVA-ACE provides a distinct method or outperforms the closest policies | Open | Existing experimental results predate the proposed extensions. [Decision log](DECISION_LOG.md) |
+
+The 5 December reviews below refer to the artifacts available on that date. [Current artifact availability](EXPERIMENT_LEDGER.csv)
+
 ## 5 December 2026 UTC
 
 | Claim | Status | Evidence |

@@ -1,5 +1,9 @@
 # Progress
 
+## 9 December 2026 UTC
+
+Verified the starting GitHub checkpoint `05f6edd` and passed all 23 existing Python tests. Recorded the absence of the raw run bundle, datasets, embeddings and trained checkpoints in the current Kaggle session. Extended the Phase 0 prior-art comparison for joint calibration and adaptive scoring, including exact tests for repeat-vote dependence, channel identifiability and complementarity in the local information objective. Catalogued candidate dataset releases and working capacity. The new methods are at the review gate. [Resume checkpoint](RESUME.md) · [Novelty matrix](NOVELTY_MATRIX.md) · [Decision log](DECISION_LOG.md)
+
 ## 5 December 2026 UTC
 
 Confirmed the recorded Phase 0 empirical decision and recovered from `263846e`. The subsequent raw bundle described in the supplied prompts is absent from this workspace and the configured Git refs. Restored and fingerprinted OfficeHome, WILDS CAMELYON17 and the public NuCLS anchors. Recreated the historical fixed-loss simulation in a distinct output path. Built cost-ledger validation, ran new paired development replays and tested a cross-fitted scoring proxy that reuses purchased labels on the pathology subset.

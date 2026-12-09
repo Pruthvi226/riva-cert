@@ -1,6 +1,6 @@
 # RIVA-Cert
 
-Research repository for budgeted annotation under distribution shift. The [research protocol](docs/RESEARCH_PROTOCOL.md) and [decision log](docs/DECISION_LOG.md) govern development and the outer evaluation lock. See the [checkpoint and reproduction commands](docs/RESUME.md) and the [verified findings](docs/EXPERIMENTAL_FINDINGS.md).
+Research repository for budgeted annotation under distribution shift. The proposed joint calibration and adaptive scoring extensions are at the Phase 0 review gate. Outer evaluation remains locked. [Research protocol](docs/RESEARCH_PROTOCOL.md) · [Decision log](docs/DECISION_LOG.md) · [Resume checkpoint](docs/RESUME.md) · [Reported findings and artifact availability](docs/EXPERIMENTAL_FINDINGS.md)
 
 ## OfficeHome development runs
 

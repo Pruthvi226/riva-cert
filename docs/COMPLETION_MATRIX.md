@@ -1,5 +1,17 @@
 # Completion matrix
 
+## 9 December 2026 UTC
+
+| Deliverable | State | Evidence |
+|---|---|---|
+| Phase 0 review | Pending for RIVA-JOINT and RIVA-ACE | [Decision log](DECISION_LOG.md) |
+| Methodology and novelty | Analytic checks and partial prior-art comparison | Nonidentifiability and complementarity examples. A distinct acquisition method and its priority remain open. [Novelty matrix](NOVELTY_MATRIX.md) |
+| Real-data experiments and statistical analysis | Prior development evidence recorded | Current raw runs unavailable. Confirmatory evaluation remains locked. [Experiment ledger](EXPERIMENT_LEDGER.csv) · [Protocol lock](PROTOCOL_LOCK.md) |
+| Numerical optimization | Prior benchmark scoped to its tested configurations | Independent verification requires artifact recovery or a reproduction of the benchmark. [Experimental findings](EXPERIMENTAL_FINDINGS.md) |
+| Working prototype | Previous clean replay demonstrated, current source tests pass | Current end-to-end execution needs the missing run and feature inputs. [Resume checkpoint](RESUME.md) |
+| Applied Scientist portfolio | Existing case-study draft | [Portfolio](PORTFOLIO.md) |
+| Journal submission | Existing manuscript draft | Method selection, additional evidence and review remain open. [Manuscript](../paper/manuscript.md) |
+
 ## 5 December 2026 UTC
 
 | Deliverable | State | Evidence |
