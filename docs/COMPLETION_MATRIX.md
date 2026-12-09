@@ -1,5 +1,20 @@
 # Completion matrix
 
+## Final execution prompt gates · 9 December 2026 UTC
+
+| Gate | Status | Evidence or limitation |
+|---|---|---|
+| A · Mathematical correctness | Verified in the fixed rank-one model | Direct covariance solves, positive and negative interaction, ties, and extreme conditioning. General rank and dependent multiaction designs remain open. [Derivation](MATHEMATICAL_DISTINCTIONS.md) |
+| B · Original scientific contribution | Open | Projected covariance design and inner-product retrieval have close precedents. The measured screening result supports a narrower contribution, with priority open. [Internal review](CPS_DEVELOPMENT_RESULTS.md) |
+| C · Real-data experimental evidence | Verified for development | Five seeds per channel study across three datasets, two with genuine human or expert votes, plus 12 larger-budget OfficeHome fold–seed pairs. [Results](CPS_DEVELOPMENT_RESULTS.md) |
+| D · Predictive superiority | Unsupported | Simpler methods had lower mean Brier on every dataset at 130 units. [Paired effects](../paper/figures/cps_paired_effects.pdf) |
+| E · Computational superiority | Verified in measured settings | Restricted and batched general search improved query time over dense at 100,000 candidates. Streaming general screening was slower at width 48. [Benchmark table](../paper/tables/cps_search.csv) |
+| F · Working prototype | Verified for bounded replay and controlled search | Browser tests exercised clean-label acquisition, refits, report export, and exact partner search. Live human acquisition and integrated predictive CPS deployment remain open. [Demonstration](../portfolio/DEMO_SCRIPT.md) |
+| G · Reproducibility | Verified for development checkpoints | Pinned private versions 1 and 2 restored and checked; version 2 regenerated its aggregate evidence. [Recovery](ARTIFACT_RECOVERY.md) |
+| H · Manuscript completion | Development draft compiled | Methods, primary tables and figures, uncertainty, limits, and disclosure. [PDF](../paper/manuscript.pdf) |
+| I · Journal submission readiness | Blocked | Final predictive method, novelty priority, confirmatory preregistration and supervisor authorization remain open. [Outer lock](PROTOCOL_LOCK.md) |
+| J · Applied Scientist portfolio | Verified case study | Measured implementation, replay experiments, failure analysis, and workbench demonstration. [Portfolio](PORTFOLIO.md) |
+
 ## Complementarity master prompt gates · 9 December 2026 UTC
 
 | Gate | Status | Evidence or blocker |

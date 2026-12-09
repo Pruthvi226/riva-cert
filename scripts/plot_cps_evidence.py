@@ -141,6 +141,48 @@ def export(data, tables):
             office.append({**{k: v for k, v in row.items() if k != "scores"},
                            "domain": domain, **values, "artifact": source})
     csv_table(tables / "officehome_larger_budgets.csv", office)
+    curves = []
+    for dataset, rows in data["replay"].items():
+        for method, seed in sorted({(r["method"], r["seed"]) for r in rows}):
+            series = sorted((r["budget"], r["worst_brier"]) for r in rows
+                            if r["method"] == method and r["seed"] == seed)
+            costs, losses = np.array(series).T
+            group = ("midog" if dataset == "midog25" else "ablations" if method in
+                     ("pair_myopic", "pair_no_nuisance") else "replay")
+            curves.append({"dataset": dataset, "method": method, "seed": seed, "budget_start": int(costs[0]),
+                           "budget_end": int(costs[-1]), "mean_integrated_worst_brier":
+                           float(np.trapezoid(losses, costs) / (costs[-1] - costs[0])),
+                           "artifact": f"{data['run_root']}/{group}/{dataset}-{seed}.json"})
+    csv_table(tables / "cps_learning_curve_area.csv", curves)
+
+
+def domain_and_cost(data, out):
+    fig, axes = plt.subplots(2, 3, figsize=(12, 6.7), layout="constrained")
+    methods = ("random", "entropy", "fixed", "greedy", "pair_dense")
+    panels = []
+    for dataset, rows in data["replay"].items():
+        endpoint = [r for r in rows if r["budget"] == 130]
+        domains = list(endpoint[0]["domains"])
+        values = np.array([[mean(r["domains"][d]["brier"] for r in endpoint if r["method"] == method)
+                            for d in domains] for method in methods])
+        panels.append((dataset, endpoint, domains, values))
+    maximum = max(float(np.max(p[3])) for p in panels)
+    for column, (dataset, rows, domains, matrix) in enumerate(panels):
+        top, bottom = axes[:, column]
+        image = top.imshow(matrix, aspect="auto", cmap="viridis", vmin=0, vmax=maximum)
+        labels = [d if len(d) <= 16 else "\n".join(d.split()[:2]) for d in domains]
+        top.set_xticks(range(len(domains)), labels, rotation=30, ha="right", fontsize=7)
+        top.set_yticks(range(len(methods)), [LABEL[m] for m in methods] if column == 0 else [])
+        top.set_title(LABEL[dataset])
+        price = data["scope"][dataset]["reference_cost"]
+        for i, method in enumerate(methods):
+            chosen = [r for r in rows if r["method"] == method]
+            bottom.scatter([price * r["references"] for r in chosen], [r["worst_brier"] for r in chosen],
+                           label=LABEL[method], color=COLORS[i], s=16, alpha=.55)
+        bottom.set(xlabel="Units spent on references", ylabel="Worst-domain Brier")
+    fig.colorbar(image, ax=axes[0], label="Mean domain Brier", shrink=.8)
+    axes[1, 0].legend(fontsize=7)
+    save(fig, out, "cps_domains_and_spend")
 
 
 def main():
@@ -156,6 +198,7 @@ def main():
     benchmark(data, args.figures)
     learning(data, args.figures)
     ablations(data, args.figures)
+    domain_and_cost(data, args.figures)
     export(data, args.tables)
 
 

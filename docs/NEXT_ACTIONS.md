@@ -1,5 +1,9 @@
 # Next actions
 
+The narrower Phase 0 decision and its development execution are recorded. Exact restricted search and the batched general bound are the retained computational methods. A predictive method should enter confirmatory review only after a follow-up isolates allocation effects and demonstrates practical development benefit with independent reference support. Locate the original DAPA planner and raw logs for a direct historical comparison. [Decision log](DECISION_LOG.md) · [Development results](CPS_DEVELOPMENT_RESULTS.md) · [Outer lock](PROTOCOL_LOCK.md)
+
+## Earlier checkpoint priorities
+
 1. Review the restricted partner-screening hypothesis and falsification criteria. [Phase 0 decision package](NOVELTY_VERIFICATION.md)
 2. Locate the original DAPA planner and run bundle for a direct comparison. The approved development reproduction can be recovered from verified private Kaggle version 1. [Ledger](EXPERIMENT_LEDGER.csv) · [Recovery checkpoint](ARTIFACT_RECOVERY.md)
 

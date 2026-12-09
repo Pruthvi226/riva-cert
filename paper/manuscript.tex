@@ -1,0 +1,116 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\title{Complementary Annotation Partner Search under Distribution Shift}
+\author{RIVA-Cert research project}
+\date{9 December 2026. Development manuscript}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We study how to choose annotation actions under a common budget when candidate actions inform both a classifier and its annotation channel. We derive an exact affordable-partner ordering for rank-one calibration actions with zero direct value in a local predictive target. For calibration actions with direct value, we implement an exact Cauchy-bound screen against optimized dense, chunked, and direct-solve references. At 100,000 candidates and width 48 on one CPU thread, the restricted search took 4.53 ms versus 20.12 ms for dense search. In the separate general instance, the batched bound took 9.28 ms versus 22.33 ms and preserved the tested optimum. Development replay with simulated CAMELYON17 votes, real CIFAR-10N human votes, and real MIDOG 2025 expert votes found no consistent predictive advantage over simpler acquisition at 130 simulated units. The evidence supports efficient optimization of a fixed-information surrogate under the tested designs. It leaves transfer and predictive performance as separate questions.
+\end{abstract}
+
+\section{Research question and lineage}
+Deployment-Aware Annotation Planning (DAPA) asked how annotation effort should be distributed across heterogeneous pathology sources. Its historical report used frozen Phikon features and a weighted acquisition heuristic. Available project files do not specify the original planner, split, and budget configuration well enough for a matched replication. We retain the historical task framing and evaluate the current procedures with explicit label roles, prices, and raw purchase ledgers.
+
+Our first development study charged expected error reduction (EER) for the labels used in scoring. On OfficeHome, at 94 units averaged across 20 fold--seed pairs, worst-domain balanced accuracy was 13.44\% with random acquisition, 13.32\% with entropy, and 11.99\% with robust EER. At 68 units on CAMELYON17, worst-hospital patient-macro Brier was 0.11279 for shortlist entropy, 0.17775 for cross-fitted robust EER, and 0.27131 for paid robust EER. These clean-label comparisons motivate asking which paid annotation actions share useful information. The noisy-channel experiments below use different observation processes and should be read independently of those absolute clean-label risks.
+
+\section{Prior work and estimand}
+EER compares expected post-update risk under candidate outcomes \cite{eer}. Replacing a mean with a maximum over domains inside the expectation gives an outcome-dependent worst-group EER objective. Goal-oriented A-optimal design minimizes the trace of a projected covariance \cite{goode}. We use a maximum over several grouped target traces. Approximate supermodularity and optimal experimental design already characterize cases in which greedy design succeeds or can fail \cite{chamon}. Maximum inner-product search and branch-and-bound are also established \cite{ram}. The contribution under test is the structure that links a rank-one annotation pair to exact affordable search, and the measured behavior of the proposed pruning implementations. We make no claim of priority for Woodbury, projected trace design, or inner-product search.
+
+For a fixed local precision \(M\succ 0\) in classifier and channel coordinates, let \(C=M^{-1}\). A domain \(d\) has target factor \(T_d\) and weight \(W_d=T_d^\top T_d\succeq0\). An action adds rank-one information \(uu^\top\). The criterion for a training action \(u\) and an affordable partner \(v\) is
+\[
+R(u,v)=\max_d\operatorname{tr}\bigl(W_d[M+uu^\top+vv^\top]^{-1}\bigr).
+\]
+Separate empirical outcomes measure Brier risk after refitting the classifier and annotation likelihood. The design criterion measures local uncertainty under a fixed approximation.
+
+\section{Exact joint reduction and affordable retrieval}
+Write \(\alpha=1+u^\top Cu\), \(\beta=1+v^\top Cv\), and \(\gamma=u^\top Cv\). Suppress the domain suffix and let \(a=(Cu)^\top WCu\), \(b=(Cv)^\top WCv\), and \(c=(Cu)^\top WCv\). Woodbury yields
+\[
+G_d(u,v)=\frac{\beta a+\alpha b-2\gamma c}{\alpha\beta-\gamma^2}.
+\]
+The interaction is \(G_d-a/\alpha-b/\beta\). It can be positive, negative, or zero. The maximum-domain objective can remain flat when an inactive domain benefits. If \(T_dCv=0\) for every domain, then \(b=c=0\) and
+\[
+G_d(u,v)=\frac{a}{\alpha-\gamma^2/\beta}.
+\]
+This is nondecreasing in \(\gamma^2/\beta\). The largest affordable absolute inner product between \(L^{-1}u\) and \(L^{-1}v/\sqrt{\beta}\), with \(M=LL^\top\), therefore attains a joint optimum. Equal coupling is resolved by pool order. A flat worst-domain objective can admit additional optima.
+
+\paragraph{General screen.}
+Define \(A=\sqrt{a/\alpha}\), \(B=\sqrt{b/\beta}\), and \(\lambda=|\gamma|/\sqrt{\alpha\beta}\). Cauchy--Schwarz gives \(|c|\leq\sqrt{ab}\). The joint formula then implies
+\[
+G_d(u,v)\leq\frac{A^2+B^2+2\lambda AB}{1-\lambda^2}.
+\]
+The maximum over domains of prior target trace minus this bound lower-bounds residual risk. A candidate can be dropped when this lower bound exceeds the best fully evaluated objective. The batched implementation evaluates 32 candidates with the smallest bounds as an incumbent seed, then exactly reranks all remaining eligible candidates whose bounds still permit improvement. It preserves ties within a roundoff safeguard. The streaming variant uses a bounded working block. For near-parallel whitened actions we compute the conditional denominator via a sum of squared orthogonal and parallel components. Numerically unstable bound cases are retained.
+
+\paragraph{Complexity.}
+For \(N\) candidates at width \(p\), whitening uses triangular solves and precomputes normalized projected candidates. Dense per-query scoring requires \(O(Np+N\sum_d r_d)\) work with target ranks \(r_d\). The restricted dot-product scan uses \(O(Np)\) per query and one full pair scoring operation. The batched bound uses \(O(Np+ND+S\sum_d r_d)\) per query, where \(D\) is the number of targets and \(S\) the number of surviving exact scores including incumbent seeds. It still scans every candidate and has no sublinear guarantee. Rank-\(k\) actions and simultaneous dependent repeats fall outside the pair identity's assumptions.
+
+\section{Reference-supported development replay}
+For a binary task, a logistic head gives \(p(x)=P(Y=1\mid x)\). With false-positive and false-negative rates \(e_0,e_1\), the pooled vote probability is \(q(x)=e_0[1-p(x)]+(1-e_1)p(x)\). The observation Fisher factor is \(\nabla q/\sqrt{q(1-q)}\). For a paid vote \(Z\), a reference purchase uses \(P(Y=1\mid x,Z)\); the conditional score avoids counting the previous vote twice. The joint model is fitted by penalized likelihood after purchases. The channel alignment constraints and shared rates are explicit modeling assumptions. Ridge precision regularizes the local calculation without establishing statistical identification.
+
+All methods begin with 24 pool votes, 16 calibration votes, and four eligible calibration references. They share seeds 42--46, a 32-dimensional fixed projection of frozen ResNet-50 embeddings \cite{resnet}, and total checkpoints 48, 68, 96, and 130. References cost one unit for CAMELYON17 and CIFAR-10N and two units for the MIDOG 2025 panel response. The controls are random, full-pool vote entropy, a fixed reference schedule, and greedy information acquisition. Pair methods use the same 12 highest-entropy training candidates and all remaining eligible reference partners. Allocation-matched ablations independently choose the two best singletons or omit nuisance coordinates during planning while retaining the noisy model for refitting.
+
+CAMELYON17 uses only the official WILDS training hospitals with 26 patients and 30 slides in its recorded development subset \cite{wilds}. Simulated first-vote error rates are 0.15 and 0.28. Two outcome patients per hospital define the worst patient-macro Brier endpoint. CIFAR-10N uses a fixed animal-versus-vehicle task on 8,000 deduplicated training images and a real first vote per image. Original labels are benchmark references. The alignment check matched all 50,000 original training labels to the release's reference order \cite{cifarn}. MIDOG 2025 classifies atypical versus normal mitoses at supplied crop locations. The split holds out 121 TIFF specimens for development outcome evaluation across seven tumor groups. Its panel label often incorporates the first expert vote and does not represent an independent reference \cite{midog,midog25}.
+
+\section{Results}
+\subsection{Exactness, scaling and memory}
+We generated 864 fixed-matrix queries across two scenarios, three widths, four candidate counts, and three seeds. Costs vary from one to five units, with feasibility applied before partner comparisons. Every tested search recovered an exhaustive optimum under the corresponding assumptions. At width 48 and 100,000 general partners, median query time across replicate medians was 22.33 ms dense, 30.49 ms chunked, 28.91 ms for streaming bound, and 9.28 ms for the batched bound. The batched bound exactly scored 0.147\% of affordable pairs, preserving the observed objective to the stored precision. This success depends on the bound and the distribution of candidate vectors. The streaming bound supplies a concrete case where fewer scores do not reduce wall time. Peak RSS profiles include the cached information design in fresh processes.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.90\linewidth]{figures/cps_search_scaling.pdf}
+\caption{Runtime and fraction of feasible candidates scored exactly at width 48. Query time excludes construction of the design cache. The exact restricted method still computes coupling for the candidate pool.}
+\end{figure}
+
+\subsection{Prediction and failure analysis}
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrrrr}
+\toprule
+Dataset & Random & Entropy & Fixed & Greedy & Exact pair\\
+\midrule
+CAMELYON17 & .52160 & .41698 & .41016 & .43921 & .43739\\
+CIFAR-10N & .19756 & .20559 & .20136 & .19296 & .19605\\
+MIDOG 2025 & .36985 & .36323 & .36772 & .37090 & .37381\\
+\bottomrule
+\end{tabular}
+\caption{Mean worst-domain Brier at 130 simulated units across the same five seeds for each dataset. Lower values indicate better prediction. Dense and screened pair policies produced the same acquisition ledgers.}
+\end{table}
+
+The matched myopic pair reached .42206 on CAMELYON17, .19843 on CIFAR-10N, and .37197 on MIDOG 2025. The planning ablation without nuisance adjustment reached .45257, .19287, and .37589 respectively. The sign of the nuisance benefit therefore changes by dataset. On CIFAR-10N the greedy control spent considerably less on reference purchases. The observed information-gain and Brier-change relationship varies by seed and dataset. These results leave the local criterion useful for controlled optimizer comparisons and weak as a universal predictive selection rule.
+
+For larger clean-label OfficeHome controls we used 12 fold--seed pairs at 130, 260, 520, and 1,040 units with the same initial evidence by fold and seed. A frozen-head implementation of BADGE \cite{badge} uses implicit Kronecker gradient inner products for batch diversity. At 1,040 units, mean worst-development balanced accuracy was 31.05\% for BADGE, 30.22\% for random, and 27.42\% for entropy. This comparison concerns clean-label control behavior and supplies no CPS outcome on OfficeHome.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.93\linewidth]{figures/cps_learning_curves.pdf}
+\caption{Development outcomes across the recorded shared budgets. The three noisy-observation tasks use worst-domain Brier, and the OfficeHome panel uses worst balanced accuracy.}
+\end{figure}
+
+\section{Statistical and ethical scope}
+Seed pairing exposes purchase-path variability, while the same held-back outcomes are reused across seeds. Conditional uncertainty analysis resamples evaluation patients, specimens, or images jointly across policies and fixed fitted models within each domain. CAMELYON17's six patients give little support for extrapolation. The interval analysis is descriptive, with no multiplicity-adjusted claim. No result measures unseen-hospital efficacy or clinical utility. MIDOG's conditioned crop classification excludes detection performance, and overlapping source specimens preclude treating MIDOG++ as independent replication. Worker metadata supports provenance, while the pooled model leaves individual reliability and conditional dependence beyond the release's panel structure unresolved. Costs are simulated and data handling follows the original release terms. No outer or challenge test labels were opened.
+
+\section{Reproducibility and conclusion}
+The project records source revisions, run hashes, feature fingerprints, cost ledgers, model parameters, and final predictions. Public evidence contains aggregate metrics and benchmarks, while private versioned storage holds replay artifacts and label-free caches. The existing workbench can execute budgeted clean-label purchases and refits and compare exact partner algorithms on a controlled fixture. It remains a local development prototype. The strongest current result is the tested speed advantage of exact optimization in large fixed candidate pools. The noisy-channel replays leave the predictive selection hypothesis unconfirmed.
+
+\paragraph{Supplementary material.}
+The repository includes per-domain and per-seed CSVs, independent direct-solve and conditional-information checks, peak-memory profiles, paired effect plots, and a decision ledger. The confirmatory protocol remains a draft pending method selection and supervisor authorization.
+
+\paragraph{AI-assisted research disclosure.}
+An AI coding assistant contributed to implementation, literature triage, artifact analysis, and drafting. Source-linked results and code are available for verification. Internal automated checks do not constitute independent human peer review.
+
+\begin{thebibliography}{10}
+\bibitem{eer} S.~Mussmann et al. Active Learning with Expected Error Reduction. 2022. \url{https://arxiv.org/abs/2211.09283}.
+\bibitem{goode} A.~Attia, A.~Alexanderian, and A.~K. Saibaba. Goal-Oriented Optimal Design of Experiments for Large-Scale Bayesian Linear Inverse Problems. 2018. \url{https://arxiv.org/abs/1802.06517}.
+\bibitem{chamon} L.~F.~O. Chamon and A.~Ribeiro. Approximate Supermodularity Bounds for Experimental Design. NeurIPS, 2017. \url{https://arxiv.org/abs/1711.01501}.
+\bibitem{ram} P.~Ram and A.~G. Gray. Maximum Inner-Product Search using Tree Data-structures. 2012. \url{https://arxiv.org/abs/1202.6101}.
+\bibitem{badge} J.~T. Ash et al. Deep Batch Active Learning by Diverse, Uncertain Gradient Lower Bounds. ICLR, 2020. \url{https://arxiv.org/abs/1906.03671}.
+\bibitem{resnet} K.~He et al. Deep Residual Learning for Image Recognition. CVPR, 2016. \url{https://arxiv.org/abs/1512.03385}.
+\bibitem{wilds} P.~W. Koh et al. WILDS: A Benchmark of in-the-Wild Distribution Shifts. ICML, 2021. \url{https://proceedings.mlr.press/v139/koh21a.html}.
+\bibitem{cifarn} J.~Wei et al. Learning with Noisy Labels Revisited: A Study Using Real-World Human Annotations. ICLR, 2022. \url{https://github.com/UCSC-REAL/cifar-10-100n}.
+\bibitem{midog} M.~Aubreville et al. A comprehensive multi-domain dataset for mitotic figure detection. Scientific Data, 2023. \url{https://doi.org/10.1038/s41597-023-02327-4}.
+\bibitem{midog25} MIDOG 2025 organizers. A dataset of atypical vs normal mitoses classification for MIDOG 2025. Zenodo. \url{https://doi.org/10.5281/zenodo.15188326}.
+\end{thebibliography}
+\end{document}

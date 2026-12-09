@@ -31,6 +31,8 @@ type Research = {
     nucls?: { anchors: number; patients: number; sites: number; rater_columns: number; raw_class_votes: number };
     complementarity?: { controlled_variance: Record<string, string>;
       two_action_budget: { exact: string[]; greedy: string[]; greedy_regret: string } };
+    cps?: { method: string; median_query_ms: number; exact_scores_fraction: number;
+      optimum_recall: number }[];
   };
 };
 type Replay = {
@@ -51,6 +53,7 @@ type PartnerResult = {
 const names: Record<string, string> = {
   random: "Random", entropy: "Entropy", entropy_full: "Full-pool entropy",
   eer: "EER", robust_eer: "Robust EER", crossfit_robust_eer: "Cross-fitted robust EER",
+  dense: "Dense", chunked: "Chunked", screened: "Streaming bound", screened_batch: "Batched bound",
 };
 
 async function request<T>(path: string, payload?: object): Promise<T> {
@@ -113,6 +116,14 @@ function Reports({ reports }: { reports: Research["reports"] }) {
       <p>Exact predictive variance in the two-parameter information model.</p>
       <dl>{Object.entries(reports.complementarity.controlled_variance).map(([scenario, variance]) =>
         <div key={scenario}><dt>{scenario}</dt><dd>{variance}</dd></div>)}</dl>
+    </section>}
+    {reports.cps && <section className="paper">
+      <h2>Exact partner search benchmark</h2>
+      <p>100,000 candidates with direct target value · width 48 · simulated information matrices</p>
+      <table><thead><tr><th>Search</th><th>Median query</th><th>Exact scores</th><th>Optimum recall</th></tr></thead>
+        <tbody>{reports.cps.map(row => <tr key={row.method}><th>{names[row.method]}</th>
+          <td>{row.median_query_ms.toFixed(2)} ms</td><td>{(100 * row.exact_scores_fraction).toFixed(2)}%</td>
+          <td>{(100 * row.optimum_recall).toFixed(0)}%</td></tr>)}</tbody></table>
     </section>}
   </div>;
 }

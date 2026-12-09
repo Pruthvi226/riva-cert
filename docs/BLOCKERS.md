@@ -2,10 +2,11 @@
 
 ## Current · 9 December 2026 UTC
 
-- **Phase 0 review.** The new joint calibration and adaptive scoring methods require a review decision. The existing approval concerns the matched-budget empirical study. [Decision log](DECISION_LOG.md)
+- **Broader method scope.** The user approved the narrower complementary computational and empirical study. Broader joint calibration and adaptive scoring claims have separate evidence gaps. The outer lock still requires supervisor authorization. [Decision log](DECISION_LOG.md)
 - **Data and raw evidence.** The later reproduction bundle now has a verified private Kaggle restore. The historical 5 December raw paths and the original source archives remain separate from that backup. [Artifact recovery](ARTIFACT_RECOVERY.md) · [Experiment ledger](EXPERIMENT_LEDGER.csv)
 - **Original DAPA comparison.** The public original repository contains a setup notebook and a README. A direct comparison requires the original planner, split and cost configuration, and measured predictions or a replayable run bundle. [Original checkpoint](https://github.com/Pruthvi226/Minor_Project/tree/b578921c16739618c8ecb183e784c23994b27fd5)
-- **Calibration evidence.** CrowdGleason development votes overlap, but the inspected development files contain no trusted reference. The full CrowdGleason and MIDOG++ images exceed current capacity. The authorized WILDS split already uses all available training patients and slides. [Dataset registry](DATASET_REGISTRY.md)
+- **Calibration evidence.** The CIFAR reference is a benchmark label and MIDOG's panel includes the first rater. CrowdGleason development files lack a trusted reference. Gleason2019 requires verified authorized training-map access and specimen metadata. The authorized WILDS split already uses all available training patients and slides. [Dataset registry](DATASET_REGISTRY.md)
+- **Predictive method and originality.** The fixed-information search has a measured computational benefit at large candidate counts. Forced pairing did not show consistent predictive gains. Closest-prior-work priority, canonical baseline breadth, and confirmatory effect thresholds remain open. [Development results](CPS_DEVELOPMENT_RESULTS.md)
 - **Outer evaluation.** The draft preregistration and supervisor approval are pending. [Protocol lock](PROTOCOL_LOCK.md)
 
 ## Open after 5 December recovery

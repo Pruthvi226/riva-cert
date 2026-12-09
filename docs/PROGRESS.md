@@ -1,5 +1,9 @@
 # Progress
 
+## 9 December 2026 UTC · complementary acquisition development
+
+Implemented exact restricted retrieval, a general streaming bound and batched exact screening. Verified the fixed-matrix grid through 100,000 candidates and ran three paired five-seed channel replays, including genuine CIFAR-10N and MIDOG 2025 votes. Extended OfficeHome controls through 1,040 units and included frozen-head BADGE. The existing model replay and the new controlled partner comparison passed Chromium checks. Private Kaggle version 2 restored 53 files, and the evidence was rederived from the restored bundle. [Development results](CPS_DEVELOPMENT_RESULTS.md) · [Private recovery](ARTIFACT_RECOVERY.md)
+
 ## 9 December 2026 UTC · persistence and complementarity review
 
 Created private Kaggle version 1 and verified a fresh download of all 117 files and all 25 run roles. Audited CrowdGleason development vote overlap without opening the curated test member, restored the official MIDOG++ JSON, and verified that current WILDS development sampling already covers every permitted training patient and slide. Added deterministic Phase 0 equation checks and the reviewer package. Generated draft figures and tables from known evidence, and reconciled the historical and reproduced Newton results. [Backup](ARTIFACT_RECOVERY.md) · [Reviewer package](NOVELTY_VERIFICATION.md) · [Manuscript](../paper/manuscript.md)

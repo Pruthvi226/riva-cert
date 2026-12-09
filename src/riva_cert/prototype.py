@@ -15,6 +15,7 @@ from pydantic import BaseModel, Field
 import uvicorn
 
 from riva_cert.acquisition.point import fit_evidence, select
+from riva_cert.acquisition.partners import PartnerDesign
 from riva_cert.models.convex_reference import risk_vectors
 from riva_cert.oracle.replay import ReplayOracle
 
@@ -200,15 +201,19 @@ def create_app(workspace: Path, database: Path, frontend: Path | None = None):
             "newton": workspace / "runs/officehome_newton/comparison.json",
             "nucls": workspace / "artifacts/nucls_anchor_inventory.json",
             "complementarity": workspace / "artifacts/local_information/complementarity.json",
-            "cps": workspace / "docs/evidence/cps_development_2026_12_09.json",
         }
+        available = {key: read_json(path) for key, path in reports.items() if path.is_file()}
+        cps = workspace / "docs/evidence/cps_development_2026_12_09.json"
+        if cps.is_file():
+            available["cps"] = [
+                row for row in read_json(cps)["search"]
+                if row["dimension"] == 48 and row["size"] == 100_000 and row["scenario"] == "general"
+            ]
         return {"dataset": data.inventory, "model_domain_brier": initial_brier,
-                "reports": {key: read_json(path) for key, path in reports.items() if path.is_file()}}
+                "reports": available}
 
     @app.post("/api/partner-search")
     def partner_search(body: PartnerQuery):
-        from riva_cert.acquisition.partners import PartnerDesign
-
         training = np.array([1., 0., 1.])
         zero_target = body.scenario == "zero_target"
         candidates = np.array([[0., 0., 1.], [0. if zero_target else .9, 0., 2.],

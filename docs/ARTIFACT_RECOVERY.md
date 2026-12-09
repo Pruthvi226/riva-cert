@@ -1,5 +1,26 @@
 # Private Kaggle recovery checkpoint
 
+## Complementary development bundle · version 2
+
+The second private version contains 53 verified files, including raw noisy-channel and larger-budget replays, fitted head parameters, final predictions, cost ledgers, fixed-matrix profiles, and label-free CIFAR-10N and MIDOG 2025 caches. Version 1 remains available separately for the original clean-label reproduction and its frozen caches. The new version was authenticated, downloaded by pinned version, restored by manifest digest, and used to regenerate the public aggregate with identical results. [Private version 2](https://www.kaggle.com/datasets/pruthvirajpanduga/riva-cert-development-replay/versions/2)
+
+```bash
+riva_cps_dir="checkpoints/recovered_cps_v2"
+mkdir -p "$riva_cps_dir"
+kaggle datasets download 'pruthvirajpanduga/riva-cert-development-replay/2' \
+  --path "$riva_cps_dir" --quiet
+python scripts/restore_development_backup.py \
+  "$riva_cps_dir/riva-cert-development-replay.zip" "$riva_cps_dir/restored" \
+  --manifest-sha256 b848227ae6dc6ef83fe2b32c6d3f9da7900ae10de2d7c6a86b1f012bd12c86d9
+OPENBLAS_NUM_THREADS=1 python scripts/summarize_cps.py \
+  "$riva_cps_dir/restored/runs/cps_development_2026_12_09" \
+  --artifacts "$riva_cps_dir/restored/artifacts" --output "$riva_cps_dir/reverified.json"
+```
+
+The regenerated JSON records the restored path in its `run_root` field. All other fields matched the committed aggregate. The new archive excludes restricted oracle tables, source images, and pretrained encoder weights. Retraining and conditional resampling require regenerating the appropriate authorized observations from the original releases. [Source checks](DATASET_REGISTRY.md) · [Verified aggregate](evidence/cps_development_2026_12_09.json)
+
+## Clean-label reproduction bundle · version 1
+
 Kaggle version 1 is ready and marked private under the authenticated project owner's account. It contains the 25 raw development replays, their fitted heads, benchmark outputs and logs, label-free split manifests, and both frozen-feature caches. The 117 files trace to run source `d941369` and its published evidence at `25d21ed`. Source archives, pretrained checkpoints and restricted oracle-label tables are regenerated from the original releases. The backup is for private noncommercial research under the original source terms. [Kaggle version 1](https://www.kaggle.com/datasets/pruthvirajpanduga/riva-cert-development-replay/versions/1)
 
 A signed-in download of the pinned version was restored into a new directory. All 117 files matched the original manifest's byte counts and SHA-256 digests. The role verifier passed on the restored manifests and all 25 replays. Kaggle expands the upload tarball into a versioned file tree. Download the whole version ZIP and validate its internal manifest.

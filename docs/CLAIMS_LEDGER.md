@@ -1,5 +1,15 @@
 # Claims ledger
 
+## Complementary partner screening · 9 December 2026 UTC
+
+| Claim | Status | Evidence |
+|---|---|---|
+| Affordable zero-target partner retrieval optimizes the grouped residual in the fixed rank-one model | Analytic and verified on the tested domain | Exact score and inner-product ordering. [Derivation](MATHEMATICAL_DISTINCTIONS.md) |
+| A grouped Cauchy lower bound can prune general partners while preserving the optimum | Analytic under stated assumptions and verified on the grid | The batched method reached 9.28 ms versus 22.33 ms dense at width 48 and 100,000 candidates. [Benchmark](../paper/tables/cps_search.csv) |
+| Joint pair acquisition consistently improves prediction | Unsupported | At 130 units, simpler policies attained better mean Brier on each dataset. [Replay findings](CPS_DEVELOPMENT_RESULTS.md) |
+| The MIDOG 2025 panel is independent of expert one's annotation | Unsupported | The released panel often incorporates that annotation and uses expert three selectively. [Publisher](https://zenodo.org/records/15188326) |
+| Both completed development checkpoints have authenticated persistent copies | Verified | Versions 1 and 2 were downloaded by pinned versions and checked by manifest digests. [Recovery](ARTIFACT_RECOVERY.md) |
+
 ## Complementarity review · 9 December 2026 UTC
 
 | Claim | Status | Evidence |

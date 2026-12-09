@@ -1,8 +1,25 @@
 # Resume checkpoint
 
+The latest complementary search benchmark used source `3ef20b4`; the primary CAMELYON17 and CIFAR-10N replays used `8b22331`, and their allocation-matched follow-ups used `b78afc3`. Larger-budget OfficeHome ran from `78dd927`. The benchmark and replay source fingerprints are recorded in the raw artifacts. The verified version 2 restore regenerates the aggregate without having to rerun any completed study. [Pinned recovery](ARTIFACT_RECOVERY.md) · [Findings](CPS_DEVELOPMENT_RESULTS.md)
+
+To reproduce the development analysis after authorized source preparation, run these commands from the repository. Retain outer partition boundaries and use a distinct new path for any replay rerun.
+
+```bash
+export PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+riva_cps_runs="runs/cps_development_2026_12_09"
+python scripts/summarize_cps.py "$riva_cps_runs" --output docs/evidence/cps_development_2026_12_09.json
+python scripts/plot_cps_evidence.py docs/evidence/cps_development_2026_12_09.json
+python scripts/analyze_cps_uncertainty.py "$riva_cps_runs" \
+  --output docs/evidence/cps_conditional_uncertainty_2026_12_09.json
+tectonic paper/manuscript.tex
+```
+
+The following clean-label instructions preserve the previously reproduced checkpoint.
+
 The latest development reproduction started from `d9413693605f55bac60dd4094700dcd4bb868688`. Its measured outputs are under `runs/reproduction_2026_12_09` and its verified assets are in `datasets/`, `artifacts/` and `checkpoints/`. Those paths are ignored by Git. The 5 December raw bundle remains unavailable. The 9 December reproduction has separate run IDs and fingerprints. [Reproducibility report](REPRODUCIBILITY_REPORT.md) · [Experiment ledger](EXPERIMENT_LEDGER.csv)
 
-The earlier approval covers the reproduced empirical study. The proposed adaptive allocation and joint calibration methods remain at the [Phase 0 review gate](DECISION_LOG.md). [Outer evaluation remains locked](PROTOCOL_LOCK.md).
+The recorded approvals cover the reproduced empirical study and the narrower complementary search development study. Broader adaptive allocation and outer evaluation remain outside those development approvals. [Decision log](DECISION_LOG.md) · [Outer evaluation lock](PROTOCOL_LOCK.md)
 
 For a fresh Kaggle session, restore private version 1 into a new directory and verify its file manifest first. This restores the completed replays and encoder caches. Reacquire source archives and re-create any restricted label tables through the original preparation workflow when needed. [Verified recovery commands](ARTIFACT_RECOVERY.md)
 

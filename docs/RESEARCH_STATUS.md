@@ -1,5 +1,9 @@
 # Research status
 
+## 9 December 2026 UTC · complementary development milestone
+
+The approved development study verified computational gains for exact fixed-information partner search and found no consistent predictive advantage from forced training–reference pairs. Real votes were replayed on CIFAR-10N and MIDOG 2025. CAMELYON17 used simulated channels with existing official training-hospital features. The outer evaluation remains locked while predictive method selection and scientific originality remain open. [Results and internal review](CPS_DEVELOPMENT_RESULTS.md) · [Acceptance gates](COMPLETION_MATRIX.md)
+
 ## 9 December 2026 UTC · complementarity review
 
 The private reproduction bundle passed a pinned restore. The new Phase 0 package identifies the overlap with established goal-oriented design and a restricted partner-screening question. The comparison still needs a reviewer decision and suitable development label access. [Recovery](ARTIFACT_RECOVERY.md) · [Completion gates](COMPLETION_MATRIX.md)

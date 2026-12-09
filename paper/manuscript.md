@@ -2,6 +2,8 @@
 
 Development study · manuscript draft
 
+The expanded development manuscript includes the complementary search derivation, real human and expert-vote studies, larger-budget OfficeHome controls, and the paired uncertainty analysis. This Markdown record preserves the original scoring-label study and its evidence. [Compiled expanded manuscript](manuscript.pdf) · [LaTeX source](manuscript.tex) · [Development results](../docs/CPS_DEVELOPMENT_RESULTS.md)
+
 ## Abstract
 
 Expected error reduction (EER) can use purchased scoring labels to choose training examples. At a fixed annotation budget, those labels displace training examples. We study this trade-off with frozen image embeddings, explicit budget ledgers and development-only outcomes on OfficeHome and CAMELYON17-WILDS. We compare equal-training and equal-total-cost estimates and evaluate reusing previously purchased labels through cross-fitting. A separate solver study measures the accuracy, runtime and memory of counterfactual updates. The experimental scope is limited to the recorded development partitions and simulated annotation costs.

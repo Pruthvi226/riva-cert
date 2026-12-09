@@ -7,4 +7,7 @@ Use the reproduced Art fold head from `runs/reproduction_2026_12_09/officehome/l
 3. Start a new random-policy replay with one additional unit from the same source head. Run one round and inspect the domain scores in both reports.
 4. Explain why the published comparison charges labels used for scoring. Show the existing OfficeHome figure and then report the CAMELYON17 patient counts and the limitations of simulated costs.
 
-This demonstration covers the verified local clean-channel workflow. Availability of a real human annotation workspace, repeat-channel acquisition and the new pairing method remains open. [OfficeHome figure](../paper/figures/officehome_cost_matching.pdf) · [Development findings](../docs/EXPERIMENTAL_FINDINGS.md)
+5. Open the calibration partner search. Choose the zero direct-target case and set the pair budget to one. The workbench reports that no calibration partner is affordable. Increase the budget to three and compare the dense and restricted solutions. Then allow direct target value and rerun the exact comparison.
+6. Compare the controlled demonstration to the fixed-matrix evidence and the measured Brier outcomes. Explain why the retained computational optimizer and the predictive pair policy had different acceptance decisions.
+
+The demonstration covers a verified local clean-label purchase and refit plus live controlled partner search. Live collection from human annotators and predictive CPS deployment remain open. [Browser capture](partner_workbench.png) · [Development findings](../docs/CPS_DEVELOPMENT_RESULTS.md)

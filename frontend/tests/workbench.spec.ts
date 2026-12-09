@@ -39,6 +39,7 @@ test("rejects unbounded replay and makes retrying a purchase idempotent", async 
 
 test("compares exact partners and reports when the budget is insufficient", async ({ page }) => {
   await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Exact partner search benchmark" })).toBeVisible();
   const lab = page.locator("#partners");
   const budget = lab.getByLabel("Pair budget");
   const compare = lab.getByRole("button", { name: "Compare partner searches" });

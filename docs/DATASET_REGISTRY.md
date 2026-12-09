@@ -1,5 +1,13 @@
 # Dataset acquisition registry · 30 November 2026
 
+## Verified noisy-channel development inputs · 9 December 2026 UTC
+
+| Release | Verification and scope |
+|---|---|
+| CIFAR-10N | Pinned author revision `49df7d8a69e355470c77c1c2f2424916325a394b`. Initial source MD5 and all 50,000 original-reference label alignments checked. The side table contains 5,000 batch rows and 747 distinct worker IDs. The binary study uses 4,800 pool, 1,200 scoring and 2,000 outcome images selected using image bytes and a fixed seed. The first vote supplies a pooled annotation channel. [Author source and license](https://github.com/UCSC-REAL/cifar-10-100n/tree/49df7d8a69e355470c77c1c2f2424916325a394b) |
+| MIDOG 2025 | The 426.1 MB training ZIP and CSV matched publisher MD5. Removed four rows with ambiguous identifiers. Verified mapping of 11,935 remaining crops across 475 source TIFFs and seven tumor groups. Role counts are 283 pool, 71 scoring and 121 outcome TIFFs. Third-expert votes are missing on 7,127 retained crops. The two-unit panel response represents a simulated incremental cost. [Training deposit](https://zenodo.org/records/15188326) |
+| MIDOG++ | The selected CC0 TIFF `547.tiff` matched its published MD5 and six exact parent coordinates on that specimen were in bounds. Across the linked releases, 11,594 of 11,937 unique training coordinates exactly matched an annotated MIDOG++ mitosis center. The crop benchmark remains conditional atypical classification. [Selected image](https://springernature.figshare.com/articles/dataset/Untitled_Item/22691488) |
+
 ## Kaggle availability and candidate releases · 9 December 2026 UTC
 
 The Kaggle input mount was empty when the 9 December recovery started. The current working copy contains checksum-verified OfficeHome and CAMELYON17-WILDS archives and features, plus the verified NuCLS anchor CSV. The candidate entries below describe release metadata. [Reproduction report](REPRODUCIBILITY_REPORT.md)
