@@ -66,6 +66,7 @@ class ReplayData:
             raise ValueError("Replay requires disjoint, development-only data")
         folds = folds.sort_values("sample_id").drop_duplicates(["split", "checksum"])
         self.pool = folds.loc[folds.split == "pool", "sample_id"].tolist()
+        self.pool_domains = folds.loc[folds.split == "pool", "domain_id"].to_numpy()
         self.pool_index = {sample: index for index, sample in enumerate(self.pool)}
         fit = folds.loc[folds.split == "fit"]
         ids = self.pool + fit.sample_id.tolist()

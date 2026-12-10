@@ -1,0 +1,18 @@
+{
+  "protocol": "riva-information-risk-v1",
+  "threads": 1,
+  "diagnostic_seeds": [92611, 92617, 92627, 92641],
+  "adaptive_seeds": [93103, 93113, 93131, 93133],
+  "initial_votes": [24, 64],
+  "office_initial": [64, 94],
+  "diagnostic_candidates": 32,
+  "top_k": 5,
+  "adaptive_shortlist": 8,
+  "additional_cost": 18,
+  "score_draws_per_domain": 1,
+  "reference_cost": 2,
+  "repeat_cost": 1,
+  "office_score_cost": 1,
+  "error_rates_simulated": [0.12, 0.24],
+  "minimum_meaningful_brier_gain": 0.005
+}
