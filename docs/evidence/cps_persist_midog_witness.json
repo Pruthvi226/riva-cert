@@ -1,0 +1,25 @@
+[
+  {
+    "seed": 43,
+    "fit_budget": 48,
+    "spent": 48,
+    "fit_ms": 10.483499965630472,
+    "candidates": 12,
+    "training_labels": 40,
+    "reference_labels": 4,
+    "queries": 1,
+    "domains": 7,
+    "audit": {
+      "target": 5,
+      "eligible": 12,
+      "finite_margin": -0.0038780837424182476,
+      "continuous_witness": {
+        "attempt": 1,
+        "target_advantage": 0.002064128425292931,
+        "action_norm_squared": 0.46415010612314567,
+        "inventory_norm_bound_squared": 0.46415938926387446
+      },
+      "verified_arithmetic": "Exact binary-float inputs evaluated as rational numbers"
+    }
+  }
+]

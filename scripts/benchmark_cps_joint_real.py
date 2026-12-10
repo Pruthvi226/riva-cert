@@ -65,9 +65,9 @@ def fit_budget(run, budget, candidate_features):
     return params, votes, refs, elapsed_ms, spent
 
 
-def evaluate(dataset, base, clean, *, geometry_audit=None):
+def evaluate(dataset, base, clean, *, geometry_audit=None, trajectory_audit=None, seed_filter=SEEDS, budgets=BUDGETS):
     root = base / "runs/cps_development_2026_12_09" / ("midog" if dataset == "midog25" else "replay")
-    runs = [json.loads((root / f"{dataset}-{seed}.json").read_text(encoding="utf-8")) for seed in SEEDS]
+    runs = [json.loads((root / f"{dataset}-{seed}.json").read_text(encoding="utf-8")) for seed in seed_filter]
     ids, features, roles, domains, units = recovered_features(dataset, base, clean, runs[0]["provenance"])
     dim = runs[0]["dimensions"]
     if any(r["provenance"] != runs[0]["provenance"] or r["dimensions"] != dim for r in runs):
@@ -94,7 +94,7 @@ def evaluate(dataset, base, clean, *, geometry_audit=None):
         reference_cost = reference_costs.pop()
         if run.get("reference_cost", reference_cost) != reference_cost:
             raise ValueError("Archived reference cost disagrees with the purchases")
-        for budget in BUDGETS:
+        for budget in budgets:
             params, votes, refs, fit_ms, spent = fit_budget(run, budget, candidate_features)
             paid = votes >= 0
             remaining = calibration[(votes[calibration] >= 0) & (refs[calibration] < 0)]
@@ -109,6 +109,10 @@ def evaluate(dataset, base, clean, *, geometry_audit=None):
             _, updates = reference_rows(params, candidate_features[remaining], votes[remaining])
             probs, actions = noisy_rows(params, candidate_features[(votes < 0) & (roles[pool] == "pool")])
             queries = actions[np.argsort(abs(probs - .5), kind="stable")[:12]]
+            if trajectory_audit is not None:
+                audit = trajectory_audit(metadata, matrix, factors, queries, updates, remaining, reference_cost, params)
+                records.append(dict(**metadata, queries=int(audit is not None), domains=len(factors), audit=audit))
+                continue
             start = perf_counter()
             design = PartnerDesign(matrix, factors, updates, np.full(len(updates), reference_cost))
             setup_ms = (perf_counter() - start) * 1000

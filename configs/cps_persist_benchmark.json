@@ -1,0 +1,18 @@
+{
+  "protocol": "cps-persist-sequential-v1",
+  "seeds": [71933, 71941, 71947],
+  "rounds": 8,
+  "candidate_sizes": [128, 4096, 32768],
+  "scenarios": [
+    {"name": "stable", "width": 3, "rank": 1, "retained": "three", "extras": 3, "drift": 0.00008, "nested": true},
+    {"name": "fast_drift", "width": 3, "rank": 1, "retained": "three", "extras": 3, "drift": 0.065, "nested": false},
+    {"name": "higher_rank", "width": 5, "rank": 2, "retained": "entry", "extras": 3, "drift": 0.00008, "nested": false},
+    {"name": "low_target_rank", "width": 6, "rank": 1, "retained": "three", "extras": 3, "drift": 0.00008, "nested": true}
+  ],
+  "development_fit_budgets": [36, 40, 44, 48, 52, 56, 60, 64, 68],
+  "development_seeds": [42, 43, 44, 45, 46],
+  "officehome_purchase_prefixes": [64, 68, 72, 76, 80, 84, 88, 92],
+  "threads": 1,
+  "chunk_size": 512,
+  "score_tolerance": 1e-10
+}
