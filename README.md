@@ -50,6 +50,10 @@ $env:OMP_NUM_THREADS = '1'
 
 The search-only workbench displays recorded evidence and the controlled exact
 partner comparison. A verified OfficeHome workspace enables acquisition replay.
+Restore its model, feature cache and scoped label table using the
+[workbench recovery instructions](docs/ARTIFACT_RECOVERY.md#officehome-workbench-label-recovery).
+For the recovered Windows workspace, launch with
+`.\.venv\Scripts\python.exe -m riva_cert.prototype --workspace checkpoints/officehome_workbench`.
 
 ### Independent search benchmark
 
@@ -73,6 +77,9 @@ to the plotting command.
 
 Set `RIVA_DATASET_ROOT` to the dataset directory if archives are stored outside
 the platform default. Keep raw and restricted inputs outside tracked files.
+
+Regenerate the descriptive paired development table from the verified aggregate
+with `python scripts/summarize_cps_paired.py docs/evidence/cps_development_2026_12_09.json runs/cps_development_pairs.csv`.
 
 ### Artifact-backed replay on Linux
 

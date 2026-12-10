@@ -139,7 +139,7 @@ def main():
     root = args.run_dir
     benchmark_path = root / "search_batched.json"
     benchmark = json.loads(benchmark_path.read_text())
-    sources = {str(benchmark_path.relative_to(root)): digest(benchmark_path)}
+    sources = {benchmark_path.relative_to(root).as_posix(): digest(benchmark_path)}
     verified = {}
     results, regression, scopes, timings = {}, {}, {}, {}
     roles = {key: roles_for(args.artifacts, key) for key in ("camelyon17", "cifar10n", "midog25")}
@@ -172,11 +172,11 @@ def main():
                 coefficient = spearmanr(gain, brier).statistic if np.ptp(gain) and np.ptp(brier) else None
                 regression.setdefault(key, []).append({"method": method, "seed": data["seed"],
                     "coefficient": coefficient, "steps": len(decisions), "gains": gain.tolist(), "changes": brier.tolist()})
-        sources[str(path.relative_to(root))] = digest(path)
+        sources[path.relative_to(root).as_posix()] = digest(path)
     baseline = []
     for path in sorted((root / "officehome").glob("*.json")):
         baseline.extend(office_rows(path))
-        sources[str(path.relative_to(root))] = digest(path)
+        sources[path.relative_to(root).as_posix()] = digest(path)
     expected_seeds = set(range(42, 47))
     if set(results) != {"camelyon17", "cifar10n", "midog25"}:
         raise ValueError("Missing development replays")
@@ -190,7 +190,7 @@ def main():
     memory = []
     for path in sorted((root / "memory").glob("*.json")):
         memory.extend(json.loads(path.read_text()))
-        sources[str(path.relative_to(root))] = digest(path)
+        sources[path.relative_to(root).as_posix()] = digest(path)
     data = {"run_root": str(root), "source_sha256": sources, "search_git_sha": benchmark["git_sha"],
             "search": search_summary(benchmark), "replay": results, "scope": scopes,
             "search_memory": memory, "surrogate_association": regression, "replay_timings": timings,

@@ -9,7 +9,8 @@
 | Originality | Objective overlap and related pruning are documented. Priority of the specific combination remains open. [Prior-art comparison](NOVELTY_VERIFICATION.md) |
 | Predictive evidence | Previous development results stand. Predictive superiority remains unsupported. Outer evaluation requires protocol lock and genuine approval. [Outer lock](PROTOCOL_LOCK.md) |
 | Historical DAPA | Planner source and matching historical aggregate CSV recovered. A fair matched comparison remains open. [Recovery](DAPA_SOURCE_RECOVERY.md) |
-| Workbench | The Windows controlled-search path passed Chromium. Real OfficeHome replay requires the private run and associated development assets. [Local instructions](../README.md) |
+| Workbench | All three Chromium tests passed on Windows with the restored OfficeHome model and scoped labels, covering clean-label purchases, actual refits, export, budget enforcement and controlled partner search. [Local instructions](../README.md) |
+| Artifact recovery | Both private versions restored on Windows. The verifier passed all 25 version 1 replay role checks. Version 2 reproduced the committed aggregate and source hashes. [Recovery](ARTIFACT_RECOVERY.md) |
 | Publication | The independent holdout has a results note, measured tables and two figures. The updated development manuscript compiled and all eight pages were visually checked. [Results note](CPS_RELEASE_RESULTS.md) · [Development PDF](../paper/manuscript.pdf) |
 
 ## Final execution prompt gates · 9 December 2026 UTC
