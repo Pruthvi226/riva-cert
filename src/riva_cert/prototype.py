@@ -125,6 +125,11 @@ class ReplayData:
         brier = risk_vectors(weights, list(self.outcomes.values()))
         return dict(zip(self.outcomes, brier.tolist(), strict=True))
 
+    def development_oracle(self, budget):
+        """Provide a budgeted purchase interface over the verified development pool."""
+        return ReplayOracle({sample: value for sample, value in self.__pool_truth.items()
+                             if sample not in self.initial}, budget)
+
     def advance(self, policy, history):
         observed = self.initial | {event["sample_id"]: event["label"] for event in history}
         evidence = {self.pool_index[sample]: self.one_hot[label] for sample, label in observed.items()}
