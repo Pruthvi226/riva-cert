@@ -100,7 +100,7 @@ class ReplayAudit:
 
 
 def run_channels(config, base, clean):
-    results = {}
+    results, elapsed = {}, {}
     budgets = tuple(config['development_fit_budgets'])
     for dataset in DATASETS:
         audit = ReplayAudit(config['chunk_size'], config['score_tolerance'])
@@ -117,9 +117,10 @@ def run_channels(config, base, clean):
                 result['channel_error_probabilities'] = expit(params[-2:]).tolist()
             return result
 
-        results[dataset] = evaluate(dataset, base, clean, trajectory_audit=query,
-                                    seed_filter=tuple(config['development_seeds']), budgets=budgets)
-    return results
+        results[dataset], elapsed[dataset] = timed(lambda: evaluate(
+            dataset, base, clean, trajectory_audit=query, seed_filter=tuple(config['development_seeds']),
+            budgets=budgets))
+    return results, elapsed
 
 
 def run_officehome(config, root):
@@ -164,8 +165,9 @@ if __name__ == '__main__':
     raw = CONFIG.read_bytes()
     configuration = json.loads(raw)
     with threadpool_limits(limits=configuration['threads']):
-        results = run_channels(configuration, args.version_two, args.version_one)
-        officehome = run_officehome(configuration, args.officehome)
+        (results, elapsed) = run_channels(configuration, args.version_two, args.version_one)
+        officehome, elapsed['officehome'] = timed(lambda: run_officehome(configuration, args.officehome))
     args.output.write_text(json.dumps(dict(config_sha256=hashlib.sha256(raw).hexdigest(), cpu=cpu_model(),
-                                      peak_rss_kib=peak_rss_kib(), channel=results, officehome=officehome),
+                                      peak_rss_kib=peak_rss_kib(), source_wall_ms=elapsed,
+                                      channel=results, officehome=officehome),
                                      separators=(',', ':'), allow_nan=False)+'\n', encoding='utf-8')

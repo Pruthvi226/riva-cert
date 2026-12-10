@@ -1,5 +1,13 @@
 # Prior-art reductions for collective screening
 
+## Sequential refits and matrix uncertainty
+
+The new objective remains type-(iv) sufficiency over feasible decisions indexed by a current precision and an action. Appending the current covariance to the decision embedding does not create a new sufficiency predicate. For fixed precision and a proposed violation level `z`, the posterior optimization becomes linear inequalities `a_d+tr(L_dQ)≥z` over a spectral domain `0≤Q≤I`, `rank(Q)≤k`. Li and Xie's LSOP and partial convexification contain this formulation, with convexified `tr Q≤k`. Their general rank bounds and pricing algorithm cover the relaxation principle. The posterior analysis concerns the special affine intercept and residual rank structure. [Li and Xie, formulation and applications](https://doi.org/10.1007/s10107-025-02316-y)
+
+The covariance interval identity uses inverse antitonicity twice. The trace support uses the positive/negative spectral projectors under congruence. The pairwise radius adds the trace-norm ideal property, and the collective support interchanges a linear payoff over two compact convex sets by minimax. These are compositional consequences. Exact perturbation support at a fixed action differs from the outer relative covariance relaxation because the latter also scales the candidate update. [Interval derivation](POSTERIOR_PERTURBATION_THEOREM.md) · [Watrous](https://johnwatrous.com/wp-content/uploads/TQI.pdf) · [Sion](https://doi.org/10.2140/pjm.1958.8.171)
+
+Holding old LP multipliers fixed gives the standard validated lower bound over an input box. Jansson's residual bounds establish this framework for inexact data. The part specific to this project is that current Cholesky normalization preserves the spectral obstruction encoded by the same signed objectives while target contrasts and inventory change. Unlike equality of active constraints, the method rechecks margin positivity and keeps undecided targets active. [Jansson](https://doi.org/10.1137/S1052623402416839) · [Posterior replay proof](CERTIFICATE_LIFETIME_THEOREM.md)
+
 ## Multi-criteria dimensionality reduction
 
 Write the posterior target advantages as `f_d(Q)=a_d+tr(L_dQ)`, where `P=K^{1/2}QK^{1/2}`, `a_d=tr(H_e−H_d)` and `L_d=K^{1/2}(H_d−H_e)K^{1/2}`. For integer `k≥1`, every rank-at-most-`k` contraction `Q` is the leading block of a rank-`k` projector `Z` in dimension `p+k`. For a nonzero eigenpair `(λ_i,u_i)` use the unit vector `(√λ_i u_i,√(1−λ_i)e_i)`. Fill the remaining projector dimensions using unused slack coordinates. Conversely the leading block of such a projector is a contraction of rank at most `k`.

@@ -72,7 +72,7 @@ def find_witness(design, query, budget, training_cost):
                 chosen = dict(attempt=trial, target_advantage=float(exact), action_norm_squared=float(norm_squared),
                               inventory_norm_bound_squared=float(exact_bound))
                 break
-    finite = max(min(advantage(u)) for u in np.vstack([np.zeros(n), vectors]))
+    finite = max(exact_advantage(design.targets, z, u, target) for u in np.vstack([np.zeros(n), vectors]))
     return dict(target=target, eligible=len(vectors), finite_margin=float(finite), continuous_witness=chosen,
                 verified_arithmetic='Exact binary-float inputs evaluated as rational numbers')
 

@@ -1,5 +1,14 @@
 # Contribution and evidence register
 
+## RIVA-PERSIST contributions
+
+1. **Posterior proof transport.** Current Cholesky coordinates preserve the required spectral rank obstruction. A stored set of rationally verified multipliers can be rechecked against changing domain contrasts to certify pointwise objective preservation without solving another LP. The lower bounds give a usable sufficient radius in contrast coordinates and handle changes to candidate inventories under the same rank limit. [Lifetime proof](CERTIFICATE_LIFETIME_THEOREM.md)
+2. **Fixed-action drift characterization.** Inverting the actual precision endpoints gives exact attainable covariance support, and a shared covariance makes action-dependent collective mixtures potentially stronger than a fixed global mixture. These are posterior-specific consequences of standard inverse monotonicity, trace duality and minimax. [Perturbation proof](POSTERIOR_PERTURBATION_THEOREM.md) · [Collective proof](COLLECTIVE_DRIFT_CERTIFICATES.md)
+3. **Verified finite-versus-continuous distinction on MIDOG.** A rational check found a rank-one norm-ball witness while all actual eligible actions certify deletion. The example separates genuine inventory structure from the earlier convexification ambiguity. [Evidence](REAL_SEQUENTIAL_EXPERIMENTS.md)
+4. **Limits of amortization.** Replay is faster than fresh rank proofs on favorable constructed trajectories. Optimized exhaustive scoring still wins in the measured regimes. All 128 trained-model queries agreed on their objectives and none obtained a reusable rank proof. [Benchmark](COMPETITIVE_SEQUENTIAL_RESULTS.md) · [Real-model replay](REAL_SEQUENTIAL_EXPERIMENTS.md)
+
+## Earlier research contributions
+
 | Contribution or hypothesis | Closest prior work and distinction | Evidence and measured effect | Limitation and status |
 |---|---|---|---|
 | Joint spectral domain screening for rank-k updates | Exact scenario dominance is established. A closed-form support oracle for the posterior-decrement image specializes that criterion to norm-limited annotation updates. | Strictly stronger than the independent envelope on a nonempty instance class, with synthetic and real-geometry agreement against exhaustive search. | Runtime advantage is workload-dependent. Priority of the structured oracle remains unresolved. [Theorem](FINAL_MATHEMATICAL_THEOREMS.md) · [Verdict](FINAL_SCIENTIFIC_VERDICT.md) |

@@ -1,5 +1,13 @@
 # Internal publication review
 
+## Sequential certificate milestone
+
+**Recommendation: decline in its current form.** The posterior proof transfer is well motivated and the verified MIDOG witness resolves a significant ambiguity in the earlier experiment. The optimization technique combines closely related prior methods, and the computational evidence favors exhaustive scoring over the new verifier. Primary concerns are the lack of real-model certificate coverage, substantial exact-arithmetic overhead, and reliance on favorable geometric structure in the successful stress cases.
+
+The numerical distinction between attested input-level proof and floating-point fitted geometry is documented. The strongest further comparisons would use a hierarchy that pays for rank verification only after the joint screen fails, certified common-target support compression, end-to-end profiling against direct rank-one scoring, and independent real trajectories with enough relevant domains. A genuine adaptive evaluation would need to use purchased outcomes under equal compute and annotation budgets. The current replay evaluates fidelity and cost on actual fit sequences. It does not establish a predictive effect or general population inference. This is an internal AI-assisted review. [Priority comparison](SCIENTIFIC_PRIORITY_REVIEW.md) · [Experiments](REAL_SEQUENTIAL_EXPERIMENTS.md)
+
+## Collective rank-constrained milestone
+
 **Recommendation: decline in its current form.** Treat this as a development milestone. The theorem and verifier support a focused technical contribution. Current evidence falls short of a broad ML or optimization submission.
 
 | Criterion | Review |

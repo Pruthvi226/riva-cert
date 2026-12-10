@@ -3,7 +3,7 @@
     "seed": 43,
     "fit_budget": 48,
     "spent": 48,
-    "fit_ms": 10.483499965630472,
+    "fit_ms": 9.78289998602122,
     "candidates": 12,
     "training_labels": 40,
     "reference_labels": 4,
@@ -12,7 +12,7 @@
     "audit": {
       "target": 5,
       "eligible": 12,
-      "finite_margin": -0.0038780837424182476,
+      "finite_margin": -0.0038780837424182337,
       "continuous_witness": {
         "attempt": 1,
         "target_advantage": 0.002064128425292931,

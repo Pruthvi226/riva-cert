@@ -1,5 +1,23 @@
 # Scientific priority review
 
+## RIVA-PERSIST follow-up
+
+The 10 December 2026 follow-up queried precision or covariance interval inversion, trace-norm variational support, validated LP residual bounds with inexact input, rank-constrained partial convexification, online and pathwise screening, and sequential Bayesian design. We compared central equations and guarantees. The evidence supports a candidate posterior-specific adaptation and a bounded computational contribution.
+
+| Primary work | Mathematical comparison | Disposition |
+|---|---|---|
+| Fairbrother, Goerigk and Khosravi, Definition 2.3.1(iv) and Theorem 2.3.2 | Finite scenario payoffs over arbitrary feasible decisions preserve the worst-case objective pointwise. | The deletion predicate and its guarantee are prior art after substituting a covariance as the decision variable. |
+| Tantipongpipat et al., §6.2 and Appendix B, and Li and Xie, LSOP-R | Rank-capped contractions, trace caps, few-criterion exactness and larger-criterion gaps. Optimizers and rank reduction dominate the generic low-rank formulation. | Existing theory. Prior project results concern the special posterior intercept and spectral multiplicity. |
+| Sagnol and Pronzato, §3–5 | The quadratic Lasso dual bounds inessential design points and the procedure reapplies screening during an iterative optimal-design solve. | Existing safe experimental-design screening. The discarded object here is a worst-domain payoff and the decision variable remains available. |
+| Ndiaye et al., §4.2, and Fercoq et al. | Carry a prior dual point along a regularization path and rebuild a certified safe region for a sparse minimizer. | Sequential safe screening and warm starts are established. Pointwise posterior rank exclusion uses a different feasible set and guarantee. |
+| Variable Screening for Sparse Online Regression | The current online objective has an updateable safe region targeting zero coefficients. | Direct precedent for verified screening on changing data. The inspected method does not use normalized posterior matrix multiplicity or certify objective equality over an action inventory. |
+| Jansson and Neumaier–Shcherbina | Enclose an objective with checked dual residuals and finite variable bounds, including uncertain input. | The rational lower bound and retained multipliers are standard verification. Cholesky-normalized transfer of the rank witness is specific to the present model. |
+| Huan and Marzouk, §2–4 | Bayesian design adapts decisions to the observed posterior and approximates policies via a dynamic program. | Sequential learning and posterior updates are prior art. The present experiment evaluates an exact local score on archived trajectories. |
+
+The closest sources support generic proof reuse, so this audit credits both the validation technique and sequential screening literature. The reviewed works did not identify the combination of a fixed Rayleigh proof and a cap-free, current-whitened replay that preserves all candidate scores under rank-bounded refits. That is the narrow claim to test in further priority review. Exact posterior interval inversion, trace support, norm-radius arithmetic and nested-inventory validity are direct consequences of established results. [Fairbrother et al.](https://arxiv.org/pdf/2410.08863) · [Tantipongpipat et al.](https://arxiv.org/pdf/1902.11281) · [Li and Xie](https://doi.org/10.1007/s10107-025-02316-y) · [Sagnol and Pronzato](https://www.jmlr.org/beta/papers/v24/22-1305.html) · [Ndiaye et al.](https://jmlr.org/papers/v18/16-577.html) · [Fercoq et al.](https://proceedings.mlr.press/v37/fercoq15.html) · [Online regression](https://doi.org/10.1080/10618600.2022.2099872) · [Jansson](https://doi.org/10.1137/S1052623402416839) · [Huan and Marzouk](https://arxiv.org/abs/1604.08320)
+
+## Earlier collective rank boundary
+
 The 10 December 2026 search examined problem-driven scenario reduction, robust and fair PCA, real joint numerical ranges, rank-constrained semidefinite feasibility, matrix perspective reformulations, goal-oriented experimental design and joint-range cuts. It checked the primary results below against the exact objective and feasible sets. Priority remains conditional on the literature inspected.
 
 | Claim | Closest result and disposition |

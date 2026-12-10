@@ -1,5 +1,11 @@
 # Scientific verdict
 
+## Sequential certificate milestone
+
+**Category C. Meaningful posterior-specific characterization with limited practical benefit.** The project proved that a checked rank certificate can survive refitting and changing inventories by validating old multipliers against the current whitened contrast geometry. The search found closely related sequential safe screening and validated dual residual bounds. The candidate novelty is the adaptation to the posterior rank obstruction and its pointwise scope. The exact interval support and minimax calculations are established tools applied to this model. [Originality review](SCIENTIFIC_PRIORITY_REVIEW.md) · [Attribution audit](ORIGINALITY_AUDIT.md)
+
+There were 315 verified replays and no objective or tie disagreements across 288 constructed rounds. The method was up to 2.53× faster than fresh rank proofs at the largest stable workload, while exhaustive scoring was faster in every median group. On 128 real-model queries, no new or reused rank certificate was obtained. An exact rational check distinguishes finite deletion from genuine rank-one nonredundancy in the archived MIDOG case. All 54 repository tests passed. No predictive benefit or top-tier publication claim is supported. [Synthetic results](COMPETITIVE_SEQUENTIAL_RESULTS.md) · [Trained-model replay](REAL_SEQUENTIAL_EXPERIMENTS.md)
+
 ## Collective rank-constrained milestone
 
 The strongest contribution is the sharp posterior rank/support boundary. Fixed mixtures are complete when `m≤k+1`. For `m≥k+2` and every positive definite cap, three retained PSD domains are necessary and sufficient for a strict separation to exist. A rationally verified certificate exceeds fixed-mixture screening on constructed problems. Fairbrother et al. already establish collective scenario sufficiency. Tantipongpipat et al. imply two-domain exactness and the existence of a rank-one gap with three domains. The reviewed literature left priority of the uniform posterior result and fixed-subspace verifier unresolved. [Priority review](SCIENTIFIC_PRIORITY_REVIEW.md) · [Attribution audit](ORIGINALITY_AUDIT.md)

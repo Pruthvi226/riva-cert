@@ -48,6 +48,12 @@ def test_rank_proof_transport_zero_drift_common_shift_and_failure(monkeypatch):
     common = 32*np.eye(3)
     assert transfer_rank_proof(proof, target+common, retained+common, 1) > 0
     assert transfer_rank_proof(proof, target, retained + 1e-5*np.eye(3), 1) > 0
+    # Each signed proof assigns either one quarter or three quarters to the
+    # first retained domain. Opposing changes halve the weighted perturbation.
+    drift = np.diag([3/256, -3/256, 0.])
+    moved = retained + np.array([drift, -drift, -drift])
+    assert proof.margin < 3/256
+    assert transfer_rank_proof(proof, target, moved, 1) > 0
     assert transfer_rank_proof(proof, target, retained - np.eye(3), 1) is None
     assert transfer_rank_proof(proof, target, retained, 2) is None
 

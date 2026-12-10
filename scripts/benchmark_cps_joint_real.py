@@ -104,12 +104,14 @@ def evaluate(dataset, base, clean, *, geometry_audit=None, trajectory_audit=None
             if not len(remaining):
                 records.append({**metadata, "queries": 0})
                 continue
+            geometry_start = perf_counter()
             matrix = precision(params, candidate_features[paid], votes[paid], refs[paid])
             factors = [np.linalg.qr(t, mode="r") for t in predictive_targets(params, targets)]
             _, updates = reference_rows(params, candidate_features[remaining], votes[remaining])
             probs, actions = noisy_rows(params, candidate_features[(votes < 0) & (roles[pool] == "pool")])
             queries = actions[np.argsort(abs(probs - .5), kind="stable")[:12]]
             if trajectory_audit is not None:
+                metadata['geometry_ms'] = (perf_counter()-geometry_start)*1000
                 audit = trajectory_audit(metadata, matrix, factors, queries, updates, remaining, reference_cost, params)
                 records.append(dict(**metadata, queries=int(audit is not None), domains=len(factors), audit=audit))
                 continue

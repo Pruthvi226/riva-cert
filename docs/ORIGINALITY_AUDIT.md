@@ -1,5 +1,25 @@
 # Originality and attribution audit
 
+## Sequential milestone attribution ledger
+
+| Material audited | Attribution and treatment |
+|---|---|
+| Worst-domain redundancy, deletion and pointwise equality | Fairbrother, Goerigk and Khosravi, sufficiency types (iii) and (iv). The posterior decision embedding also covers sequential refits. |
+| Rank exactness, generic rank gaps and partial convexification | Tantipongpipat et al., Pataki, Li and Xie. The rank-`k` contraction domain and general convexification predate this milestone. |
+| Study question and suggested posterior intervals, radius, budget test and protocol | The user-supplied research brief. The project independently checks the derivations and their exactness assumptions. |
+| Inverse antitonicity, low-rank inverse updates and support | Classical positive-matrix order and Sherman–Morrison–Woodbury. The trace-norm support is the spectral positive-part variational formula. |
+| Minimax equality and validation from LP residuals | Sion's convex minimax theorem and Jansson's validated LP bounds. The project implements its residual check with exact arithmetic on supplied matrices. |
+| Sequential screening and experimental design | Ndiaye et al., Fercoq et al., Sagnol and Pronzato, and online regression screening. Existing RIVA-CPS and fresh rank-aware verification are project baselines. |
+| Fitted-data provenance | CAMELYON17-WILDS, CIFAR-10N, MIDOG 2025 and OfficeHome. Borrowed observations, reference structures, feature caches and their restrictions remain documented. |
+| Tables, figures, tests and experimental code | Generated for this milestone from the frozen config, exact derivations and measured runners. The analytic support illustration is the difference of the two displayed formulas. Source figure artwork was never reused. |
+| Candidate differentiated result | Replay the same rank-obstruction subspace after current Cholesky whitening, using contrast-coupled margins and independent rational at-input verification. Related papers cover the general machinery. Priority for this formulation is open. |
+
+The manual conceptual comparison checked the central proof steps against the relevant sources. It identified reused ideas even where no passage matches. The exact-support argument uses the standard spectral projector calculation, and the LP replay proof uses a standard residual inequality. The local audit found zero exact matches of 12 consecutive normalized words across 17 project notes and 17 primary-source PDFs. It records the hashed corpus and per-file counts. Some close sources entered the mathematical review through publisher pages and did not enter the local PDF corpus. The source comparison supplies no full-corpus paraphrase test. The repository Markdown, primary-source ledger and checksum artifact are ready for an authorized institutional similarity review. No external similarity service received the project. [Priority and equation-level review](SCIENTIFIC_PRIORITY_REVIEW.md) · [Follow-up overlap evidence](evidence/cps_persist_text_overlap.json)
+
+Dataset records and article authorship were checked against publisher or project pages. The four development sources retain their archive-specific annotations and split rules. [WILDS](https://wilds.stanford.edu/datasets/) · [CIFAR-N paper](https://openreview.net/forum?id=TBWA6PLJZQm) · [MIDOG 2025 dataset](https://zenodo.org/records/15077361) · [OfficeHome paper](https://openaccess.thecvf.com/content_cvpr_2017/html/Venkateswara_Deep_Hashing_Network_CVPR_2017_paper.html) · [Low-rank inverse updates](https://people.clas.ufl.edu/hager/files/update-1.pdf)
+
+## Earlier collective milestone
+
 | Material | Attribution and treatment |
 |---|---|
 | Pairwise and collective pointwise sufficiency | Credit Fairbrother, Goerigk and Khosravi for types (iii) and (iv). The paper's sufficient-set theorem already establishes exact objective preservation. |
