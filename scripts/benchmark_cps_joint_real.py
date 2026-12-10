@@ -65,7 +65,7 @@ def fit_budget(run, budget, candidate_features):
     return params, votes, refs, elapsed_ms, spent
 
 
-def evaluate(dataset, base, clean):
+def evaluate(dataset, base, clean, *, geometry_audit=None):
     root = base / "runs/cps_development_2026_12_09" / ("midog" if dataset == "midog25" else "replay")
     runs = [json.loads((root / f"{dataset}-{seed}.json").read_text(encoding="utf-8")) for seed in SEEDS]
     ids, features, roles, domains, units = recovered_features(dataset, base, clean, runs[0]["provenance"])
@@ -112,6 +112,10 @@ def evaluate(dataset, base, clean):
             start = perf_counter()
             design = PartnerDesign(matrix, factors, updates, np.full(len(updates), reference_cost))
             setup_ms = (perf_counter() - start) * 1000
+            if geometry_audit is not None:
+                audit = geometry_audit(design, queries[0], 1 + reference_cost, 1) if len(queries) else None
+                records.append(dict(**metadata, queries=int(bool(len(queries))), domains=len(factors), audit=audit))
+                continue
             methods = {
                 "dense": lambda u, b: design.exhaustive(u, b, 1),
                 "cascade": lambda u, b: design.screened_domains(u, b, 1),

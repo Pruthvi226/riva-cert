@@ -1,0 +1,1901 @@
+{
+  "tolerance": 1e-08,
+  "channel": {
+    "camelyon17": [
+      {
+        "seed": 42,
+        "fit_budget": 48,
+        "spent": 48,
+        "fit_ms": 12.27499998640269,
+        "candidates": 10,
+        "training_labels": 42,
+        "reference_labels": 6,
+        "queries": 1,
+        "domains": 3,
+        "audit": {
+          "width": 35,
+          "eligible": 10,
+          "domains": 3,
+          "budget": 2,
+          "training_cost": 1,
+          "eligible_costs": [
+            1.0
+          ],
+          "checks": [
+            {
+              "domain": 0,
+              "finite_margin": 0.019705076861576673,
+              "convex_interval": [
+                0.020666802760096508,
+                0.020666802760096508
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.019705076861576673,
+              "elapsed_ms": 14.161899976897985
+            },
+            {
+              "domain": 1,
+              "finite_margin": -0.018030617400730354,
+              "convex_interval": [
+                -0.015051367915499547,
+                -0.015051367915499547
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 12.103600020054728
+            },
+            {
+              "domain": 2,
+              "finite_margin": -0.020027692830184095,
+              "convex_interval": [
+                -0.016419509646875087,
+                -0.016419509646875087
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 12.654100020881742
+            }
+          ],
+          "elapsed_ms": 40.06289999233559
+        }
+      },
+      {
+        "seed": 42,
+        "fit_budget": 68,
+        "spent": 68,
+        "fit_ms": 9.902000019792467,
+        "candidates": 0,
+        "training_labels": 52,
+        "reference_labels": 16,
+        "queries": 0
+      },
+      {
+        "seed": 43,
+        "fit_budget": 48,
+        "spent": 48,
+        "fit_ms": 7.94419995509088,
+        "candidates": 10,
+        "training_labels": 42,
+        "reference_labels": 6,
+        "queries": 1,
+        "domains": 3,
+        "audit": {
+          "width": 35,
+          "eligible": 10,
+          "domains": 3,
+          "budget": 2,
+          "training_cost": 1,
+          "eligible_costs": [
+            1.0
+          ],
+          "checks": [
+            {
+              "domain": 0,
+              "finite_margin": 0.006667948453144737,
+              "convex_interval": [
+                0.008443774673267044,
+                0.008443774673267044
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.006667948453144737,
+              "elapsed_ms": 8.330699987709522
+            },
+            {
+              "domain": 1,
+              "finite_margin": -0.006128790346193652,
+              "convex_interval": [
+                -0.004338449053345053,
+                -0.004338449053345053
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 8.105599961709231
+            },
+            {
+              "domain": 2,
+              "finite_margin": -0.01651327979542426,
+              "convex_interval": [
+                -0.014155905883598857,
+                -0.014155905883598857
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 8.110800001304597
+            }
+          ],
+          "elapsed_ms": 25.216300040483475
+        }
+      },
+      {
+        "seed": 43,
+        "fit_budget": 68,
+        "spent": 68,
+        "fit_ms": 9.982399991713464,
+        "candidates": 0,
+        "training_labels": 52,
+        "reference_labels": 16,
+        "queries": 0
+      },
+      {
+        "seed": 44,
+        "fit_budget": 48,
+        "spent": 48,
+        "fit_ms": 8.629099989775568,
+        "candidates": 10,
+        "training_labels": 42,
+        "reference_labels": 6,
+        "queries": 1,
+        "domains": 3,
+        "audit": {
+          "width": 35,
+          "eligible": 10,
+          "domains": 3,
+          "budget": 2,
+          "training_cost": 1,
+          "eligible_costs": [
+            1.0
+          ],
+          "checks": [
+            {
+              "domain": 0,
+              "finite_margin": 0.0024185494126198886,
+              "convex_interval": [
+                0.004541866759060777,
+                0.004541866759060777
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0024185494126198886,
+              "elapsed_ms": 9.902000019792467
+            },
+            {
+              "domain": 1,
+              "finite_margin": -0.003973628356419047,
+              "convex_interval": [
+                -0.0022412880693552075,
+                -0.0022412685772870288
+              ],
+              "convex_steps": 64,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 316.1551000084728
+            },
+            {
+              "domain": 2,
+              "finite_margin": -0.0015650083930716166,
+              "convex_interval": [
+                0.001135133578373187,
+                0.001135133578373187
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 7.777299964800477
+            }
+          ],
+          "elapsed_ms": 334.50490003451705
+        }
+      },
+      {
+        "seed": 44,
+        "fit_budget": 68,
+        "spent": 68,
+        "fit_ms": 11.919400014448911,
+        "candidates": 0,
+        "training_labels": 52,
+        "reference_labels": 16,
+        "queries": 0
+      },
+      {
+        "seed": 45,
+        "fit_budget": 48,
+        "spent": 48,
+        "fit_ms": 10.20990003598854,
+        "candidates": 10,
+        "training_labels": 42,
+        "reference_labels": 6,
+        "queries": 1,
+        "domains": 3,
+        "audit": {
+          "width": 35,
+          "eligible": 10,
+          "domains": 3,
+          "budget": 2,
+          "training_cost": 1,
+          "eligible_costs": [
+            1.0
+          ],
+          "checks": [
+            {
+              "domain": 0,
+              "finite_margin": -0.0004914666136478091,
+              "convex_interval": [
+                0.0020287441473026873,
+                0.0020287441473026873
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 8.870900026522577
+            },
+            {
+              "domain": 1,
+              "finite_margin": -0.004539491644756394,
+              "convex_interval": [
+                -0.0029163608490262133,
+                -0.0029163572198899054
+              ],
+              "convex_steps": 9,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 36.90880001522601
+            },
+            {
+              "domain": 2,
+              "finite_margin": 0.0011276816221859817,
+              "convex_interval": [
+                0.0028869692527619464,
+                0.0028869692527619464
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0011276816221859817,
+              "elapsed_ms": 8.269300044048578
+            }
+          ],
+          "elapsed_ms": 54.7556999954395
+        }
+      },
+      {
+        "seed": 45,
+        "fit_budget": 68,
+        "spent": 68,
+        "fit_ms": 8.102199994027615,
+        "candidates": 0,
+        "training_labels": 52,
+        "reference_labels": 16,
+        "queries": 0
+      },
+      {
+        "seed": 46,
+        "fit_budget": 48,
+        "spent": 48,
+        "fit_ms": 7.3785000131465495,
+        "candidates": 10,
+        "training_labels": 42,
+        "reference_labels": 6,
+        "queries": 1,
+        "domains": 3,
+        "audit": {
+          "width": 35,
+          "eligible": 10,
+          "domains": 3,
+          "budget": 2,
+          "training_cost": 1,
+          "eligible_costs": [
+            1.0
+          ],
+          "checks": [
+            {
+              "domain": 0,
+              "finite_margin": 0.016936421993836284,
+              "convex_interval": [
+                0.017771335248013196,
+                0.017771335248013196
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.016936421993836284,
+              "elapsed_ms": 8.24210001155734
+            },
+            {
+              "domain": 1,
+              "finite_margin": -0.016449197115391702,
+              "convex_interval": [
+                -0.014634031870176322,
+                -0.014634031870176322
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 8.06429999647662
+            },
+            {
+              "domain": 2,
+              "finite_margin": -0.02336425171140407,
+              "convex_interval": [
+                -0.02069982077543754,
+                -0.02069982077543754
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 8.140899997670203
+            }
+          ],
+          "elapsed_ms": 25.057499995455146
+        }
+      },
+      {
+        "seed": 46,
+        "fit_budget": 68,
+        "spent": 68,
+        "fit_ms": 7.133500010240823,
+        "candidates": 0,
+        "training_labels": 52,
+        "reference_labels": 16,
+        "queries": 0
+      }
+    ],
+    "cifar10n": [
+      {
+        "seed": 42,
+        "fit_budget": 48,
+        "spent": 48,
+        "fit_ms": 8.243200019933283,
+        "candidates": 10,
+        "training_labels": 42,
+        "reference_labels": 6,
+        "queries": 1,
+        "domains": 1,
+        "audit": {
+          "width": 35,
+          "eligible": 10,
+          "domains": 1,
+          "budget": 2,
+          "training_cost": 1,
+          "eligible_costs": [
+            1.0
+          ],
+          "checks": [],
+          "elapsed_ms": 0.4610999603755772
+        }
+      },
+      {
+        "seed": 42,
+        "fit_budget": 68,
+        "spent": 68,
+        "fit_ms": 7.58289999794215,
+        "candidates": 0,
+        "training_labels": 52,
+        "reference_labels": 16,
+        "queries": 0
+      },
+      {
+        "seed": 43,
+        "fit_budget": 48,
+        "spent": 48,
+        "fit_ms": 7.609999971464276,
+        "candidates": 10,
+        "training_labels": 42,
+        "reference_labels": 6,
+        "queries": 1,
+        "domains": 1,
+        "audit": {
+          "width": 35,
+          "eligible": 10,
+          "domains": 1,
+          "budget": 2,
+          "training_cost": 1,
+          "eligible_costs": [
+            1.0
+          ],
+          "checks": [],
+          "elapsed_ms": 0.43370004277676344
+        }
+      },
+      {
+        "seed": 43,
+        "fit_budget": 68,
+        "spent": 68,
+        "fit_ms": 8.973599993623793,
+        "candidates": 0,
+        "training_labels": 52,
+        "reference_labels": 16,
+        "queries": 0
+      },
+      {
+        "seed": 44,
+        "fit_budget": 48,
+        "spent": 48,
+        "fit_ms": 9.185699978843331,
+        "candidates": 10,
+        "training_labels": 42,
+        "reference_labels": 6,
+        "queries": 1,
+        "domains": 1,
+        "audit": {
+          "width": 35,
+          "eligible": 10,
+          "domains": 1,
+          "budget": 2,
+          "training_cost": 1,
+          "eligible_costs": [
+            1.0
+          ],
+          "checks": [],
+          "elapsed_ms": 0.43830001959577203
+        }
+      },
+      {
+        "seed": 44,
+        "fit_budget": 68,
+        "spent": 68,
+        "fit_ms": 8.09399998979643,
+        "candidates": 0,
+        "training_labels": 52,
+        "reference_labels": 16,
+        "queries": 0
+      },
+      {
+        "seed": 45,
+        "fit_budget": 48,
+        "spent": 48,
+        "fit_ms": 12.11199996760115,
+        "candidates": 10,
+        "training_labels": 42,
+        "reference_labels": 6,
+        "queries": 1,
+        "domains": 1,
+        "audit": {
+          "width": 35,
+          "eligible": 10,
+          "domains": 1,
+          "budget": 2,
+          "training_cost": 1,
+          "eligible_costs": [
+            1.0
+          ],
+          "checks": [],
+          "elapsed_ms": 0.6885000038892031
+        }
+      },
+      {
+        "seed": 45,
+        "fit_budget": 68,
+        "spent": 68,
+        "fit_ms": 12.082400033250451,
+        "candidates": 0,
+        "training_labels": 52,
+        "reference_labels": 16,
+        "queries": 0
+      },
+      {
+        "seed": 46,
+        "fit_budget": 48,
+        "spent": 48,
+        "fit_ms": 13.630200002808124,
+        "candidates": 10,
+        "training_labels": 42,
+        "reference_labels": 6,
+        "queries": 1,
+        "domains": 1,
+        "audit": {
+          "width": 35,
+          "eligible": 10,
+          "domains": 1,
+          "budget": 2,
+          "training_cost": 1,
+          "eligible_costs": [
+            1.0
+          ],
+          "checks": [],
+          "elapsed_ms": 0.49319997197017074
+        }
+      },
+      {
+        "seed": 46,
+        "fit_budget": 68,
+        "spent": 68,
+        "fit_ms": 8.655900019221008,
+        "candidates": 0,
+        "training_labels": 52,
+        "reference_labels": 16,
+        "queries": 0
+      }
+    ],
+    "midog25": [
+      {
+        "seed": 42,
+        "fit_budget": 48,
+        "spent": 48,
+        "fit_ms": 11.973400018177927,
+        "candidates": 12,
+        "training_labels": 40,
+        "reference_labels": 4,
+        "queries": 1,
+        "domains": 7,
+        "audit": {
+          "width": 35,
+          "eligible": 12,
+          "domains": 7,
+          "budget": 3,
+          "training_cost": 1,
+          "eligible_costs": [
+            2.0
+          ],
+          "checks": [
+            {
+              "domain": 0,
+              "finite_margin": -0.007299050455771661,
+              "convex_interval": [
+                -0.006812469323575951,
+                -0.006812469323575951
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 11.331499961670488
+            },
+            {
+              "domain": 1,
+              "finite_margin": -0.008481972425869084,
+              "convex_interval": [
+                -0.007917097813053532,
+                -0.007917097813053532
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 8.38449998991564
+            },
+            {
+              "domain": 2,
+              "finite_margin": -0.010234757557918752,
+              "convex_interval": [
+                -0.009589422511393239,
+                -0.009589422511393239
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 10.051499994006008
+            },
+            {
+              "domain": 3,
+              "finite_margin": -0.001754597525444681,
+              "convex_interval": [
+                -0.0012349978283863192,
+                -0.0012349978283863192
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 9.052800014615059
+            },
+            {
+              "domain": 4,
+              "finite_margin": 0.0011476173053761932,
+              "convex_interval": [
+                0.001667892650177245,
+                0.001667895736676736
+              ],
+              "convex_steps": 10,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0011476173053761932,
+              "elapsed_ms": 39.96919997734949
+            },
+            {
+              "domain": 5,
+              "finite_margin": -0.0010301739906728516,
+              "convex_interval": [
+                -0.0005216603411463829,
+                -0.0005216603411463829
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 7.901699980720878
+            },
+            {
+              "domain": 6,
+              "finite_margin": -0.001426614982549302,
+              "convex_interval": [
+                -0.000976964156532869,
+                -0.000976964156532869
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 8.526999969035387
+            }
+          ],
+          "elapsed_ms": 96.24550002627075
+        }
+      },
+      {
+        "seed": 42,
+        "fit_budget": 68,
+        "spent": 68,
+        "fit_ms": 7.615600014105439,
+        "candidates": 6,
+        "training_labels": 48,
+        "reference_labels": 10,
+        "queries": 1,
+        "domains": 7,
+        "audit": {
+          "width": 35,
+          "eligible": 6,
+          "domains": 7,
+          "budget": 3,
+          "training_cost": 1,
+          "eligible_costs": [
+            2.0
+          ],
+          "checks": [
+            {
+              "domain": 0,
+              "finite_margin": -0.003138592363734283,
+              "convex_interval": [
+                -0.002930823013177029,
+                -0.002930823013177029
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 8.93110001925379
+            },
+            {
+              "domain": 1,
+              "finite_margin": -0.006390280342687462,
+              "convex_interval": [
+                -0.006146577610583819,
+                -0.006146577610583819
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 8.83050000993535
+            },
+            {
+              "domain": 2,
+              "finite_margin": -0.005872102571082109,
+              "convex_interval": [
+                -0.005603170819643925,
+                -0.005603170819643925
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 8.53699998697266
+            },
+            {
+              "domain": 3,
+              "finite_margin": -0.0018826813845776273,
+              "convex_interval": [
+                -0.00164147889026709,
+                -0.00164147889026709
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 9.733499959111214
+            },
+            {
+              "domain": 4,
+              "finite_margin": -0.0005488588029064212,
+              "convex_interval": [
+                -0.00034561102082463423,
+                -0.00034561102082463423
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 10.349199990741909
+            },
+            {
+              "domain": 5,
+              "finite_margin": 0.0005682083668752703,
+              "convex_interval": [
+                0.0007147877632861616,
+                0.0007147877632861616
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0005682083668752703,
+              "elapsed_ms": 11.810600000899285
+            },
+            {
+              "domain": 6,
+              "finite_margin": -0.0019141350168360508,
+              "convex_interval": [
+                -0.0017246946601704933,
+                -0.0017246946601704933
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 9.708600002340972
+            }
+          ],
+          "elapsed_ms": 69.32459998643026
+        }
+      },
+      {
+        "seed": 43,
+        "fit_budget": 48,
+        "spent": 48,
+        "fit_ms": 11.702599993441254,
+        "candidates": 12,
+        "training_labels": 40,
+        "reference_labels": 4,
+        "queries": 1,
+        "domains": 7,
+        "audit": {
+          "width": 35,
+          "eligible": 12,
+          "domains": 7,
+          "budget": 3,
+          "training_cost": 1,
+          "eligible_costs": [
+            2.0
+          ],
+          "checks": [
+            {
+              "domain": 0,
+              "finite_margin": -0.011099853441049662,
+              "convex_interval": [
+                -0.005715324252312749,
+                -0.005715324252312749
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 11.513800011016428
+            },
+            {
+              "domain": 1,
+              "finite_margin": -0.016960908428225556,
+              "convex_interval": [
+                -0.01098552988994342,
+                -0.01098552988994342
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 10.097499995026737
+            },
+            {
+              "domain": 2,
+              "finite_margin": -0.013381903523959293,
+              "convex_interval": [
+                -0.006999685755461758,
+                -0.006999685755461758
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 10.574700019787997
+            },
+            {
+              "domain": 3,
+              "finite_margin": -0.016622570740474407,
+              "convex_interval": [
+                -0.011849052983175803,
+                -0.011849052983175803
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 10.830000042915344
+            },
+            {
+              "domain": 4,
+              "finite_margin": 0.006691578229544595,
+              "convex_interval": [
+                0.012020866204172018,
+                0.012020866204172018
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.006691578229544595,
+              "elapsed_ms": 9.957999980542809
+            },
+            {
+              "domain": 5,
+              "finite_margin": -0.0038780837424182146,
+              "convex_interval": [
+                0.0020642157409431483,
+                0.0020642157409431483
+              ],
+              "convex_steps": 2,
+              "attempted": true,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 205.59749996755272
+            },
+            {
+              "domain": 6,
+              "finite_margin": -0.011078097533413225,
+              "convex_interval": [
+                -0.007094043110079518,
+                -0.007094037377709125
+              ],
+              "convex_steps": 12,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 47.29859996587038
+            }
+          ],
+          "elapsed_ms": 307.5422999681905
+        }
+      },
+      {
+        "seed": 43,
+        "fit_budget": 68,
+        "spent": 68,
+        "fit_ms": 7.104799966327846,
+        "candidates": 6,
+        "training_labels": 48,
+        "reference_labels": 10,
+        "queries": 1,
+        "domains": 7,
+        "audit": {
+          "width": 35,
+          "eligible": 6,
+          "domains": 7,
+          "budget": 3,
+          "training_cost": 1,
+          "eligible_costs": [
+            2.0
+          ],
+          "checks": [
+            {
+              "domain": 0,
+              "finite_margin": -0.005507556903518479,
+              "convex_interval": [
+                -0.0043850020355715655,
+                -0.0043850020355715655
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 9.14440001361072
+            },
+            {
+              "domain": 1,
+              "finite_margin": -0.005741909651944821,
+              "convex_interval": [
+                -0.004462948018175278,
+                -0.004462948018175278
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 9.02150000911206
+            },
+            {
+              "domain": 2,
+              "finite_margin": -0.0026097878204995664,
+              "convex_interval": [
+                -0.0009030185632075446,
+                -0.0009030185632075446
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 9.214800025802106
+            },
+            {
+              "domain": 3,
+              "finite_margin": -0.006850290634604628,
+              "convex_interval": [
+                -0.005838387720191456,
+                -0.005838387720191456
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 9.026200044900179
+            },
+            {
+              "domain": 4,
+              "finite_margin": 0.002760491877393252,
+              "convex_interval": [
+                0.0035828861052346044,
+                0.0035828898957202156
+              ],
+              "convex_steps": 11,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.002760491877393252,
+              "elapsed_ms": 48.28270000871271
+            },
+            {
+              "domain": 5,
+              "finite_margin": -0.0022966706335480064,
+              "convex_interval": [
+                -0.0010731875400754576,
+                -0.0010731875400754576
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 10.847600002307445
+            },
+            {
+              "domain": 6,
+              "finite_margin": -0.004895077487819782,
+              "convex_interval": [
+                -0.003944416920369209,
+                -0.003944416920369209
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 11.875600030180067
+            }
+          ],
+          "elapsed_ms": 108.57809998560697
+        }
+      },
+      {
+        "seed": 44,
+        "fit_budget": 48,
+        "spent": 48,
+        "fit_ms": 11.952399974688888,
+        "candidates": 12,
+        "training_labels": 40,
+        "reference_labels": 4,
+        "queries": 1,
+        "domains": 7,
+        "audit": {
+          "width": 35,
+          "eligible": 12,
+          "domains": 7,
+          "budget": 3,
+          "training_cost": 1,
+          "eligible_costs": [
+            2.0
+          ],
+          "checks": [
+            {
+              "domain": 0,
+              "finite_margin": -0.013330095872441959,
+              "convex_interval": [
+                -0.01208715633759288,
+                -0.01208715633759288
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 10.594799998216331
+            },
+            {
+              "domain": 1,
+              "finite_margin": -0.021886895485206045,
+              "convex_interval": [
+                -0.02049969137904913,
+                -0.02049969137904913
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 10.20540000172332
+            },
+            {
+              "domain": 2,
+              "finite_margin": -0.025614606045885693,
+              "convex_interval": [
+                -0.024230979353641952,
+                -0.024230979353641952
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 10.639300046022981
+            },
+            {
+              "domain": 3,
+              "finite_margin": -0.016349239382740303,
+              "convex_interval": [
+                -0.01497026116197201,
+                -0.01497026116197201
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 9.919599979184568
+            },
+            {
+              "domain": 4,
+              "finite_margin": -0.0024332164015251345,
+              "convex_interval": [
+                -0.0012564650097405638,
+                -0.0012564650097405638
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 10.559300018940121
+            },
+            {
+              "domain": 5,
+              "finite_margin": 0.002683424609187905,
+              "convex_interval": [
+                0.0035072689550558842,
+                0.0035072689550558842
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.002683424609187905,
+              "elapsed_ms": 10.566000011749566
+            },
+            {
+              "domain": 6,
+              "finite_margin": -0.00929867269837701,
+              "convex_interval": [
+                -0.008031610870390882,
+                -0.008031610870390882
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 10.818300012033433
+            }
+          ],
+          "elapsed_ms": 74.86599998082966
+        }
+      },
+      {
+        "seed": 44,
+        "fit_budget": 68,
+        "spent": 68,
+        "fit_ms": 9.39800002379343,
+        "candidates": 6,
+        "training_labels": 48,
+        "reference_labels": 10,
+        "queries": 1,
+        "domains": 7,
+        "audit": {
+          "width": 35,
+          "eligible": 6,
+          "domains": 7,
+          "budget": 3,
+          "training_cost": 1,
+          "eligible_costs": [
+            2.0
+          ],
+          "checks": [
+            {
+              "domain": 0,
+              "finite_margin": -0.014426117756464497,
+              "convex_interval": [
+                -0.012631953911218172,
+                -0.012631953911218172
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 8.987999986857176
+            },
+            {
+              "domain": 1,
+              "finite_margin": -0.017184037441840036,
+              "convex_interval": [
+                -0.015128154449045625,
+                -0.015128154449045625
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 8.686799963470548
+            },
+            {
+              "domain": 2,
+              "finite_margin": -0.02089526518668486,
+              "convex_interval": [
+                -0.01882545824940325,
+                -0.01882545824940325
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 8.838100009597838
+            },
+            {
+              "domain": 3,
+              "finite_margin": -0.01548555334707969,
+              "convex_interval": [
+                -0.013536806544281195,
+                -0.013536806544281195
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 8.639700012281537
+            },
+            {
+              "domain": 4,
+              "finite_margin": -0.005183260464708253,
+              "convex_interval": [
+                -0.003444904286362425,
+                -0.003444904286362425
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 8.480199961923063
+            },
+            {
+              "domain": 5,
+              "finite_margin": 0.005642474371933985,
+              "convex_interval": [
+                0.0065316276121549326,
+                0.0065316276121549326
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.005642474371933985,
+              "elapsed_ms": 8.127100009005517
+            },
+            {
+              "domain": 6,
+              "finite_margin": -0.010065791612254515,
+              "convex_interval": [
+                -0.008342286667394765,
+                -0.008342286667394765
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 8.29239998711273
+            }
+          ],
+          "elapsed_ms": 61.13830005051568
+        }
+      },
+      {
+        "seed": 45,
+        "fit_budget": 48,
+        "spent": 48,
+        "fit_ms": 7.398999994620681,
+        "candidates": 12,
+        "training_labels": 40,
+        "reference_labels": 4,
+        "queries": 1,
+        "domains": 7,
+        "audit": {
+          "width": 35,
+          "eligible": 12,
+          "domains": 7,
+          "budget": 3,
+          "training_cost": 1,
+          "eligible_costs": [
+            2.0
+          ],
+          "checks": [
+            {
+              "domain": 0,
+              "finite_margin": -0.010466453776980873,
+              "convex_interval": [
+                -0.009965034537546033,
+                -0.009965034537546033
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 8.906700008083135
+            },
+            {
+              "domain": 1,
+              "finite_margin": -0.01375089626723711,
+              "convex_interval": [
+                -0.01311263128261972,
+                -0.01311263128261972
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 8.315899991430342
+            },
+            {
+              "domain": 2,
+              "finite_margin": -0.018176075653726607,
+              "convex_interval": [
+                -0.0174676434307371,
+                -0.0174676434307371
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 8.057699946220964
+            },
+            {
+              "domain": 3,
+              "finite_margin": -0.0075172312153437,
+              "convex_interval": [
+                -0.006977267776716423,
+                -0.006977267776716423
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 8.423300052527338
+            },
+            {
+              "domain": 4,
+              "finite_margin": 0.004810718406402785,
+              "convex_interval": [
+                0.005646567615346697,
+                0.005646567615346697
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.004810718406402785,
+              "elapsed_ms": 8.711100032087415
+            },
+            {
+              "domain": 5,
+              "finite_margin": -0.004645083234306291,
+              "convex_interval": [
+                -0.0039091673053947345,
+                -0.0039091673053947345
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 9.215300029609352
+            },
+            {
+              "domain": 6,
+              "finite_margin": -0.0055075803496151265,
+              "convex_interval": [
+                -0.005011400908924539,
+                -0.005011400908924539
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 9.619900025427341
+            }
+          ],
+          "elapsed_ms": 62.290399975609034
+        }
+      },
+      {
+        "seed": 45,
+        "fit_budget": 68,
+        "spent": 68,
+        "fit_ms": 13.59970000339672,
+        "candidates": 6,
+        "training_labels": 48,
+        "reference_labels": 10,
+        "queries": 1,
+        "domains": 7,
+        "audit": {
+          "width": 35,
+          "eligible": 6,
+          "domains": 7,
+          "budget": 3,
+          "training_cost": 1,
+          "eligible_costs": [
+            2.0
+          ],
+          "checks": [
+            {
+              "domain": 0,
+              "finite_margin": -0.006562059166599295,
+              "convex_interval": [
+                -0.0063694911454992694,
+                -0.0063694911454992694
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 11.154200008604676
+            },
+            {
+              "domain": 1,
+              "finite_margin": -0.007497426969143732,
+              "convex_interval": [
+                -0.0072795109064603385,
+                -0.0072795109064603385
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 8.38000001385808
+            },
+            {
+              "domain": 2,
+              "finite_margin": -0.010642299045880058,
+              "convex_interval": [
+                -0.010425191987143326,
+                -0.010425191987143326
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 9.971999970730394
+            },
+            {
+              "domain": 3,
+              "finite_margin": -0.0028732000448181763,
+              "convex_interval": [
+                -0.002670383278356819,
+                -0.002670383278356819
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 8.586500014644116
+            },
+            {
+              "domain": 4,
+              "finite_margin": -0.00029550616703285723,
+              "convex_interval": [
+                -0.00010338234967911916,
+                -0.00010338234967911916
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 8.132999995723367
+            },
+            {
+              "domain": 5,
+              "finite_margin": 0.00030813951936867895,
+              "convex_interval": [
+                0.00042673998770525925,
+                0.00042673998770525925
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.00030813951936867895,
+              "elapsed_ms": 8.738200005609542
+            },
+            {
+              "domain": 6,
+              "finite_margin": -0.0026391975279008197,
+              "convex_interval": [
+                -0.002450887501890693,
+                -0.002450887501890693
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 8.263700001407415
+            }
+          ],
+          "elapsed_ms": 64.62640000972897
+        }
+      },
+      {
+        "seed": 46,
+        "fit_budget": 48,
+        "spent": 48,
+        "fit_ms": 8.450600027572364,
+        "candidates": 12,
+        "training_labels": 40,
+        "reference_labels": 4,
+        "queries": 1,
+        "domains": 7,
+        "audit": {
+          "width": 35,
+          "eligible": 12,
+          "domains": 7,
+          "budget": 3,
+          "training_cost": 1,
+          "eligible_costs": [
+            2.0
+          ],
+          "checks": [
+            {
+              "domain": 0,
+              "finite_margin": -0.002155677196023602,
+              "convex_interval": [
+                -0.0017678993762132258,
+                -0.0017678993762132258
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 8.666299981996417
+            },
+            {
+              "domain": 1,
+              "finite_margin": -0.00924605044319371,
+              "convex_interval": [
+                -0.00873183299102637,
+                -0.00873183299102637
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 8.420900034252554
+            },
+            {
+              "domain": 2,
+              "finite_margin": -0.011625814815464933,
+              "convex_interval": [
+                -0.010958088022256701,
+                -0.010958088022256701
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 8.12949996907264
+            },
+            {
+              "domain": 3,
+              "finite_margin": -0.008152731129242384,
+              "convex_interval": [
+                -0.007721984200766053,
+                -0.007721984200766053
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 7.914500019978732
+            },
+            {
+              "domain": 4,
+              "finite_margin": 0.002310679506970767,
+              "convex_interval": [
+                0.0028319805902354933,
+                0.0028319805902354933
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.002310679506970767,
+              "elapsed_ms": 8.756000024732202
+            },
+            {
+              "domain": 5,
+              "finite_margin": -0.006958861471921637,
+              "convex_interval": [
+                -0.00642921726111232,
+                -0.00642921726111232
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 8.545200049411505
+            },
+            {
+              "domain": 6,
+              "finite_margin": -0.004232628419688231,
+              "convex_interval": [
+                -0.0038395725538995008,
+                -0.0038395725538995008
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 8.481500030029565
+            }
+          ],
+          "elapsed_ms": 59.97290002414957
+        }
+      },
+      {
+        "seed": 46,
+        "fit_budget": 68,
+        "spent": 68,
+        "fit_ms": 8.86429997626692,
+        "candidates": 6,
+        "training_labels": 48,
+        "reference_labels": 10,
+        "queries": 1,
+        "domains": 7,
+        "audit": {
+          "width": 35,
+          "eligible": 6,
+          "domains": 7,
+          "budget": 3,
+          "training_cost": 1,
+          "eligible_costs": [
+            2.0
+          ],
+          "checks": [
+            {
+              "domain": 0,
+              "finite_margin": -0.004344570174168703,
+              "convex_interval": [
+                -0.004100936706732565,
+                -0.004100936706732565
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 8.632700017187744
+            },
+            {
+              "domain": 1,
+              "finite_margin": -0.011932694161496008,
+              "convex_interval": [
+                -0.011654570542458668,
+                -0.011654570542458668
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 8.287300006486475
+            },
+            {
+              "domain": 2,
+              "finite_margin": -0.017028211099872962,
+              "convex_interval": [
+                -0.016670615475867925,
+                -0.016670615475867925
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 8.008899982087314
+            },
+            {
+              "domain": 3,
+              "finite_margin": -0.01154955225407367,
+              "convex_interval": [
+                -0.01132935184377726,
+                -0.01132935184377726
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 9.093099972233176
+            },
+            {
+              "domain": 4,
+              "finite_margin": 0.004374400976961564,
+              "convex_interval": [
+                0.004686868712338773,
+                0.004686868712338773
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.004374400976961564,
+              "elapsed_ms": 8.951299998443574
+            },
+            {
+              "domain": 5,
+              "finite_margin": -0.008390908474381488,
+              "convex_interval": [
+                -0.008128404903424712,
+                -0.008128404903424712
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 9.727100026793778
+            },
+            {
+              "domain": 6,
+              "finite_margin": -0.006561757526258663,
+              "convex_interval": [
+                -0.006366250774933248,
+                -0.006366250774933248
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 12.086599948816001
+            }
+          ],
+          "elapsed_ms": 65.82919997163117
+        }
+      }
+    ]
+  },
+  "officehome": {
+    "scope": "fixed-information diagnostic with clean OfficeHome labels and simulated candidate costs",
+    "source_sha256": "64039560da516a23aed9dd8df76bcfd4626a0393be01992ce4da7706799348b7",
+    "held_out_domain": "Art",
+    "width": 33,
+    "train_observations": 94,
+    "train_positives": 5,
+    "positive_class": 29,
+    "converged_iterations": 18,
+    "fit_ms": 12.075999984517694,
+    "training_objective": 19.60557006102446,
+    "development": {
+      "Clipart": {
+        "samples": 626,
+        "positives": 14,
+        "brier": 0.019654447147211873,
+        "prevalence_brier": 0.02281437974478498
+      },
+      "Product": {
+        "samples": 656,
+        "positives": 16,
+        "brier": 0.019331629059384597,
+        "prevalence_brier": 0.02462487164482328
+      },
+      "Real World": {
+        "samples": 676,
+        "positives": 12,
+        "brier": 0.01564189779752764,
+        "prevalence_brier": 0.018692358586846168
+      }
+    },
+    "checkpoint_sha256": "eb94243850683d8c4391d073e760f9640a4932527ef7c1d32e84ac78cde666f5",
+    "medians": {},
+    "records": [
+      {
+        "seed": 6113,
+        "queries": 1,
+        "audit": {
+          "width": 33,
+          "eligible": 6746,
+          "domains": 3,
+          "budget": 4,
+          "training_cost": 1,
+          "eligible_costs": [
+            1.0,
+            2.0,
+            3.0
+          ],
+          "checks": [
+            {
+              "domain": 0,
+              "finite_margin": -0.00030309602639772525,
+              "convex_interval": [
+                -0.00026670752593744917,
+                -0.00026670752593744917
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 9.356800001114607
+            },
+            {
+              "domain": 1,
+              "finite_margin": 0.00018359991172327544,
+              "convex_interval": [
+                0.00020695842593038973,
+                0.00020695842593038973
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.00018359991172327544,
+              "elapsed_ms": 8.547000004909933
+            },
+            {
+              "domain": 2,
+              "finite_margin": -0.0001432344003717851,
+              "convex_interval": [
+                -0.00011918623535722632,
+                -0.00011918623535722632
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 12.465299980249256
+            }
+          ],
+          "elapsed_ms": 49.64920005295426
+        }
+      },
+      {
+        "seed": 6119,
+        "queries": 1,
+        "audit": {
+          "width": 33,
+          "eligible": 6634,
+          "domains": 3,
+          "budget": 4,
+          "training_cost": 1,
+          "eligible_costs": [
+            1.0,
+            2.0,
+            3.0
+          ],
+          "checks": [
+            {
+              "domain": 0,
+              "finite_margin": -0.00030394301845065863,
+              "convex_interval": [
+                -0.0002677685608236855,
+                -0.0002677685608236855
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 12.001199997030199
+            },
+            {
+              "domain": 1,
+              "finite_margin": 0.00018110358539222965,
+              "convex_interval": [
+                0.00020451394193955017,
+                0.00020451394193955017
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.00018110358539222965,
+              "elapsed_ms": 11.388299986720085
+            },
+            {
+              "domain": 2,
+              "finite_margin": -0.0001408318706382517,
+              "convex_interval": [
+                -0.00011717163194925107,
+                -0.00011717163194925107
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 9.237099962774664
+            }
+          ],
+          "elapsed_ms": 53.27489995397627
+        }
+      },
+      {
+        "seed": 6121,
+        "queries": 1,
+        "audit": {
+          "width": 33,
+          "eligible": 6687,
+          "domains": 3,
+          "budget": 4,
+          "training_cost": 1,
+          "eligible_costs": [
+            1.0,
+            2.0,
+            3.0
+          ],
+          "checks": [
+            {
+              "domain": 0,
+              "finite_margin": -0.00031551083739662054,
+              "convex_interval": [
+                -0.00027998793711225736,
+                -0.00027998793711225736
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 10.401099978480488
+            },
+            {
+              "domain": 1,
+              "finite_margin": 0.00018295512290272906,
+              "convex_interval": [
+                0.00020712608003224978,
+                0.00020712608003224978
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.00018295512290272906,
+              "elapsed_ms": 10.791699984110892
+            },
+            {
+              "domain": 2,
+              "finite_margin": -0.00014317708004890455,
+              "convex_interval": [
+                -0.00011930243257572261,
+                -0.00011930243257572261
+              ],
+              "convex_steps": 2,
+              "attempted": false,
+              "rank_margin": null,
+              "objective_error_if_removed": 0.0,
+              "elapsed_ms": 10.384099965449423
+            }
+          ],
+          "elapsed_ms": 54.09279995365068
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+# Scientific priority review
+
+The 10 December 2026 search examined problem-driven scenario reduction, robust and fair PCA, real joint numerical ranges, rank-constrained semidefinite feasibility, matrix perspective reformulations, goal-oriented experimental design and joint-range cuts. It checked the primary results below against the exact objective and feasible sets. Priority remains conditional on the literature inspected.
+
+| Claim | Closest result and disposition |
+|---|---|
+| Exact deletion using a decision-dependent retained domain | Established by Fairbrother, Goerigk and Khosravi, Definition 2.3.1(iv) and Theorem 2.3.2. The nonnegative embedding applies with the quantifiers exchanged. |
+| Two criteria are exact, three may have a rank-one gap | Strong and mathematically transferable prior art. Tantipongpipat et al., Theorems 1.2–1.4 and §6.2, give two-criterion exactness and a three-criterion rank-one gap. The affine contraction problem maps to their projector framework. Their gap also transfers back into the posterior model. |
+| Repeated-largest-eigenvalue characterization and completeness at effective dimension `m≤k+1` | A posterior-specific consequence of positive scaling and the affine residual map. The inspected primary papers yielded no matching statement. |
+| Sharp three-domain separation for every `1≤k≤m−2` and positive definite cap | The proof uses residual multiplicity and penalizes slack on saturated posterior coordinates. Generic rank-relaxation gaps are established. This uniform statement with posterior PSD domain matrices remains a candidate contribution. |
+| Rational checking of a fixed-subspace certificate | Courant–Fischer, strict diagonal dominance and LP lower-bound verification are established tools. The search yielded no matching certificate for this normalized posterior violation slice. The proof test is a candidate contribution. |
+
+Pataki supplies classical extreme-point rank bounds. Li and Poon study convexity and projection realizations of joint numerical ranges. These are mathematical context for the Pareto-face proof. Bertsimas, Cory-Wright and Pauphilet develop matrix perspective methods for general rank-constrained optimization. Xu and Pokutta use low-dimensional joint ranges to cut nonconvex QCQP relaxations. The posterior certificate checks an entire violation slice against a residual eigenvalue-multiplicity obstruction. [Pataki](https://doi.org/10.1287/moor.23.2.339) · [Li and Poon](https://doi.org/10.1137/S0895479898343516) · [Bertsimas et al.](https://doi.org/10.1007/s10107-023-01933-9) · [Xu and Pokutta](https://arxiv.org/abs/2608.03318)
+
+Tantipongpipat et al., Appendix B, already construct arbitrary-rank SDP examples whose fractional block coexists with saturated directions. The posterior construction's shared penalty works with the specific affine intercept forced by `tr(G_d(I−P))` and gives strict three-domain separation for every positive definite cap below identity. Xu, Yang and Wood also use reconstruction traces, convex mixtures of group coefficients and eigengap conditions in a Fair-PCA Fantope relaxation. Their regularization and optimizer-recovery results address fixed-trace orthogonal projectors. [Appendix B](https://arxiv.org/pdf/1902.11281) · [Fairness-regularized PCA](https://arxiv.org/html/2611.33840v1)
+
+[Scenario-reduction paper](https://arxiv.org/pdf/2410.08863) · [Fair-PCA paper and proofs](https://arxiv.org/pdf/1902.11281) · [Equation-level reductions](PRIOR_ART_EQUIVALENCE_ANALYSIS.md)

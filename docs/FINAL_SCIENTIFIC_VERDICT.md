@@ -1,5 +1,15 @@
 # Scientific verdict
 
+## Collective rank-constrained milestone
+
+The strongest contribution is the sharp posterior rank/support boundary. Fixed mixtures are complete when `m≤k+1`. For `m≥k+2` and every positive definite cap, three retained PSD domains are necessary and sufficient for a strict separation to exist. A rationally verified certificate exceeds fixed-mixture screening on constructed problems. Fairbrother et al. already establish collective scenario sufficiency. Tantipongpipat et al. imply two-domain exactness and the existence of a rank-one gap with three domains. The reviewed literature left priority of the uniform posterior result and fixed-subspace verifier unresolved. [Priority review](SCIENTIFIC_PRIORITY_REVIEW.md) · [Attribution audit](ORIGINALITY_AUDIT.md)
+
+All 45 constructed positive runs certified deletion while preserving the whole objective vector. All nine nonredundant controls stayed active. No single-use speed crossover, additional real-model deletion or predictive improvement was established. The internal verdict remains a development-stage research contribution. [Synthetic results](COMPETITIVE_RESULTS.md) · [Real-model results](REAL_GEOMETRY_RESULTS.md) · [Publication review](TOP_TIER_PUBLICATION_REVIEW.md)
+
+All 50 repository tests passed, including the original example, the three-domain rank-one proof case and the anisotropic rank-two extension. Run `python -m pytest tests -q` from the project root to test the repository without collecting vendored inspection dependencies.
+
+## Earlier pairwise-screening verdict
+
 **Category C: meaningful empirical scientific contribution with unresolved algorithmic originality.** The posterior-decrement characterization is proved under its stated assumptions, strictly improves the old certificate for some inputs, and provides a compact way to evaluate an established scenario-dominance predicate. The strongest supported empirical claim is conditional acceleration on correlated synthetic geometries with large enough pools. Real calibration queries still favor dense search.
 
 | Internal review | Finding |

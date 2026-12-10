@@ -20,7 +20,7 @@ QUERIES = 32
 BUDGET = 4
 
 
-def benchmark(data, checkpoint, *, joint=False):
+def benchmark(data, checkpoint, *, joint=False, geometry_audit=None):
     observed = np.array([data.pool_index[sample] for sample in data.initial])
     classes = np.array(list(data.initial.values()))
     chosen = int(np.bincount(classes, minlength=len(data.classes)).argmax())
@@ -67,6 +67,9 @@ def benchmark(data, checkpoint, *, joint=False):
         start = perf_counter()
         design = PartnerDesign(precision, targets, partners, costs)
         setup_ms = (perf_counter() - start) * 1000
+        if geometry_audit is not None:
+            records.append(dict(seed=seed, queries=1, audit=geometry_audit(design, queries[0], BUDGET, 1)))
+            continue
         methods = (
             ("dense", design.exhaustive),
             ("cascade", design.screened_domains),
@@ -106,7 +109,7 @@ def benchmark(data, checkpoint, *, joint=False):
                 converged_iterations=int(head.n_iter_[0]), fit_ms=fit_ms,
                 training_objective=float(training_objective), development=development,
                 checkpoint_sha256=hashlib.sha256(checkpoint.read_bytes()).hexdigest(),
-                medians={key: median(row[key] for row in records) for key in (
+                medians={} if geometry_audit is not None else {key: median(row[key] for row in records) for key in (
                     "dense_ms", "cascade_ms", "envelope_ms", "active_domains",
                     "envelope_domain_evaluations", "cascade_domain_evaluations"
                 )}, records=records)

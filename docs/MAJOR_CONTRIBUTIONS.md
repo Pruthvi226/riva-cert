@@ -1,0 +1,6 @@
+# Contributions supported by the evidence
+
+1. A trace-one characterization of posterior decrements with a prescribed upper eigenspace multiplicity. It implies sign-level completeness of fixed mixtures when the effective target dimension is at most `k+1`. [Characterization](GENERAL_RANK_CHARACTERIZATION.md)
+2. A sharp three-retained-domain PSD separation for every positive definite cap and effective dimension at least `k+2`. The three-domain rational example gives an exact normalized rank-one margin and an exact convexified margin. Earlier Fair-PCA results imply the rank-one threshold. [Construction](RELAXATION_GAP_THEOREM.md) · [Reduction to prior art](PRIOR_ART_EQUIVALENCE_ANALYSIS.md)
+3. A conservative verifier based on a fixed subspace and independently checked rational LP lower bounds. It certifies a strict deletion missed by any fixed mixture on 45 designed runs. [Verifier](ALGORITHM_SPECIFICATION.md) · [Synthetic tests](COMPETITIVE_RESULTS.md)
+4. An explicit limit on practical claims. All synthetic objective checks passed. The verifier was slower end to end in the tested single-use settings. It supplied zero additional deletions across the trained development geometries. [Real diagnostic](REAL_GEOMETRY_RESULTS.md)

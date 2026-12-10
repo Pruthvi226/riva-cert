@@ -1,4 +1,16 @@
-# Exact overlap with problem-driven scenario reduction
+# Prior-art reductions for collective screening
+
+## Multi-criteria dimensionality reduction
+
+Write the posterior target advantages as `f_d(Q)=a_d+tr(L_dQ)`, where `P=K^{1/2}QK^{1/2}`, `a_d=tr(H_e−H_d)` and `L_d=K^{1/2}(H_d−H_e)K^{1/2}`. For integer `k≥1`, every rank-at-most-`k` contraction `Q` is the leading block of a rank-`k` projector `Z` in dimension `p+k`. For a nonzero eigenpair `(λ_i,u_i)` use the unit vector `(√λ_i u_i,√(1−λ_i)e_i)`. Fill the remaining projector dimensions using unused slack coordinates. Conversely the leading block of such a projector is a contraction of rank at most `k`.
+
+Represent the affine `f_d` by the linear projector coefficient `diag(L_d,0)+(a_d/k)I` since `tr Z=k`. The relaxed image agrees under the lift: extend each contraction of trace at most `k` by a slack block with trace `k−tr Q`, eigenvalues in `[0,1]`, and zero cross blocks. A common shift of all lifted coefficient matrices makes them PSD, if required, and adds the same constant to each score. Thus the two-criterion theorem from Tantipongpipat et al. implies posterior two-domain value exactness. The direct Pareto-face proof also gives pointwise recovery on the undominated boundary. [Tantipongpipat et al., Theorems 1.2–1.4](https://arxiv.org/pdf/1902.11281)
+
+The three-criterion rank-one gap transfers from their Lemma 6.2. Zero-pad the three PSD matrices `B_d` from that example to dimension 3 and take `β=1/2`, `τ=8/5`, and `L_d=B_d+[(βτ−tr B_d)/(3−β)]I`. Let `H_e−H_d=−L_d/β`, choosing `H_e` as a large common scalar identity so all domains are positive definite. On a trace-one `Q`, the posterior advantages equal `tr(B_dQ)−τ`. At zero they equal `(tr B_d−3τ)/(3−β)<0`, since all three traces are 3. Every rank-at-most-one contraction lies on a segment between zero and a rank-one projector. The exact rank-one Fair-PCA value `26/17` remains the same after zero-padding because `B_d≥0`. It lies below `τ`, so every rank-feasible `Q` has some negative advantage. The published relaxed witness reaches `7/4>τ` and remains feasible after padding. Therefore three-domain rank-one separation follows from the 2019 result. The rational residual-based example in this project supplies a separate certificate and an exact normalized margin. [Tantipongpipat et al., §6.2 and Lemma 6.2](https://arxiv.org/pdf/1902.11281)
+
+## Problem-driven scenario reduction
+
+The existing embedding below transfers the collective predicate verbatim. For each feasible `x(P)`, there must exist at least one `c_d` for which `c_dᵀx(P)≥c_eᵀx(P)`. This is type (iv). The posterior-specific analysis starts with the set of admissible matrices and determines when the fixed-mixture check is exact. [Fairbrother et al., Definition 2.3.1 and Theorem 2.3.2](https://arxiv.org/pdf/2410.08863)
 
 Fairbrother, Goerigk, and Khosravi define sufficiency type (iii) in Definition 2.3.1. Each discarded scenario must be dominated by a single retained scenario for every feasible decision. Their Theorem 2.3.2 establishes pointwise equality of the reduced and full worst-case objectives. This is an exact match to the logical screening predicate used here, including preservation of all minimizers. [Primary paper](https://arxiv.org/pdf/2410.08863)
 
