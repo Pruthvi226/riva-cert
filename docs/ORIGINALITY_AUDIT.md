@@ -1,5 +1,18 @@
 # Originality and attribution audit
 
+## Final support and inventory validation
+
+| Audited material | Attribution and result |
+|---|---|
+| Target risk and projection | Attia, Alexanderian and Saibaba's goal-oriented trace directly contains `tr(W_d C)` and the projected posterior covariance. The present target set instantiates it. |
+| Exact cap lift, singular support and low-rank inverse formula | Douglas factorization gives the capped lift, with the pseudoinverse giving the reduced solution. Schur complements, Sherman–Morrison–Woodbury and sparse Gram eigenvalue bounds are classical. The documentation identifies the exact equivalence. |
+| Worst-domain deletion and max–min rank relaxation | Fairbrother et al., Tantipongpipat et al. and Li and Xie supply the related criteria and rank relaxation. The inherited rank proof and the follow-up support implementation apply them to the specified posterior model. |
+| Direct inventory bound and reference search | Gershgorin, Tropp's cumulative coherence, integer knapsack, convex first-order lower bounds and branch-and-bound have established precedents. The price-filtered and contrast-shifted posterior certificate is the project-specific combination. |
+| Annotation benchmarks | BADGE, BAIT, EPIG and EER principles have published sources. The recorded adaptations and measured outcomes are identified in the adaptive report. The original DAPA costs were kept separate. |
+| Data, labels, figures and evaluation | The project uses the previously checked development splits of CAMELYON17-WILDS, CIFAR-10N, MIDOG 2025 and OfficeHome. No external figure artwork or source prose is used in the new evidence figures. The brief supplied the targeted failure, example case and research priorities. |
+
+The manual comparison checked equations and proof mechanisms, including overlaps that a textual search cannot detect. The local comparison found zero exact matches of 12 consecutive normalized words between nine notes and 23 primary-source PDFs. The artifact records PDF hashes and per-document counts. The checked corpus is restricted to selected available PDFs. Publishing a verified derivation and measuring it on new examples do not establish first priority. The repository and source ledger are ready for authorized institutional similarity review, which has not been run here. [Final overlap artifact](evidence/cps_final_text_overlap.json) · [Primary-source comparison](PRIOR_ART_EQUIVALENCE_ANALYSIS.md) · [Adaptive method citations](ADAPTIVE_LEARNING_RESULTS.md)
+
 ## Sequential milestone attribution ledger
 
 | Material audited | Attribution and treatment |

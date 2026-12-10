@@ -28,10 +28,12 @@ OFFICE = CORE + ('badge', 'bait_forward_backward', 'marginal_epig', 'robust_eer'
 CAP_POLICIES = ('cap_dense', 'cap_inventory', 'cap_beam')
 
 
-def capped_plan(method, design, spec, planning_start):
+def capped_plan(method, design, spec, planning_start, report=None):
     size = spec['batch']
     deadline = planning_start+spec['planning_ms']/1000
     greedy = design.beam(size, size, 1)
+    if report is not None:
+        report(greedy)
     if method == 'cap_beam':
         beam = design.beam(size, size, spec['beam'])
         return beam if perf_counter() <= deadline else greedy
@@ -48,6 +50,8 @@ def capped_plan(method, design, spec, planning_start):
         index = int(values.argmin())
         if (values[index], block[index]) < (best, batch):
             best, batch = float(values[index]), block[index]
+            if report is not None:
+                report(dict(risk=best, ties=[batch], evaluated=count))
     return dict(risk=best, ties=[batch], evaluated=count, active_domains=len(design.targets) if domains is None else len(domains))
 
 
@@ -108,7 +112,7 @@ def eer(features, groups, train, labels, p, size):
     return np.argsort(losses, kind='stable')[:size]
 
 
-def office_trajectory(data, spec, seed, method):
+def office_trajectory(data, spec, seed, method, supervisor=None):
     start = perf_counter()
     size = spec['batch']
     oracle = data.development_oracle(size*spec['rounds'])
@@ -141,6 +145,7 @@ def office_trajectory(data, spec, seed, method):
 
         geometry_ms = 0.
         selected_risk = active_domains = None
+        deadline_record = None
         if method in {'random', 'entropy'}:
             ids, compute_ms = timed(lambda: rng.choice(len(features), size, replace=False) if method == 'random'
                                     else np.argsort(abs(p-.5), kind='stable')[:size])
@@ -174,11 +179,16 @@ def office_trajectory(data, spec, seed, method):
             setup_ms = 0.
         else:
             (info, grams, actions), geometry_ms = timed(geometry)
-            design, setup_ms = timed(lambda: BatchDesign(info, grams, actions, np.ones(len(actions), dtype=int)))
-            if method in CAP_POLICIES:
-                result, compute_ms = timed(lambda: capped_plan(method, design, spec, planning_start))
+            if supervisor is not None:
+                fallback = tuple(sorted(np.argsort(abs(p-.5), kind='stable')[:size].tolist()))
+                result, deadline_record = supervisor.plan(method, info, grams, actions, fallback)
+                compute_ms, setup_ms = deadline_record['optimizer_ms'], 0.
             else:
-                result, compute_ms = timed(lambda: select(method, design, p, rng, size, spec['beam']))
+                design, setup_ms = timed(lambda: BatchDesign(info, grams, actions, np.ones(len(actions), dtype=int)))
+                if method in CAP_POLICIES:
+                    result, compute_ms = timed(lambda: capped_plan(method, design, spec, planning_start))
+                else:
+                    result, compute_ms = timed(lambda: select(method, design, p, rng, size, spec['beam']))
             ids, evaluated = result['ties'][0], result['evaluated']
             selected_risk, active_domains = result.get('risk'), result.get('active_domains')
         planning_wall = (perf_counter()-planning_start)*1000
@@ -192,6 +202,7 @@ def office_trajectory(data, spec, seed, method):
                          brier=briers, worst_brier=max(briers), fit_ms=fit_ms, geometry_ms=geometry_ms,
                          setup_ms=setup_ms, compute_ms=compute_ms, evaluation_ms=validation_fit_ms+outcome_ms,
                          planning_wall_ms=planning_wall, selected_risk=selected_risk, active_domains=active_domains,
+                         deadline=deadline_record,
                          choice_hash=hashlib.sha256(','.join(map(str, selected)).encode()).hexdigest()))
     return dict(seed=seed, method=method, records=rows, wall_ms=(perf_counter()-start)*1000)
 

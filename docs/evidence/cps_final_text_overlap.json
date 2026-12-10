@@ -1,0 +1,385 @@
+{
+  "scope": "Exact contiguous normalized text only; limited supplied PDF corpus",
+  "phrase_length": 12,
+  "documents": [
+    "FINAL_SCIENTIFIC_CONTRIBUTION.md",
+    "EXACT_SUPPORT_COMPRESSION.md",
+    "INVENTORY_AWARE_THEOREMS.md",
+    "COMBINATORIAL_ACQUISITION.md",
+    "COMPETITIVE_EXPERIMENTS.md",
+    "ADAPTIVE_LEARNING_RESULTS.md",
+    "PRIOR_ART_EQUIVALENCE_ANALYSIS.md",
+    "ORIGINALITY_AUDIT.md",
+    "FINAL_SCIENTIFIC_VERDICT.md"
+  ],
+  "results": [
+    {
+      "source": "badge.pdf",
+      "sha256": "d3901aa393acb598beed4a5432f52f080237e50ad443659a18e65b1b1f4ce176",
+      "words_extracted": 9400,
+      "matches": {
+        "FINAL_SCIENTIFIC_CONTRIBUTION.md": 0,
+        "EXACT_SUPPORT_COMPRESSION.md": 0,
+        "INVENTORY_AWARE_THEOREMS.md": 0,
+        "COMBINATORIAL_ACQUISITION.md": 0,
+        "COMPETITIVE_EXPERIMENTS.md": 0,
+        "ADAPTIVE_LEARNING_RESULTS.md": 0,
+        "PRIOR_ART_EQUIVALENCE_ANALYSIS.md": 0,
+        "ORIGINALITY_AUDIT.md": 0,
+        "FINAL_SCIENTIFIC_VERDICT.md": 0
+      }
+    },
+    {
+      "source": "bait.pdf",
+      "sha256": "dc95b6311767227468fc4eb55081ef99d13c24a989b2b8d5d821dca2a8b8ee0b",
+      "words_extracted": 9197,
+      "matches": {
+        "FINAL_SCIENTIFIC_CONTRIBUTION.md": 0,
+        "EXACT_SUPPORT_COMPRESSION.md": 0,
+        "INVENTORY_AWARE_THEOREMS.md": 0,
+        "COMBINATORIAL_ACQUISITION.md": 0,
+        "COMPETITIVE_EXPERIMENTS.md": 0,
+        "ADAPTIVE_LEARNING_RESULTS.md": 0,
+        "PRIOR_ART_EQUIVALENCE_ANALYSIS.md": 0,
+        "ORIGINALITY_AUDIT.md": 0,
+        "FINAL_SCIENTIFIC_VERDICT.md": 0
+      }
+    },
+    {
+      "source": "bertsimas_low_rank.pdf",
+      "sha256": "0a4888d743edca8ca04d153c28f5a01a85387caebffa62cc28bb658a164704a3",
+      "words_extracted": 16349,
+      "matches": {
+        "FINAL_SCIENTIFIC_CONTRIBUTION.md": 0,
+        "EXACT_SUPPORT_COMPRESSION.md": 0,
+        "INVENTORY_AWARE_THEOREMS.md": 0,
+        "COMBINATORIAL_ACQUISITION.md": 0,
+        "COMPETITIVE_EXPERIMENTS.md": 0,
+        "ADAPTIVE_LEARNING_RESULTS.md": 0,
+        "PRIOR_ART_EQUIVALENCE_ANALYSIS.md": 0,
+        "ORIGINALITY_AUDIT.md": 0,
+        "FINAL_SCIENTIFIC_VERDICT.md": 0
+      }
+    },
+    {
+      "source": "cumulative_coherence.pdf",
+      "sha256": "4386fb1fbc08f98ebd7308d5dd47194810839a880c288830062cff1f46a1dce3",
+      "words_extracted": 9499,
+      "matches": {
+        "FINAL_SCIENTIFIC_CONTRIBUTION.md": 0,
+        "EXACT_SUPPORT_COMPRESSION.md": 0,
+        "INVENTORY_AWARE_THEOREMS.md": 0,
+        "COMBINATORIAL_ACQUISITION.md": 0,
+        "COMPETITIVE_EXPERIMENTS.md": 0,
+        "ADAPTIVE_LEARNING_RESULTS.md": 0,
+        "PRIOR_ART_EQUIVALENCE_ANALYSIS.md": 0,
+        "ORIGINALITY_AUDIT.md": 0,
+        "FINAL_SCIENTIFIC_VERDICT.md": 0
+      }
+    },
+    {
+      "source": "douglas_factorization.pdf",
+      "sha256": "bd935d79f16fd96ee2f530bdfc7431573c7d7d5b2bd63b49a2bf52adc72863cc",
+      "words_extracted": 1194,
+      "matches": {
+        "FINAL_SCIENTIFIC_CONTRIBUTION.md": 0,
+        "EXACT_SUPPORT_COMPRESSION.md": 0,
+        "INVENTORY_AWARE_THEOREMS.md": 0,
+        "COMBINATORIAL_ACQUISITION.md": 0,
+        "COMPETITIVE_EXPERIMENTS.md": 0,
+        "ADAPTIVE_LEARNING_RESULTS.md": 0,
+        "PRIOR_ART_EQUIVALENCE_ANALYSIS.md": 0,
+        "ORIGINALITY_AUDIT.md": 0,
+        "FINAL_SCIENTIFIC_VERDICT.md": 0
+      }
+    },
+    {
+      "source": "epig.pdf",
+      "sha256": "6fc34efa4d37c5451e0b9977d26d15d05fb8f189a6639f13caabef5f12af0c63",
+      "words_extracted": 10783,
+      "matches": {
+        "FINAL_SCIENTIFIC_CONTRIBUTION.md": 0,
+        "EXACT_SUPPORT_COMPRESSION.md": 0,
+        "INVENTORY_AWARE_THEOREMS.md": 0,
+        "COMBINATORIAL_ACQUISITION.md": 0,
+        "COMPETITIVE_EXPERIMENTS.md": 0,
+        "ADAPTIVE_LEARNING_RESULTS.md": 0,
+        "PRIOR_ART_EQUIVALENCE_ANALYSIS.md": 0,
+        "ORIGINALITY_AUDIT.md": 0,
+        "FINAL_SCIENTIFIC_VERDICT.md": 0
+      }
+    },
+    {
+      "source": "exact_design.pdf",
+      "sha256": "7c67917e31576408c73dd7aff8faa434fe975b9ef48afa134ea136c076ccf226",
+      "words_extracted": 9686,
+      "matches": {
+        "FINAL_SCIENTIFIC_CONTRIBUTION.md": 0,
+        "EXACT_SUPPORT_COMPRESSION.md": 0,
+        "INVENTORY_AWARE_THEOREMS.md": 0,
+        "COMBINATORIAL_ACQUISITION.md": 0,
+        "COMPETITIVE_EXPERIMENTS.md": 0,
+        "ADAPTIVE_LEARNING_RESULTS.md": 0,
+        "PRIOR_ART_EQUIVALENCE_ANALYSIS.md": 0,
+        "ORIGINALITY_AUDIT.md": 0,
+        "FINAL_SCIENTIFIC_VERDICT.md": 0
+      }
+    },
+    {
+      "source": "exact_oed_boscia.pdf",
+      "sha256": "ac1ef8101359168fc58e7e834827da7fbd42e1b096d9fc6774ef0ac55fe4c21d",
+      "words_extracted": 8300,
+      "matches": {
+        "FINAL_SCIENTIFIC_CONTRIBUTION.md": 0,
+        "EXACT_SUPPORT_COMPRESSION.md": 0,
+        "INVENTORY_AWARE_THEOREMS.md": 0,
+        "COMBINATORIAL_ACQUISITION.md": 0,
+        "COMPETITIVE_EXPERIMENTS.md": 0,
+        "ADAPTIVE_LEARNING_RESULTS.md": 0,
+        "PRIOR_ART_EQUIVALENCE_ANALYSIS.md": 0,
+        "ORIGINALITY_AUDIT.md": 0,
+        "FINAL_SCIENTIFIC_VERDICT.md": 0
+      }
+    },
+    {
+      "source": "fair_pca_multicriteria.pdf",
+      "sha256": "ad7027ccb68132545f56b895b53bff607401f29a1ba794355dd5612172ed6dd8",
+      "words_extracted": 18992,
+      "matches": {
+        "FINAL_SCIENTIFIC_CONTRIBUTION.md": 0,
+        "EXACT_SUPPORT_COMPRESSION.md": 0,
+        "INVENTORY_AWARE_THEOREMS.md": 0,
+        "COMBINATORIAL_ACQUISITION.md": 0,
+        "COMPETITIVE_EXPERIMENTS.md": 0,
+        "ADAPTIVE_LEARNING_RESULTS.md": 0,
+        "PRIOR_ART_EQUIVALENCE_ANALYSIS.md": 0,
+        "ORIGINALITY_AUDIT.md": 0,
+        "FINAL_SCIENTIFIC_VERDICT.md": 0
+      }
+    },
+    {
+      "source": "fairness_regularized_pca.pdf",
+      "sha256": "920c8080200ef733fcd1f2bcbde7a3efbead626cc43e37ac4b186eeb00b45830",
+      "words_extracted": 25990,
+      "matches": {
+        "FINAL_SCIENTIFIC_CONTRIBUTION.md": 0,
+        "EXACT_SUPPORT_COMPRESSION.md": 0,
+        "INVENTORY_AWARE_THEOREMS.md": 0,
+        "COMBINATORIAL_ACQUISITION.md": 0,
+        "COMPETITIVE_EXPERIMENTS.md": 0,
+        "ADAPTIVE_LEARNING_RESULTS.md": 0,
+        "PRIOR_ART_EQUIVALENCE_ANALYSIS.md": 0,
+        "ORIGINALITY_AUDIT.md": 0,
+        "FINAL_SCIENTIFIC_VERDICT.md": 0
+      }
+    },
+    {
+      "source": "gap_safe.pdf",
+      "sha256": "af431b7446aea8c5a12cec82c9c887791c68db186d13f91d7a86b496f4f361f8",
+      "words_extracted": 12654,
+      "matches": {
+        "FINAL_SCIENTIFIC_CONTRIBUTION.md": 0,
+        "EXACT_SUPPORT_COMPRESSION.md": 0,
+        "INVENTORY_AWARE_THEOREMS.md": 0,
+        "COMBINATORIAL_ACQUISITION.md": 0,
+        "COMPETITIVE_EXPERIMENTS.md": 0,
+        "ADAPTIVE_LEARNING_RESULTS.md": 0,
+        "PRIOR_ART_EQUIVALENCE_ANALYSIS.md": 0,
+        "ORIGINALITY_AUDIT.md": 0,
+        "FINAL_SCIENTIFIC_VERDICT.md": 0
+      }
+    },
+    {
+      "source": "goode.pdf",
+      "sha256": "0d1b89046024ce8b33f4c974bc56f5747373d99e590520e1232c32e7eae1c8bc",
+      "words_extracted": 16758,
+      "matches": {
+        "FINAL_SCIENTIFIC_CONTRIBUTION.md": 0,
+        "EXACT_SUPPORT_COMPRESSION.md": 0,
+        "INVENTORY_AWARE_THEOREMS.md": 0,
+        "COMBINATORIAL_ACQUISITION.md": 0,
+        "COMPETITIVE_EXPERIMENTS.md": 0,
+        "ADAPTIVE_LEARNING_RESULTS.md": 0,
+        "PRIOR_ART_EQUIVALENCE_ANALYSIS.md": 0,
+        "ORIGINALITY_AUDIT.md": 0,
+        "FINAL_SCIENTIFIC_VERDICT.md": 0
+      }
+    },
+    {
+      "source": "huan_marzouk_sequential.pdf",
+      "sha256": "b9992405087bd9da482981fdd72911008664134cc8e3c93040b14e734997a6f9",
+      "words_extracted": 14188,
+      "matches": {
+        "FINAL_SCIENTIFIC_CONTRIBUTION.md": 0,
+        "EXACT_SUPPORT_COMPRESSION.md": 0,
+        "INVENTORY_AWARE_THEOREMS.md": 0,
+        "COMBINATORIAL_ACQUISITION.md": 0,
+        "COMPETITIVE_EXPERIMENTS.md": 0,
+        "ADAPTIVE_LEARNING_RESULTS.md": 0,
+        "PRIOR_ART_EQUIVALENCE_ANALYSIS.md": 0,
+        "ORIGINALITY_AUDIT.md": 0,
+        "FINAL_SCIENTIFIC_VERDICT.md": 0
+      }
+    },
+    {
+      "source": "l2ap.pdf",
+      "sha256": "2d5b70735157b1dffe0c48648249d1610230b1f8f218ee6875d201876140ceea",
+      "words_extracted": 10361,
+      "matches": {
+        "FINAL_SCIENTIFIC_CONTRIBUTION.md": 0,
+        "EXACT_SUPPORT_COMPRESSION.md": 0,
+        "INVENTORY_AWARE_THEOREMS.md": 0,
+        "COMBINATORIAL_ACQUISITION.md": 0,
+        "COMPETITIVE_EXPERIMENTS.md": 0,
+        "ADAPTIVE_LEARNING_RESULTS.md": 0,
+        "PRIOR_ART_EQUIVALENCE_ANALYSIS.md": 0,
+        "ORIGINALITY_AUDIT.md": 0,
+        "FINAL_SCIENTIFIC_VERDICT.md": 0
+      }
+    },
+    {
+      "source": "li_poon_joint_range.pdf",
+      "sha256": "0c6db9e7fb663121524761c105ea2b7a8fb943ba39d16b28dcfc8075db03cd1c",
+      "words_extracted": 4941,
+      "matches": {
+        "FINAL_SCIENTIFIC_CONTRIBUTION.md": 0,
+        "EXACT_SUPPORT_COMPRESSION.md": 0,
+        "INVENTORY_AWARE_THEOREMS.md": 0,
+        "COMBINATORIAL_ACQUISITION.md": 0,
+        "COMPETITIVE_EXPERIMENTS.md": 0,
+        "ADAPTIVE_LEARNING_RESULTS.md": 0,
+        "PRIOR_ART_EQUIVALENCE_ANALYSIS.md": 0,
+        "ORIGINALITY_AUDIT.md": 0,
+        "FINAL_SCIENTIFIC_VERDICT.md": 0
+      }
+    },
+    {
+      "source": "li_xie_rank.pdf",
+      "sha256": "4fcb25d7398329104479707dca3b507251e36cb5ea73705fe77a86c463933b6a",
+      "words_extracted": 24212,
+      "matches": {
+        "FINAL_SCIENTIFIC_CONTRIBUTION.md": 0,
+        "EXACT_SUPPORT_COMPRESSION.md": 0,
+        "INVENTORY_AWARE_THEOREMS.md": 0,
+        "COMBINATORIAL_ACQUISITION.md": 0,
+        "COMPETITIVE_EXPERIMENTS.md": 0,
+        "ADAPTIVE_LEARNING_RESULTS.md": 0,
+        "PRIOR_ART_EQUIVALENCE_ANALYSIS.md": 0,
+        "ORIGINALITY_AUDIT.md": 0,
+        "FINAL_SCIENTIFIC_VERDICT.md": 0
+      }
+    },
+    {
+      "source": "pointwise_scenario.pdf",
+      "sha256": "40fe42f19964e996b3e412650dab9704ce925882cd85d0b3731f1d99cbf4cc2d",
+      "words_extracted": 12256,
+      "matches": {
+        "FINAL_SCIENTIFIC_CONTRIBUTION.md": 0,
+        "EXACT_SUPPORT_COMPRESSION.md": 0,
+        "INVENTORY_AWARE_THEOREMS.md": 0,
+        "COMBINATORIAL_ACQUISITION.md": 0,
+        "COMPETITIVE_EXPERIMENTS.md": 0,
+        "ADAPTIVE_LEARNING_RESULTS.md": 0,
+        "PRIOR_ART_EQUIVALENCE_ANALYSIS.md": 0,
+        "ORIGINALITY_AUDIT.md": 0,
+        "FINAL_SCIENTIFIC_VERDICT.md": 0
+      }
+    },
+    {
+      "source": "prise.pdf",
+      "sha256": "62350ac1110cc66de6af7d4294c696ef8eb200c711210696cb9a8a4d70983543",
+      "words_extracted": 12255,
+      "matches": {
+        "FINAL_SCIENTIFIC_CONTRIBUTION.md": 0,
+        "EXACT_SUPPORT_COMPRESSION.md": 0,
+        "INVENTORY_AWARE_THEOREMS.md": 0,
+        "COMBINATORIAL_ACQUISITION.md": 0,
+        "COMPETITIVE_EXPERIMENTS.md": 0,
+        "ADAPTIVE_LEARNING_RESULTS.md": 0,
+        "PRIOR_ART_EQUIVALENCE_ANALYSIS.md": 0,
+        "ORIGINALITY_AUDIT.md": 0,
+        "FINAL_SCIENTIFIC_VERDICT.md": 0
+      }
+    },
+    {
+      "source": "quadratic_lasso.pdf",
+      "sha256": "bd62996ac3c71ebd6aaae77fc82da15dfc44d6edcc410173b299e8f229f5cf06",
+      "words_extracted": 13760,
+      "matches": {
+        "FINAL_SCIENTIFIC_CONTRIBUTION.md": 0,
+        "EXACT_SUPPORT_COMPRESSION.md": 0,
+        "INVENTORY_AWARE_THEOREMS.md": 0,
+        "COMBINATORIAL_ACQUISITION.md": 0,
+        "COMPETITIVE_EXPERIMENTS.md": 0,
+        "ADAPTIVE_LEARNING_RESULTS.md": 0,
+        "PRIOR_ART_EQUIVALENCE_ANALYSIS.md": 0,
+        "ORIGINALITY_AUDIT.md": 0,
+        "FINAL_SCIENTIFIC_VERDICT.md": 0
+      }
+    },
+    {
+      "source": "risk_aware_goode.pdf",
+      "sha256": "ec0d2d788e9257b6d16073137d08e0aca9f3789c40dbf995ea7c81a35b8252f8",
+      "words_extracted": 16297,
+      "matches": {
+        "FINAL_SCIENTIFIC_CONTRIBUTION.md": 0,
+        "EXACT_SUPPORT_COMPRESSION.md": 0,
+        "INVENTORY_AWARE_THEOREMS.md": 0,
+        "COMBINATORIAL_ACQUISITION.md": 0,
+        "COMPETITIVE_EXPERIMENTS.md": 0,
+        "ADAPTIVE_LEARNING_RESULTS.md": 0,
+        "PRIOR_ART_EQUIVALENCE_ANALYSIS.md": 0,
+        "ORIGINALITY_AUDIT.md": 0,
+        "FINAL_SCIENTIFIC_VERDICT.md": 0
+      }
+    },
+    {
+      "source": "scenario_approximation.pdf",
+      "sha256": "a3975fc5b62e40ffec3cd1d2dfb3203d64fffdb963c29cc6177b37951edfa6e0",
+      "words_extracted": 10286,
+      "matches": {
+        "FINAL_SCIENTIFIC_CONTRIBUTION.md": 0,
+        "EXACT_SUPPORT_COMPRESSION.md": 0,
+        "INVENTORY_AWARE_THEOREMS.md": 0,
+        "COMBINATORIAL_ACQUISITION.md": 0,
+        "COMPETITIVE_EXPERIMENTS.md": 0,
+        "ADAPTIVE_LEARNING_RESULTS.md": 0,
+        "PRIOR_ART_EQUIVALENCE_ANALYSIS.md": 0,
+        "ORIGINALITY_AUDIT.md": 0,
+        "FINAL_SCIENTIFIC_VERDICT.md": 0
+      }
+    },
+    {
+      "source": "supermodularity.pdf",
+      "sha256": "f43b51d12e1b9099e2cc8eda32fdb1c31e552f7c4ee19402133f6e3a05b54306",
+      "words_extracted": 7872,
+      "matches": {
+        "FINAL_SCIENTIFIC_CONTRIBUTION.md": 0,
+        "EXACT_SUPPORT_COMPRESSION.md": 0,
+        "INVENTORY_AWARE_THEOREMS.md": 0,
+        "COMBINATORIAL_ACQUISITION.md": 0,
+        "COMPETITIVE_EXPERIMENTS.md": 0,
+        "ADAPTIVE_LEARNING_RESULTS.md": 0,
+        "PRIOR_ART_EQUIVALENCE_ANALYSIS.md": 0,
+        "ORIGINALITY_AUDIT.md": 0,
+        "FINAL_SCIENTIFIC_VERDICT.md": 0
+      }
+    },
+    {
+      "source": "xu_pokutta_joint_range.pdf",
+      "sha256": "c9e12a96df94492d8c4af4f3b029a24ceff26d0f1972d897c7442504615b4fd8",
+      "words_extracted": 16782,
+      "matches": {
+        "FINAL_SCIENTIFIC_CONTRIBUTION.md": 0,
+        "EXACT_SUPPORT_COMPRESSION.md": 0,
+        "INVENTORY_AWARE_THEOREMS.md": 0,
+        "COMBINATORIAL_ACQUISITION.md": 0,
+        "COMPETITIVE_EXPERIMENTS.md": 0,
+        "ADAPTIVE_LEARNING_RESULTS.md": 0,
+        "PRIOR_ART_EQUIVALENCE_ANALYSIS.md": 0,
+        "ORIGINALITY_AUDIT.md": 0,
+        "FINAL_SCIENTIFIC_VERDICT.md": 0
+      }
+    }
+  ]
+}

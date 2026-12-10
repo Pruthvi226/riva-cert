@@ -1,5 +1,11 @@
 # Scientific verdict
 
+## Final support, inventory and adaptive validation
+
+The strongest supported contribution is a posterior-specific mathematical and computational verification method. Checked target support recovered all 216 earlier missed deletions and checked contrast support recovered 216 more on an independent common-component workload. The compressed certificate was slower than exhaustive scoring on the measured workloads. The inventory bound can improve the isotropic norm-ball certificate, and the exact MIDOG check confirms finite dominance. Across 12 real batch geometries, the inventory stage added zero deletions after joint spectral screening. Established branch-and-bound was the fastest exact method on the largest tested batch workloads. [Contribution and gates](FINAL_SCIENTIFIC_CONTRIBUTION.md) · [Benchmarks](COMPETITIVE_EXPERIMENTS.md)
+
+The adaptive study records purchased observations and refits. Full, screened and branch exact methods chose identical batches in every matched trajectory. Three OfficeHome shortlist seeds give descriptive predictive results. No predictive or general end-to-end computational superiority is established. Douglas factorization, cumulative coherence, goal-oriented traces and scenario sufficiency are prior art. The strongest remaining candidate for novelty is their checked adaptation to posterior rank-aware contrast screening. Priority remains open. [Adaptive outcomes](ADAPTIVE_LEARNING_RESULTS.md) · [Prior-art review](PRIOR_ART_EQUIVALENCE_ANALYSIS.md) · [Originality audit](ORIGINALITY_AUDIT.md)
+
 ## Sequential certificate milestone
 
 **Category C. Meaningful posterior-specific characterization with limited practical benefit.** The project proved that a checked rank certificate can survive refitting and changing inventories by validating old multipliers against the current whitened contrast geometry. The search found closely related sequential safe screening and validated dual residual bounds. The candidate novelty is the adaptation to the posterior rank obstruction and its pointwise scope. The exact interval support and minimax calculations are established tools applied to this model. [Originality review](SCIENTIFIC_PRIORITY_REVIEW.md) · [Attribution audit](ORIGINALITY_AUDIT.md)
