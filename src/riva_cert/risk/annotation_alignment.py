@@ -126,8 +126,8 @@ def information_scores(precision, groups, p, actions):
     return start.max()-(start-by_domain).max(axis=1), mean_fisher, by_domain
 
 
-def predictive_information(features, groups, model, precision, index, rates, rng):
-    """Singleton EPIG with Laplace predictive samples and current channels."""
+def predictive_information(features, groups, model, precision, index, rates, rng, *, brier=False):
+    """Singleton EPIG or proper Brier reduction under a Laplace posterior."""
     factor = np.linalg.cholesky(precision)
     draws = model.coefficients+solve_triangular(factor.T, rng.normal(size=(len(factor), 32))).T
     train = expit(features[index]@draws.T)
@@ -135,6 +135,12 @@ def predictive_information(features, groups, model, precision, index, rates, rng
     positions = np.concatenate([rng.choice(k, size=min(len(k), 16), replace=False)
                                 for d in groups.names if len(k := np.flatnonzero(groups.domains == d))])
     target = expit(groups.features[positions]@draws.T)
+    if brier:
+        response = vote.mean(axis=1)[:, None]
+        joint = vote@target.T/len(draws)
+        center = target.mean(axis=1)
+        covariance = joint-response*center[None]
+        return (covariance**2/np.maximum(response*(1-response), 1e-15)).mean(axis=1)
     info = np.zeros((len(vote), len(target)))
     for response in (vote, 1-vote):
         for interested in (target, 1-target):

@@ -117,7 +117,7 @@ def planning_scores(features, domains, groups, evidence, model, ids, kinds, cost
         need = np.array([1-coverage[d]/most if d in coverage else .5 for d in domains[ids]])
         fidelity = np.ones(len(ids)) if model.mode == 'clean' else np.array([.8, .92, 1.])[kinds]
         values['dapa'] = .4*need+.4*np.minimum(probability, 1-probability)+.2*fidelity
-    if set(methods) & {'riva', 'riva_paid', 'bait', 'epig'}:
+    if set(methods) & {'riva', 'riva_paid', 'bait', 'epig', 'bayes_brier'}:
         precision = information_precision(features, evidence, model)
         if set(methods) & {'riva', 'riva_paid', 'bait'}:
             worst, mean, _ = information_scores(precision, groups, predicted, factors)
@@ -126,6 +126,8 @@ def planning_scores(features, domains, groups, evidence, model, ids, kinds, cost
                     values[method] = mean if method == 'bait' else worst
         if 'epig' in methods:
             values['epig'] = predictive_information(features, groups, model, precision, ids, rates, rng)
+        if 'bayes_brier' in methods:
+            values['bayes_brier'] = predictive_information(features, groups, model, precision, ids, rates, rng, brier=True)
     if set(methods) & {'expected_loss', 'robust_eer', 'paid_residual'}:
         if fits is None:
             fits = refit_candidates(features, evidence, model, ids, kinds, known)
@@ -143,18 +145,48 @@ def planning_scores(features, domains, groups, evidence, model, ids, kinds, cost
             before = paid_residual_risk(predicted, predicted, groups, *audit)
             after = paid_residual_risk(hypothetical, predicted, groups, *audit)
             values['paid_residual'] = robust_gain(before, after, weights)
+    if 'riva_refit' in methods:
+        if fits is None:
+            fits = refit_candidates(features, evidence, model, ids, kinds, known)
+        values.update(trace_reestimation(groups, model, features, evidence, ids, kinds, weights, fits))
     return {m: v/costs for m,v in values.items()}, weights
 
 
-def information_trace(group, model, features, evidence):
-    precision = information_precision(features, evidence, model)
+def information_trace(group, precision, probability):
     factor = np.linalg.cholesky(precision)
     x = solve_triangular(factor, group.features.T, lower=True).T
-    p = expit(group.features@model.coefficients)
-    return group.reduce(np.sum(x*x, axis=1)*(p*(1-p))**2)
+    return group.reduce(np.sum(x*x, axis=1)*(probability*(1-probability))**2)
 
 
-def diagnose(study, config, seed, count, known=None):
+def trace_reestimation(groups, model, features, evidence, ids, kinds, weights, fits, *, controls=False):
+    initial = information_precision(features, evidence, model)
+    probability = expit(groups.features@model.coefficients)
+    before = max(information_trace(groups, initial, probability))
+    traces = np.zeros((len(ids),2))
+    if controls:
+        fitted_precision, fitted_targets = np.empty_like(traces), np.empty_like(traces)
+        _, factors, _ = candidate_information(features, evidence, model, ids, kinds)
+    for j, (i,k) in enumerate(zip(ids,kinds,strict=True)):
+        if controls:
+            linearized = initial+np.outer(factors[j],factors[j])
+        for v in (0,1):
+            updated = evidence.copy()
+            updated[i,k] = v
+            refit = fits[j][v]
+            precision = information_precision(features, updated, refit)
+            current = expit(groups.features@refit.coefficients)
+            traces[j,v] = max(information_trace(groups,precision,current))
+            if controls:
+                fitted_precision[j,v] = max(information_trace(groups,precision,probability))
+                fitted_targets[j,v] = max(information_trace(groups,linearized,current))
+    result = {'riva_refit':before-np.sum(weights*traces,axis=1)}
+    if controls:
+        result['refit_precision_only'] = before-np.sum(weights*fitted_precision,axis=1)
+        result['refit_targets_only'] = before-np.sum(weights*fitted_targets,axis=1)
+    return result
+
+
+def diagnose(study, config, seed, count, known=None, controls=False):
     started = perf_counter()
     x = study.pool.features
     evidence, initial, paid = study.opening(seed, count)
@@ -166,16 +198,9 @@ def diagnose(study, config, seed, count, known=None):
     methods = tuple(m for m in METHODS if m not in {'random','riva_paid'})
     scores, weights = planning_scores(x, study.pool.domains, study.scoring, evidence, model,
                                       ids, kinds, costs, methods, rng, audit, known, fits)
-    before_trace = max(information_trace(study.scoring, model, x, evidence))
-    refit_trace = []
-    for j, (i, k) in enumerate(zip(ids, kinds, strict=True)):
-        traces = []
-        for v in (0, 1):
-            updated = evidence.copy()
-            updated[i, k] = v
-            traces.append(max(information_trace(study.scoring, fits[j][v], x, updated)))
-        refit_trace.append(before_trace-weights[j]@traces)
-    scores['refit_trace'] = np.array(refit_trace)
+    traces = trace_reestimation(study.scoring, model, x, evidence, ids, kinds, weights, fits, controls=controls)
+    scores['refit_trace'] = traces.pop('riva_refit')
+    scores.update(traces)
 
     # Planning finishes before the disposable oracle or outcome labels enter the analysis.
     model_stack = np.array([[m.coefficients for m in pair] for pair in fits])
@@ -313,7 +338,8 @@ def summarize_effects(trajectories):
         key = row['dataset'], row['fold'], row['seed']
         blocks.setdefault(key,{})[row['method'],row['known_channel']] = row['final_unit_losses']
     rows = []
-    comparisons = [(('paid_residual',False),('riva',False)), (('paid_residual',False),('riva_paid',False)),
+    comparisons = [(('riva_refit',False),('riva',False)), (('riva_refit',False),('bait',False)),
+                   (('paid_residual',False),('riva',False)), (('paid_residual',False),('riva_paid',False)),
                    (('paid_residual',False),('bait',False)), (('dapa',False),('riva',False)),
                    (('fixed_reference',False),('riva',False)), (('fixed_repeat',False),('riva',False)),
                    (('adaptive_mix',False),('riva',False)), (('adaptive_eer',False),('riva',False)),
@@ -330,7 +356,7 @@ def summarize_effects(trajectories):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--phase', choices=['diagnostic','adaptive'], required=True)
+    parser.add_argument('--phase', choices=['diagnostic','mechanism','adaptive'], required=True)
     parser.add_argument('--datasets', nargs='+', default=['officehome','camelyon17','cifar10n','midog25'])
     for name in ('version-one','version-two','officehome','sources','output'):
         parser.add_argument(f'--{name}', type=Path, required=True)
@@ -348,15 +374,15 @@ if __name__ == '__main__':
                                        scoring=len(study.scoring.features), outcome=len(study.outcome.features)))
                 errors = config['error_rates_simulated']
                 known = np.array([errors[0],1-errors[1]]) if name=='camelyon17' else None
-                if args.phase == 'diagnostic':
+                if args.phase in ('diagnostic','mechanism'):
                     budgets = config['office_initial'] if name == 'officehome' else config['initial_votes']
                     for count in budgets:
                         for seed in config['diagnostic_seeds']:
-                            rows.append(diagnose(study, config, seed, count))
+                            rows.append(diagnose(study, config, seed, count, controls=args.phase=='mechanism'))
                             if known is not None:
                                 rows.append(diagnose(study, config, seed, count, known))
                 else:
-                    policies = METHODS + (FOLLOWUP if name != 'officehome' else ())
+                    policies = METHODS + ('bayes_brier','riva_refit') + (FOLLOWUP if name != 'officehome' else ())
                     for seed in config['adaptive_seeds'][fold*2:(fold+1)*2]:
                         for method in policies:
                             rows.append(adaptive(study, config, seed, method, args.checkpoints))
