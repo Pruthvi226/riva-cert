@@ -2,6 +2,7 @@
 
 import argparse
 import hashlib
+from itertools import combinations, islice
 import json
 from pathlib import Path
 from time import perf_counter
@@ -24,6 +25,30 @@ from riva_cert.prototype import ReplayData
 
 CORE = ('exhaustive', 'joint', 'branch', 'greedy', 'beam', 'random', 'entropy', 'mean_design')
 OFFICE = CORE + ('badge', 'bait_forward_backward', 'marginal_epig', 'robust_eer')
+CAP_POLICIES = ('cap_dense', 'cap_inventory', 'cap_beam')
+
+
+def capped_plan(method, design, spec, planning_start):
+    size = spec['batch']
+    deadline = planning_start+spec['planning_ms']/1000
+    greedy = design.beam(size, size, 1)
+    if method == 'cap_beam':
+        beam = design.beam(size, size, spec['beam'])
+        return beam if perf_counter() <= deadline else greedy
+    domains = None
+    if method == 'cap_inventory':
+        domains = design.inventory_domains(size, size, design.joint_domains(size, size))
+    best, batch, count = greedy['risk'], greedy['ties'][0], greedy['evaluated']
+    remaining = combinations(range(design.size), size)
+    while perf_counter() < deadline and (block := list(islice(remaining, spec['chunk']))):
+        values = design.scores(block, domains)
+        count += len(block)
+        if perf_counter() > deadline:
+            break
+        index = int(values.argmin())
+        if (values[index], block[index]) < (best, batch):
+            best, batch = float(values[index]), block[index]
+    return dict(risk=best, ties=[batch], evaluated=count, active_domains=len(design.targets) if domains is None else len(domains))
 
 
 def select(method, design, probabilities, rng, size, beam):
@@ -96,6 +121,7 @@ def office_trajectory(data, spec, seed, method):
         x = data.pool_features[observed]
         y = np.asarray(labels) == positive
         head, fit_ms = timed(lambda: logistic(x, y))
+        planning_start = perf_counter()
         rng = np.random.default_rng([seed, step])
         order = rng.permutation(len(data.pool))
         paid = set(observed)
@@ -114,6 +140,7 @@ def office_trajectory(data, spec, seed, method):
             return information, grams, features*np.sqrt(p*(1-p))[:, None]
 
         geometry_ms = 0.
+        selected_risk = active_domains = None
         if method in {'random', 'entropy'}:
             ids, compute_ms = timed(lambda: rng.choice(len(features), size, replace=False) if method == 'random'
                                     else np.argsort(abs(p-.5), kind='stable')[:size])
@@ -148,8 +175,13 @@ def office_trajectory(data, spec, seed, method):
         else:
             (info, grams, actions), geometry_ms = timed(geometry)
             design, setup_ms = timed(lambda: BatchDesign(info, grams, actions, np.ones(len(actions), dtype=int)))
-            result, compute_ms = timed(lambda: select(method, design, p, rng, size, spec['beam']))
+            if method in CAP_POLICIES:
+                result, compute_ms = timed(lambda: capped_plan(method, design, spec, planning_start))
+            else:
+                result, compute_ms = timed(lambda: select(method, design, p, rng, size, spec['beam']))
             ids, evaluated = result['ties'][0], result['evaluated']
+            selected_risk, active_domains = result.get('risk'), result.get('active_domains')
+        planning_wall = (perf_counter()-planning_start)*1000
         selected = available[list(ids)].tolist()
         labels.extend(oracle.purchase(data.pool[i]) for i in selected)
         observed.extend(selected)
@@ -159,6 +191,7 @@ def office_trajectory(data, spec, seed, method):
         rows.append(dict(round=step, spent=oracle.spent, count=len(available), evaluated=evaluated,
                          brier=briers, worst_brier=max(briers), fit_ms=fit_ms, geometry_ms=geometry_ms,
                          setup_ms=setup_ms, compute_ms=compute_ms, evaluation_ms=validation_fit_ms+outcome_ms,
+                         planning_wall_ms=planning_wall, selected_risk=selected_risk, active_domains=active_domains,
                          choice_hash=hashlib.sha256(','.join(map(str, selected)).encode()).hexdigest()))
     return dict(seed=seed, method=method, records=rows, wall_ms=(perf_counter()-start)*1000)
 
