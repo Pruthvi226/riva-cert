@@ -1,5 +1,13 @@
 # Verified research contribution
 
+## Information–risk alignment follow-up
+
+The follow-up's clearest contribution is an empirical characterization of when the posterior information criterion disagrees with observed predictive risk. In the main MIDOG analysis, RIVA's median Kendall association is −0.458. The original joint head also shows negative realized Spearman (−0.206). A paired mechanism intervention separates the effect of re-estimating target gradients from the effect of recomputing precision. Only the former reverses the median ranking in the shared plug-in model, and the reversal does not lead to a better equal-budget adaptive policy. [Diagnostic](INFORMATION_RISK_GAP.md) · [Regret](ACQUISITION_REGRET_ANALYSIS.md)
+
+The project rejoined all four development cohorts to verified labels, restored predictive evaluation on the three formerly unlabeled replay cohorts, checked 80 principal fitted states and 48 native sensitivity states, and ran 260 adaptive trajectories. It also completes the matched DAPA adapter and the paid calibration comparison. Additive scores, Brier variance, expected loss reduction and prediction-powered residual estimators have established precedents. The result is a mathematical and empirical failure characterization. Predictive and computational superiority remain unestablished. [Adaptive evidence](FINAL_PREDICTIVE_EXPERIMENTS.md) · [Final publication verdict](FINAL_PUBLICATION_VERDICT.md)
+
+## Prior support and inventory verification
+
 The strongest contribution is a theoretical and computational characterization of exact posterior-domain screening, with an empirical replication of its limits. Checked support compression recovers rank-based certificates that previously failed with nuisance coordinates. The same method works when only the contrasts have small support and preserves the absolute original objective. The experimental inventory bound further exploits the actual directions and prices of rank-one information items, with strict improvement in a constructed case. The MIDOG result confirms that one target is redundant for its actual 12-partner inventory even though a valid continuous rank-one action violates dominance. [Support theorem](EXACT_SUPPORT_COMPRESSION.md) · [Inventory theorem](INVENTORY_AWARE_THEOREMS.md) · [Originality audit](ORIGINALITY_AUDIT.md)
 
 | Acceptance gate | Evidence-backed disposition |

@@ -1,5 +1,17 @@
 # Originality and attribution audit
 
+## Information–risk alignment follow-up
+
+| Material checked | Attribution and disposition |
+|---|---|
+| Brier variance decomposition and exact conditional-risk movement | Proper scoring rules and total-variance identities are established. The paper derives the binary forms for this refit's probabilities and separates their estimands. |
+| Expected Brier acquisition and posterior covariance scores | Roy and McCallum, Bayesian EER, BEMPS, Soft MOCU, EPIG, GOODE and BAIT cover close information or expected-loss criteria. These are cited as prior art and adapted comparators. |
+| Residual calibration score | The algebraic Brier residual `(1−2p)(Y−q)` is directly a prediction-powered residual. Its role in this replay is a priced groupwise acquisition score. It is not presented as a new estimator. |
+| Paired re-fit intervention | The study varies prediction gradients and posterior precision separately on shared MIDOG states, repeats the sensitivity check in the native classifier and channel head, and tests the resulting rule under equal adaptive budgets. This combination is the narrow empirical contribution proposed here. It is not a priority claim. |
+| Repeated or higher-fidelity annotations | ActiveLab and cost-sensitive annotator allocation provide precedents. The fixed-price replay measures displaced first votes, repeat responses, reference labels and scoring labels in these cohorts. |
+
+The bounded phrase check compared ten follow-up notes with a selected corpus of 28 primary-source PDFs. It found zero exact overlaps of 12 consecutive normalized words. The audit preserves PDF hashes and per-document matches. This lexical check does not detect paraphrased arguments, certify plagiarism status, search the full literature or establish priority. The equation-level attribution above records the close antecedents identified in the focused review. [Phrase-overlap artifact](evidence/information_risk_text_overlap.json) · [Scientific priority review](SCIENTIFIC_PRIORITY_REVIEW.md) · [Publication verdict](FINAL_PUBLICATION_VERDICT.md)
+
 ## Final support and inventory validation
 
 | Audited material | Attribution and result |

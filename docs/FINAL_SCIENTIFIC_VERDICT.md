@@ -1,5 +1,9 @@
 # Scientific verdict
 
+## Information–risk alignment
+
+The MIDOG diagnosis replicated a negative association between local information and realized Brier improvement in both the matched plug-in model and the original joint RIVA head. Re-estimating the target gradients improved the plug-in ranking. The equal-budget study found that using the full-refit trace for repeated choices increased mean final worst-domain Brier on every cohort. Buying independent scoring labels did not produce consistent improvements either. The evidence supports a scoped characterization of this failure and its annotation costs. [Publication verdict](FINAL_PUBLICATION_VERDICT.md) · [Predictive evidence](FINAL_PREDICTIVE_EXPERIMENTS.md)
+
 ## Final support, inventory and adaptive validation
 
 The strongest supported contribution is a posterior-specific mathematical and computational verification method. Checked target support recovered all 216 earlier missed deletions and checked contrast support recovered 216 more on an independent common-component workload. The compressed certificate was slower than exhaustive scoring on the measured workloads. The inventory bound can improve the isotropic norm-ball certificate, and the exact MIDOG check confirms finite dominance. Across 12 real batch geometries, the inventory stage added zero deletions after joint spectral screening. Established branch-and-bound was the fastest exact method on the largest tested batch workloads. [Contribution and gates](FINAL_SCIENTIFIC_CONTRIBUTION.md) · [Benchmarks](COMPETITIVE_EXPERIMENTS.md)

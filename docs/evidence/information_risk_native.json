@@ -1,0 +1,2166 @@
+{
+  "config_sha256": "3cb31420053e712c204ab4f87ca9c6c946b157a14e2979edb32468343d73822e",
+  "records": [
+    {
+      "dataset": "camelyon17",
+      "fold": 0,
+      "seed": 92611,
+      "initial_votes": 24,
+      "initial_cost": 32,
+      "candidates": 32,
+      "realized": {
+        "riva_native": {
+          "spearman": -0.020894428152492667,
+          "kendall": -0.07258064516129033,
+          "top_k": 0.4,
+          "regret": 0.0010811105432800283,
+          "chosen_gain": 0.026809443009025824,
+          "oracle_gain": 0.027890553552305852
+        },
+        "native_refit": {
+          "spearman": -0.2441348973607038,
+          "kendall": -0.1532258064516129,
+          "top_k": 0.0,
+          "regret": 0.032983091513711205,
+          "chosen_gain": -0.005092537961405352,
+          "oracle_gain": 0.027890553552305852
+        }
+      },
+      "expected": {
+        "riva_native": {
+          "spearman": 0.3955278592375366,
+          "kendall": 0.3266129032258065,
+          "top_k": 0.4,
+          "regret": 8.53768349948535e-05,
+          "chosen_gain": 0.000612754850543371,
+          "oracle_gain": 0.0006981316855382246
+        },
+        "native_refit": {
+          "spearman": -0.3896627565982404,
+          "kendall": -0.26209677419354843,
+          "top_k": 0.0,
+          "regret": 0.0007237341963419156,
+          "chosen_gain": -2.5602510803691015e-05,
+          "oracle_gain": 0.0006981316855382246
+        }
+      },
+      "elapsed_ms": 546.033599996008
+    },
+    {
+      "dataset": "camelyon17",
+      "fold": 0,
+      "seed": 92617,
+      "initial_votes": 24,
+      "initial_cost": 32,
+      "candidates": 32,
+      "realized": {
+        "riva_native": {
+          "spearman": 0.09457478005865103,
+          "kendall": 0.048387096774193554,
+          "top_k": 0.8,
+          "regret": 0.04843294562252548,
+          "chosen_gain": -0.015317593068886526,
+          "oracle_gain": 0.033115352553638955
+        },
+        "native_refit": {
+          "spearman": 0.07038123167155425,
+          "kendall": 0.028225806451612906,
+          "top_k": 0.6,
+          "regret": 0.04843294562252548,
+          "chosen_gain": -0.015317593068886526,
+          "oracle_gain": 0.033115352553638955
+        }
+      },
+      "expected": {
+        "riva_native": {
+          "spearman": 0.7041788856304985,
+          "kendall": 0.5161290322580646,
+          "top_k": 0.2,
+          "regret": 0.0020505171503962215,
+          "chosen_gain": 0.0014802279211978894,
+          "oracle_gain": 0.003530745071594111
+        },
+        "native_refit": {
+          "spearman": -0.35520527859237533,
+          "kendall": -0.30241935483870974,
+          "top_k": 0.0,
+          "regret": 0.0020505171503962215,
+          "chosen_gain": 0.0014802279211978894,
+          "oracle_gain": 0.003530745071594111
+        }
+      },
+      "elapsed_ms": 488.3451000205241
+    },
+    {
+      "dataset": "camelyon17",
+      "fold": 0,
+      "seed": 92627,
+      "initial_votes": 24,
+      "initial_cost": 32,
+      "candidates": 32,
+      "realized": {
+        "riva_native": {
+          "spearman": -0.0784457478005865,
+          "kendall": -0.08467741935483872,
+          "top_k": 0.4,
+          "regret": 0.054906720976297174,
+          "chosen_gain": -0.012100584942357273,
+          "oracle_gain": 0.0428061360339399
+        },
+        "native_refit": {
+          "spearman": -0.08211143695014662,
+          "kendall": -0.10080645161290325,
+          "top_k": 0.4,
+          "regret": 0.054906720976297174,
+          "chosen_gain": -0.012100584942357273,
+          "oracle_gain": 0.0428061360339399
+        }
+      },
+      "expected": {
+        "riva_native": {
+          "spearman": 0.08980938416422286,
+          "kendall": 0.07258064516129033,
+          "top_k": 0.2,
+          "regret": 0.00023049202324161924,
+          "chosen_gain": -0.00013656871413351285,
+          "oracle_gain": 9.39233091081064e-05
+        },
+        "native_refit": {
+          "spearman": -0.04142228739002932,
+          "kendall": -0.024193548387096777,
+          "top_k": 0.2,
+          "regret": 0.00023049202324161924,
+          "chosen_gain": -0.00013656871413351285,
+          "oracle_gain": 9.39233091081064e-05
+        }
+      },
+      "elapsed_ms": 470.5754999886267
+    },
+    {
+      "dataset": "camelyon17",
+      "fold": 0,
+      "seed": 92641,
+      "initial_votes": 24,
+      "initial_cost": 32,
+      "candidates": 32,
+      "realized": {
+        "riva_native": {
+          "spearman": -0.44684750733137824,
+          "kendall": -0.3588709677419355,
+          "top_k": 0.2,
+          "regret": 0.04067696975295801,
+          "chosen_gain": -0.008001366763456308,
+          "oracle_gain": 0.0326756029895017
+        },
+        "native_refit": {
+          "spearman": -0.4769061583577712,
+          "kendall": -0.37096774193548393,
+          "top_k": 0.0,
+          "regret": 0.04067696975295801,
+          "chosen_gain": -0.008001366763456308,
+          "oracle_gain": 0.0326756029895017
+        }
+      },
+      "expected": {
+        "riva_native": {
+          "spearman": -0.846041055718475,
+          "kendall": -0.6733870967741937,
+          "top_k": 0.0,
+          "regret": 0.0024684122061475688,
+          "chosen_gain": -0.0027409033453075393,
+          "oracle_gain": -0.0002724911391599706
+        },
+        "native_refit": {
+          "spearman": -0.9659090909090909,
+          "kendall": -0.8629032258064517,
+          "top_k": 0.0,
+          "regret": 0.0024684122061475688,
+          "chosen_gain": -0.0027409033453075393,
+          "oracle_gain": -0.0002724911391599706
+        }
+      },
+      "elapsed_ms": 420.09309999411926
+    },
+    {
+      "dataset": "camelyon17",
+      "fold": 0,
+      "seed": 92611,
+      "initial_votes": 64,
+      "initial_cost": 72,
+      "candidates": 32,
+      "realized": {
+        "riva_native": {
+          "spearman": -0.16092375366568912,
+          "kendall": -0.17741935483870971,
+          "top_k": 0.6,
+          "regret": 0.005566822774520974,
+          "chosen_gain": 0.012816882935841933,
+          "oracle_gain": 0.018383705710362908
+        },
+        "native_refit": {
+          "spearman": -0.13819648093841638,
+          "kendall": -0.1532258064516129,
+          "top_k": 0.6,
+          "regret": 0.005566822774520974,
+          "chosen_gain": 0.012816882935841933,
+          "oracle_gain": 0.018383705710362908
+        }
+      },
+      "expected": {
+        "riva_native": {
+          "spearman": -0.3607038123167155,
+          "kendall": -0.23790322580645165,
+          "top_k": 0.0,
+          "regret": 0.0002918844037655176,
+          "chosen_gain": -0.00017908650621627654,
+          "oracle_gain": 0.00011279789754924108
+        },
+        "native_refit": {
+          "spearman": -0.3691348973607038,
+          "kendall": -0.2459677419354839,
+          "top_k": 0.0,
+          "regret": 0.0002918844037655176,
+          "chosen_gain": -0.00017908650621627654,
+          "oracle_gain": 0.00011279789754924108
+        }
+      },
+      "elapsed_ms": 597.266299999319
+    },
+    {
+      "dataset": "camelyon17",
+      "fold": 0,
+      "seed": 92617,
+      "initial_votes": 64,
+      "initial_cost": 72,
+      "candidates": 32,
+      "realized": {
+        "riva_native": {
+          "spearman": 0.40579178885630496,
+          "kendall": 0.27822580645161293,
+          "top_k": 0.6,
+          "regret": 0.004899007493015722,
+          "chosen_gain": 0.008254608428027749,
+          "oracle_gain": 0.013153615921043471
+        },
+        "native_refit": {
+          "spearman": 0.5399560117302052,
+          "kendall": 0.3790322580645162,
+          "top_k": 0.6,
+          "regret": 0.004899007493015722,
+          "chosen_gain": 0.008254608428027749,
+          "oracle_gain": 0.013153615921043471
+        }
+      },
+      "expected": {
+        "riva_native": {
+          "spearman": -0.3903958944281524,
+          "kendall": -0.28225806451612906,
+          "top_k": 0.0,
+          "regret": 0.0006261088475991929,
+          "chosen_gain": -0.00037220727717527345,
+          "oracle_gain": 0.0002539015704239194
+        },
+        "native_refit": {
+          "spearman": -0.41532258064516125,
+          "kendall": -0.26209677419354843,
+          "top_k": 0.0,
+          "regret": 0.0006261088475991929,
+          "chosen_gain": -0.00037220727717527345,
+          "oracle_gain": 0.0002539015704239194
+        }
+      },
+      "elapsed_ms": 560.806900030002
+    },
+    {
+      "dataset": "camelyon17",
+      "fold": 0,
+      "seed": 92627,
+      "initial_votes": 64,
+      "initial_cost": 72,
+      "candidates": 32,
+      "realized": {
+        "riva_native": {
+          "spearman": 0.09347507331378298,
+          "kendall": 0.024193548387096777,
+          "top_k": 0.8,
+          "regret": 0.0,
+          "chosen_gain": 0.018635047655375242,
+          "oracle_gain": 0.018635047655375242
+        },
+        "native_refit": {
+          "spearman": 0.08541055718475073,
+          "kendall": 0.036290322580645164,
+          "top_k": 0.8,
+          "regret": 0.0,
+          "chosen_gain": 0.018635047655375242,
+          "oracle_gain": 0.018635047655375242
+        }
+      },
+      "expected": {
+        "riva_native": {
+          "spearman": 0.031524926686217,
+          "kendall": 0.020161290322580648,
+          "top_k": 0.0,
+          "regret": 0.0005684457182175038,
+          "chosen_gain": 4.451751536065085e-05,
+          "oracle_gain": 0.0006129632335781547
+        },
+        "native_refit": {
+          "spearman": 0.03482404692082111,
+          "kendall": 0.024193548387096777,
+          "top_k": 0.0,
+          "regret": 0.0005684457182175038,
+          "chosen_gain": 4.451751536065085e-05,
+          "oracle_gain": 0.0006129632335781547
+        }
+      },
+      "elapsed_ms": 543.8207000261173
+    },
+    {
+      "dataset": "camelyon17",
+      "fold": 0,
+      "seed": 92641,
+      "initial_votes": 64,
+      "initial_cost": 72,
+      "candidates": 32,
+      "realized": {
+        "riva_native": {
+          "spearman": 0.03189149560117301,
+          "kendall": 0.00806451612903226,
+          "top_k": 0.4,
+          "regret": 0.03162835777174394,
+          "chosen_gain": -0.005090376126849205,
+          "oracle_gain": 0.026537981644894737
+        },
+        "native_refit": {
+          "spearman": 0.07074780058651026,
+          "kendall": 0.04435483870967743,
+          "top_k": 0.6,
+          "regret": 0.03162835777174394,
+          "chosen_gain": -0.005090376126849205,
+          "oracle_gain": 0.026537981644894737
+        }
+      },
+      "expected": {
+        "riva_native": {
+          "spearman": 0.4142228739002932,
+          "kendall": 0.2903225806451613,
+          "top_k": 0.6,
+          "regret": 0.00023816169758026327,
+          "chosen_gain": 0.0002133875439409398,
+          "oracle_gain": 0.0004515492415212031
+        },
+        "native_refit": {
+          "spearman": 0.4083577712609971,
+          "kendall": 0.2862903225806452,
+          "top_k": 0.8,
+          "regret": 0.00023816169758026327,
+          "chosen_gain": 0.0002133875439409398,
+          "oracle_gain": 0.0004515492415212031
+        }
+      },
+      "elapsed_ms": 565.607899974566
+    },
+    {
+      "dataset": "camelyon17",
+      "fold": 1,
+      "seed": 92611,
+      "initial_votes": 24,
+      "initial_cost": 32,
+      "candidates": 32,
+      "realized": {
+        "riva_native": {
+          "spearman": -0.04032258064516129,
+          "kendall": -0.040322580645161296,
+          "top_k": 0.2,
+          "regret": 0.024709164157507124,
+          "chosen_gain": 0.02081534574955851,
+          "oracle_gain": 0.045524509907065636
+        },
+        "native_refit": {
+          "spearman": -0.1096041055718475,
+          "kendall": -0.0685483870967742,
+          "top_k": 0.2,
+          "regret": 0.024709164157507124,
+          "chosen_gain": 0.02081534574955851,
+          "oracle_gain": 0.045524509907065636
+        }
+      },
+      "expected": {
+        "riva_native": {
+          "spearman": 0.021627565982404687,
+          "kendall": 0.01612903225806452,
+          "top_k": 0.0,
+          "regret": 0.0012092878110148341,
+          "chosen_gain": -0.00017577057773015322,
+          "oracle_gain": 0.001033517233284681
+        },
+        "native_refit": {
+          "spearman": -0.12426686217008798,
+          "kendall": -0.08467741935483872,
+          "top_k": 0.0,
+          "regret": 0.0012092878110148341,
+          "chosen_gain": -0.00017577057773015322,
+          "oracle_gain": 0.001033517233284681
+        }
+      },
+      "elapsed_ms": 527.8087999904528
+    },
+    {
+      "dataset": "camelyon17",
+      "fold": 1,
+      "seed": 92617,
+      "initial_votes": 24,
+      "initial_cost": 32,
+      "candidates": 32,
+      "realized": {
+        "riva_native": {
+          "spearman": 0.11143695014662756,
+          "kendall": 0.028225806451612906,
+          "top_k": 0.8,
+          "regret": 8.277959652625011e-05,
+          "chosen_gain": 0.05216335361950758,
+          "oracle_gain": 0.05224613321603383
+        },
+        "native_refit": {
+          "spearman": -0.021627565982404687,
+          "kendall": -0.012096774193548388,
+          "top_k": 0.2,
+          "regret": 0.08142787719751571,
+          "chosen_gain": -0.029181743981481878,
+          "oracle_gain": 0.05224613321603383
+        }
+      },
+      "expected": {
+        "riva_native": {
+          "spearman": 0.24303519061583576,
+          "kendall": 0.19758064516129034,
+          "top_k": 0.2,
+          "regret": 0.0016917574305798256,
+          "chosen_gain": 0.0037335179463277596,
+          "oracle_gain": 0.005425275376907585
+        },
+        "native_refit": {
+          "spearman": -0.7360703812316715,
+          "kendall": -0.5524193548387097,
+          "top_k": 0.0,
+          "regret": 0.0027136961569475607,
+          "chosen_gain": 0.0027115792199600246,
+          "oracle_gain": 0.005425275376907585
+        }
+      },
+      "elapsed_ms": 535.3338000131771
+    },
+    {
+      "dataset": "camelyon17",
+      "fold": 1,
+      "seed": 92627,
+      "initial_votes": 24,
+      "initial_cost": 32,
+      "candidates": 32,
+      "realized": {
+        "riva_native": {
+          "spearman": -0.12866568914956011,
+          "kendall": -0.09677419354838711,
+          "top_k": 0.4,
+          "regret": 0.008423564321963617,
+          "chosen_gain": 0.04781238974202395,
+          "oracle_gain": 0.05623595406398757
+        },
+        "native_refit": {
+          "spearman": -0.027126099706744865,
+          "kendall": 0.00806451612903226,
+          "top_k": 0.2,
+          "regret": 0.008423564321963617,
+          "chosen_gain": 0.04781238974202395,
+          "oracle_gain": 0.05623595406398757
+        }
+      },
+      "expected": {
+        "riva_native": {
+          "spearman": -0.5538856304985337,
+          "kendall": -0.3951612903225807,
+          "top_k": 0.0,
+          "regret": 0.00042515403757025557,
+          "chosen_gain": -0.0005629994579247899,
+          "oracle_gain": -0.00013784542035453432
+        },
+        "native_refit": {
+          "spearman": -0.690615835777126,
+          "kendall": -0.5161290322580646,
+          "top_k": 0.0,
+          "regret": 0.00042515403757025557,
+          "chosen_gain": -0.0005629994579247899,
+          "oracle_gain": -0.00013784542035453432
+        }
+      },
+      "elapsed_ms": 514.3338000052609
+    },
+    {
+      "dataset": "camelyon17",
+      "fold": 1,
+      "seed": 92641,
+      "initial_votes": 24,
+      "initial_cost": 32,
+      "candidates": 32,
+      "realized": {
+        "riva_native": {
+          "spearman": -0.30388563049853373,
+          "kendall": -0.22177419354838715,
+          "top_k": 0.2,
+          "regret": 0.019789621546061065,
+          "chosen_gain": 0.010082926862118813,
+          "oracle_gain": 0.029872548408179878
+        },
+        "native_refit": {
+          "spearman": -0.44574780058651026,
+          "kendall": -0.3467741935483872,
+          "top_k": 0.0,
+          "regret": 0.019789621546061065,
+          "chosen_gain": 0.010082926862118813,
+          "oracle_gain": 0.029872548408179878
+        }
+      },
+      "expected": {
+        "riva_native": {
+          "spearman": -0.7708944281524927,
+          "kendall": -0.5645161290322581,
+          "top_k": 0.0,
+          "regret": 0.0017097821825723797,
+          "chosen_gain": -0.001959927801170503,
+          "oracle_gain": -0.00025014561859812326
+        },
+        "native_refit": {
+          "spearman": -0.8984604105571847,
+          "kendall": -0.7459677419354841,
+          "top_k": 0.0,
+          "regret": 0.0017097821825723797,
+          "chosen_gain": -0.001959927801170503,
+          "oracle_gain": -0.00025014561859812326
+        }
+      },
+      "elapsed_ms": 405.1603999687359
+    },
+    {
+      "dataset": "camelyon17",
+      "fold": 1,
+      "seed": 92611,
+      "initial_votes": 64,
+      "initial_cost": 72,
+      "candidates": 32,
+      "realized": {
+        "riva_native": {
+          "spearman": 0.02346041055718475,
+          "kendall": 0.012096774193548388,
+          "top_k": 0.6,
+          "regret": 0.0,
+          "chosen_gain": 0.026894569599173357,
+          "oracle_gain": 0.026894569599173357
+        },
+        "native_refit": {
+          "spearman": 0.024926686217008793,
+          "kendall": 0.0,
+          "top_k": 0.6,
+          "regret": 0.0,
+          "chosen_gain": 0.026894569599173357,
+          "oracle_gain": 0.026894569599173357
+        }
+      },
+      "expected": {
+        "riva_native": {
+          "spearman": -0.6818181818181818,
+          "kendall": -0.5161290322580646,
+          "top_k": 0.0,
+          "regret": 0.0005273357887520769,
+          "chosen_gain": -0.0004916206187680142,
+          "oracle_gain": 3.571516998406271e-05
+        },
+        "native_refit": {
+          "spearman": -0.6950146627565981,
+          "kendall": -0.528225806451613,
+          "top_k": 0.0,
+          "regret": 0.0005273357887520769,
+          "chosen_gain": -0.0004916206187680142,
+          "oracle_gain": 3.571516998406271e-05
+        }
+      },
+      "elapsed_ms": 606.9974999991246
+    },
+    {
+      "dataset": "camelyon17",
+      "fold": 1,
+      "seed": 92617,
+      "initial_votes": 64,
+      "initial_cost": 72,
+      "candidates": 32,
+      "realized": {
+        "riva_native": {
+          "spearman": 0.23607038123167154,
+          "kendall": 0.1088709677419355,
+          "top_k": 0.8,
+          "regret": 0.0064687407346966375,
+          "chosen_gain": 0.011356455065160365,
+          "oracle_gain": 0.017825195799857002
+        },
+        "native_refit": {
+          "spearman": 0.313782991202346,
+          "kendall": 0.2016129032258065,
+          "top_k": 0.8,
+          "regret": 0.0064687407346966375,
+          "chosen_gain": 0.011356455065160365,
+          "oracle_gain": 0.017825195799857002
+        }
+      },
+      "expected": {
+        "riva_native": {
+          "spearman": -0.24743401759530786,
+          "kendall": -0.18548387096774197,
+          "top_k": 0.0,
+          "regret": 0.0010347993855134839,
+          "chosen_gain": -0.0007936708698437246,
+          "oracle_gain": 0.00024112851566975924
+        },
+        "native_refit": {
+          "spearman": -0.30021994134897356,
+          "kendall": -0.2056451612903226,
+          "top_k": 0.0,
+          "regret": 0.0010347993855134839,
+          "chosen_gain": -0.0007936708698437246,
+          "oracle_gain": 0.00024112851566975924
+        }
+      },
+      "elapsed_ms": 579.0811000042595
+    },
+    {
+      "dataset": "camelyon17",
+      "fold": 1,
+      "seed": 92627,
+      "initial_votes": 64,
+      "initial_cost": 72,
+      "candidates": 32,
+      "realized": {
+        "riva_native": {
+          "spearman": 0.0469208211143695,
+          "kendall": 0.024193548387096777,
+          "top_k": 0.6,
+          "regret": 0.00039767934201392907,
+          "chosen_gain": 0.020549972960404422,
+          "oracle_gain": 0.02094765230241835
+        },
+        "native_refit": {
+          "spearman": 0.11400293255131963,
+          "kendall": 0.07661290322580645,
+          "top_k": 0.6,
+          "regret": 0.00039767934201392907,
+          "chosen_gain": 0.020549972960404422,
+          "oracle_gain": 0.02094765230241835
+        }
+      },
+      "expected": {
+        "riva_native": {
+          "spearman": -0.32404692082111436,
+          "kendall": -0.22580645161290325,
+          "top_k": 0.0,
+          "regret": 0.0010032442402386405,
+          "chosen_gain": -0.00033340738924798885,
+          "oracle_gain": 0.0006698368509906517
+        },
+        "native_refit": {
+          "spearman": -0.3324780058651026,
+          "kendall": -0.22177419354838715,
+          "top_k": 0.0,
+          "regret": 0.0010032442402386405,
+          "chosen_gain": -0.00033340738924798885,
+          "oracle_gain": 0.0006698368509906517
+        }
+      },
+      "elapsed_ms": 556.8097999785095
+    },
+    {
+      "dataset": "camelyon17",
+      "fold": 1,
+      "seed": 92641,
+      "initial_votes": 64,
+      "initial_cost": 72,
+      "candidates": 32,
+      "realized": {
+        "riva_native": {
+          "spearman": -0.09934017595307917,
+          "kendall": -0.11693548387096775,
+          "top_k": 0.4,
+          "regret": 0.005031392156903514,
+          "chosen_gain": 0.033101528721827755,
+          "oracle_gain": 0.03813292087873127
+        },
+        "native_refit": {
+          "spearman": -0.1389296187683284,
+          "kendall": -0.17741935483870971,
+          "top_k": 0.6,
+          "regret": 0.005031392156903514,
+          "chosen_gain": 0.033101528721827755,
+          "oracle_gain": 0.03813292087873127
+        }
+      },
+      "expected": {
+        "riva_native": {
+          "spearman": 0.28995601173020524,
+          "kendall": 0.2459677419354839,
+          "top_k": 0.2,
+          "regret": 0.0007762304597088172,
+          "chosen_gain": -0.00013801778228040955,
+          "oracle_gain": 0.0006382126774284076
+        },
+        "native_refit": {
+          "spearman": 0.22214076246334308,
+          "kendall": 0.17741935483870971,
+          "top_k": 0.2,
+          "regret": 0.0007762304597088172,
+          "chosen_gain": -0.00013801778228040955,
+          "oracle_gain": 0.0006382126774284076
+        }
+      },
+      "elapsed_ms": 585.8245000126772
+    },
+    {
+      "dataset": "cifar10n",
+      "fold": 0,
+      "seed": 92611,
+      "initial_votes": 24,
+      "initial_cost": 32,
+      "candidates": 32,
+      "realized": {
+        "riva_native": {
+          "spearman": 0.3170821114369501,
+          "kendall": 0.16129032258064518,
+          "top_k": 0.4,
+          "regret": 0.008534974039208831,
+          "chosen_gain": 0.001003125694588436,
+          "oracle_gain": 0.009538099733797267
+        },
+        "native_refit": {
+          "spearman": 0.38599706744868034,
+          "kendall": 0.19758064516129034,
+          "top_k": 0.4,
+          "regret": 0.008534974039208831,
+          "chosen_gain": 0.001003125694588436,
+          "oracle_gain": 0.009538099733797267
+        }
+      },
+      "expected": {
+        "riva_native": {
+          "spearman": -0.8706011730205279,
+          "kendall": -0.6895161290322582,
+          "top_k": 0.0,
+          "regret": 0.0006984288502339558,
+          "chosen_gain": -0.0010576005322692039,
+          "oracle_gain": -0.00035917168203524803
+        },
+        "native_refit": {
+          "spearman": -0.8984604105571847,
+          "kendall": -0.7258064516129034,
+          "top_k": 0.0,
+          "regret": 0.0006984288502339558,
+          "chosen_gain": -0.0010576005322692039,
+          "oracle_gain": -0.00035917168203524803
+        }
+      },
+      "elapsed_ms": 477.01480000978336
+    },
+    {
+      "dataset": "cifar10n",
+      "fold": 0,
+      "seed": 92617,
+      "initial_votes": 24,
+      "initial_cost": 32,
+      "candidates": 32,
+      "realized": {
+        "riva_native": {
+          "spearman": 0.10300586510263929,
+          "kendall": 0.060483870967741944,
+          "top_k": 0.2,
+          "regret": 0.003167226405561857,
+          "chosen_gain": 0.0016212257675649322,
+          "oracle_gain": 0.004788452173126789
+        },
+        "native_refit": {
+          "spearman": 0.10593841642228738,
+          "kendall": 0.060483870967741944,
+          "top_k": 0.2,
+          "regret": 0.003167226405561857,
+          "chosen_gain": 0.0016212257675649322,
+          "oracle_gain": 0.004788452173126789
+        }
+      },
+      "expected": {
+        "riva_native": {
+          "spearman": -0.7921554252199412,
+          "kendall": -0.5967741935483871,
+          "top_k": 0.0,
+          "regret": 0.00042815554060481037,
+          "chosen_gain": -0.000902902980271148,
+          "oracle_gain": -0.00047474743966633765
+        },
+        "native_refit": {
+          "spearman": -0.8178152492668621,
+          "kendall": -0.6290322580645162,
+          "top_k": 0.0,
+          "regret": 0.00042815554060481037,
+          "chosen_gain": -0.000902902980271148,
+          "oracle_gain": -0.00047474743966633765
+        }
+      },
+      "elapsed_ms": 534.0896000270732
+    },
+    {
+      "dataset": "cifar10n",
+      "fold": 0,
+      "seed": 92627,
+      "initial_votes": 24,
+      "initial_cost": 32,
+      "candidates": 32,
+      "realized": {
+        "riva_native": {
+          "spearman": 0.5289589442815249,
+          "kendall": 0.3951612903225807,
+          "top_k": 0.8,
+          "regret": 0.0013272744319972885,
+          "chosen_gain": 0.005360837619140302,
+          "oracle_gain": 0.00668811205113759
+        },
+        "native_refit": {
+          "spearman": 0.5612170087976538,
+          "kendall": 0.44758064516129037,
+          "top_k": 1.0,
+          "regret": 0.0010777037966807623,
+          "chosen_gain": 0.005610408254456828,
+          "oracle_gain": 0.00668811205113759
+        }
+      },
+      "expected": {
+        "riva_native": {
+          "spearman": -0.8966275659824047,
+          "kendall": -0.7419354838709679,
+          "top_k": 0.0,
+          "regret": 0.0006036174981786041,
+          "chosen_gain": -0.0009831696042642449,
+          "oracle_gain": -0.0003795521060856407
+        },
+        "native_refit": {
+          "spearman": -0.8823313782991202,
+          "kendall": -0.7459677419354841,
+          "top_k": 0.0,
+          "regret": 0.0007490609391608205,
+          "chosen_gain": -0.0011286130452464612,
+          "oracle_gain": -0.0003795521060856407
+        }
+      },
+      "elapsed_ms": 505.2414999809116
+    },
+    {
+      "dataset": "cifar10n",
+      "fold": 0,
+      "seed": 92641,
+      "initial_votes": 24,
+      "initial_cost": 32,
+      "candidates": 32,
+      "realized": {
+        "riva_native": {
+          "spearman": 0.5373900293255132,
+          "kendall": 0.3790322580645162,
+          "top_k": 0.8,
+          "regret": 0.0,
+          "chosen_gain": 0.010484690772577354,
+          "oracle_gain": 0.010484690772577354
+        },
+        "native_refit": {
+          "spearman": 0.5399560117302052,
+          "kendall": 0.39919354838709686,
+          "top_k": 0.8,
+          "regret": 0.0,
+          "chosen_gain": 0.010484690772577354,
+          "oracle_gain": 0.010484690772577354
+        }
+      },
+      "expected": {
+        "riva_native": {
+          "spearman": -0.9343841642228737,
+          "kendall": -0.8024193548387097,
+          "top_k": 0.0,
+          "regret": 0.0008929885508113646,
+          "chosen_gain": -0.001306428916903737,
+          "oracle_gain": -0.0004134403660923725
+        },
+        "native_refit": {
+          "spearman": -0.9178885630498531,
+          "kendall": -0.7741935483870969,
+          "top_k": 0.0,
+          "regret": 0.0008929885508113646,
+          "chosen_gain": -0.001306428916903737,
+          "oracle_gain": -0.0004134403660923725
+        }
+      },
+      "elapsed_ms": 479.4355999911204
+    },
+    {
+      "dataset": "cifar10n",
+      "fold": 0,
+      "seed": 92611,
+      "initial_votes": 64,
+      "initial_cost": 72,
+      "candidates": 32,
+      "realized": {
+        "riva_native": {
+          "spearman": -0.08101173020527859,
+          "kendall": -0.028225806451612906,
+          "top_k": 0.4,
+          "regret": 0.0006735824369969168,
+          "chosen_gain": 0.0012255026794183443,
+          "oracle_gain": 0.0018990851164152611
+        },
+        "native_refit": {
+          "spearman": -0.06011730205278592,
+          "kendall": -0.020161290322580648,
+          "top_k": 0.4,
+          "regret": 0.0006735824369969168,
+          "chosen_gain": 0.0012255026794183443,
+          "oracle_gain": 0.0018990851164152611
+        }
+      },
+      "expected": {
+        "riva_native": {
+          "spearman": -0.7668621700879764,
+          "kendall": -0.5846774193548389,
+          "top_k": 0.0,
+          "regret": 0.00040068793247523667,
+          "chosen_gain": -0.0004751028997754523,
+          "oracle_gain": -7.441496730021564e-05
+        },
+        "native_refit": {
+          "spearman": -0.7932551319648092,
+          "kendall": -0.6169354838709679,
+          "top_k": 0.0,
+          "regret": 0.00040068793247523667,
+          "chosen_gain": -0.0004751028997754523,
+          "oracle_gain": -7.441496730021564e-05
+        }
+      },
+      "elapsed_ms": 522.9378999792971
+    },
+    {
+      "dataset": "cifar10n",
+      "fold": 0,
+      "seed": 92617,
+      "initial_votes": 64,
+      "initial_cost": 72,
+      "candidates": 32,
+      "realized": {
+        "riva_native": {
+          "spearman": 0.2925219941348973,
+          "kendall": 0.23790322580645165,
+          "top_k": 0.2,
+          "regret": 0.0067244333269415035,
+          "chosen_gain": 0.0019569095705316286,
+          "oracle_gain": 0.008681342897473132
+        },
+        "native_refit": {
+          "spearman": 0.3082844574780058,
+          "kendall": 0.2540322580645162,
+          "top_k": 0.2,
+          "regret": 0.0067244333269415035,
+          "chosen_gain": 0.0019569095705316286,
+          "oracle_gain": 0.008681342897473132
+        }
+      },
+      "expected": {
+        "riva_native": {
+          "spearman": -0.8423753665689148,
+          "kendall": -0.685483870967742,
+          "top_k": 0.0,
+          "regret": 0.00026160529005406555,
+          "chosen_gain": -0.0003147017736386729,
+          "oracle_gain": -5.309648358460734e-05
+        },
+        "native_refit": {
+          "spearman": -0.8786656891495599,
+          "kendall": -0.7258064516129034,
+          "top_k": 0.0,
+          "regret": 0.00026160529005406555,
+          "chosen_gain": -0.0003147017736386729,
+          "oracle_gain": -5.309648358460734e-05
+        }
+      },
+      "elapsed_ms": 510.2799000451341
+    },
+    {
+      "dataset": "cifar10n",
+      "fold": 0,
+      "seed": 92627,
+      "initial_votes": 64,
+      "initial_cost": 72,
+      "candidates": 32,
+      "realized": {
+        "riva_native": {
+          "spearman": 0.563049853372434,
+          "kendall": 0.403225806451613,
+          "top_k": 0.4,
+          "regret": 0.004661340530887903,
+          "chosen_gain": 0.00012887660771696008,
+          "oracle_gain": 0.004790217138604863
+        },
+        "native_refit": {
+          "spearman": 0.5696480938416422,
+          "kendall": 0.403225806451613,
+          "top_k": 0.4,
+          "regret": 0.004661340530887903,
+          "chosen_gain": 0.00012887660771696008,
+          "oracle_gain": 0.004790217138604863
+        }
+      },
+      "expected": {
+        "riva_native": {
+          "spearman": -0.8988269794721406,
+          "kendall": -0.7379032258064517,
+          "top_k": 0.0,
+          "regret": 0.0003103241722544327,
+          "chosen_gain": -0.00041597631922898307,
+          "oracle_gain": -0.0001056521469745504
+        },
+        "native_refit": {
+          "spearman": -0.9061583577712609,
+          "kendall": -0.7379032258064517,
+          "top_k": 0.0,
+          "regret": 0.0003103241722544327,
+          "chosen_gain": -0.00041597631922898307,
+          "oracle_gain": -0.0001056521469745504
+        }
+      },
+      "elapsed_ms": 522.4072000128217
+    },
+    {
+      "dataset": "cifar10n",
+      "fold": 0,
+      "seed": 92641,
+      "initial_votes": 64,
+      "initial_cost": 72,
+      "candidates": 32,
+      "realized": {
+        "riva_native": {
+          "spearman": 0.01099706744868035,
+          "kendall": 0.028225806451612906,
+          "top_k": 0.4,
+          "regret": 0.0018112227414013304,
+          "chosen_gain": 0.0015326991608160256,
+          "oracle_gain": 0.003343921902217356
+        },
+        "native_refit": {
+          "spearman": 0.022360703812316713,
+          "kendall": 0.036290322580645164,
+          "top_k": 0.4,
+          "regret": 0.0018112227414013304,
+          "chosen_gain": 0.0015326991608160256,
+          "oracle_gain": 0.003343921902217356
+        }
+      },
+      "expected": {
+        "riva_native": {
+          "spearman": -0.8563049853372433,
+          "kendall": -0.6814516129032259,
+          "top_k": 0.0,
+          "regret": 0.0002448950007706758,
+          "chosen_gain": -0.0003487208961537732,
+          "oracle_gain": -0.00010382589538309741
+        },
+        "native_refit": {
+          "spearman": -0.8658357771260996,
+          "kendall": -0.6975806451612904,
+          "top_k": 0.0,
+          "regret": 0.0002448950007706758,
+          "chosen_gain": -0.0003487208961537732,
+          "oracle_gain": -0.00010382589538309741
+        }
+      },
+      "elapsed_ms": 551.1626999941655
+    },
+    {
+      "dataset": "cifar10n",
+      "fold": 1,
+      "seed": 92611,
+      "initial_votes": 24,
+      "initial_cost": 32,
+      "candidates": 32,
+      "realized": {
+        "riva_native": {
+          "spearman": 0.30461876832844575,
+          "kendall": 0.1532258064516129,
+          "top_k": 0.4,
+          "regret": 0.009275486829545015,
+          "chosen_gain": 0.00036323472800525725,
+          "oracle_gain": 0.009638721557550273
+        },
+        "native_refit": {
+          "spearman": 0.34934017595307915,
+          "kendall": 0.18145161290322584,
+          "top_k": 0.4,
+          "regret": 0.009275486829545015,
+          "chosen_gain": 0.00036323472800525725,
+          "oracle_gain": 0.009638721557550273
+        }
+      },
+      "expected": {
+        "riva_native": {
+          "spearman": -0.9197214076246333,
+          "kendall": -0.7620967741935485,
+          "top_k": 0.0,
+          "regret": 0.000754708840983093,
+          "chosen_gain": -0.0010876107699547381,
+          "oracle_gain": -0.0003329019289716451
+        },
+        "native_refit": {
+          "spearman": -0.9340175953079178,
+          "kendall": -0.7903225806451614,
+          "top_k": 0.0,
+          "regret": 0.000754708840983093,
+          "chosen_gain": -0.0010876107699547381,
+          "oracle_gain": -0.0003329019289716451
+        }
+      },
+      "elapsed_ms": 491.65369995171204
+    },
+    {
+      "dataset": "cifar10n",
+      "fold": 1,
+      "seed": 92617,
+      "initial_votes": 24,
+      "initial_cost": 32,
+      "candidates": 32,
+      "realized": {
+        "riva_native": {
+          "spearman": 0.12903225806451613,
+          "kendall": 0.08870967741935486,
+          "top_k": 0.2,
+          "regret": 0.0035300776502495135,
+          "chosen_gain": 0.001520575566209964,
+          "oracle_gain": 0.0050506532164594775
+        },
+        "native_refit": {
+          "spearman": 0.15469208211143692,
+          "kendall": 0.08064516129032259,
+          "top_k": 0.2,
+          "regret": 0.0035300776502495135,
+          "chosen_gain": 0.001520575566209964,
+          "oracle_gain": 0.0050506532164594775
+        }
+      },
+      "expected": {
+        "riva_native": {
+          "spearman": -0.7379032258064516,
+          "kendall": -0.560483870967742,
+          "top_k": 0.0,
+          "regret": 0.0004065924636486403,
+          "chosen_gain": -0.0008708731582492392,
+          "oracle_gain": -0.0004642806946005989
+        },
+        "native_refit": {
+          "spearman": -0.7624633431085043,
+          "kendall": -0.6008064516129034,
+          "top_k": 0.0,
+          "regret": 0.0004065924636486403,
+          "chosen_gain": -0.0008708731582492392,
+          "oracle_gain": -0.0004642806946005989
+        }
+      },
+      "elapsed_ms": 544.0124000306241
+    },
+    {
+      "dataset": "cifar10n",
+      "fold": 1,
+      "seed": 92627,
+      "initial_votes": 24,
+      "initial_cost": 32,
+      "candidates": 32,
+      "realized": {
+        "riva_native": {
+          "spearman": 0.5274926686217009,
+          "kendall": 0.403225806451613,
+          "top_k": 1.0,
+          "regret": 0.0009600614238844674,
+          "chosen_gain": 0.004907140357268552,
+          "oracle_gain": 0.00586720178115302
+        },
+        "native_refit": {
+          "spearman": 0.5414222873900293,
+          "kendall": 0.39919354838709686,
+          "top_k": 0.8,
+          "regret": 0.0009600614238844674,
+          "chosen_gain": 0.004907140357268552,
+          "oracle_gain": 0.00586720178115302
+        }
+      },
+      "expected": {
+        "riva_native": {
+          "spearman": -0.8896627565982402,
+          "kendall": -0.7379032258064517,
+          "top_k": 0.0,
+          "regret": 0.0006682834258370611,
+          "chosen_gain": -0.0010140695661647646,
+          "oracle_gain": -0.00034578614032770356
+        },
+        "native_refit": {
+          "spearman": -0.9098240469208211,
+          "kendall": -0.7661290322580647,
+          "top_k": 0.0,
+          "regret": 0.0006682834258370611,
+          "chosen_gain": -0.0010140695661647646,
+          "oracle_gain": -0.00034578614032770356
+        }
+      },
+      "elapsed_ms": 493.9447999931872
+    },
+    {
+      "dataset": "cifar10n",
+      "fold": 1,
+      "seed": 92641,
+      "initial_votes": 24,
+      "initial_cost": 32,
+      "candidates": 32,
+      "realized": {
+        "riva_native": {
+          "spearman": 0.5443548387096774,
+          "kendall": 0.3790322580645162,
+          "top_k": 0.8,
+          "regret": 0.0,
+          "chosen_gain": 0.011316666907353529,
+          "oracle_gain": 0.011316666907353529
+        },
+        "native_refit": {
+          "spearman": 0.5461876832844574,
+          "kendall": 0.38306451612903236,
+          "top_k": 0.8,
+          "regret": 0.0,
+          "chosen_gain": 0.011316666907353529,
+          "oracle_gain": 0.011316666907353529
+        }
+      },
+      "expected": {
+        "riva_native": {
+          "spearman": -0.9402492668621699,
+          "kendall": -0.806451612903226,
+          "top_k": 0.0,
+          "regret": 0.0008441610583826612,
+          "chosen_gain": -0.0012589981251233413,
+          "oracle_gain": -0.0004148370667406801
+        },
+        "native_refit": {
+          "spearman": -0.93658357771261,
+          "kendall": -0.8024193548387097,
+          "top_k": 0.0,
+          "regret": 0.0008441610583826612,
+          "chosen_gain": -0.0012589981251233413,
+          "oracle_gain": -0.0004148370667406801
+        }
+      },
+      "elapsed_ms": 493.5278000193648
+    },
+    {
+      "dataset": "cifar10n",
+      "fold": 1,
+      "seed": 92611,
+      "initial_votes": 64,
+      "initial_cost": 72,
+      "candidates": 32,
+      "realized": {
+        "riva_native": {
+          "spearman": 0.056451612903225805,
+          "kendall": 0.04435483870967743,
+          "top_k": 0.4,
+          "regret": 0.003354210145647546,
+          "chosen_gain": -0.0011452235987391146,
+          "oracle_gain": 0.0022089865469084313
+        },
+        "native_refit": {
+          "spearman": 0.07368035190615835,
+          "kendall": 0.052419354838709686,
+          "top_k": 0.4,
+          "regret": 0.0005517996310804851,
+          "chosen_gain": 0.0016571869158279462,
+          "oracle_gain": 0.0022089865469084313
+        }
+      },
+      "expected": {
+        "riva_native": {
+          "spearman": -0.8071847507331378,
+          "kendall": -0.6250000000000001,
+          "top_k": 0.0,
+          "regret": 0.0003197923548488732,
+          "chosen_gain": -0.00039005464012537055,
+          "oracle_gain": -7.02622852764973e-05
+        },
+        "native_refit": {
+          "spearman": -0.8387096774193546,
+          "kendall": -0.6411290322580646,
+          "top_k": 0.0,
+          "regret": 0.0004733972478430916,
+          "chosen_gain": -0.0005436595331195889,
+          "oracle_gain": -7.02622852764973e-05
+        }
+      },
+      "elapsed_ms": 563.0880999960937
+    },
+    {
+      "dataset": "cifar10n",
+      "fold": 1,
+      "seed": 92617,
+      "initial_votes": 64,
+      "initial_cost": 72,
+      "candidates": 32,
+      "realized": {
+        "riva_native": {
+          "spearman": 0.27932551319648086,
+          "kendall": 0.19354838709677422,
+          "top_k": 0.2,
+          "regret": 0.006926233088273254,
+          "chosen_gain": 0.0018752847855440513,
+          "oracle_gain": 0.008801517873817305
+        },
+        "native_refit": {
+          "spearman": 0.28739002932551316,
+          "kendall": 0.2016129032258065,
+          "top_k": 0.2,
+          "regret": 0.006926233088273254,
+          "chosen_gain": 0.0018752847855440513,
+          "oracle_gain": 0.008801517873817305
+        }
+      },
+      "expected": {
+        "riva_native": {
+          "spearman": -0.8914956011730205,
+          "kendall": -0.7459677419354841,
+          "top_k": 0.0,
+          "regret": 0.0002718531446035116,
+          "chosen_gain": -0.0003276705620348651,
+          "oracle_gain": -5.581741743135353e-05
+        },
+        "native_refit": {
+          "spearman": -0.9186217008797654,
+          "kendall": -0.8024193548387097,
+          "top_k": 0.0,
+          "regret": 0.0002718531446035116,
+          "chosen_gain": -0.0003276705620348651,
+          "oracle_gain": -5.581741743135353e-05
+        }
+      },
+      "elapsed_ms": 554.6151000307873
+    },
+    {
+      "dataset": "cifar10n",
+      "fold": 1,
+      "seed": 92627,
+      "initial_votes": 64,
+      "initial_cost": 72,
+      "candidates": 32,
+      "realized": {
+        "riva_native": {
+          "spearman": 0.5355571847507331,
+          "kendall": 0.39919354838709686,
+          "top_k": 0.4,
+          "regret": 0.005512687270960048,
+          "chosen_gain": -0.00011945928342410594,
+          "oracle_gain": 0.005393227987535942
+        },
+        "native_refit": {
+          "spearman": 0.5542521994134897,
+          "kendall": 0.4112903225806452,
+          "top_k": 0.4,
+          "regret": 0.005512687270960048,
+          "chosen_gain": -0.00011945928342410594,
+          "oracle_gain": 0.005393227987535942
+        }
+      },
+      "expected": {
+        "riva_native": {
+          "spearman": -0.9186217008797654,
+          "kendall": -0.7701612903225807,
+          "top_k": 0.0,
+          "regret": 0.00041471096332030286,
+          "chosen_gain": -0.0005038381578761555,
+          "oracle_gain": -8.912719455585256e-05
+        },
+        "native_refit": {
+          "spearman": -0.9211876832844573,
+          "kendall": -0.7741935483870969,
+          "top_k": 0.0,
+          "regret": 0.00041471096332030286,
+          "chosen_gain": -0.0005038381578761555,
+          "oracle_gain": -8.912719455585256e-05
+        }
+      },
+      "elapsed_ms": 578.4207999822684
+    },
+    {
+      "dataset": "cifar10n",
+      "fold": 1,
+      "seed": 92641,
+      "initial_votes": 64,
+      "initial_cost": 72,
+      "candidates": 32,
+      "realized": {
+        "riva_native": {
+          "spearman": 0.13013196480938416,
+          "kendall": 0.11693548387096775,
+          "top_k": 0.4,
+          "regret": 0.0014262448682278994,
+          "chosen_gain": 0.001566754467021092,
+          "oracle_gain": 0.0029929993352489914
+        },
+        "native_refit": {
+          "spearman": 0.12060117302052785,
+          "kendall": 0.12096774193548389,
+          "top_k": 0.4,
+          "regret": 0.0014262448682278994,
+          "chosen_gain": 0.001566754467021092,
+          "oracle_gain": 0.0029929993352489914
+        }
+      },
+      "expected": {
+        "riva_native": {
+          "spearman": -0.8896627565982402,
+          "kendall": -0.7459677419354841,
+          "top_k": 0.0,
+          "regret": 0.00028415628505694765,
+          "chosen_gain": -0.0003721965723742491,
+          "oracle_gain": -8.804028731730147e-05
+        },
+        "native_refit": {
+          "spearman": -0.908357771260997,
+          "kendall": -0.7741935483870969,
+          "top_k": 0.0,
+          "regret": 0.00028415628505694765,
+          "chosen_gain": -0.0003721965723742491,
+          "oracle_gain": -8.804028731730147e-05
+        }
+      },
+      "elapsed_ms": 569.8866000166163
+    },
+    {
+      "dataset": "midog25",
+      "fold": 0,
+      "seed": 92611,
+      "initial_votes": 24,
+      "initial_cost": 32,
+      "candidates": 32,
+      "realized": {
+        "riva_native": {
+          "spearman": 0.4160557184750733,
+          "kendall": 0.2943548387096775,
+          "top_k": 0.0,
+          "regret": 0.009068794006705155,
+          "chosen_gain": -0.0006331034606740504,
+          "oracle_gain": 0.008435690546031105
+        },
+        "native_refit": {
+          "spearman": 0.4167888563049853,
+          "kendall": 0.28225806451612906,
+          "top_k": 0.2,
+          "regret": 0.008875724301158794,
+          "chosen_gain": -0.00044003375512768894,
+          "oracle_gain": 0.008435690546031105
+        }
+      },
+      "expected": {
+        "riva_native": {
+          "spearman": -0.6451612903225806,
+          "kendall": -0.49596774193548393,
+          "top_k": 0.2,
+          "regret": 0.0002737284932019165,
+          "chosen_gain": -3.484548595478426e-05,
+          "oracle_gain": 0.0002388830072471322
+        },
+        "native_refit": {
+          "spearman": -0.2225073313782991,
+          "kendall": -0.1370967741935484,
+          "top_k": 0.0,
+          "regret": 0.00029461366869551096,
+          "chosen_gain": -5.5730661448378746e-05,
+          "oracle_gain": 0.0002388830072471322
+        }
+      },
+      "elapsed_ms": 645.3195000067353
+    },
+    {
+      "dataset": "midog25",
+      "fold": 0,
+      "seed": 92617,
+      "initial_votes": 24,
+      "initial_cost": 32,
+      "candidates": 32,
+      "realized": {
+        "riva_native": {
+          "spearman": -0.11290322580645161,
+          "kendall": -0.09274193548387098,
+          "top_k": 0.4,
+          "regret": 0.0029063495036345532,
+          "chosen_gain": -0.0011397975482265732,
+          "oracle_gain": 0.00176655195540798
+        },
+        "native_refit": {
+          "spearman": -0.08980938416422286,
+          "kendall": -0.07258064516129033,
+          "top_k": 0.2,
+          "regret": 0.0029063495036345532,
+          "chosen_gain": -0.0011397975482265732,
+          "oracle_gain": 0.00176655195540798
+        }
+      },
+      "expected": {
+        "riva_native": {
+          "spearman": -0.785923753665689,
+          "kendall": -0.5766129032258065,
+          "top_k": 0.0,
+          "regret": 0.0003298981760029493,
+          "chosen_gain": -0.0004370871890290977,
+          "oracle_gain": -0.0001071890130261484
+        },
+        "native_refit": {
+          "spearman": -0.7976539589442814,
+          "kendall": -0.5967741935483871,
+          "top_k": 0.0,
+          "regret": 0.0003298981760029493,
+          "chosen_gain": -0.0004370871890290977,
+          "oracle_gain": -0.0001071890130261484
+        }
+      },
+      "elapsed_ms": 594.907000020612
+    },
+    {
+      "dataset": "midog25",
+      "fold": 0,
+      "seed": 92627,
+      "initial_votes": 24,
+      "initial_cost": 32,
+      "candidates": 32,
+      "realized": {
+        "riva_native": {
+          "spearman": -0.9241202346041054,
+          "kendall": -0.7620967741935485,
+          "top_k": 0.0,
+          "regret": 0.001138464594600791,
+          "chosen_gain": -0.0013894927710168814,
+          "oracle_gain": -0.00025102817641609043
+        },
+        "native_refit": {
+          "spearman": -0.3867302052785923,
+          "kendall": -0.2903225806451613,
+          "top_k": 0.0,
+          "regret": 0.001138464594600791,
+          "chosen_gain": -0.0013894927710168814,
+          "oracle_gain": -0.00025102817641609043
+        }
+      },
+      "expected": {
+        "riva_native": {
+          "spearman": 0.18071847507331376,
+          "kendall": 0.14112903225806453,
+          "top_k": 0.2,
+          "regret": 0.0003269197125144797,
+          "chosen_gain": -0.00033908057164543255,
+          "oracle_gain": -1.216085913095284e-05
+        },
+        "native_refit": {
+          "spearman": 0.4197214076246334,
+          "kendall": 0.3064516129032258,
+          "top_k": 0.2,
+          "regret": 0.0003269197125144797,
+          "chosen_gain": -0.00033908057164543255,
+          "oracle_gain": -1.216085913095284e-05
+        }
+      },
+      "elapsed_ms": 643.7115000444464
+    },
+    {
+      "dataset": "midog25",
+      "fold": 0,
+      "seed": 92641,
+      "initial_votes": 24,
+      "initial_cost": 32,
+      "candidates": 32,
+      "realized": {
+        "riva_native": {
+          "spearman": -0.14259530791788855,
+          "kendall": -0.08870967741935486,
+          "top_k": 0.2,
+          "regret": 0.006655551471854454,
+          "chosen_gain": -0.0016094375823601514,
+          "oracle_gain": 0.0050461138894943025
+        },
+        "native_refit": {
+          "spearman": -0.5120967741935484,
+          "kendall": -0.39112903225806456,
+          "top_k": 0.0,
+          "regret": 0.006655551471854454,
+          "chosen_gain": -0.0016094375823601514,
+          "oracle_gain": 0.0050461138894943025
+        }
+      },
+      "expected": {
+        "riva_native": {
+          "spearman": -0.34310850439882695,
+          "kendall": -0.23790322580645165,
+          "top_k": 0.2,
+          "regret": 0.00016698764508437324,
+          "chosen_gain": -4.2996106705231896e-05,
+          "oracle_gain": 0.00012399153837914134
+        },
+        "native_refit": {
+          "spearman": -0.06744868035190615,
+          "kendall": -0.10483870967741937,
+          "top_k": 0.0,
+          "regret": 0.00016698764508437324,
+          "chosen_gain": -4.2996106705231896e-05,
+          "oracle_gain": 0.00012399153837914134
+        }
+      },
+      "elapsed_ms": 667.2814000048675
+    },
+    {
+      "dataset": "midog25",
+      "fold": 0,
+      "seed": 92611,
+      "initial_votes": 64,
+      "initial_cost": 72,
+      "candidates": 32,
+      "realized": {
+        "riva_native": {
+          "spearman": -0.6964809384164222,
+          "kendall": -0.6008064516129034,
+          "top_k": 0.2,
+          "regret": 0.0034920584753675155,
+          "chosen_gain": -0.0005691507896446735,
+          "oracle_gain": 0.002922907685722842
+        },
+        "native_refit": {
+          "spearman": 0.5967741935483871,
+          "kendall": 0.40725806451612906,
+          "top_k": 0.4,
+          "regret": 0.003000181768396032,
+          "chosen_gain": -7.727408267318991e-05,
+          "oracle_gain": 0.002922907685722842
+        }
+      },
+      "expected": {
+        "riva_native": {
+          "spearman": 0.7272727272727272,
+          "kendall": 0.5241935483870969,
+          "top_k": 0.4,
+          "regret": 2.6439290482702517e-05,
+          "chosen_gain": 8.69425658321587e-05,
+          "oracle_gain": 0.00011338185631486121
+        },
+        "native_refit": {
+          "spearman": -0.7430351906158358,
+          "kendall": -0.5564516129032259,
+          "top_k": 0.0,
+          "regret": 0.00010901916386879053,
+          "chosen_gain": 4.36269244607068e-06,
+          "oracle_gain": 0.00011338185631486121
+        }
+      },
+      "elapsed_ms": 719.4531999994069
+    },
+    {
+      "dataset": "midog25",
+      "fold": 0,
+      "seed": 92617,
+      "initial_votes": 64,
+      "initial_cost": 72,
+      "candidates": 32,
+      "realized": {
+        "riva_native": {
+          "spearman": -0.4754398826979472,
+          "kendall": -0.3588709677419355,
+          "top_k": 0.2,
+          "regret": 0.00406434305863182,
+          "chosen_gain": -0.0013548560895904338,
+          "oracle_gain": 0.002709486969041386
+        },
+        "native_refit": {
+          "spearman": -0.3574046920821114,
+          "kendall": -0.2459677419354839,
+          "top_k": 0.4,
+          "regret": 0.00406434305863182,
+          "chosen_gain": -0.0013548560895904338,
+          "oracle_gain": 0.002709486969041386
+        }
+      },
+      "expected": {
+        "riva_native": {
+          "spearman": -0.9061583577712609,
+          "kendall": -0.7419354838709679,
+          "top_k": 0.0,
+          "regret": 0.00038083575277393335,
+          "chosen_gain": -0.0003539000117526083,
+          "oracle_gain": 2.693574102132503e-05
+        },
+        "native_refit": {
+          "spearman": -0.7313049853372434,
+          "kendall": -0.5725806451612904,
+          "top_k": 0.0,
+          "regret": 0.00038083575277393335,
+          "chosen_gain": -0.0003539000117526083,
+          "oracle_gain": 2.693574102132503e-05
+        }
+      },
+      "elapsed_ms": 676.2986999819987
+    },
+    {
+      "dataset": "midog25",
+      "fold": 0,
+      "seed": 92627,
+      "initial_votes": 64,
+      "initial_cost": 72,
+      "candidates": 32,
+      "realized": {
+        "riva_native": {
+          "spearman": -0.1535923753665689,
+          "kendall": -0.10483870967741937,
+          "top_k": 0.0,
+          "regret": 0.0055125912645618835,
+          "chosen_gain": -6.880473356546402e-05,
+          "oracle_gain": 0.0054437865309964195
+        },
+        "native_refit": {
+          "spearman": -0.25329912023460405,
+          "kendall": -0.17741935483870971,
+          "top_k": 0.0,
+          "regret": 0.0055125912645618835,
+          "chosen_gain": -6.880473356546402e-05,
+          "oracle_gain": 0.0054437865309964195
+        }
+      },
+      "expected": {
+        "riva_native": {
+          "spearman": -0.7434017595307918,
+          "kendall": -0.5806451612903226,
+          "top_k": 0.0,
+          "regret": 0.0002666775547362696,
+          "chosen_gain": -0.00027841490439972465,
+          "oracle_gain": -1.1737349663455025e-05
+        },
+        "native_refit": {
+          "spearman": -0.5780791788856304,
+          "kendall": -0.4516129032258065,
+          "top_k": 0.0,
+          "regret": 0.0002666775547362696,
+          "chosen_gain": -0.00027841490439972465,
+          "oracle_gain": -1.1737349663455025e-05
+        }
+      },
+      "elapsed_ms": 726.9563999725506
+    },
+    {
+      "dataset": "midog25",
+      "fold": 0,
+      "seed": 92641,
+      "initial_votes": 64,
+      "initial_cost": 72,
+      "candidates": 32,
+      "realized": {
+        "riva_native": {
+          "spearman": -0.46187683284457465,
+          "kendall": -0.3306451612903226,
+          "top_k": 0.0,
+          "regret": 0.004173795109926159,
+          "chosen_gain": -0.00019062228867428033,
+          "oracle_gain": 0.003983172821251879
+        },
+        "native_refit": {
+          "spearman": -0.3900293255131964,
+          "kendall": -0.28225806451612906,
+          "top_k": 0.0,
+          "regret": 0.004173795109926159,
+          "chosen_gain": -0.00019062228867428033,
+          "oracle_gain": 0.003983172821251879
+        }
+      },
+      "expected": {
+        "riva_native": {
+          "spearman": -0.7738269794721406,
+          "kendall": -0.5725806451612904,
+          "top_k": 0.0,
+          "regret": 0.00035975724506103336,
+          "chosen_gain": -0.00035814996776432656,
+          "oracle_gain": 1.6072772967067961e-06
+        },
+        "native_refit": {
+          "spearman": -0.7305718475073313,
+          "kendall": -0.5483870967741936,
+          "top_k": 0.0,
+          "regret": 0.00035975724506103336,
+          "chosen_gain": -0.00035814996776432656,
+          "oracle_gain": 1.6072772967067961e-06
+        }
+      },
+      "elapsed_ms": 706.5937999868765
+    },
+    {
+      "dataset": "midog25",
+      "fold": 1,
+      "seed": 92611,
+      "initial_votes": 24,
+      "initial_cost": 32,
+      "candidates": 32,
+      "realized": {
+        "riva_native": {
+          "spearman": 0.22287390029325513,
+          "kendall": 0.1653225806451613,
+          "top_k": 0.0,
+          "regret": 0.01288944705988665,
+          "chosen_gain": -0.0006021647221313986,
+          "oracle_gain": 0.012287282337755251
+        },
+        "native_refit": {
+          "spearman": 0.17778592375366567,
+          "kendall": 0.12903225806451615,
+          "top_k": 0.0,
+          "regret": 0.013675603771056588,
+          "chosen_gain": -0.0013883214333013372,
+          "oracle_gain": 0.012287282337755251
+        }
+      },
+      "expected": {
+        "riva_native": {
+          "spearman": -0.5806451612903225,
+          "kendall": -0.4274193548387097,
+          "top_k": 0.0,
+          "regret": 0.00041585125413547873,
+          "chosen_gain": -5.77353995202783e-05,
+          "oracle_gain": 0.00035811585461520043
+        },
+        "native_refit": {
+          "spearman": -0.627565982404692,
+          "kendall": -0.4395161290322581,
+          "top_k": 0.0,
+          "regret": 0.0002761357154167899,
+          "chosen_gain": 8.198013919841055e-05,
+          "oracle_gain": 0.00035811585461520043
+        }
+      },
+      "elapsed_ms": 666.3168999948539
+    },
+    {
+      "dataset": "midog25",
+      "fold": 1,
+      "seed": 92617,
+      "initial_votes": 24,
+      "initial_cost": 32,
+      "candidates": 32,
+      "realized": {
+        "riva_native": {
+          "spearman": -0.08614369501466275,
+          "kendall": -0.060483870967741944,
+          "top_k": 0.2,
+          "regret": 0.009822576676165956,
+          "chosen_gain": -0.001472629313649304,
+          "oracle_gain": 0.008349947362516652
+        },
+        "native_refit": {
+          "spearman": 0.00036656891495601173,
+          "kendall": -0.00403225806451613,
+          "top_k": 0.2,
+          "regret": 0.009822576676165956,
+          "chosen_gain": -0.001472629313649304,
+          "oracle_gain": 0.008349947362516652
+        }
+      },
+      "expected": {
+        "riva_native": {
+          "spearman": -0.8878299120234603,
+          "kendall": -0.717741935483871,
+          "top_k": 0.0,
+          "regret": 0.0004877766328195798,
+          "chosen_gain": -0.0004617154270440684,
+          "oracle_gain": 2.6061205775511397e-05
+        },
+        "native_refit": {
+          "spearman": -0.8684017595307918,
+          "kendall": -0.7016129032258065,
+          "top_k": 0.0,
+          "regret": 0.0004877766328195798,
+          "chosen_gain": -0.0004617154270440684,
+          "oracle_gain": 2.6061205775511397e-05
+        }
+      },
+      "elapsed_ms": 659.8129000049084
+    },
+    {
+      "dataset": "midog25",
+      "fold": 1,
+      "seed": 92627,
+      "initial_votes": 24,
+      "initial_cost": 32,
+      "candidates": 32,
+      "realized": {
+        "riva_native": {
+          "spearman": -0.7096774193548386,
+          "kendall": -0.5403225806451614,
+          "top_k": 0.0,
+          "regret": 0.0008069747561316176,
+          "chosen_gain": -0.0012431820050520792,
+          "oracle_gain": -0.0004362072489204616
+        },
+        "native_refit": {
+          "spearman": -0.6359970674486803,
+          "kendall": -0.467741935483871,
+          "top_k": 0.0,
+          "regret": 0.0008069747561316176,
+          "chosen_gain": -0.0012431820050520792,
+          "oracle_gain": -0.0004362072489204616
+        }
+      },
+      "expected": {
+        "riva_native": {
+          "spearman": -0.5428885630498533,
+          "kendall": -0.3790322580645162,
+          "top_k": 0.0,
+          "regret": 0.0004940294271323731,
+          "chosen_gain": -0.00045834454613369097,
+          "oracle_gain": 3.568488099868212e-05
+        },
+        "native_refit": {
+          "spearman": -0.4728739002932551,
+          "kendall": -0.37096774193548393,
+          "top_k": 0.0,
+          "regret": 0.0004940294271323731,
+          "chosen_gain": -0.00045834454613369097,
+          "oracle_gain": 3.568488099868212e-05
+        }
+      },
+      "elapsed_ms": 690.1607000036165
+    },
+    {
+      "dataset": "midog25",
+      "fold": 1,
+      "seed": 92641,
+      "initial_votes": 24,
+      "initial_cost": 32,
+      "candidates": 32,
+      "realized": {
+        "riva_native": {
+          "spearman": -0.3720674486803519,
+          "kendall": -0.2701612903225807,
+          "top_k": 0.2,
+          "regret": 0.011564425862709976,
+          "chosen_gain": -0.001019707998189373,
+          "oracle_gain": 0.010544717864520603
+        },
+        "native_refit": {
+          "spearman": -0.31524926686217003,
+          "kendall": -0.2298387096774194,
+          "top_k": 0.0,
+          "regret": 0.012268362321593257,
+          "chosen_gain": -0.001723644457072654,
+          "oracle_gain": 0.010544717864520603
+        }
+      },
+      "expected": {
+        "riva_native": {
+          "spearman": -0.1726539589442815,
+          "kendall": -0.12500000000000003,
+          "top_k": 0.2,
+          "regret": 0.00034991718920151984,
+          "chosen_gain": -4.888522323490585e-05,
+          "oracle_gain": 0.000301031965966614
+        },
+        "native_refit": {
+          "spearman": -0.3350439882697947,
+          "kendall": -0.21370967741935484,
+          "top_k": 0.0,
+          "regret": 0.0002778634231597938,
+          "chosen_gain": 2.3168542806820168e-05,
+          "oracle_gain": 0.000301031965966614
+        }
+      },
+      "elapsed_ms": 657.4594000121579
+    },
+    {
+      "dataset": "midog25",
+      "fold": 1,
+      "seed": 92611,
+      "initial_votes": 64,
+      "initial_cost": 72,
+      "candidates": 32,
+      "realized": {
+        "riva_native": {
+          "spearman": -0.5843108504398826,
+          "kendall": -0.4435483870967743,
+          "top_k": 0.0,
+          "regret": 0.007104268932961316,
+          "chosen_gain": -0.00010061692963275748,
+          "oracle_gain": 0.007003652003328559
+        },
+        "native_refit": {
+          "spearman": 0.4255865102639296,
+          "kendall": 0.2701612903225807,
+          "top_k": 0.4,
+          "regret": 0.00714612927824379,
+          "chosen_gain": -0.00014247727491523143,
+          "oracle_gain": 0.007003652003328559
+        }
+      },
+      "expected": {
+        "riva_native": {
+          "spearman": 0.7049120234604105,
+          "kendall": 0.6129032258064516,
+          "top_k": 0.6,
+          "regret": 0.00018969278498394637,
+          "chosen_gain": -1.6857413568829104e-05,
+          "oracle_gain": 0.00017283537141511728
+        },
+        "native_refit": {
+          "spearman": -0.5487536656891494,
+          "kendall": -0.40725806451612906,
+          "top_k": 0.0,
+          "regret": 0.00016235512223629608,
+          "chosen_gain": 1.0480249178821207e-05,
+          "oracle_gain": 0.00017283537141511728
+        }
+      },
+      "elapsed_ms": 719.3680999916978
+    },
+    {
+      "dataset": "midog25",
+      "fold": 1,
+      "seed": 92617,
+      "initial_votes": 64,
+      "initial_cost": 72,
+      "candidates": 32,
+      "realized": {
+        "riva_native": {
+          "spearman": -0.1946480938416422,
+          "kendall": -0.1088709677419355,
+          "top_k": 0.2,
+          "regret": 0.004908825348495904,
+          "chosen_gain": -0.0001646093403819271,
+          "oracle_gain": 0.004744216008113977
+        },
+        "native_refit": {
+          "spearman": -0.1096041055718475,
+          "kendall": -0.04435483870967743,
+          "top_k": 0.2,
+          "regret": 0.004908825348495904,
+          "chosen_gain": -0.0001646093403819271,
+          "oracle_gain": 0.004744216008113977
+        }
+      },
+      "expected": {
+        "riva_native": {
+          "spearman": -0.7576979472140761,
+          "kendall": -0.5725806451612904,
+          "top_k": 0.0,
+          "regret": 0.0005140448066215925,
+          "chosen_gain": -0.0004545014108987497,
+          "oracle_gain": 5.9543395722842795e-05
+        },
+        "native_refit": {
+          "spearman": -0.7657624633431085,
+          "kendall": -0.588709677419355,
+          "top_k": 0.0,
+          "regret": 0.0005140448066215925,
+          "chosen_gain": -0.0004545014108987497,
+          "oracle_gain": 5.9543395722842795e-05
+        }
+      },
+      "elapsed_ms": 721.2131000123918
+    },
+    {
+      "dataset": "midog25",
+      "fold": 1,
+      "seed": 92627,
+      "initial_votes": 64,
+      "initial_cost": 72,
+      "candidates": 32,
+      "realized": {
+        "riva_native": {
+          "spearman": -0.04618768328445748,
+          "kendall": -0.05645161290322581,
+          "top_k": 0.2,
+          "regret": 0.002804741616857731,
+          "chosen_gain": 0.0001885865945809584,
+          "oracle_gain": 0.0029933282114386894
+        },
+        "native_refit": {
+          "spearman": -0.021627565982404687,
+          "kendall": -0.036290322580645164,
+          "top_k": 0.2,
+          "regret": 0.002804741616857731,
+          "chosen_gain": 0.0001885865945809584,
+          "oracle_gain": 0.0029933282114386894
+        }
+      },
+      "expected": {
+        "riva_native": {
+          "spearman": -0.87683284457478,
+          "kendall": -0.7056451612903227,
+          "top_k": 0.0,
+          "regret": 0.0005748478209705937,
+          "chosen_gain": -0.0005671762975207081,
+          "oracle_gain": 7.671523449885543e-06
+        },
+        "native_refit": {
+          "spearman": -0.8779325513196479,
+          "kendall": -0.717741935483871,
+          "top_k": 0.0,
+          "regret": 0.0005748478209705937,
+          "chosen_gain": -0.0005671762975207081,
+          "oracle_gain": 7.671523449885543e-06
+        }
+      },
+      "elapsed_ms": 728.6697999807075
+    },
+    {
+      "dataset": "midog25",
+      "fold": 1,
+      "seed": 92641,
+      "initial_votes": 64,
+      "initial_cost": 72,
+      "candidates": 32,
+      "realized": {
+        "riva_native": {
+          "spearman": -0.2166422287390029,
+          "kendall": -0.1532258064516129,
+          "top_k": 0.2,
+          "regret": 0.003905296223861987,
+          "chosen_gain": -0.0004854831697414519,
+          "oracle_gain": 0.003419813054120535
+        },
+        "native_refit": {
+          "spearman": -0.11290322580645161,
+          "kendall": -0.0685483870967742,
+          "top_k": 0.2,
+          "regret": 0.003905296223861987,
+          "chosen_gain": -0.0004854831697414519,
+          "oracle_gain": 0.003419813054120535
+        }
+      },
+      "expected": {
+        "riva_native": {
+          "spearman": -0.848973607038123,
+          "kendall": -0.6895161290322582,
+          "top_k": 0.0,
+          "regret": 0.0003860496153340983,
+          "chosen_gain": -0.0003866484903139439,
+          "oracle_gain": -5.988749798456136e-07
+        },
+        "native_refit": {
+          "spearman": -0.9138563049853371,
+          "kendall": -0.7741935483870969,
+          "top_k": 0.0,
+          "regret": 0.0003860496153340983,
+          "chosen_gain": -0.0003866484903139439,
+          "oracle_gain": -5.988749798456136e-07
+        }
+      },
+      "elapsed_ms": 748.9285999909043
+    }
+  ],
+  "failures": []
+}

@@ -86,8 +86,8 @@ def load_office(root, fold):
     pool = Groups(data.pool_features, np.asarray(data.pool_domains), np.arange(len(data.pool)))
     possible = np.setdiff1d(np.arange(len(data.pool)), [data.pool_index[key] for key, _ in initial])
 
-    def opening(seed, count):
-        del seed
+    def opening(seed, count, *, buy_repeat=True):
+        del seed, buy_repeat
         evidence = np.full((len(pool.features), 3), -1, dtype=np.int8)
         for key, y in initial[:count]:
             evidence[data.pool_index[key], 0] = int(y == positive)
@@ -172,19 +172,20 @@ def load_channel(name, base, clean, sources, fold, known, spec):
             oracle.bought.update(map(tuple, np.argwhere(existing >= 0).tolist()))
         return oracle
 
-    def opening(seed, count):
+    def opening(seed, count, *, buy_repeat=True):
         selected = np.random.default_rng([seed, 85591]).choice(len(pool.features), count, replace=False)
         evidence = np.full((len(pool.features), 3), -1, dtype=np.int8)
         n_calibration = 4
-        oracle = open_pool(count+n_calibration*sum(prices[1:]), seed)
+        oracle = open_pool(count+n_calibration*(prices[2]+int(buy_repeat)*prices[1]), seed)
         for i in selected:
             evidence[i, 0] = oracle.purchase(i, 0)
         chosen = sorted(selected, key=lambda i: evidence[i, 0])
         calibrate = chosen[:n_calibration//2]+chosen[-n_calibration//2:]
         for i in calibrate:
-            evidence[i, 1] = oracle.purchase(i, 1)
+            if buy_repeat:
+                evidence[i, 1] = oracle.purchase(i, 1)
             evidence[i, 2] = oracle.purchase(i, 2)
-        return evidence, oracle.spent, (count, n_calibration, n_calibration)
+        return evidence, oracle.spent, (count, n_calibration*int(buy_repeat), n_calibration)
 
     return Study(name, pool, scoring, outcome, outcomes[masks[1], 2], outcomes[masks[2], 2],
                  np.arange(len(pool.features)),
