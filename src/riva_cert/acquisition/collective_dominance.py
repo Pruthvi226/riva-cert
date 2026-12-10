@@ -172,17 +172,21 @@ def find_rank_proof(target, retained, rank, *, max_rank=3):
     return _verify_subspace(basis, rank, packed, a, constraints, box)
 
 
-def transfer_rank_proof(proof, target, retained, rank):
+def transfer_rank_proof(proof, target, retained, rank, *, contrast_radii=None):
     """Recheck old multipliers on current whitened matrices without a new LP.
 
     The result covers every PSD update of rank at most ``rank``. An undecided
-    result keeps the domain active. The proof uses the supplied binary floats.
+    result keeps the domain active. Optional exact radii bound additional
+    operator-norm errors in individual retained-minus-target contrasts.
     """
     target, retained = _linear_payoff(target, retained)
     if rank < 0 or rank > proof.rank or len(target) != proof.width or len(retained) != len(proof.constraints):
         return None
+    errors = tuple(contrast_radii) if contrast_radii is not None else (0,) * len(retained)
+    if len(errors) != len(retained) or any(error < 0 for error in errors):
+        raise ValueError('Supply one nonnegative error radius for each contrast')
     packed, constraints, box = _packed_constraints(target, retained)
-    if constraints == proof.constraints:
+    if constraints == proof.constraints and not any(errors):
         return proof.margin
     ii, jj, _, diag = packed
     # A Gershgorin bound is valid on the trace-one PSD slice. Each retained
@@ -202,11 +206,12 @@ def transfer_rank_proof(proof, target, retained, rank):
 
     margin = None
     for row in proof.rows:
-        lower = row.margin + sum(w*b for w, b in zip(row.weights, drift, strict=True))
+        uncertainty = sum(w*error for w, error in zip(row.weights, errors, strict=True))
+        lower = row.margin + sum(w*b for w, b in zip(row.weights, drift, strict=True)) - uncertainty
         if lower <= 0:
             # Aggregate signed coefficients before minimizing their box support.
             # This can recover cancellation across retained domains.
-            lower = _certified_lower(row.objective, constraints, diag, box, row.weights, row.trace_multiplier)
+            lower = _certified_lower(row.objective, constraints, diag, box, row.weights, row.trace_multiplier) - uncertainty
         if lower <= 0:
             return None
         margin = lower if margin is None else min(margin, lower)

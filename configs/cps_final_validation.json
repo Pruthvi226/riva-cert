@@ -1,0 +1,15 @@
+{
+  "protocol": "cps-support-inventory-adaptive-v1",
+  "threads": 1,
+  "compression": {
+    "seeds": [71933, 71941, 71947],
+    "contrast_seeds": [87313, 87317, 87323],
+    "rounds": 8,
+    "pool_sizes": [128, 4096, 32768],
+    "width": 6,
+    "drift": 0.00008,
+    "chunk": 512
+  },
+  "batch": {"seed": 43, "fit_budget": 48, "shortlist": 20, "ranks": [2, 4, 8], "beam": 8},
+  "adaptive": {"seeds": [87313, 87317, 87323], "rounds": 4, "batch": 4, "shortlist": 16, "beam": 8}
+}
