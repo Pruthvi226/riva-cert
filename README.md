@@ -70,6 +70,8 @@ python scripts/plot_cps_release.py runs/cps_release.csv runs/cps_release_scaling
 
 See the [independent Windows results](docs/CPS_RELEASE_RESULTS.md) and
 [private artifact recovery instructions](docs/ARTIFACT_RECOVERY.md).
+For the optional affordable-domain elimination rule, see the
+[proof, synthetic holdout and OfficeHome diagnostic](docs/CPS_DOMAIN_ENVELOPE.md).
 
 To render the crossover and numerical-stability figure, add
 `--diagnostics runs/cps_release_summary.json runs/cps_reference_qr.json runs/cps_release_diagnostics.png`
