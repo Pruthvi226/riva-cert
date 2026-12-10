@@ -4,7 +4,7 @@ import argparse
 import json
 from pathlib import Path
 import platform
-import resource
+from benchmark_platform import peak_rss_kib
 from statistics import median
 import subprocess
 from time import perf_counter
@@ -39,7 +39,7 @@ def run(size, scenario, seed, queries, chunk_size, dimension, profile_method=Non
         choice = methods[profile_method](training[0], 5, 2)
         return {"size": size, "scenario": scenario, "seed": seed, "dimension": dimension,
                 "method": profile_method, "choice": vars(choice),
-                "peak_rss_kib": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss}
+                "peak_rss_kib": peak_rss_kib()}
 
     results = {name: [] for name in methods}
     scalar = []

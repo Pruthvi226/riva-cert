@@ -1,6 +1,6 @@
 import sys
 from pathlib import Path
-from zipfile import ZipFile
+from zipfile import ZipFile, ZipInfo
 
 import pytest
 
@@ -17,11 +17,14 @@ def test_extract_keeps_original_bytes(tmp_path):
     assert (target / "release/annotation.csv").read_text() == "label\ntumor\n"
 
 
-@pytest.mark.parametrize("member", ["../escape", "/absolute", "sub\\escape"])
+@pytest.mark.parametrize("member", ["../escape", "/absolute", "sub\\escape", "C:/escape"])
 def test_extract_rejects_unsafe_paths(tmp_path, member):
     archive = tmp_path / "source.zip"
     with ZipFile(archive, "w") as source:
-        source.writestr(member, "invalid")
+        info = ZipInfo(member)
+        # Write the literal archive member on Windows too.
+        info.filename = member
+        source.writestr(info, "invalid")
     target = tmp_path / "data"
     with pytest.raises(ValueError, match="Unsafe"):
         extract(archive, target)

@@ -54,4 +54,6 @@ def download_officehome(root: Path) -> Path:
 
 
 if __name__ == "__main__":
-    print(download_officehome(Path("/kaggle/working/datasets")))
+    from dataset_paths import dataset_root
+
+    print(download_officehome(dataset_root()))

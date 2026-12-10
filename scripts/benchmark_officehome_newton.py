@@ -2,7 +2,7 @@
 import argparse
 import json
 from pathlib import Path
-import resource
+from benchmark_platform import peak_rss_kib
 from time import perf_counter
 
 import numpy as np
@@ -96,7 +96,7 @@ def main():
         "source_run": str(args.run), "source_run_sha256": digest(args.run), "method": args.method,
         "projected_dimension": args.dimension, "candidate_count": len(candidates),
         "candidate_ids": candidates, "approximation_seconds": elapsed, "utilities": utility,
-        "peak_process_rss_kib": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+        "peak_process_rss_kib": peak_rss_kib(),
         "dense_hessian_bytes": weights.size**2 * weights.itemsize,
     }
     args.output.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")

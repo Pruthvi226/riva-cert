@@ -12,10 +12,11 @@ from zipfile import ZipFile
 import pandas as pd
 from PIL import Image
 
+from dataset_paths import dataset_root
 from download_domainbed import OFFICE_HOME_URL
 from prepare_datasets import checksum
 
-ROOT = Path("/kaggle/working/datasets/officehome")
+ROOT = dataset_root() / "officehome"
 DOMAINS = {"Art", "Clipart", "Product", "Real World"}
 
 

@@ -57,7 +57,7 @@ The 5 December reviews below refer to the artifacts available on that date. [Cur
 | Point rule falls within generalized EER | Analytic | NOVELTY_MATRIX.md |
 | Conditional simultaneous audit bound | Analytic under protocol assumptions | RESEARCH_PROTOCOL.md §6 and NOVELTY_MATRIX.md |
 | Improved budget efficiency, real annotation savings or external robustness | Unevaluated | No runs |
-| Historical DAPA results | Unverified | RESEARCH_PROTOCOL.md §2 |
+| Historical DAPA results | Source and three-seed aggregates recovered | The recovered CSV reproduces the reported means. Historical execution provenance and a matched RIVA comparison remain open. [Recovery record](DAPA_SOURCE_RECOVERY.md) |
 
 | Claim | Status | Evidence |
 |---|---|---|

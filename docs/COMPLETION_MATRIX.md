@@ -1,5 +1,17 @@
 # Completion matrix
 
+## Independent Windows release checkpoint · 10 December 2026
+
+| Gate | Status and evidence |
+|---|---|
+| Rank-one partner optimization | All applicable screened methods matched vectorized exhaustive selection on 1,098 synthetic queries. Near-parallel direct-solve discrepancies were investigated with an independent QR diagnostic. [Results](CPS_RELEASE_RESULTS.md) |
+| Computational performance | Shared-direction domain screening improved the median over both exhaustive baselines at larger sizes. Dense won on the 100-candidate primary cases. Setup and peak memory are reported. [Measured table](../paper/tables/cps_release_windows.csv) |
+| Originality | Objective overlap and related pruning are documented. Priority of the specific combination remains open. [Prior-art comparison](NOVELTY_VERIFICATION.md) |
+| Predictive evidence | Previous development results stand. Predictive superiority remains unsupported. Outer evaluation requires protocol lock and genuine approval. [Outer lock](PROTOCOL_LOCK.md) |
+| Historical DAPA | Planner source and matching historical aggregate CSV recovered. A fair matched comparison remains open. [Recovery](DAPA_SOURCE_RECOVERY.md) |
+| Workbench | The Windows controlled-search path passed Chromium. Real OfficeHome replay requires the private run and associated development assets. [Local instructions](../README.md) |
+| Publication | The independent holdout has a reviewed results note, table and figure. The compiled PDF is the previous development draft. [Results note](CPS_RELEASE_RESULTS.md) · [Development PDF](../paper/manuscript.pdf) |
+
 ## Final execution prompt gates · 9 December 2026 UTC
 
 | Gate | Status | Evidence or limitation |
