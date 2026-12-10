@@ -19,6 +19,23 @@ OPENBLAS_NUM_THREADS=1 python scripts/summarize_cps.py \
 
 The regenerated JSON records the restored path in its `run_root` field. All other fields matched the committed aggregate. The new archive excludes restricted oracle tables, source images, and pretrained encoder weights. Retraining and conditional resampling require regenerating the appropriate authorized observations from the original releases. [Source checks](DATASET_REGISTRY.md) · [Verified aggregate](evidence/cps_development_2026_12_09.json)
 
+From a Windows checkout, place the authorized version 2 ZIP in the ignored
+checkpoint directory or download it with an authenticated Kaggle CLI. Verify
+the manifest before using the contents.
+
+```powershell
+$cpsBackup = 'checkpoints/recovered_cps_v2'
+New-Item -ItemType Directory -Force $cpsBackup | Out-Null
+kaggle datasets download 'pruthvirajpanduga/riva-cert-development-replay/2' --path $cpsBackup --quiet
+.\.venv\Scripts\python.exe scripts/restore_development_backup.py `
+  "$cpsBackup/riva-cert-development-replay.zip" "$cpsBackup/restored" `
+  --manifest-sha256 b848227ae6dc6ef83fe2b32c6d3f9da7900ae10de2d7c6a86b1f012bd12c86d9
+$env:OPENBLAS_NUM_THREADS = '1'
+.\.venv\Scripts\python.exe scripts/summarize_cps.py `
+  "$cpsBackup/restored/runs/cps_development_2026_12_09" `
+  --artifacts "$cpsBackup/restored/artifacts" --output "$cpsBackup/reverified.json"
+```
+
 ## Clean-label reproduction bundle · version 1
 
 Kaggle version 1 is ready and marked private under the authenticated project owner's account. It contains the 25 raw development replays, their fitted heads, benchmark outputs and logs, label-free split manifests, and both frozen-feature caches. The 117 files trace to run source `d941369` and its published evidence at `25d21ed`. Source archives, pretrained checkpoints and restricted oracle-label tables are regenerated from the original releases. The backup is for private noncommercial research under the original source terms. [Kaggle version 1](https://www.kaggle.com/datasets/pruthvirajpanduga/riva-cert-development-replay/versions/1)

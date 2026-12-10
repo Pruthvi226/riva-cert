@@ -16,7 +16,7 @@ experiments = [
     "requests==2.34.2", "beautifulsoup4==4.13.5", "matplotlib==3.10.0",
 ]
 prototype = ["pandas==2.3.3", "pyarrow==23.0.1", "fastapi==0.141.1", "uvicorn==0.54.0"]
-test = ["pytest==8.4.2"]
+test = ["pytest==8.4.2", "pandas==2.3.3", "Pillow==13.0.0"]
 
 [project.scripts]
 riva-workbench = "riva_cert.prototype:main"

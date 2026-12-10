@@ -67,6 +67,10 @@ python scripts/plot_cps_release.py runs/cps_release.csv runs/cps_release_scaling
 See the [independent Windows results](docs/CPS_RELEASE_RESULTS.md) and
 [private artifact recovery instructions](docs/ARTIFACT_RECOVERY.md).
 
+To render the crossover and numerical-stability figure, add
+`--diagnostics runs/cps_release_summary.json runs/cps_reference_qr.json runs/cps_release_diagnostics.png`
+to the plotting command.
+
 Set `RIVA_DATASET_ROOT` to the dataset directory if archives are stored outside
 the platform default. Keep raw and restricted inputs outside tracked files.
 

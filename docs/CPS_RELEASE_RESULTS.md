@@ -20,11 +20,15 @@ Dense search won at 100 candidates in both primary scenarios for all five widths
 
 The 100,000-candidate width-96 shared-direction profiles used about 203 MiB of cached arrays and peaked near 361 MiB in each fresh worker, including instance construction. This measurement did not resolve method-level working-set differences. The 100,000-candidate width-384 shared-direction cache alone used about 644 MiB. [Scaling figure](../paper/figures/cps_release_scaling.png) · [Host and memory evidence](evidence/cps_release_windows.json)
 
+The diagnostics figure reports the ratio of the fastest exhaustive comparator to domain screening. Values above one favor domain screening. The reference panel floors differences below 10⁻¹⁶ for display on a logarithmic axis. [Crossover, memory and conditioning figure](../paper/figures/cps_release_diagnostics.png)
+
 ## Numerical stress
 
 The direct updated-precision solve exceeded the frozen tolerance on 23 of 48 near-parallel checks, with a maximum absolute discrepancy of 6.39 × 10⁻⁹. All other direct checks met tolerance. A separate diagnostic used the QR factorization of the stacked prior Cholesky factor and the two action rows. With the resulting triangular factor, it computed each domain residual as a squared triangular-solve norm. All 48 near-parallel QR checks agreed with the cached evaluator, with maximum absolute discrepancy 7.55 × 10⁻¹⁵. Estimated updated-precision condition numbers ranged from 6.64 × 10⁹ to 1.64 × 10¹⁰. The frozen direct failures remain in the record. The diagnostic supports an explanation based on numerical sensitivity in the direct reference and does not establish a floating-point certificate. [Direct checks](evidence/cps_release_windows.json) · [QR checks](evidence/cps_release_reference_qr.json)
 
 The run used Python 3.13.7, NumPy 2.5.3 and SciPy 1.18.1 from the existing local scientific environment while the repository-pinned environment was being installed. The source revision in the evidence identifies the upstream baseline. The benchmark script digest identifies the Windows portability edits used to run it. [Reproduction commands](../README.md)
+
+A repeat with the same frozen cases and repository-pinned NumPy 2.1.3 and SciPy 1.16.3 also matched every exhaustive index, with maximum objective discrepancy 1.78 × 10⁻¹⁵. In the width-48, 100,000-candidate shared-direction case, domain screening took 42.41 ms and chunked exhaustive search took 67.78 ms, a 1.60× query speedup and 1.27× after six-query setup amortization. The direct solve exceeded tolerance on 19 of 48 near-parallel checks in this repeat. All 48 agreed with augmented QR within tolerance, with maximum absolute discrepancy 2.89 × 10⁻¹⁵. The repeat used the same host and cases and assesses software-version sensitivity. [Pinned timing table](../paper/tables/cps_release_pinned_windows.csv) · [Pinned host and direct checks](evidence/cps_release_pinned_windows.json) · [Pinned QR checks](evidence/cps_release_pinned_reference_qr.json)
 
 ## Predictive scope
 

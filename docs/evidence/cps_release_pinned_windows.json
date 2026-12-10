@@ -1,0 +1,200 @@
+{
+  "git_sha": "f5f0c712d82df6558b57f52f39d2ebc017d3137d",
+  "config_sha256": "ca3d5e95924dbc71a4ba27db01ff693841b0478b7222f78a29c2dc1bf6ab73c9",
+  "source_sha256": "474ec61628fa41015697a226bf23bc70918fac7e3ab948c625240e49602237f6",
+  "hardware": "13th Gen Intel(R) Core(TM) i7-13620H",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.7",
+  "numpy": "2.1.3",
+  "memory": [
+    {
+      "method": "dense",
+      "size": 1000,
+      "width": 96,
+      "scenario": "shared",
+      "peak_rss_kib": 59280,
+      "setup_seconds": 0.007969000027514994,
+      "cache_bytes": 2251944
+    },
+    {
+      "method": "dense",
+      "size": 10000,
+      "width": 96,
+      "scenario": "shared",
+      "peak_rss_kib": 92268,
+      "setup_seconds": 0.0502579000312835,
+      "cache_bytes": 21412944
+    },
+    {
+      "method": "dense",
+      "size": 100000,
+      "width": 96,
+      "scenario": "shared",
+      "peak_rss_kib": 370756,
+      "setup_seconds": 0.5672565999557264,
+      "cache_bytes": 213022944
+    },
+    {
+      "method": "chunked",
+      "size": 1000,
+      "width": 96,
+      "scenario": "shared",
+      "peak_rss_kib": 59592,
+      "setup_seconds": 0.008440500008873641,
+      "cache_bytes": 2251944
+    },
+    {
+      "method": "chunked",
+      "size": 10000,
+      "width": 96,
+      "scenario": "shared",
+      "peak_rss_kib": 92196,
+      "setup_seconds": 0.05180299998028204,
+      "cache_bytes": 21412944
+    },
+    {
+      "method": "chunked",
+      "size": 100000,
+      "width": 96,
+      "scenario": "shared",
+      "peak_rss_kib": 370680,
+      "setup_seconds": 0.53768210002454,
+      "cache_bytes": 213022944
+    },
+    {
+      "method": "streaming",
+      "size": 1000,
+      "width": 96,
+      "scenario": "shared",
+      "peak_rss_kib": 59608,
+      "setup_seconds": 0.00596479995874688,
+      "cache_bytes": 2251944
+    },
+    {
+      "method": "streaming",
+      "size": 10000,
+      "width": 96,
+      "scenario": "shared",
+      "peak_rss_kib": 92328,
+      "setup_seconds": 0.05312900000717491,
+      "cache_bytes": 21412944
+    },
+    {
+      "method": "streaming",
+      "size": 100000,
+      "width": 96,
+      "scenario": "shared",
+      "peak_rss_kib": 370828,
+      "setup_seconds": 0.5489452000474557,
+      "cache_bytes": 213022944
+    },
+    {
+      "method": "batched",
+      "size": 1000,
+      "width": 96,
+      "scenario": "shared",
+      "peak_rss_kib": 59344,
+      "setup_seconds": 0.006624699977692217,
+      "cache_bytes": 2251944
+    },
+    {
+      "method": "batched",
+      "size": 10000,
+      "width": 96,
+      "scenario": "shared",
+      "peak_rss_kib": 92340,
+      "setup_seconds": 0.05409009999129921,
+      "cache_bytes": 21412944
+    },
+    {
+      "method": "batched",
+      "size": 100000,
+      "width": 96,
+      "scenario": "shared",
+      "peak_rss_kib": 370720,
+      "setup_seconds": 0.5228475999902003,
+      "cache_bytes": 213022944
+    },
+    {
+      "method": "cascade",
+      "size": 1000,
+      "width": 96,
+      "scenario": "shared",
+      "peak_rss_kib": 59704,
+      "setup_seconds": 0.0061561000184156,
+      "cache_bytes": 2251944
+    },
+    {
+      "method": "cascade",
+      "size": 10000,
+      "width": 96,
+      "scenario": "shared",
+      "peak_rss_kib": 92320,
+      "setup_seconds": 0.06806409999262542,
+      "cache_bytes": 21412944
+    },
+    {
+      "method": "cascade",
+      "size": 100000,
+      "width": 96,
+      "scenario": "shared",
+      "peak_rss_kib": 370760,
+      "setup_seconds": 0.5494652999914251,
+      "cache_bytes": 213022944
+    }
+  ],
+  "blas": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 16,
+      "prefix": "libscipy_openblas",
+      "version": "0.3.27",
+      "threading_layer": "pthreads",
+      "architecture": "Haswell"
+    },
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 16,
+      "prefix": "libscipy_openblas",
+      "version": "0.3.29.dev",
+      "threading_layer": "pthreads",
+      "architecture": "Haswell"
+    }
+  ],
+  "cases": 183,
+  "direct_checks": {
+    "conditioned": {
+      "checks": 48,
+      "max_absolute_error": 6.364464510966172e-11,
+      "outside_tolerance": 0
+    },
+    "isotropic": {
+      "checks": 264,
+      "max_absolute_error": 4.440892098500626e-16,
+      "outside_tolerance": 0
+    },
+    "near_parallel": {
+      "checks": 48,
+      "max_absolute_error": 6.542320241109678e-09,
+      "outside_tolerance": 19
+    },
+    "restricted": {
+      "checks": 48,
+      "max_absolute_error": 2.220446049250313e-16,
+      "outside_tolerance": 0
+    },
+    "shared": {
+      "checks": 276,
+      "max_absolute_error": 4.884981308350689e-15,
+      "outside_tolerance": 0
+    },
+    "sparse": {
+      "checks": 47,
+      "max_absolute_error": 2.220446049250313e-16,
+      "outside_tolerance": 0
+    }
+  },
+  "failures": []
+}
