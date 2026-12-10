@@ -1,0 +1,23 @@
+{
+  "protocol": "cps-joint-dominance-v1",
+  "seeds": [31139, 31147, 31153],
+  "queries": 4,
+  "width": 32,
+  "target_rank": 8,
+  "budgets": [2, 4],
+  "chunk_size": 512,
+  "rank_one_cases": [
+    ["correlated", 100, 4], ["correlated", 1000, 8],
+    ["correlated", 10000, 16], ["correlated", 100000, 16],
+    ["correlated", 250000, 8], ["correlated", 10000, 32], ["correlated", 1000, 64],
+    ["shared", 100000, 8], ["isotropic", 10000, 8], ["near_parallel", 10000, 4],
+    ["separated", 100000, 8]
+  ],
+  "batch_cases": [[2, 3000, 8], [4, 3000, 8], [8, 3000, 8], [16, 1000, 8]],
+  "enumerated_actions": 12,
+  "enumerated_rank": 4,
+  "epsilon_fractions": [0.01, 0.05],
+  "absolute_tolerance": 1e-10,
+  "relative_tolerance": 1e-9,
+  "threads": 1
+}

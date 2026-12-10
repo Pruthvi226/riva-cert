@@ -5,6 +5,8 @@ from dataclasses import dataclass
 import numpy as np
 from scipy.linalg import cholesky, solve_triangular
 
+from riva_cert.acquisition.domain_dominance import refine_domains
+
 
 @dataclass(frozen=True)
 class PartnerChoice:
@@ -232,8 +234,8 @@ class PartnerDesign:
         return np.flatnonzero(active)
 
     def screened_domains(self, training, budget, training_cost=0, *, seed_size=32, cascade_min=128,
-                         domain_envelope=False):
-        """Run the exact domain cascade with optional affordable-domain elimination."""
+                         domain_envelope=False, joint_envelope=False):
+        """Run the domain cascade with optional independent or joint elimination."""
         if min(seed_size, cascade_min) <= 0:
             raise ValueError("Seed size and cascade threshold must be positive")
         eligible = self._eligible(budget, training_cost)
@@ -247,8 +249,12 @@ class PartnerDesign:
         tolerance = 128 * np.finfo(float).eps * len(query) * max(1, self.prior.max())
         domains = None
         active = np.arange(len(direct))
-        if domain_envelope and len(active) > 1:
+        if (domain_envelope or joint_envelope) and len(active) > 1:
             active = self._envelope_domains(direct, gain, alpha, eligible, tolerance)
+            if joint_envelope and len(active) > 1:
+                budget_norm = np.sqrt(np.max(self.scales[eligible])**2 - 1)
+                active = refine_domains(self.targets, query, budget_norm, 1, self.prior - gain,
+                                        active, tolerance)
             if len(active) < len(direct):
                 domains = active
         lower, unstable = self._bound(np.sqrt(gain[active])[:, None], coupling / np.sqrt(alpha),
@@ -286,7 +292,7 @@ class PartnerDesign:
             pos = int(np.argmin(values))
             winner = min(winner, (float(values[pos]), int(survivors[pos])))
             domain_evaluations += len(survivors) * len(active)
-        if domain_envelope:
+        if domain_envelope or joint_envelope:
             return DomainEnvelopeChoice(winner[1], winner[0], size + len(survivors),
                                         domain_evaluations, bound_survivors, len(active))
         return DomainCascadeChoice(winner[1], winner[0], size + len(survivors),

@@ -1,0 +1,1015 @@
+{
+  "config": {
+    "protocol": "cps-joint-dominance-v1",
+    "seeds": [
+      31139,
+      31147,
+      31153
+    ],
+    "queries": 4,
+    "width": 32,
+    "target_rank": 8,
+    "budgets": [
+      2,
+      4
+    ],
+    "chunk_size": 512,
+    "rank_one_cases": [
+      [
+        "correlated",
+        100,
+        4
+      ],
+      [
+        "correlated",
+        1000,
+        8
+      ],
+      [
+        "correlated",
+        10000,
+        16
+      ],
+      [
+        "correlated",
+        100000,
+        16
+      ],
+      [
+        "correlated",
+        250000,
+        8
+      ],
+      [
+        "correlated",
+        10000,
+        32
+      ],
+      [
+        "correlated",
+        1000,
+        64
+      ],
+      [
+        "shared",
+        100000,
+        8
+      ],
+      [
+        "isotropic",
+        10000,
+        8
+      ],
+      [
+        "near_parallel",
+        10000,
+        4
+      ],
+      [
+        "separated",
+        100000,
+        8
+      ]
+    ],
+    "batch_cases": [
+      [
+        2,
+        3000,
+        8
+      ],
+      [
+        4,
+        3000,
+        8
+      ],
+      [
+        8,
+        3000,
+        8
+      ],
+      [
+        16,
+        1000,
+        8
+      ]
+    ],
+    "enumerated_actions": 12,
+    "enumerated_rank": 4,
+    "epsilon_fractions": [
+      0.01,
+      0.05
+    ],
+    "absolute_tolerance": 1e-10,
+    "relative_tolerance": 1e-09,
+    "threads": 1
+  },
+  "config_sha256": "18fd5ae93336506dd0826784795b129626b97006b8dd6a62e3e56b18461a2d80",
+  "processor": "13th Gen Intel(R) Core(TM) i7-13620H",
+  "numpy": "2.1.3",
+  "whole_run_peak_rss_kib": 457368,
+  "blas": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "version": "0.3.27",
+      "threading_layer": "pthreads",
+      "architecture": "Haswell"
+    },
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "version": "0.3.29.dev",
+      "threading_layer": "pthreads",
+      "architecture": "Haswell"
+    }
+  ],
+  "summary": [
+    {
+      "scenario": "correlated",
+      "rank": 1,
+      "candidates": 100,
+      "domains": 4,
+      "queries": 12,
+      "setup_ms": 1.1702000047080219,
+      "speedup_vs_fastest": 0.17981658698610417,
+      "amortized_speedup": 0.31706899454914156,
+      "methods": {
+        "batched": {
+          "query_ms": 0.4595500067807734,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "cascade": {
+          "query_ms": 0.5001999961677939,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "independent": {
+          "query_ms": 0.6131000118330121,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 4.0,
+          "domain_evaluations": 108.0
+        },
+        "joint": {
+          "query_ms": 1.45564999547787,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 1.0,
+          "domain_evaluations": 27.0
+        },
+        "dense": {
+          "query_ms": 0.29605001327581704,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "chunked": {
+          "query_ms": 0.26175001403316855,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "streaming": {
+          "query_ms": 0.4587000294122845,
+          "index_matches": 12,
+          "max_error": 0.0
+        }
+      }
+    },
+    {
+      "scenario": "correlated",
+      "rank": 1,
+      "candidates": 1000,
+      "domains": 8,
+      "queries": 12,
+      "setup_ms": 3.0186999938450754,
+      "speedup_vs_fastest": 0.30576960876585735,
+      "amortized_speedup": 0.46155047716916586,
+      "methods": {
+        "batched": {
+          "query_ms": 0.797600019723177,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "cascade": {
+          "query_ms": 0.8280000183731318,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "independent": {
+          "query_ms": 0.957750016823411,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 8.0,
+          "domain_evaluations": 256.0
+        },
+        "joint": {
+          "query_ms": 2.608499984489754,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 1.0,
+          "domain_evaluations": 32.0
+        },
+        "dense": {
+          "query_ms": 1.0910499840974808,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "chunked": {
+          "query_ms": 1.154999976279214,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "streaming": {
+          "query_ms": 1.3452499988488853,
+          "index_matches": 12,
+          "max_error": 0.0
+        }
+      }
+    },
+    {
+      "scenario": "correlated",
+      "rank": 1,
+      "candidates": 10000,
+      "domains": 16,
+      "queries": 12,
+      "setup_ms": 31.69739997247234,
+      "speedup_vs_fastest": 0.9089691903232391,
+      "amortized_speedup": 0.9620086116562089,
+      "methods": {
+        "batched": {
+          "query_ms": 5.3789999801665545,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "cascade": {
+          "query_ms": 5.159399996045977,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "independent": {
+          "query_ms": 5.419649998657405,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 16.0,
+          "domain_evaluations": 512.0
+        },
+        "joint": {
+          "query_ms": 5.676099972333759,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 1.0,
+          "domain_evaluations": 32.0
+        },
+        "dense": {
+          "query_ms": 13.693150016479194,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "chunked": {
+          "query_ms": 17.582049971679226,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "streaming": {
+          "query_ms": 6.712449976475909,
+          "index_matches": 12,
+          "max_error": 0.0
+        }
+      }
+    },
+    {
+      "scenario": "correlated",
+      "rank": 1,
+      "candidates": 100000,
+      "domains": 16,
+      "queries": 12,
+      "setup_ms": 398.4396999585442,
+      "speedup_vs_fastest": 1.883331925651013,
+      "amortized_speedup": 1.1220982054631927,
+      "methods": {
+        "batched": {
+          "query_ms": 65.91309999930672,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "cascade": {
+          "query_ms": 65.6263499695342,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "independent": {
+          "query_ms": 72.48805003473535,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 16.0,
+          "domain_evaluations": 512.0
+        },
+        "joint": {
+          "query_ms": 15.97695000236854,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 1.0,
+          "domain_evaluations": 32.0
+        },
+        "dense": {
+          "query_ms": 237.8129999851808,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "chunked": {
+          "query_ms": 161.2570499710273,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "streaming": {
+          "query_ms": 30.0899000139907,
+          "index_matches": 12,
+          "max_error": 0.0
+        }
+      }
+    },
+    {
+      "scenario": "correlated",
+      "rank": 1,
+      "candidates": 250000,
+      "domains": 8,
+      "queries": 12,
+      "setup_ms": 652.0052999840118,
+      "speedup_vs_fastest": 1.6354160314818884,
+      "amortized_speedup": 1.0975630906929772,
+      "methods": {
+        "batched": {
+          "query_ms": 85.66650000284426,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "cascade": {
+          "query_ms": 81.95994998095557,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "independent": {
+          "query_ms": 86.39839998795651,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 8.0,
+          "domain_evaluations": 256.0
+        },
+        "joint": {
+          "query_ms": 29.567400022642687,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 1.0,
+          "domain_evaluations": 32.0
+        },
+        "dense": {
+          "query_ms": 275.62645002035424,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "chunked": {
+          "query_ms": 230.31145002460107,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "streaming": {
+          "query_ms": 48.3550000062678,
+          "index_matches": 12,
+          "max_error": 1.1102230246251565e-16
+        }
+      }
+    },
+    {
+      "scenario": "correlated",
+      "rank": 1,
+      "candidates": 10000,
+      "domains": 32,
+      "queries": 12,
+      "setup_ms": 54.27260004216805,
+      "speedup_vs_fastest": 1.382787370957111,
+      "amortized_speedup": 1.1459498546646258,
+      "methods": {
+        "batched": {
+          "query_ms": 11.561900028027594,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "cascade": {
+          "query_ms": 11.781850014813244,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "independent": {
+          "query_ms": 11.657349969027564,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 32.0,
+          "domain_evaluations": 1024.0
+        },
+        "joint": {
+          "query_ms": 8.361299987882376,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 1.0,
+          "domain_evaluations": 32.0
+        },
+        "dense": {
+          "query_ms": 21.773999993456528,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "chunked": {
+          "query_ms": 29.76325000054203,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "streaming": {
+          "query_ms": 12.073649995727465,
+          "index_matches": 12,
+          "max_error": 0.0
+        }
+      }
+    },
+    {
+      "scenario": "correlated",
+      "rank": 1,
+      "candidates": 1000,
+      "domains": 64,
+      "queries": 12,
+      "setup_ms": 14.61910002399236,
+      "speedup_vs_fastest": 0.3090416684645476,
+      "amortized_speedup": 0.4456958342885136,
+      "methods": {
+        "batched": {
+          "query_ms": 4.627599992090836,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "cascade": {
+          "query_ms": 4.581450019031763,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "independent": {
+          "query_ms": 4.636149998987094,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 64.0,
+          "domain_evaluations": 2048.0
+        },
+        "joint": {
+          "query_ms": 14.824699988821521,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 1.0,
+          "domain_evaluations": 32.0
+        },
+        "dense": {
+          "query_ms": 5.897500028368086,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "chunked": {
+          "query_ms": 6.9491000031121075,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "streaming": {
+          "query_ms": 7.8092499752528965,
+          "index_matches": 12,
+          "max_error": 0.0
+        }
+      }
+    },
+    {
+      "scenario": "shared",
+      "rank": 1,
+      "candidates": 100000,
+      "domains": 8,
+      "queries": 12,
+      "setup_ms": 243.10379999224097,
+      "speedup_vs_fastest": 0.9291432596692405,
+      "amortized_speedup": 0.9798684161147332,
+      "methods": {
+        "batched": {
+          "query_ms": 77.56960002006963,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "cascade": {
+          "query_ms": 32.4655499716755,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "independent": {
+          "query_ms": 22.411399986594915,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 1.0,
+          "domain_evaluations": 26131.0
+        },
+        "joint": {
+          "query_ms": 24.12049999111332,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 1.0,
+          "domain_evaluations": 24943.0
+        },
+        "dense": {
+          "query_ms": 60.32024999149144,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "chunked": {
+          "query_ms": 48.33920000237413,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "streaming": {
+          "query_ms": 49.220449989661574,
+          "index_matches": 12,
+          "max_error": 0.0
+        }
+      }
+    },
+    {
+      "scenario": "isotropic",
+      "rank": 1,
+      "candidates": 10000,
+      "domains": 8,
+      "queries": 12,
+      "setup_ms": 20.30099998228252,
+      "speedup_vs_fastest": 0.6181655724113205,
+      "amortized_speedup": 0.7988105543923073,
+      "methods": {
+        "batched": {
+          "query_ms": 4.605399997672066,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "cascade": {
+          "query_ms": 4.371249990072101,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "independent": {
+          "query_ms": 3.4941500052809715,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 6.0,
+          "domain_evaluations": 192.0
+        },
+        "joint": {
+          "query_ms": 5.6524500250816345,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 6.0,
+          "domain_evaluations": 192.0
+        },
+        "dense": {
+          "query_ms": 16.71634998638183,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "chunked": {
+          "query_ms": 16.501150035765022,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "streaming": {
+          "query_ms": 6.8159999791532755,
+          "index_matches": 12,
+          "max_error": 0.0
+        }
+      }
+    },
+    {
+      "scenario": "near_parallel",
+      "rank": 1,
+      "candidates": 10000,
+      "domains": 4,
+      "queries": 12,
+      "setup_ms": 14.802300021983683,
+      "speedup_vs_fastest": 0.7802846151834136,
+      "amortized_speedup": 0.8512648495740317,
+      "methods": {
+        "batched": {
+          "query_ms": 7.300800003577024,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "cascade": {
+          "query_ms": 7.621950004249811,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "independent": {
+          "query_ms": 8.08874997892417,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 3.0,
+          "domain_evaluations": 8111.0
+        },
+        "joint": {
+          "query_ms": 7.754349993774667,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 3.0,
+          "domain_evaluations": 8111.0
+        },
+        "dense": {
+          "query_ms": 6.506999983685091,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "chunked": {
+          "query_ms": 6.050600000889972,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "streaming": {
+          "query_ms": 6.271449994528666,
+          "index_matches": 12,
+          "max_error": 0.0
+        }
+      }
+    },
+    {
+      "scenario": "separated",
+      "rank": 1,
+      "candidates": 100000,
+      "domains": 8,
+      "queries": 12,
+      "setup_ms": 230.47690000385046,
+      "speedup_vs_fastest": 0.9609099004414099,
+      "amortized_speedup": 0.9914543968904507,
+      "methods": {
+        "batched": {
+          "query_ms": 52.58789999061264,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "cascade": {
+          "query_ms": 53.076300013344735,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "independent": {
+          "query_ms": 15.49030002206564,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 1.0,
+          "domain_evaluations": 32.0
+        },
+        "joint": {
+          "query_ms": 16.12045001820661,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 1.0,
+          "domain_evaluations": 32.0
+        },
+        "dense": {
+          "query_ms": 203.91439998638816,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "chunked": {
+          "query_ms": 167.3089499818161,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "streaming": {
+          "query_ms": 40.89925001608208,
+          "index_matches": 12,
+          "max_error": 0.0
+        }
+      }
+    },
+    {
+      "scenario": "rank-k correlated",
+      "rank": 2,
+      "candidates": 3000,
+      "domains": 8,
+      "queries": 12,
+      "setup_ms": 6.645200017374009,
+      "speedup_vs_fastest": 1.953988595441617,
+      "amortized_speedup": 1.812527332899277,
+      "methods": {
+        "dense": {
+          "query_ms": 20.79300000332296,
+          "index_matches": 12,
+          "max_error": 2.220446049250313e-16,
+          "active_domains": 8.0,
+          "domain_evaluations": 11976.0
+        },
+        "chunked": {
+          "query_ms": 19.087549997493625,
+          "index_matches": 12,
+          "max_error": 2.220446049250313e-16,
+          "active_domains": 8.0,
+          "domain_evaluations": 11976.0
+        },
+        "eps_0.01": {
+          "query_ms": 9.200450003845617,
+          "index_matches": 12,
+          "max_error": 2.220446049250313e-16,
+          "active_domains": 1.0,
+          "domain_evaluations": 1497.0,
+          "max_regret_fraction_of_certificate": 1.1688683967241348e-14
+        },
+        "eps_0.05": {
+          "query_ms": 9.750749974045902,
+          "index_matches": 12,
+          "max_error": 2.220446049250313e-16,
+          "active_domains": 1.0,
+          "domain_evaluations": 1497.0,
+          "max_regret_fraction_of_certificate": 2.3377367934482694e-15
+        },
+        "trace": {
+          "query_ms": 20.001100027002394,
+          "index_matches": 12,
+          "max_error": 2.220446049250313e-16,
+          "active_domains": 8.0,
+          "domain_evaluations": 11976.0
+        },
+        "independent": {
+          "query_ms": 18.64535000640899,
+          "index_matches": 12,
+          "max_error": 2.220446049250313e-16,
+          "active_domains": 8.0,
+          "domain_evaluations": 11976.0
+        },
+        "joint": {
+          "query_ms": 9.542200015857816,
+          "index_matches": 12,
+          "max_error": 2.220446049250313e-16,
+          "active_domains": 1.0,
+          "domain_evaluations": 1497.0
+        }
+      }
+    },
+    {
+      "scenario": "rank-k correlated",
+      "rank": 4,
+      "candidates": 3000,
+      "domains": 8,
+      "queries": 12,
+      "setup_ms": 11.606499960180372,
+      "speedup_vs_fastest": 2.175015529591815,
+      "amortized_speedup": 1.9567115982702696,
+      "methods": {
+        "dense": {
+          "query_ms": 28.353999980026856,
+          "index_matches": 12,
+          "max_error": 2.220446049250313e-16,
+          "active_domains": 8.0,
+          "domain_evaluations": 12060.0
+        },
+        "chunked": {
+          "query_ms": 27.658149978378788,
+          "index_matches": 12,
+          "max_error": 2.220446049250313e-16,
+          "active_domains": 8.0,
+          "domain_evaluations": 12060.0
+        },
+        "eps_0.01": {
+          "query_ms": 13.416899979347363,
+          "index_matches": 12,
+          "max_error": 2.220446049250313e-16,
+          "active_domains": 1.0,
+          "domain_evaluations": 1507.5,
+          "max_regret_fraction_of_certificate": 1.0660186082978822e-14
+        },
+        "eps_0.05": {
+          "query_ms": 12.332400016020983,
+          "index_matches": 12,
+          "max_error": 2.220446049250313e-16,
+          "active_domains": 1.0,
+          "domain_evaluations": 1507.5,
+          "max_regret_fraction_of_certificate": 2.1320372165957646e-15
+        },
+        "trace": {
+          "query_ms": 28.065099992090836,
+          "index_matches": 12,
+          "max_error": 2.220446049250313e-16,
+          "active_domains": 8.0,
+          "domain_evaluations": 12060.0
+        },
+        "independent": {
+          "query_ms": 29.40584998577833,
+          "index_matches": 12,
+          "max_error": 2.220446049250313e-16,
+          "active_domains": 8.0,
+          "domain_evaluations": 12060.0
+        },
+        "joint": {
+          "query_ms": 12.716299999738112,
+          "index_matches": 12,
+          "max_error": 2.220446049250313e-16,
+          "active_domains": 1.0,
+          "domain_evaluations": 1507.5
+        }
+      }
+    },
+    {
+      "scenario": "rank-k correlated",
+      "rank": 8,
+      "candidates": 3000,
+      "domains": 8,
+      "queries": 12,
+      "setup_ms": 22.72619999712333,
+      "speedup_vs_fastest": 2.1444683214970524,
+      "amortized_speedup": 1.9165622482245883,
+      "methods": {
+        "dense": {
+          "query_ms": 48.99960002512671,
+          "index_matches": 12,
+          "max_error": 3.3306690738754696e-16,
+          "active_domains": 8.0,
+          "domain_evaluations": 11900.0
+        },
+        "chunked": {
+          "query_ms": 50.26679998263717,
+          "index_matches": 12,
+          "max_error": 3.3306690738754696e-16,
+          "active_domains": 8.0,
+          "domain_evaluations": 11900.0
+        },
+        "eps_0.01": {
+          "query_ms": 22.225849999813363,
+          "index_matches": 12,
+          "max_error": 3.3306690738754696e-16,
+          "active_domains": 1.0,
+          "domain_evaluations": 1487.5,
+          "max_regret_fraction_of_certificate": 0.0
+        },
+        "eps_0.05": {
+          "query_ms": 21.689999994123355,
+          "index_matches": 12,
+          "max_error": 3.3306690738754696e-16,
+          "active_domains": 1.0,
+          "domain_evaluations": 1487.5,
+          "max_regret_fraction_of_certificate": 0.0
+        },
+        "trace": {
+          "query_ms": 51.35370002244599,
+          "index_matches": 12,
+          "max_error": 3.3306690738754696e-16,
+          "active_domains": 8.0,
+          "domain_evaluations": 11900.0
+        },
+        "independent": {
+          "query_ms": 55.81830002483912,
+          "index_matches": 12,
+          "max_error": 3.3306690738754696e-16,
+          "active_domains": 8.0,
+          "domain_evaluations": 11900.0
+        },
+        "joint": {
+          "query_ms": 22.84930000314489,
+          "index_matches": 12,
+          "max_error": 3.3306690738754696e-16,
+          "active_domains": 1.0,
+          "domain_evaluations": 1487.5
+        }
+      }
+    },
+    {
+      "scenario": "rank-k correlated",
+      "rank": 16,
+      "candidates": 1000,
+      "domains": 8,
+      "queries": 12,
+      "setup_ms": 14.136499958112836,
+      "speedup_vs_fastest": 1.940736114886984,
+      "amortized_speedup": 1.7713755566827405,
+      "methods": {
+        "dense": {
+          "query_ms": 31.239350006217137,
+          "index_matches": 12,
+          "max_error": 4.440892098500626e-16,
+          "active_domains": 8.0,
+          "domain_evaluations": 4104.0
+        },
+        "chunked": {
+          "query_ms": 31.679000006988645,
+          "index_matches": 12,
+          "max_error": 4.440892098500626e-16,
+          "active_domains": 8.0,
+          "domain_evaluations": 4104.0
+        },
+        "eps_0.01": {
+          "query_ms": 16.690900025423616,
+          "index_matches": 12,
+          "max_error": 4.440892098500626e-16,
+          "active_domains": 1.0,
+          "domain_evaluations": 513.0,
+          "max_regret_fraction_of_certificate": 1.0660186082978822e-14
+        },
+        "eps_0.05": {
+          "query_ms": 15.92644999618642,
+          "index_matches": 12,
+          "max_error": 4.440892098500626e-16,
+          "active_domains": 1.0,
+          "domain_evaluations": 513.0,
+          "max_regret_fraction_of_certificate": 2.1320372165957646e-15
+        },
+        "trace": {
+          "query_ms": 31.61289996933192,
+          "index_matches": 12,
+          "max_error": 4.440892098500626e-16,
+          "active_domains": 8.0,
+          "domain_evaluations": 4104.0
+        },
+        "independent": {
+          "query_ms": 31.620150024536997,
+          "index_matches": 12,
+          "max_error": 4.440892098500626e-16,
+          "active_domains": 8.0,
+          "domain_evaluations": 4104.0
+        },
+        "joint": {
+          "query_ms": 16.096650011604652,
+          "index_matches": 12,
+          "max_error": 4.440892098500626e-16,
+          "active_domains": 1.0,
+          "domain_evaluations": 513.0
+        }
+      }
+    },
+    {
+      "scenario": "enumerated",
+      "rank": 4,
+      "candidates": 495,
+      "domains": 8,
+      "queries": 12,
+      "setup_ms": 2.043900021817535,
+      "speedup_vs_fastest": 1.187603009901283,
+      "amortized_speedup": 1.1670621820977585,
+      "methods": {
+        "dense": {
+          "query_ms": 4.935499979183078,
+          "index_matches": 12,
+          "max_error": 3.3306690738754696e-16,
+          "active_domains": 8.0,
+          "domain_evaluations": 2120.0
+        },
+        "chunked": {
+          "query_ms": 5.208749964367598,
+          "index_matches": 12,
+          "max_error": 3.3306690738754696e-16,
+          "active_domains": 8.0,
+          "domain_evaluations": 2120.0
+        },
+        "finite_anchor": {
+          "query_ms": 5.468999996082857,
+          "index_matches": 12,
+          "max_error": 3.3306690738754696e-16,
+          "active_domains": 1.0,
+          "domain_evaluations": 2120.0
+        },
+        "eps_0.01": {
+          "query_ms": 4.063849977683276,
+          "index_matches": 12,
+          "max_error": 3.3306690738754696e-16,
+          "active_domains": 1.0,
+          "domain_evaluations": 265.0,
+          "max_regret_fraction_of_certificate": 1.0660186082978822e-14
+        },
+        "eps_0.05": {
+          "query_ms": 3.910199971869588,
+          "index_matches": 12,
+          "max_error": 3.3306690738754696e-16,
+          "active_domains": 1.0,
+          "domain_evaluations": 265.0,
+          "max_regret_fraction_of_certificate": 2.1320372165957646e-15
+        },
+        "trace": {
+          "query_ms": 5.0574000051710755,
+          "index_matches": 12,
+          "max_error": 3.3306690738754696e-16,
+          "active_domains": 8.0,
+          "domain_evaluations": 2120.0
+        },
+        "independent": {
+          "query_ms": 5.4634499829262495,
+          "index_matches": 12,
+          "max_error": 3.3306690738754696e-16,
+          "active_domains": 8.0,
+          "domain_evaluations": 2120.0
+        },
+        "joint": {
+          "query_ms": 4.1558500088285655,
+          "index_matches": 12,
+          "max_error": 3.3306690738754696e-16,
+          "active_domains": 1.0,
+          "domain_evaluations": 265.0
+        }
+      }
+    }
+  ]
+}

@@ -20,7 +20,7 @@ QUERIES = 32
 BUDGET = 4
 
 
-def benchmark(data, checkpoint):
+def benchmark(data, checkpoint, *, joint=False):
     observed = np.array([data.pool_index[sample] for sample in data.initial])
     classes = np.array(list(data.initial.values()))
     chosen = int(np.bincount(classes, minlength=len(data.classes)).argmax())
@@ -72,6 +72,8 @@ def benchmark(data, checkpoint):
             ("cascade", design.screened_domains),
             ("envelope", lambda q, b, c: design.screened_domains(q, b, c, domain_envelope=True)),
         )
+        if joint:
+            methods += (("joint", lambda q, b, c: design.screened_domains(q, b, c, joint_envelope=True)),)
         for _, method in methods:
             method(queries[0], BUDGET, 1)
         for step, query in enumerate(queries):
@@ -84,13 +86,20 @@ def benchmark(data, checkpoint):
             exact, dense_ms = values["dense"]
             cascade, cascade_ms = values["cascade"]
             screened, envelope_ms = values["envelope"]
-            records.append(dict(seed=seed, query=step, partners=len(partners), setup_ms=setup_ms,
+            record = dict(seed=seed, query=step, partners=len(partners), setup_ms=setup_ms,
                                 dense_ms=dense_ms, cascade_ms=cascade_ms, envelope_ms=envelope_ms,
                                 active_domains=screened.active_domains,
                                 envelope_domain_evaluations=screened.domain_evaluations,
                                 cascade_domain_evaluations=cascade.domain_evaluations,
                                 matches_partner=screened.index == exact.index,
-                                absolute_error=abs(screened.risk - exact.risk)))
+                                absolute_error=abs(screened.risk - exact.risk))
+            if joint:
+                joint_choice, joint_ms = values["joint"]
+                record["joint"] = dict(query_ms=joint_ms, active_domains=joint_choice.active_domains,
+                                       domain_evaluations=joint_choice.domain_evaluations,
+                                       same_partner=joint_choice.index == exact.index,
+                                       absolute_error=abs(joint_choice.risk - exact.risk))
+            records.append(record)
     return dict(scope="fixed-information diagnostic with clean OfficeHome labels and simulated candidate costs",
                 source_sha256=data.source_hash, held_out_domain=data.held_out, width=X.shape[1],
                 train_observations=len(X), train_positives=int(labels.sum()), positive_class=chosen,
@@ -108,9 +117,10 @@ def main():
     parser.add_argument("--workspace", type=Path, required=True)
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--joint", action="store_true")
     args = parser.parse_args()
     with threadpool_limits(limits=1):
-        result = benchmark(ReplayData(args.workspace), args.checkpoint)
+        result = benchmark(ReplayData(args.workspace), args.checkpoint, joint=args.joint)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n", encoding="utf-8")
 
