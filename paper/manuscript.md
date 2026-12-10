@@ -2,7 +2,7 @@
 
 Development study · manuscript draft
 
-The expanded development manuscript includes the complementary search derivation, real human and expert-vote studies, larger-budget OfficeHome controls, and the paired uncertainty analysis. This Markdown record preserves the original scoring-label study and its evidence. [Compiled expanded manuscript](manuscript.pdf) · [LaTeX source](manuscript.tex) · [Development results](../docs/CPS_DEVELOPMENT_RESULTS.md)
+The expanded development manuscript covers complementary search, human and expert-vote studies, larger-budget OfficeHome controls, paired uncertainty analysis, and the independent computational holdout. This Markdown record preserves the original scoring-label study and its evidence. [Compiled manuscript](manuscript.pdf) · [LaTeX source](manuscript.tex) · [Independent holdout](../docs/CPS_RELEASE_RESULTS.md)
 
 ## Abstract
 

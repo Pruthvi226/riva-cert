@@ -10,7 +10,7 @@
 | Predictive evidence | Previous development results stand. Predictive superiority remains unsupported. Outer evaluation requires protocol lock and genuine approval. [Outer lock](PROTOCOL_LOCK.md) |
 | Historical DAPA | Planner source and matching historical aggregate CSV recovered. A fair matched comparison remains open. [Recovery](DAPA_SOURCE_RECOVERY.md) |
 | Workbench | The Windows controlled-search path passed Chromium. Real OfficeHome replay requires the private run and associated development assets. [Local instructions](../README.md) |
-| Publication | The independent holdout has a reviewed results note, table and figure. The compiled PDF is the previous development draft. [Results note](CPS_RELEASE_RESULTS.md) · [Development PDF](../paper/manuscript.pdf) |
+| Publication | The independent holdout has a results note, measured tables and two figures. The updated development manuscript compiled and all eight pages were visually checked. [Results note](CPS_RELEASE_RESULTS.md) · [Development PDF](../paper/manuscript.pdf) |
 
 ## Final execution prompt gates · 9 December 2026 UTC
 
