@@ -1,0 +1,1425 @@
+{
+  "protocol_sha256": "0620a3a3a1a5972e892553efbe84332c8e3e19582cea9d28c6ba896142ade2d2",
+  "sources": [
+    {
+      "file": "camelyon17-core.json",
+      "sha256": "bb46fee4122471032383d9773f31288e49b9e35c5f1298e33708e713370ade91",
+      "archive_sha256": "1266fb11ebb06eee622a41b2a82bb6933d468b7c80c9cbbb9c975937ce434284",
+      "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+      "peak_rss_kib": 270724,
+      "runs": 72,
+      "provenance": [
+        {
+          "source_sha256": "6d1a626b32ed811e1a2278c7539783754747388aec1195c158a36410339977be",
+          "fold": 0,
+          "feature_provenance": {
+            "manifest_sha256": "1cf7a87618e4c5175d3cd9d380ba501e252ff593fa773379afc2a964c64adcbe",
+            "embedding_chunks": {
+              "00000000.npz": "95e6e216e5017a95333921db88dd308a39408d64cf6c1557c5372927874bab8b",
+              "00000512.npz": "8adc06cce22874ce89434572ecde8b8bee0c304b71541da0b41f058311acc726",
+              "00001024.npz": "84615bc4b849c2d14f13e3d59c2000d09e6eff258125a96c210a036c62bcfee3",
+              "00001536.npz": "4cb58ca43e5510b642dc115f29ae8cddc50e601854528acf7444b0b685302129",
+              "00002048.npz": "59872ac2ed8492e67f4db95da21342ab094b5f7f759a1e52e4331a3aa0a76c61",
+              "00002560.npz": "0fd58e7fd035252cde8544700619321c58a122ca9bd4de9a26e61d5057d94b30",
+              "00003072.npz": "e238beae50b2542355fc5fdeaacdade9e9225986d7884b30fca94e3a913a0364"
+            }
+          },
+          "simulated_votes": true,
+          "known_channel": false,
+          "group_unit": "specimen or patient",
+          "pool": 1792,
+          "scoring": 768,
+          "outcome": 768
+        },
+        {
+          "source_sha256": "6d1a626b32ed811e1a2278c7539783754747388aec1195c158a36410339977be",
+          "fold": 1,
+          "feature_provenance": {
+            "manifest_sha256": "1cf7a87618e4c5175d3cd9d380ba501e252ff593fa773379afc2a964c64adcbe",
+            "embedding_chunks": {
+              "00000000.npz": "95e6e216e5017a95333921db88dd308a39408d64cf6c1557c5372927874bab8b",
+              "00000512.npz": "8adc06cce22874ce89434572ecde8b8bee0c304b71541da0b41f058311acc726",
+              "00001024.npz": "84615bc4b849c2d14f13e3d59c2000d09e6eff258125a96c210a036c62bcfee3",
+              "00001536.npz": "4cb58ca43e5510b642dc115f29ae8cddc50e601854528acf7444b0b685302129",
+              "00002048.npz": "59872ac2ed8492e67f4db95da21342ab094b5f7f759a1e52e4331a3aa0a76c61",
+              "00002560.npz": "0fd58e7fd035252cde8544700619321c58a122ca9bd4de9a26e61d5057d94b30",
+              "00003072.npz": "e238beae50b2542355fc5fdeaacdade9e9225986d7884b30fca94e3a913a0364"
+            }
+          },
+          "simulated_votes": true,
+          "known_channel": false,
+          "group_unit": "specimen or patient",
+          "pool": 1792,
+          "scoring": 768,
+          "outcome": 768
+        }
+      ]
+    },
+    {
+      "file": "camelyon17-paid.json",
+      "sha256": "39adfdc3983e12419f619fbf4e438454d8c6c7d366705a68d1979d042598f9a0",
+      "archive_sha256": "6bed57f9256319237812f01c83cfb8f4bc1e2a3fcd06cd4a70a542d52ccafa88",
+      "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+      "peak_rss_kib": 268816,
+      "runs": 8,
+      "provenance": [
+        {
+          "source_sha256": "6d1a626b32ed811e1a2278c7539783754747388aec1195c158a36410339977be",
+          "fold": 0,
+          "feature_provenance": {
+            "manifest_sha256": "1cf7a87618e4c5175d3cd9d380ba501e252ff593fa773379afc2a964c64adcbe",
+            "embedding_chunks": {
+              "00000000.npz": "95e6e216e5017a95333921db88dd308a39408d64cf6c1557c5372927874bab8b",
+              "00000512.npz": "8adc06cce22874ce89434572ecde8b8bee0c304b71541da0b41f058311acc726",
+              "00001024.npz": "84615bc4b849c2d14f13e3d59c2000d09e6eff258125a96c210a036c62bcfee3",
+              "00001536.npz": "4cb58ca43e5510b642dc115f29ae8cddc50e601854528acf7444b0b685302129",
+              "00002048.npz": "59872ac2ed8492e67f4db95da21342ab094b5f7f759a1e52e4331a3aa0a76c61",
+              "00002560.npz": "0fd58e7fd035252cde8544700619321c58a122ca9bd4de9a26e61d5057d94b30",
+              "00003072.npz": "e238beae50b2542355fc5fdeaacdade9e9225986d7884b30fca94e3a913a0364"
+            }
+          },
+          "simulated_votes": true,
+          "known_channel": false,
+          "group_unit": "specimen or patient",
+          "pool": 1792,
+          "scoring": 768,
+          "outcome": 768
+        },
+        {
+          "source_sha256": "6d1a626b32ed811e1a2278c7539783754747388aec1195c158a36410339977be",
+          "fold": 1,
+          "feature_provenance": {
+            "manifest_sha256": "1cf7a87618e4c5175d3cd9d380ba501e252ff593fa773379afc2a964c64adcbe",
+            "embedding_chunks": {
+              "00000000.npz": "95e6e216e5017a95333921db88dd308a39408d64cf6c1557c5372927874bab8b",
+              "00000512.npz": "8adc06cce22874ce89434572ecde8b8bee0c304b71541da0b41f058311acc726",
+              "00001024.npz": "84615bc4b849c2d14f13e3d59c2000d09e6eff258125a96c210a036c62bcfee3",
+              "00001536.npz": "4cb58ca43e5510b642dc115f29ae8cddc50e601854528acf7444b0b685302129",
+              "00002048.npz": "59872ac2ed8492e67f4db95da21342ab094b5f7f759a1e52e4331a3aa0a76c61",
+              "00002560.npz": "0fd58e7fd035252cde8544700619321c58a122ca9bd4de9a26e61d5057d94b30",
+              "00003072.npz": "e238beae50b2542355fc5fdeaacdade9e9225986d7884b30fca94e3a913a0364"
+            }
+          },
+          "simulated_votes": true,
+          "known_channel": false,
+          "group_unit": "specimen or patient",
+          "pool": 1792,
+          "scoring": 768,
+          "outcome": 768
+        }
+      ]
+    },
+    {
+      "file": "camelyon17-price.json",
+      "sha256": "990f8b002b9bdee3986196eb84046fa5ad66df32db9d727834e9a3eb5eada538",
+      "archive_sha256": "5c653b0fb45f33b9009ea44b7d31eb494503f838606db7855d4f108356a4958a",
+      "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+      "peak_rss_kib": 268952,
+      "runs": 16,
+      "provenance": [
+        {
+          "source_sha256": "6d1a626b32ed811e1a2278c7539783754747388aec1195c158a36410339977be",
+          "fold": 0,
+          "feature_provenance": {
+            "manifest_sha256": "1cf7a87618e4c5175d3cd9d380ba501e252ff593fa773379afc2a964c64adcbe",
+            "embedding_chunks": {
+              "00000000.npz": "95e6e216e5017a95333921db88dd308a39408d64cf6c1557c5372927874bab8b",
+              "00000512.npz": "8adc06cce22874ce89434572ecde8b8bee0c304b71541da0b41f058311acc726",
+              "00001024.npz": "84615bc4b849c2d14f13e3d59c2000d09e6eff258125a96c210a036c62bcfee3",
+              "00001536.npz": "4cb58ca43e5510b642dc115f29ae8cddc50e601854528acf7444b0b685302129",
+              "00002048.npz": "59872ac2ed8492e67f4db95da21342ab094b5f7f759a1e52e4331a3aa0a76c61",
+              "00002560.npz": "0fd58e7fd035252cde8544700619321c58a122ca9bd4de9a26e61d5057d94b30",
+              "00003072.npz": "e238beae50b2542355fc5fdeaacdade9e9225986d7884b30fca94e3a913a0364"
+            }
+          },
+          "simulated_votes": true,
+          "known_channel": false,
+          "group_unit": "specimen or patient",
+          "pool": 1792,
+          "scoring": 768,
+          "outcome": 768
+        },
+        {
+          "source_sha256": "6d1a626b32ed811e1a2278c7539783754747388aec1195c158a36410339977be",
+          "fold": 1,
+          "feature_provenance": {
+            "manifest_sha256": "1cf7a87618e4c5175d3cd9d380ba501e252ff593fa773379afc2a964c64adcbe",
+            "embedding_chunks": {
+              "00000000.npz": "95e6e216e5017a95333921db88dd308a39408d64cf6c1557c5372927874bab8b",
+              "00000512.npz": "8adc06cce22874ce89434572ecde8b8bee0c304b71541da0b41f058311acc726",
+              "00001024.npz": "84615bc4b849c2d14f13e3d59c2000d09e6eff258125a96c210a036c62bcfee3",
+              "00001536.npz": "4cb58ca43e5510b642dc115f29ae8cddc50e601854528acf7444b0b685302129",
+              "00002048.npz": "59872ac2ed8492e67f4db95da21342ab094b5f7f759a1e52e4331a3aa0a76c61",
+              "00002560.npz": "0fd58e7fd035252cde8544700619321c58a122ca9bd4de9a26e61d5057d94b30",
+              "00003072.npz": "e238beae50b2542355fc5fdeaacdade9e9225986d7884b30fca94e3a913a0364"
+            }
+          },
+          "simulated_votes": true,
+          "known_channel": false,
+          "group_unit": "specimen or patient",
+          "pool": 1792,
+          "scoring": 768,
+          "outcome": 768
+        }
+      ]
+    },
+    {
+      "file": "cifar10n-core.json",
+      "sha256": "027532dd4a7ef9ac2f12c0b34d77b246e056a75d98d71e2a248c361aefa6991f",
+      "archive_sha256": "d7c566ab1244b91bcc895d3e9c3a97bcf6f38752ceec8d7714aa6a842c2ef536",
+      "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+      "peak_rss_kib": 374820,
+      "runs": 72,
+      "provenance": [
+        {
+          "source_sha256": "57fd1f796146fc49ddfa3dd533bda63f8ae2b2bbf9b1fb1500b13228d73aabad",
+          "fold": 0,
+          "feature_provenance": {
+            "source_git_sha": "49df7d8a69e355470c77c1c2f2424916325a394b",
+            "source_sha256": {
+              "CIFAR-10_human.pt": "873e69c39cb9b5e97fb6bae2d60bb59b38a5cbc31d2b868f7903dcb2b9dd2310",
+              "side_info_cifar10N.csv": "50fcbe619a003d0b804a20ece51447dcdb48978c60e1202371d08302b2e14351",
+              "image_order_c10.npy": "db41bd6c919c154739e796d50ea811feffc77a8ab13a72639b9806cf708f1724"
+            },
+            "image_sha256": "6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce",
+            "image_md5": "c58f30108f718f92721af3b95e74349a",
+            "reference_order_matches": 50000,
+            "worker_rows": 5000,
+            "worker_unique_ids": 747,
+            "cache_sha256": "41fa8375ff7503a63c28718b70dace4fa3cc6fe9f7a0f4dcf3ff9c681bf74c8e",
+            "split_sha256": "1d8405b6ac87ca2edb2fdd875c2a2c7fd6911194de5eb1ec5468f12b113220f7",
+            "split_seed": 413,
+            "task": "animal versus vehicle, first vote pooled over workers",
+            "representation": "ImageNet ResNet-50 V2, 96px bilinear resize, no crop",
+            "weights_sha256": "11ad3fa62ca79e40addfd354a8ec4b7c75143b3038b8d2a807fbc68deab379ca",
+            "device": "Tesla T4",
+            "torch": "2.11.0+cu130",
+            "elapsed_seconds": 13.48641259499982
+          },
+          "simulated_votes": false,
+          "known_channel": false,
+          "group_unit": "image",
+          "pool": 4800,
+          "scoring": 1200,
+          "outcome": 2000
+        },
+        {
+          "source_sha256": "57fd1f796146fc49ddfa3dd533bda63f8ae2b2bbf9b1fb1500b13228d73aabad",
+          "fold": 1,
+          "feature_provenance": {
+            "source_git_sha": "49df7d8a69e355470c77c1c2f2424916325a394b",
+            "source_sha256": {
+              "CIFAR-10_human.pt": "873e69c39cb9b5e97fb6bae2d60bb59b38a5cbc31d2b868f7903dcb2b9dd2310",
+              "side_info_cifar10N.csv": "50fcbe619a003d0b804a20ece51447dcdb48978c60e1202371d08302b2e14351",
+              "image_order_c10.npy": "db41bd6c919c154739e796d50ea811feffc77a8ab13a72639b9806cf708f1724"
+            },
+            "image_sha256": "6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce",
+            "image_md5": "c58f30108f718f92721af3b95e74349a",
+            "reference_order_matches": 50000,
+            "worker_rows": 5000,
+            "worker_unique_ids": 747,
+            "cache_sha256": "41fa8375ff7503a63c28718b70dace4fa3cc6fe9f7a0f4dcf3ff9c681bf74c8e",
+            "split_sha256": "1d8405b6ac87ca2edb2fdd875c2a2c7fd6911194de5eb1ec5468f12b113220f7",
+            "split_seed": 413,
+            "task": "animal versus vehicle, first vote pooled over workers",
+            "representation": "ImageNet ResNet-50 V2, 96px bilinear resize, no crop",
+            "weights_sha256": "11ad3fa62ca79e40addfd354a8ec4b7c75143b3038b8d2a807fbc68deab379ca",
+            "device": "Tesla T4",
+            "torch": "2.11.0+cu130",
+            "elapsed_seconds": 13.48641259499982
+          },
+          "simulated_votes": false,
+          "known_channel": false,
+          "group_unit": "image",
+          "pool": 4800,
+          "scoring": 2000,
+          "outcome": 1200
+        }
+      ]
+    },
+    {
+      "file": "cifar10n-relabeling.json",
+      "sha256": "371514ba2ffb809e2aa91f0481d332267a6d50ea8e5e149680540c465ed7fb07",
+      "archive_sha256": "a81489d2e08968feaa4f1adcaf44c7a65cb458eb4c620d6bc13a6be20b47df8f",
+      "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+      "peak_rss_kib": 379660,
+      "runs": 4,
+      "provenance": [
+        {
+          "source_sha256": "57fd1f796146fc49ddfa3dd533bda63f8ae2b2bbf9b1fb1500b13228d73aabad",
+          "fold": 0,
+          "feature_provenance": {
+            "source_git_sha": "49df7d8a69e355470c77c1c2f2424916325a394b",
+            "source_sha256": {
+              "CIFAR-10_human.pt": "873e69c39cb9b5e97fb6bae2d60bb59b38a5cbc31d2b868f7903dcb2b9dd2310",
+              "side_info_cifar10N.csv": "50fcbe619a003d0b804a20ece51447dcdb48978c60e1202371d08302b2e14351",
+              "image_order_c10.npy": "db41bd6c919c154739e796d50ea811feffc77a8ab13a72639b9806cf708f1724"
+            },
+            "image_sha256": "6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce",
+            "image_md5": "c58f30108f718f92721af3b95e74349a",
+            "reference_order_matches": 50000,
+            "worker_rows": 5000,
+            "worker_unique_ids": 747,
+            "cache_sha256": "41fa8375ff7503a63c28718b70dace4fa3cc6fe9f7a0f4dcf3ff9c681bf74c8e",
+            "split_sha256": "1d8405b6ac87ca2edb2fdd875c2a2c7fd6911194de5eb1ec5468f12b113220f7",
+            "split_seed": 413,
+            "task": "animal versus vehicle, first vote pooled over workers",
+            "representation": "ImageNet ResNet-50 V2, 96px bilinear resize, no crop",
+            "weights_sha256": "11ad3fa62ca79e40addfd354a8ec4b7c75143b3038b8d2a807fbc68deab379ca",
+            "device": "Tesla T4",
+            "torch": "2.11.0+cu130",
+            "elapsed_seconds": 13.48641259499982
+          },
+          "simulated_votes": false,
+          "known_channel": false,
+          "group_unit": "image",
+          "pool": 4800,
+          "scoring": 1200,
+          "outcome": 2000
+        },
+        {
+          "source_sha256": "57fd1f796146fc49ddfa3dd533bda63f8ae2b2bbf9b1fb1500b13228d73aabad",
+          "fold": 1,
+          "feature_provenance": {
+            "source_git_sha": "49df7d8a69e355470c77c1c2f2424916325a394b",
+            "source_sha256": {
+              "CIFAR-10_human.pt": "873e69c39cb9b5e97fb6bae2d60bb59b38a5cbc31d2b868f7903dcb2b9dd2310",
+              "side_info_cifar10N.csv": "50fcbe619a003d0b804a20ece51447dcdb48978c60e1202371d08302b2e14351",
+              "image_order_c10.npy": "db41bd6c919c154739e796d50ea811feffc77a8ab13a72639b9806cf708f1724"
+            },
+            "image_sha256": "6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce",
+            "image_md5": "c58f30108f718f92721af3b95e74349a",
+            "reference_order_matches": 50000,
+            "worker_rows": 5000,
+            "worker_unique_ids": 747,
+            "cache_sha256": "41fa8375ff7503a63c28718b70dace4fa3cc6fe9f7a0f4dcf3ff9c681bf74c8e",
+            "split_sha256": "1d8405b6ac87ca2edb2fdd875c2a2c7fd6911194de5eb1ec5468f12b113220f7",
+            "split_seed": 413,
+            "task": "animal versus vehicle, first vote pooled over workers",
+            "representation": "ImageNet ResNet-50 V2, 96px bilinear resize, no crop",
+            "weights_sha256": "11ad3fa62ca79e40addfd354a8ec4b7c75143b3038b8d2a807fbc68deab379ca",
+            "device": "Tesla T4",
+            "torch": "2.11.0+cu130",
+            "elapsed_seconds": 13.48641259499982
+          },
+          "simulated_votes": false,
+          "known_channel": false,
+          "group_unit": "image",
+          "pool": 4800,
+          "scoring": 2000,
+          "outcome": 1200
+        }
+      ]
+    },
+    {
+      "file": "midog25-core.json",
+      "sha256": "d39870b4403a4344e984c000c33fc6180f3a59bdd9051272b3d27773156cb474",
+      "archive_sha256": "9c045b17a7bbb5faa1b1039a765d3f70222fdc46d58d38d6a5bbcee521797864",
+      "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+      "peak_rss_kib": 474996,
+      "runs": 72,
+      "provenance": [
+        {
+          "source_sha256": "4fccce2d7cfda65c17650077fa0ee63fea0fe16aca552c8e2dc4dd8e6c89f671",
+          "fold": 0,
+          "feature_provenance": {
+            "source": "10.5281/zenodo.15188326",
+            "license": "CC-BY-NC-4.0",
+            "source_md5": {
+              "train.csv": "73afb530b32854568e14262190d8544a",
+              "train.zip": "c68b09c51dda154aef798e8df094b8dc"
+            },
+            "dropped_duplicate_id_rows": 4,
+            "parent": {
+              "known_mitosis_coordinates_matching_parent": 11594,
+              "unique_training_coordinates": 11937,
+              "checked_shard": {
+                "filename": "547.tiff",
+                "shape": [
+                  5412,
+                  7215
+                ],
+                "matched_in_bounds": 6,
+                "sha256": "6752f9e5cf1c4a04c36003f5a75fe53cb9aa9483decc1252fae7c84a1eca1f34"
+              }
+            },
+            "split_seed": 2025,
+            "specimens_by_role": {
+              "outcome": 121,
+              "pool": 283,
+              "scoring": 71
+            },
+            "crops": 11935,
+            "domains": 7,
+            "third_expert_missing": 7127,
+            "task": "Atypical versus normal conditional on provided mitotic figure locations",
+            "cache_sha256": "20c10b00634eb6867ee55d15ea2547e2b976950a9f7205a7eb2dfab596f0f374",
+            "representation": "ImageNet ResNet-50 V2, 96px bilinear resize, no crop",
+            "weights_sha256": "11ad3fa62ca79e40addfd354a8ec4b7c75143b3038b8d2a807fbc68deab379ca",
+            "device": "Tesla T4",
+            "torch": "2.11.0+cu130",
+            "elapsed_seconds": 32.09208951999972
+          },
+          "simulated_votes": false,
+          "known_channel": false,
+          "group_unit": "specimen or patient",
+          "pool": 7161,
+          "scoring": 1728,
+          "outcome": 3046
+        },
+        {
+          "source_sha256": "4fccce2d7cfda65c17650077fa0ee63fea0fe16aca552c8e2dc4dd8e6c89f671",
+          "fold": 1,
+          "feature_provenance": {
+            "source": "10.5281/zenodo.15188326",
+            "license": "CC-BY-NC-4.0",
+            "source_md5": {
+              "train.csv": "73afb530b32854568e14262190d8544a",
+              "train.zip": "c68b09c51dda154aef798e8df094b8dc"
+            },
+            "dropped_duplicate_id_rows": 4,
+            "parent": {
+              "known_mitosis_coordinates_matching_parent": 11594,
+              "unique_training_coordinates": 11937,
+              "checked_shard": {
+                "filename": "547.tiff",
+                "shape": [
+                  5412,
+                  7215
+                ],
+                "matched_in_bounds": 6,
+                "sha256": "6752f9e5cf1c4a04c36003f5a75fe53cb9aa9483decc1252fae7c84a1eca1f34"
+              }
+            },
+            "split_seed": 2025,
+            "specimens_by_role": {
+              "outcome": 121,
+              "pool": 283,
+              "scoring": 71
+            },
+            "crops": 11935,
+            "domains": 7,
+            "third_expert_missing": 7127,
+            "task": "Atypical versus normal conditional on provided mitotic figure locations",
+            "cache_sha256": "20c10b00634eb6867ee55d15ea2547e2b976950a9f7205a7eb2dfab596f0f374",
+            "representation": "ImageNet ResNet-50 V2, 96px bilinear resize, no crop",
+            "weights_sha256": "11ad3fa62ca79e40addfd354a8ec4b7c75143b3038b8d2a807fbc68deab379ca",
+            "device": "Tesla T4",
+            "torch": "2.11.0+cu130",
+            "elapsed_seconds": 32.09208951999972
+          },
+          "simulated_votes": false,
+          "known_channel": false,
+          "group_unit": "specimen or patient",
+          "pool": 7161,
+          "scoring": 3046,
+          "outcome": 1728
+        }
+      ]
+    },
+    {
+      "file": "midog25-paid.json",
+      "sha256": "31d2d6491745a6ca99c65c3c0040386ed728c7b2d5029eb9c192a96d6de66a79",
+      "archive_sha256": "9c5c2a6a54cf743f81b60a331a1a6f0e408c8d1830d3aa218f5cd10d972fd9fe",
+      "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+      "peak_rss_kib": 472404,
+      "runs": 8,
+      "provenance": [
+        {
+          "source_sha256": "4fccce2d7cfda65c17650077fa0ee63fea0fe16aca552c8e2dc4dd8e6c89f671",
+          "fold": 0,
+          "feature_provenance": {
+            "source": "10.5281/zenodo.15188326",
+            "license": "CC-BY-NC-4.0",
+            "source_md5": {
+              "train.csv": "73afb530b32854568e14262190d8544a",
+              "train.zip": "c68b09c51dda154aef798e8df094b8dc"
+            },
+            "dropped_duplicate_id_rows": 4,
+            "parent": {
+              "known_mitosis_coordinates_matching_parent": 11594,
+              "unique_training_coordinates": 11937,
+              "checked_shard": {
+                "filename": "547.tiff",
+                "shape": [
+                  5412,
+                  7215
+                ],
+                "matched_in_bounds": 6,
+                "sha256": "6752f9e5cf1c4a04c36003f5a75fe53cb9aa9483decc1252fae7c84a1eca1f34"
+              }
+            },
+            "split_seed": 2025,
+            "specimens_by_role": {
+              "outcome": 121,
+              "pool": 283,
+              "scoring": 71
+            },
+            "crops": 11935,
+            "domains": 7,
+            "third_expert_missing": 7127,
+            "task": "Atypical versus normal conditional on provided mitotic figure locations",
+            "cache_sha256": "20c10b00634eb6867ee55d15ea2547e2b976950a9f7205a7eb2dfab596f0f374",
+            "representation": "ImageNet ResNet-50 V2, 96px bilinear resize, no crop",
+            "weights_sha256": "11ad3fa62ca79e40addfd354a8ec4b7c75143b3038b8d2a807fbc68deab379ca",
+            "device": "Tesla T4",
+            "torch": "2.11.0+cu130",
+            "elapsed_seconds": 32.09208951999972
+          },
+          "simulated_votes": false,
+          "known_channel": false,
+          "group_unit": "specimen or patient",
+          "pool": 7161,
+          "scoring": 1728,
+          "outcome": 3046
+        },
+        {
+          "source_sha256": "4fccce2d7cfda65c17650077fa0ee63fea0fe16aca552c8e2dc4dd8e6c89f671",
+          "fold": 1,
+          "feature_provenance": {
+            "source": "10.5281/zenodo.15188326",
+            "license": "CC-BY-NC-4.0",
+            "source_md5": {
+              "train.csv": "73afb530b32854568e14262190d8544a",
+              "train.zip": "c68b09c51dda154aef798e8df094b8dc"
+            },
+            "dropped_duplicate_id_rows": 4,
+            "parent": {
+              "known_mitosis_coordinates_matching_parent": 11594,
+              "unique_training_coordinates": 11937,
+              "checked_shard": {
+                "filename": "547.tiff",
+                "shape": [
+                  5412,
+                  7215
+                ],
+                "matched_in_bounds": 6,
+                "sha256": "6752f9e5cf1c4a04c36003f5a75fe53cb9aa9483decc1252fae7c84a1eca1f34"
+              }
+            },
+            "split_seed": 2025,
+            "specimens_by_role": {
+              "outcome": 121,
+              "pool": 283,
+              "scoring": 71
+            },
+            "crops": 11935,
+            "domains": 7,
+            "third_expert_missing": 7127,
+            "task": "Atypical versus normal conditional on provided mitotic figure locations",
+            "cache_sha256": "20c10b00634eb6867ee55d15ea2547e2b976950a9f7205a7eb2dfab596f0f374",
+            "representation": "ImageNet ResNet-50 V2, 96px bilinear resize, no crop",
+            "weights_sha256": "11ad3fa62ca79e40addfd354a8ec4b7c75143b3038b8d2a807fbc68deab379ca",
+            "device": "Tesla T4",
+            "torch": "2.11.0+cu130",
+            "elapsed_seconds": 32.09208951999972
+          },
+          "simulated_votes": false,
+          "known_channel": false,
+          "group_unit": "specimen or patient",
+          "pool": 7161,
+          "scoring": 3046,
+          "outcome": 1728
+        }
+      ]
+    },
+    {
+      "file": "midog25-price.json",
+      "sha256": "04d04f3ee2a9fd8e2dcb02496a59f3dd5dae3bb7c850056039f6af30d92c124b",
+      "archive_sha256": "b2daaf193d49ee4e1e989269aaa4a49c81d5187bfde7e5a30b060d93d817d18f",
+      "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+      "peak_rss_kib": 471696,
+      "runs": 16,
+      "provenance": [
+        {
+          "source_sha256": "4fccce2d7cfda65c17650077fa0ee63fea0fe16aca552c8e2dc4dd8e6c89f671",
+          "fold": 0,
+          "feature_provenance": {
+            "source": "10.5281/zenodo.15188326",
+            "license": "CC-BY-NC-4.0",
+            "source_md5": {
+              "train.csv": "73afb530b32854568e14262190d8544a",
+              "train.zip": "c68b09c51dda154aef798e8df094b8dc"
+            },
+            "dropped_duplicate_id_rows": 4,
+            "parent": {
+              "known_mitosis_coordinates_matching_parent": 11594,
+              "unique_training_coordinates": 11937,
+              "checked_shard": {
+                "filename": "547.tiff",
+                "shape": [
+                  5412,
+                  7215
+                ],
+                "matched_in_bounds": 6,
+                "sha256": "6752f9e5cf1c4a04c36003f5a75fe53cb9aa9483decc1252fae7c84a1eca1f34"
+              }
+            },
+            "split_seed": 2025,
+            "specimens_by_role": {
+              "outcome": 121,
+              "pool": 283,
+              "scoring": 71
+            },
+            "crops": 11935,
+            "domains": 7,
+            "third_expert_missing": 7127,
+            "task": "Atypical versus normal conditional on provided mitotic figure locations",
+            "cache_sha256": "20c10b00634eb6867ee55d15ea2547e2b976950a9f7205a7eb2dfab596f0f374",
+            "representation": "ImageNet ResNet-50 V2, 96px bilinear resize, no crop",
+            "weights_sha256": "11ad3fa62ca79e40addfd354a8ec4b7c75143b3038b8d2a807fbc68deab379ca",
+            "device": "Tesla T4",
+            "torch": "2.11.0+cu130",
+            "elapsed_seconds": 32.09208951999972
+          },
+          "simulated_votes": false,
+          "known_channel": false,
+          "group_unit": "specimen or patient",
+          "pool": 7161,
+          "scoring": 1728,
+          "outcome": 3046
+        },
+        {
+          "source_sha256": "4fccce2d7cfda65c17650077fa0ee63fea0fe16aca552c8e2dc4dd8e6c89f671",
+          "fold": 1,
+          "feature_provenance": {
+            "source": "10.5281/zenodo.15188326",
+            "license": "CC-BY-NC-4.0",
+            "source_md5": {
+              "train.csv": "73afb530b32854568e14262190d8544a",
+              "train.zip": "c68b09c51dda154aef798e8df094b8dc"
+            },
+            "dropped_duplicate_id_rows": 4,
+            "parent": {
+              "known_mitosis_coordinates_matching_parent": 11594,
+              "unique_training_coordinates": 11937,
+              "checked_shard": {
+                "filename": "547.tiff",
+                "shape": [
+                  5412,
+                  7215
+                ],
+                "matched_in_bounds": 6,
+                "sha256": "6752f9e5cf1c4a04c36003f5a75fe53cb9aa9483decc1252fae7c84a1eca1f34"
+              }
+            },
+            "split_seed": 2025,
+            "specimens_by_role": {
+              "outcome": 121,
+              "pool": 283,
+              "scoring": 71
+            },
+            "crops": 11935,
+            "domains": 7,
+            "third_expert_missing": 7127,
+            "task": "Atypical versus normal conditional on provided mitotic figure locations",
+            "cache_sha256": "20c10b00634eb6867ee55d15ea2547e2b976950a9f7205a7eb2dfab596f0f374",
+            "representation": "ImageNet ResNet-50 V2, 96px bilinear resize, no crop",
+            "weights_sha256": "11ad3fa62ca79e40addfd354a8ec4b7c75143b3038b8d2a807fbc68deab379ca",
+            "device": "Tesla T4",
+            "torch": "2.11.0+cu130",
+            "elapsed_seconds": 32.09208951999972
+          },
+          "simulated_votes": false,
+          "known_channel": false,
+          "group_unit": "specimen or patient",
+          "pool": 7161,
+          "scoring": 3046,
+          "outcome": 1728
+        }
+      ]
+    },
+    {
+      "file": "midog25-relabeling.json",
+      "sha256": "7fb96ce825ef2e63c8f5b94f2837b32b9268007d0b059ff67d4b6eceb1f894e0",
+      "archive_sha256": "3b54207902f348e5a71f239905a88d253ec9f7654222b39f3287773365618343",
+      "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+      "peak_rss_kib": 486168,
+      "runs": 4,
+      "provenance": [
+        {
+          "source_sha256": "4fccce2d7cfda65c17650077fa0ee63fea0fe16aca552c8e2dc4dd8e6c89f671",
+          "fold": 0,
+          "feature_provenance": {
+            "source": "10.5281/zenodo.15188326",
+            "license": "CC-BY-NC-4.0",
+            "source_md5": {
+              "train.csv": "73afb530b32854568e14262190d8544a",
+              "train.zip": "c68b09c51dda154aef798e8df094b8dc"
+            },
+            "dropped_duplicate_id_rows": 4,
+            "parent": {
+              "known_mitosis_coordinates_matching_parent": 11594,
+              "unique_training_coordinates": 11937,
+              "checked_shard": {
+                "filename": "547.tiff",
+                "shape": [
+                  5412,
+                  7215
+                ],
+                "matched_in_bounds": 6,
+                "sha256": "6752f9e5cf1c4a04c36003f5a75fe53cb9aa9483decc1252fae7c84a1eca1f34"
+              }
+            },
+            "split_seed": 2025,
+            "specimens_by_role": {
+              "outcome": 121,
+              "pool": 283,
+              "scoring": 71
+            },
+            "crops": 11935,
+            "domains": 7,
+            "third_expert_missing": 7127,
+            "task": "Atypical versus normal conditional on provided mitotic figure locations",
+            "cache_sha256": "20c10b00634eb6867ee55d15ea2547e2b976950a9f7205a7eb2dfab596f0f374",
+            "representation": "ImageNet ResNet-50 V2, 96px bilinear resize, no crop",
+            "weights_sha256": "11ad3fa62ca79e40addfd354a8ec4b7c75143b3038b8d2a807fbc68deab379ca",
+            "device": "Tesla T4",
+            "torch": "2.11.0+cu130",
+            "elapsed_seconds": 32.09208951999972
+          },
+          "simulated_votes": false,
+          "known_channel": false,
+          "group_unit": "specimen or patient",
+          "pool": 7161,
+          "scoring": 1728,
+          "outcome": 3046
+        },
+        {
+          "source_sha256": "4fccce2d7cfda65c17650077fa0ee63fea0fe16aca552c8e2dc4dd8e6c89f671",
+          "fold": 1,
+          "feature_provenance": {
+            "source": "10.5281/zenodo.15188326",
+            "license": "CC-BY-NC-4.0",
+            "source_md5": {
+              "train.csv": "73afb530b32854568e14262190d8544a",
+              "train.zip": "c68b09c51dda154aef798e8df094b8dc"
+            },
+            "dropped_duplicate_id_rows": 4,
+            "parent": {
+              "known_mitosis_coordinates_matching_parent": 11594,
+              "unique_training_coordinates": 11937,
+              "checked_shard": {
+                "filename": "547.tiff",
+                "shape": [
+                  5412,
+                  7215
+                ],
+                "matched_in_bounds": 6,
+                "sha256": "6752f9e5cf1c4a04c36003f5a75fe53cb9aa9483decc1252fae7c84a1eca1f34"
+              }
+            },
+            "split_seed": 2025,
+            "specimens_by_role": {
+              "outcome": 121,
+              "pool": 283,
+              "scoring": 71
+            },
+            "crops": 11935,
+            "domains": 7,
+            "third_expert_missing": 7127,
+            "task": "Atypical versus normal conditional on provided mitotic figure locations",
+            "cache_sha256": "20c10b00634eb6867ee55d15ea2547e2b976950a9f7205a7eb2dfab596f0f374",
+            "representation": "ImageNet ResNet-50 V2, 96px bilinear resize, no crop",
+            "weights_sha256": "11ad3fa62ca79e40addfd354a8ec4b7c75143b3038b8d2a807fbc68deab379ca",
+            "device": "Tesla T4",
+            "torch": "2.11.0+cu130",
+            "elapsed_seconds": 32.09208951999972
+          },
+          "simulated_votes": false,
+          "known_channel": false,
+          "group_unit": "specimen or patient",
+          "pool": 7161,
+          "scoring": 3046,
+          "outcome": 1728
+        }
+      ]
+    },
+    {
+      "file": "officehome-core.json",
+      "sha256": "46b2ba0d7fef2f8c30a39ca4f2266b50d6ebb497786761234a4a230bfe999131",
+      "archive_sha256": "c2738ac54c09371dae756080ce7ff9f2370f709c9e8b4941035e18acfda0aa2b",
+      "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+      "peak_rss_kib": 611740,
+      "runs": 72,
+      "provenance": [
+        {
+          "archive_sha256": "64039560da516a23aed9dd8df76bcfd4626a0393be01992ce4da7706799348b7",
+          "fold": 0,
+          "positive_class": 6,
+          "scope": "Development fit split divided within domain before studying outcomes",
+          "pool": 9046,
+          "scoring": 979,
+          "outcome": 979
+        },
+        {
+          "archive_sha256": "64039560da516a23aed9dd8df76bcfd4626a0393be01992ce4da7706799348b7",
+          "fold": 1,
+          "positive_class": 6,
+          "scope": "Development fit split divided within domain before studying outcomes",
+          "pool": 9046,
+          "scoring": 979,
+          "outcome": 979
+        }
+      ]
+    }
+  ],
+  "paired": [
+    {
+      "dataset": "camelyon17",
+      "arm": "core",
+      "opening": 24,
+      "budget": 36,
+      "method": "brier_two",
+      "comparator": "brier_one",
+      "seeds": [
+        95731,
+        95747,
+        95773,
+        95789
+      ],
+      "differences": [
+        0.008838402173095394,
+        0.020905665133751028,
+        -0.01596343558341723,
+        -0.024898098590918016
+      ],
+      "conditional_intervals": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "mean_delta": -0.002779366716872206,
+      "sd_delta": 0.02128388482192938,
+      "paired_dz": -0.1305854988469279,
+      "relative_improvement": 0.007921853916378011,
+      "exploratory_sign_flip_p": 0.875,
+      "exploratory_holm_p": 1.0
+    },
+    {
+      "dataset": "camelyon17",
+      "arm": "core",
+      "opening": 24,
+      "budget": 36,
+      "method": "brier_two",
+      "comparator": "adaptive_info",
+      "seeds": [
+        95731,
+        95747,
+        95773,
+        95789
+      ],
+      "differences": [
+        0.01641792933193298,
+        0.061998734366574826,
+        0.03141116298093599,
+        0.043008113019717686
+      ],
+      "conditional_intervals": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "mean_delta": 0.03820898492479037,
+      "sd_delta": 0.019235767864456344,
+      "paired_dz": 1.9863509059803401,
+      "relative_improvement": -0.1233106128933594,
+      "exploratory_sign_flip_p": 0.125,
+      "exploratory_holm_p": 1.0
+    },
+    {
+      "dataset": "camelyon17",
+      "arm": "core",
+      "opening": 64,
+      "budget": 36,
+      "method": "brier_two",
+      "comparator": "brier_one",
+      "seeds": [
+        95731,
+        95747,
+        95773,
+        95789
+      ],
+      "differences": [
+        0.0,
+        0.0,
+        -0.0021392477131352283,
+        -0.007183478919563835
+      ],
+      "conditional_intervals": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "mean_delta": -0.002330681658174766,
+      "sd_delta": 0.003388728483220179,
+      "paired_dz": -0.6877746829571924,
+      "relative_improvement": 0.0048944981774248905,
+      "exploratory_sign_flip_p": 0.5,
+      "exploratory_holm_p": 1.0
+    },
+    {
+      "dataset": "camelyon17",
+      "arm": "core",
+      "opening": 64,
+      "budget": 36,
+      "method": "brier_two",
+      "comparator": "adaptive_info",
+      "seeds": [
+        95731,
+        95747,
+        95773,
+        95789
+      ],
+      "differences": [
+        0.10042690301993945,
+        0.0166627445697895,
+        0.19031411438473333,
+        0.19960652712602378
+      ],
+      "conditional_intervals": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "mean_delta": 0.12675257227512152,
+      "sd_delta": 0.08594684287141711,
+      "paired_dz": 1.4747786892504338,
+      "relative_improvement": -0.36517517848369085,
+      "exploratory_sign_flip_p": 0.125,
+      "exploratory_holm_p": 1.0
+    },
+    {
+      "dataset": "cifar10n",
+      "arm": "core",
+      "opening": 24,
+      "budget": 36,
+      "method": "brier_two",
+      "comparator": "brier_one",
+      "seeds": [
+        95731,
+        95747,
+        95773,
+        95789
+      ],
+      "differences": [
+        -0.0019856104154442056,
+        -0.005925231689677873,
+        0.00018428282678567554,
+        -0.0009479776299197162
+      ],
+      "conditional_intervals": [
+        [
+          -0.0026499356762124575,
+          -0.001315785847226829
+        ],
+        [
+          -0.007161206520003858,
+          -0.00472039051490009
+        ],
+        [
+          2.871019886946172e-05,
+          0.0003562129973145019
+        ],
+        [
+          -0.0010518133520119864,
+          -0.0008430929646012768
+        ]
+      ],
+      "mean_delta": -0.00216863422706403,
+      "sd_delta": 0.002656548098704114,
+      "paired_dz": -0.8163353895688573,
+      "relative_improvement": 0.013176205688343393,
+      "exploratory_sign_flip_p": 0.25,
+      "exploratory_holm_p": 1.0
+    },
+    {
+      "dataset": "cifar10n",
+      "arm": "core",
+      "opening": 24,
+      "budget": 36,
+      "method": "brier_two",
+      "comparator": "adaptive_info",
+      "seeds": [
+        95731,
+        95747,
+        95773,
+        95789
+      ],
+      "differences": [
+        0.01914845187592011,
+        0.033212711709750264,
+        0.03878552902110538,
+        0.06705196353757115
+      ],
+      "conditional_intervals": [
+        [
+          0.01598207599584644,
+          0.02263628564540763
+        ],
+        [
+          0.028253784982536802,
+          0.03824757966955259
+        ],
+        [
+          0.03305355041148655,
+          0.044882820941710595
+        ],
+        [
+          0.05801236125357153,
+          0.07659369986582318
+        ]
+      ],
+      "mean_delta": 0.03954966403608673,
+      "sd_delta": 0.020110750048840893,
+      "paired_dz": 1.9665931872275555,
+      "relative_improvement": -0.3218851759448422,
+      "exploratory_sign_flip_p": 0.125,
+      "exploratory_holm_p": 1.0
+    },
+    {
+      "dataset": "cifar10n",
+      "arm": "core",
+      "opening": 64,
+      "budget": 36,
+      "method": "brier_two",
+      "comparator": "brier_one",
+      "seeds": [
+        95731,
+        95747,
+        95773,
+        95789
+      ],
+      "differences": [
+        -0.0009643483433561528,
+        0.0002065429148362663,
+        -0.0013357327994887314,
+        3.867523527673056e-05
+      ],
+      "conditional_intervals": [
+        [
+          -0.0012981380439496559,
+          -0.0006470680385951631
+        ],
+        [
+          -0.00018540010616019883,
+          0.0006547480689644496
+        ],
+        [
+          -0.0018731529345038787,
+          -0.0008422590793579413
+        ],
+        [
+          -0.00016712679662862217,
+          0.000253350178173249
+        ]
+      ],
+      "mean_delta": -0.0005137157481829718,
+      "sd_delta": 0.000753368017357557,
+      "paired_dz": -0.6818921647149728,
+      "relative_improvement": 0.004003919240459777,
+      "exploratory_sign_flip_p": 0.5,
+      "exploratory_holm_p": 1.0
+    },
+    {
+      "dataset": "cifar10n",
+      "arm": "core",
+      "opening": 64,
+      "budget": 36,
+      "method": "brier_two",
+      "comparator": "adaptive_info",
+      "seeds": [
+        95731,
+        95747,
+        95773,
+        95789
+      ],
+      "differences": [
+        0.024070872565337575,
+        0.013276151178700096,
+        0.02752546350000981,
+        0.013694453531357065
+      ],
+      "conditional_intervals": [
+        [
+          0.02175678802534044,
+          0.02660528698569961
+        ],
+        [
+          0.01161473884851625,
+          0.014876538376956083
+        ],
+        [
+          0.02197531291004595,
+          0.03299748775160323
+        ],
+        [
+          0.009856218067083644,
+          0.01709734832208046
+        ]
+      ],
+      "mean_delta": 0.019641735193851137,
+      "sd_delta": 0.007249396501038553,
+      "paired_dz": 2.7094303906590365,
+      "relative_improvement": -0.18161941381935348,
+      "exploratory_sign_flip_p": 0.125,
+      "exploratory_holm_p": 1.0
+    },
+    {
+      "dataset": "midog25",
+      "arm": "core",
+      "opening": 24,
+      "budget": 36,
+      "method": "brier_two",
+      "comparator": "brier_one",
+      "seeds": [
+        95731,
+        95747,
+        95773,
+        95789
+      ],
+      "differences": [
+        -0.0011288962510253575,
+        6.806205711362701e-06,
+        -2.6315878100896528e-05,
+        -0.000327682727588291
+      ],
+      "conditional_intervals": [
+        [
+          -0.005916463688400836,
+          0.00447825156598447
+        ],
+        [
+          -0.00021169845278766613,
+          0.00022173224094920545
+        ],
+        [
+          -7.903908601383235e-05,
+          3.339545947216789e-05
+        ],
+        [
+          -0.0008549610348445522,
+          0.00017014361768549202
+        ]
+      ],
+      "mean_delta": -0.0003690221627507956,
+      "sd_delta": 0.0005284607014749274,
+      "paired_dz": -0.698296319330575,
+      "relative_improvement": 0.001773222727109691,
+      "exploratory_sign_flip_p": 0.25,
+      "exploratory_holm_p": 1.0
+    },
+    {
+      "dataset": "midog25",
+      "arm": "core",
+      "opening": 24,
+      "budget": 36,
+      "method": "brier_two",
+      "comparator": "adaptive_info",
+      "seeds": [
+        95731,
+        95747,
+        95773,
+        95789
+      ],
+      "differences": [
+        0.007482329852726455,
+        -3.1783431429399656e-05,
+        0.014039216329499976,
+        -0.01926746748682437
+      ],
+      "conditional_intervals": [
+        [
+          -0.004542397833035201,
+          0.01797241712962952
+        ],
+        [
+          -0.007858006704251652,
+          0.00593055446322976
+        ],
+        [
+          0.0022106873790491066,
+          0.031896147293125406
+        ],
+        [
+          -0.038090517681576896,
+          -0.007989421820085702
+        ]
+      ],
+      "mean_delta": 0.0005555738159931656,
+      "sd_delta": 0.014411644824629134,
+      "paired_dz": 0.0385503405581925,
+      "relative_improvement": -0.002681553203649283,
+      "exploratory_sign_flip_p": 1.0,
+      "exploratory_holm_p": 1.0
+    },
+    {
+      "dataset": "midog25",
+      "arm": "core",
+      "opening": 64,
+      "budget": 36,
+      "method": "brier_two",
+      "comparator": "brier_one",
+      "seeds": [
+        95731,
+        95747,
+        95773,
+        95789
+      ],
+      "differences": [
+        0.0,
+        0.0,
+        0.0,
+        -0.0001874832698272877
+      ],
+      "conditional_intervals": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          -0.00043960966317087844,
+          0.00038162406065697896
+        ]
+      ],
+      "mean_delta": -4.687081745682192e-05,
+      "sd_delta": 9.374163491364385e-05,
+      "paired_dz": -0.5,
+      "relative_improvement": 0.00021695675578070394,
+      "exploratory_sign_flip_p": 1.0,
+      "exploratory_holm_p": 1.0
+    },
+    {
+      "dataset": "midog25",
+      "arm": "core",
+      "opening": 64,
+      "budget": 36,
+      "method": "brier_two",
+      "comparator": "adaptive_info",
+      "seeds": [
+        95731,
+        95747,
+        95773,
+        95789
+      ],
+      "differences": [
+        0.011560715522924148,
+        0.0077720375941569,
+        0.0032986470995533534,
+        -0.003354648550388639
+      ],
+      "conditional_intervals": [
+        [
+          -0.00482874578170543,
+          0.02266955563305162
+        ],
+        [
+          -0.0034071726442518775,
+          0.021307339223215458
+        ],
+        [
+          -0.005172707750791301,
+          0.010192352913730536
+        ],
+        [
+          -0.006881716138687105,
+          0.010795000593190066
+        ]
+      ],
+      "mean_delta": 0.00481918791656144,
+      "sd_delta": 0.006410698418801097,
+      "paired_dz": 0.7517414799030127,
+      "relative_improvement": -0.022821199395349486,
+      "exploratory_sign_flip_p": 0.375,
+      "exploratory_holm_p": 1.0
+    },
+    {
+      "dataset": "officehome",
+      "arm": "core",
+      "opening": 64,
+      "budget": 36,
+      "method": "brier_two",
+      "comparator": "brier_one",
+      "seeds": [
+        95731,
+        95747,
+        95773,
+        95789
+      ],
+      "differences": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "conditional_intervals": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean_delta": 0.0,
+      "sd_delta": 0.0,
+      "paired_dz": null,
+      "relative_improvement": -0.0,
+      "exploratory_sign_flip_p": 1.0,
+      "exploratory_holm_p": 1.0
+    },
+    {
+      "dataset": "officehome",
+      "arm": "core",
+      "opening": 64,
+      "budget": 36,
+      "method": "brier_two",
+      "comparator": "adaptive_info",
+      "seeds": [
+        95731,
+        95747,
+        95773,
+        95789
+      ],
+      "differences": [
+        -0.0005415642289766619,
+        -0.0008408201040990305,
+        -0.0007538311002010349,
+        0.0012462989599830686
+      ],
+      "conditional_intervals": [
+        [
+          -0.0010217614150324608,
+          0.0004701468383595869
+        ],
+        [
+          -0.0011997224631356861,
+          -0.00018995860537259938
+        ],
+        [
+          -0.0011292455504964315,
+          0.0015098925943759695
+        ],
+        [
+          -0.0010837861889171005,
+          0.001959898752683267
+        ]
+      ],
+      "mean_delta": -0.0002224791183234147,
+      "sd_delta": 0.0009872191338113196,
+      "paired_dz": -0.2253594067453879,
+      "relative_improvement": 0.013664917312934973,
+      "exploratory_sign_flip_p": 0.625,
+      "exploratory_holm_p": 1.0
+    },
+    {
+      "dataset": "officehome",
+      "arm": "core",
+      "opening": 94,
+      "budget": 36,
+      "method": "brier_two",
+      "comparator": "brier_one",
+      "seeds": [
+        95731,
+        95747,
+        95773,
+        95789
+      ],
+      "differences": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "conditional_intervals": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "mean_delta": 0.0,
+      "sd_delta": 0.0,
+      "paired_dz": null,
+      "relative_improvement": -0.0,
+      "exploratory_sign_flip_p": 1.0,
+      "exploratory_holm_p": 1.0
+    },
+    {
+      "dataset": "officehome",
+      "arm": "core",
+      "opening": 94,
+      "budget": 36,
+      "method": "brier_two",
+      "comparator": "adaptive_info",
+      "seeds": [
+        95731,
+        95747,
+        95773,
+        95789
+      ],
+      "differences": [
+        8.684745185941894e-05,
+        -7.6132050144291086e-06,
+        0.0001816495770838658,
+        0.00020564600415694766
+      ],
+      "conditional_intervals": [
+        [
+          -0.0001460917990094163,
+          0.0005014906207877185
+        ],
+        [
+          -0.00031302059303483533,
+          0.00026872093695248236
+        ],
+        [
+          -0.0005826950965243592,
+          0.0004173751159450312
+        ],
+        [
+          -0.0002338000396656173,
+          0.0004322401780754525
+        ]
+      ],
+      "mean_delta": 0.00011663245702145083,
+      "sd_delta": 9.742478901198634e-05,
+      "paired_dz": 1.1971538065851117,
+      "relative_improvement": -0.007547892824015046,
+      "exploratory_sign_flip_p": 0.25,
+      "exploratory_holm_p": 1.0
+    }
+  ]
+}

@@ -1,5 +1,28 @@
 # Adaptive predictive experiments
 
+## Final multi-budget development study
+
+At the larger opening and 36 added units, mean endpoint worst-domain Brier was as follows. Each cell averages four paired seeds. The noisy opening contains 64 first votes and four paid repeat-and-reference pairs. OfficeHome starts with 94 clean observations.
+
+| Policy | OfficeHome | CAMELYON17 | CIFAR-10N | MIDOG |
+|---|---:|---:|---:|---:|
+| Random | 0.01527 | 0.49073 | 0.10981 | 0.21661 |
+| Margin | 0.01582 | 0.45745 | 0.11184 | 0.21055 |
+| Laplace BALD | 0.01531 | 0.46581 | 0.11015 | 0.21196 |
+| Mean EER | 0.01571 | 0.49310 | 0.11199 | 0.21863 |
+| Domain-weighted uncertainty | 0.01583 | 0.46248 | 0.11184 | 0.21138 |
+| Adapted ActiveLab | — | — | 0.11021 | 0.20863 |
+| Training-only RIVA | 0.01545 | 0.45588 | 0.10922 | 0.20991 |
+| Adaptive information | 0.01545 | 0.34710 | 0.10815 | 0.21117 |
+| One-step Brier | 0.01557 | 0.47618 | 0.12830 | 0.21604 |
+| Two-step Brier | 0.01557 | 0.47385 | 0.12779 | 0.21599 |
+| Paid two-step Brier | — | 0.34128 | — | 0.20763 |
+| RIVA with matched scoring spend | — | 0.45845 | — | 0.21975 |
+
+Two-step Brier is a two-unit receding-horizon approximation that compares an affordable reference with contingent sequences of two single-unit purchases. Results at both opening sizes do not meet the 0.005 effect threshold. Simulated CAMELYON17 paid results warrant an independent assessment, and the MIDOG margin against adaptive information is 0.00354. At 18 units the nonlinear head also failed to give Brier lookahead a consistent advantage. [All metrics and budgets](evidence/final_release/final_development_metrics.csv) · [Paired effects](FINAL_STATISTICAL_ANALYSIS.md) · [Nonlinear models](FINAL_TRAINING_REPORT.md) · [Costs](ANNOTATION_ALLOCATION_RESULTS.md)
+
+## Earlier four-cohort comparison
+
 Every trajectory purchases one feasible response, updates its ledger, refits the logistic head, and chooses again under the remaining budget. The frozen comparison uses four new shortlist seeds per policy with two assigned to each development role swap. OfficeHome starts with 94 clean observations. The noisy cohorts start with 64 first votes plus four paid repeat-and-reference pairs (76 units). All 260 trajectories spend 18 more units, for 4,680 additional units and 4,339 model-updating purchases. Paid scoring labels occupy part of the same budget. Raw evidence stores the model checkpoint hash, parameters counted, training and choice time, per-round expenditure, domain metrics and paired differences. There are 260 fitted final checkpoints in the ignored local run directory. [Adaptive evidence](evidence/information_risk_adaptive.json) · [Budget configuration](../configs/information_risk_protocol.json)
 
 ## Development cohorts and model scope

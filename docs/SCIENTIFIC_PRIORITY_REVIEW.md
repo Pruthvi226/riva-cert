@@ -1,5 +1,9 @@
 # Scientific priority review
 
+## Literature update through 12 December 2026
+
+The final release checked budgeted sequential design, dynamic multiple-reader acquisition, cost-sensitive nucleus detection and recent regional histology annotation. Re-Active Learning's pseudo-lookahead predates the relabeling motivation, and Huan and Marzouk's dynamic program predates budgeted continuation. C2AL adjusts the balance between annotation cost and worker label quality for nucleus detection. SmartHisto purchases regions for a Bayesian segmentation model. Neither pathology framework shares the current grouped binary action and endpoint definitions. ActiveLab supplies an official new-versus-repeat scorer and is used directly with a documented matched adapter. The final study makes no priority claim for Bayesian design, expected loss acquisition or paid residuals. [Sequential design](https://arxiv.org/abs/1604.08320) · [Re-Active](https://aiweb.cs.washington.edu/ai/pubs/lin-aaai16.pdf) · [C2AL](https://papers.miccai.org/miccai-2025/0189-Paper3012.html) · [SmartHisto](https://doi.org/10.1371/journal.pcbi.1013611) · [Comparison details](PUBLISHED_METHOD_COMPARISON.md)
+
 ## Information–risk alignment follow-up
 
 | Source and mathematical overlap | Disposition for this study |

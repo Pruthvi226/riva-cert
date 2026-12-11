@@ -1,0 +1,89 @@
+\documentclass[preprint,11pt]{elsarticle}
+\usepackage{amsmath,amssymb,mathtools,amsthm,booktabs,graphicx,tabularx}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlength{\tabcolsep}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\tr}{\operatorname{tr}}
+\renewcommand{\thesection}{S.\arabic{section}}
+\begin{document}
+\begin{frontmatter}
+\title{Supplementary material for RIVA}
+\author[iiitnr]{Vijaya J}
+\author[iiitnr]{Annam Hema Kumar}
+\author[iiitnr]{Panduga Pruthvi Raj}
+\author[iiitnr]{Eapu Rohit}
+\address[iiitnr]{Department of Computer Science and Engineering, Indian Institute of Information Technology Naya Raipur, Chhattisgarh 493661, India}
+\end{frontmatter}
+
+\section{Posterior geometry and complete proofs}
+For positive precision $M$ and rank-one factors $u,v$, condition on $u$ and write $A=(M+uu^\top)^{-1}$. Congruence by $A^{1/2}$ converts the posterior after partner $U$ to $I-P=(I+A^{1/2}UU^\top A^{1/2})^{-1}$. Positive semidefinite order and inverse antitonicity give $0\preceq P\preceq I-(I+B^2A)^{-1}$ if $UU^\top\preceq B^2I$. Conversely, the inverse formula in the main text constructs a valid PSD Gram matrix under the cap. The scalar map $t\mapsto(1-t)^{-1}-1$ preserves the zero eigenvalues, so the reconstructed Gram matrix has the prescribed rank.
+
+In contraction coordinates $P=K^{1/2}QK^{1/2}$, the convex hull of $0\preceq Q\preceq I$ with $\operatorname{rank} Q\le k$ is $0\preceq Q\preceq I$ with $\tr Q\le k$. To see the reverse inclusion, diagonalize $Q$. Its eigenvalues lie in the convex hull of zero-one vectors with at most $k$ ones. This follows from the vertices of the truncated hypercube, since any fractional coordinate with slack, or any two fractional coordinates at the trace cap, allow a feasible two-sided perturbation. The corresponding projectors give the decomposition. A minimax exchange over this convex hull and the simplex of retained-domain mixtures yields mixture completeness for the relaxed deletion problem. General scenario sufficiency and low-rank relaxation are established \citep{fairbrother,fairpca,lixie}.
+
+\subsection{Support, saturation and the two-domain boundary}
+If the relevant targets are supported in $V$, let $K_S=V^\top KV$. Compression preserves order and cannot increase rank. The lift $K V K_S^\dagger P_S K_S^\dagger V^\top K$ compresses to $P_S$ because $\operatorname{range} P_S\subseteq\operatorname{range}K_S$. Put $F=K^{1/2}V K_S^{\dagger/2}$ and $Q=K_S^{\dagger/2}P_S K_S^{\dagger/2}$. Then $F^\top F$ is an orthogonal projector and $0\preceq FQF^\top\preceq I$, giving the cap. Compression gives the reverse rank inequality. This is the factorization of Douglas \citep{douglas}.
+
+For support width $m$, the trace-one image has largest residual eigenvalue of multiplicity at least $m-k$. Conversely, for any positive trace-one $X$ with this multiplicity and $I-X/\lambda_{\max}(X)\preceq K_S$, reconstruct the decrement by that expression. For $k\ge m-1$, rescale any relaxed residual $I-P$ by its largest eigenvalue. The resulting decrement is PSD, is below $P$, and has a zero eigenvalue. This preserves every strict or weak comparison sign. Thus the relaxed violation is positive exactly when the rank-constrained violation is positive, which proves deletion equivalence at saturation.
+
+For two retained domains, consider the convex image of the relaxed set under their two signed target advantages. Each payoff is weakly dominated by an undominated one obtained by maximizing their sum above the original payoff. There is a nonzero nonnegative supporting normal at the undominated point, by separation from its open upper quadrant. The exposed face is a point or a segment. Its endpoints come from rank-feasible projectors because they are extreme points in the convex hull of rank-feasible payoffs. The scalar supporting objective is a trace against a symmetric matrix. When at least $k$ eigenvalues are positive, a maximizer fills every eigenspace above the cutoff and selects the remaining dimensions from the tied eigenspace. The corresponding real Grassmannian is connected, including the singleton case. With fewer positive directions, shrink any zero-eigenvalue projector to zero while retaining the positive eigenspace and keeping rank at most $k$. The scalar objective remains optimal. The continuous payoff path on the supporting line reaches every point between the endpoints. Therefore every relaxed payoff is weakly dominated by a rank-feasible payoff. One retained domain follows from the linear support formula.
+
+\subsection{Strict separation for three retained domains}
+Start with rank one and three coordinates. For normalized residual $X$, set $h=x_{33}-(x_{11}+x_{22})/2$, $a=(x_{22}-x_{11})/2$ and $b=-x_{12}$. Let the three signed advantages be $h-2a-\delta$, $h+2a-4b-\delta$ and $h+2a+4b-\delta$. If all are nonnegative, $h\ge\delta$ and $|a|,|b|\le(h-\delta)/2$. The matrix $x_{33}I-X_{1:2,1:2}$ is then strictly diagonally dominant with positive diagonal. The first two coordinates have Rayleigh quotients strictly below $x_{33}$. Courant--Fischer gives $\lambda_2(X)<\lambda_1(X)$, impossible for an admissible rank-one decrement. Under $K=I/2$, choose $\delta=1/100$. At $P_0=\operatorname{diag}(1/4,1/4,0)$ the three normalized advantages are all $9/100$. This $P_0$ is the average of two feasible projectors scaled by $1/2$. A sufficiently large common identity shift makes each of the four target matrices positive definite without changing comparisons.
+
+For any positive cap and $1<k\le m-2$, compress to $k+2$ coordinates and diagonalize the cap. Let $F$ be its first $k-1$ coordinates and $V$ the remaining three. For $\beta\le\lambda_{\min}(K_V)$ positive, choose $\delta=\beta/[4(3-\beta)]$ and apply the same signed forms to $I_3-P_V$, multiplying their normalized forms by its trace. Denote their coefficients by $G_i$ and $M_*=\max_i\|G_i\|_2$. Each advantage under rank one has at least one strictly negative value, while $P_V^0=\operatorname{diag}(\beta/2,\beta/2,0)$ gives $\beta/4$ for all three.
+
+Write $\kappa_j$ for the diagonal of $K_F$, $\mu=\lambda_{\min}(K_F)$ and $E=\tr(K_F-P_F)+P_{33}\sum_{j\in F}(1-\kappa_j)$. This nonnegative penalty is linear in the residual. Subtract $(7M_*/\mu)E$ from every advantage. If $E\ge\mu/2$, the unpenalized advantage is at most $3M_*$, hence the adjusted advantage is negative. Otherwise $P_F\succeq(\mu-E)I\succ\mu I/2$. The PSD cap slack bounds the squared norm of the cross block $C$ by $3E$, since $K_V\prec I$. The Schur complement $P_V-C^\top P_F^{-1}C$ is PSD with rank at most one, and the correction has trace at most $6E/\mu$. At the Schur complement one unpenalized advantage is negative. Returning to $P_V$ changes it by at most $6M_*E/\mu$ and the larger paid penalty preserves strict negativity, including when $E=0$. At $\operatorname{diag}(K_F,P_V^0)$ the penalty is zero and the relaxed advantage is positive. It is an average of two cap-feasible rank-$k$ decrements. The support lift recovers the witness under the original cap, and the two-domain result gives minimality.
+
+\section{Rational verification and information--risk controls}
+With simultaneous contrast support, compare the target to the retained original domains using the exact compressed contrast. Eliminate omitted coordinates of the precision by a rational Schur complement $B$. For a represented factor $L$ define $r=\|L^{-1}BL^{-\top}-I\|_\infty$. If $r\le1/2$, the symmetric whitening correction $R$ obeys $\|R\|_2\le3/2$ and $\|R-I\|_2\le2r$. Expanding $RDR-D$ and bounding each term proves the conservative error $5r\|D\|_2$. The verifier subtracts it and the coefficient rounding bound before accepting a signed row. For a refit, a prior row $c^\top x\ge \ell-\lambda^\top A_0x$ with $\lambda\ge0$ gives $c^\top x\ge\ell+\lambda^\top(A_t-A_0)x$ on the current infeasible-deletion slice $A_tx\le0$. Bound the aggregate by current box support or separate spectral norms. Positivity transfers the witness exclusion. Failed rows discard the certificate and retain the domain.
+
+The information diagnostic enumerated both binary response hypotheses and separately re-fit the purchased response. Its paired control freezes either gradients or precision in the recalculated trace. The latter statistic is an intervention on the scoring formula with observed responses, fitted forecasts and outcome units fixed. It cannot establish how an unobserved clinical population would respond. Figure~\ref{fig:example} displays a predeclared fixed-state illustration.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{information_risk_fixed_state.pdf}
+\caption{One registered MIDOG state at 64 opening votes. Each point is one hypothetical action ranked by its score and evaluated after its recorded response.}\label{fig:example}
+\end{figure}
+
+\section{Training and data utilization}
+See the generated dataset and training tables in the main project and the machine-readable ledger distributed with this release. Noisy and clean logistic heads share a fixed 33-column design. The original joint head adds two noise parameters. The width-eight MLP uses 33 input columns including the constant, eight output weights and one output bias. All acquired rows enter each full-batch refit. There is no learning-rate schedule, stochastic minibatch or backbone gradient update. Available data and response channels differ by cohort. Test role swaps preserve patient/specimen memberships, and the same acquisition pool can enter both role assignments.
+
+\section{Per-seed effects and additional figures}
+\begingroup
+\setlength{\tabcolsep}{3pt}
+\input{tables/release_paired}
+\endgroup
+\input{tables/adaptive_results}
+\input{tables/dapa_results}
+\input{tables/release_compute}
+\input{tables/release_area}
+\input{tables/release_mean_brier}
+\input{tables/release_balanced_accuracy}
+\input{tables/release_macro_f1}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{cps_search_scaling.pdf}
+\caption{Archived partner-search scope and scaling at width 48. Search-time comparisons exclude common setup.}
+\end{figure}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{information_risk_allocation.pdf}
+\caption{Earlier equal-cost MIDOG allocation comparison and conditional intervals across fixed fitted trajectories.}\label{fig:opp}
+\end{figure}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{release_learning.pdf}
+\caption{The new budget-grid replay at the larger opening. Each marker averages four matched seed trajectories.}\label{fig:grid}
+\end{figure}
+
+\section{Reproduction}\label{sec:reproduce}
+Restore authorized cache versions using the repository artifact recovery instructions. Assemble the verified development annotation assets with the recorded hashes and preserve the outer lock. Install the Python environment recorded in the release and run the development runner with the four dataset paths, cohort and arm. The nonlinear experiment uses its separate entry point. The release summarizer checks cost accounting and all checkpoint hashes. The output contains seed-level effects, sampled-unit effect intervals and comparable budget checkpoints. The independent confirmatory package specifies approval-dependent inputs and cannot open an outer store as part of this reproduction.
+
+\begin{verbatim}
+python scripts/benchmark_final_development.py --help
+python scripts/benchmark_final_mlp.py --help
+python scripts/summarize_final_development.py \
+  runs/publication docs/evidence/final_release
+python scripts/build_publication_evidence.py
+\end{verbatim}
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+\end{document}

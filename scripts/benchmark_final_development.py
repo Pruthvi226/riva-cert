@@ -28,7 +28,7 @@ CONFIG = Path('configs/final_development_replay.json')
 MIXED = {'adaptive_info', 'brier_one', 'brier_two', 'brier_two_paid'}
 
 
-def fixed_score(groups, model, audit, proxy):
+def fixed_score(groups, audit, proxy):
     def score(probabilities):
         return paid_residual_risk(probabilities, proxy, groups, *audit).max(axis=-1)
     return score
@@ -47,7 +47,7 @@ def endpoint_cost(study, evidence, model, indices, kinds, risk):
 
 def brier_scores(study, config, seed, spent, evidence, model, ids, kinds, prices, remaining, audit, depth):
     current = expit(study.scoring.features@model.coefficients)
-    risk = fixed_score(study.scoring, model, audit, current)
+    risk = fixed_score(study.scoring, audit, current)
     fits, weights, losses = endpoint_cost(study, evidence, model, ids, kinds, risk)
     expected = np.sum(weights*losses, axis=1)
     single = (risk(current)-expected)/prices
@@ -88,11 +88,35 @@ def entropy(probability):
     return -xlogy(probability, probability)-xlogy(1-probability, 1-probability)
 
 
+def activelab_scores(features, evidence, model, ids, kinds):
+    from cleanlab.multiannotator import get_active_learning_scores
+
+    # Annotation columns represent recorded response slots. Disallow references in this arm.
+    labeled = np.flatnonzero(evidence[:, VOTE] >= 0)
+    unseen = ids[kinds == VOTE]
+    p_labeled = expit(features[labeled]@model.coefficients)
+    p_unseen = expit(features[unseen]@model.coefficients)
+    responses = evidence[labeled, :2].astype(float)
+    responses[responses < 0] = np.nan
+    labeled_value, unlabeled_value = get_active_learning_scores(
+        labels_multiannotator=responses, pred_probs=np.column_stack([1-p_labeled, p_labeled]),
+        pred_probs_unlabeled=np.column_stack([1-p_unseen, p_unseen]),
+    )
+    scores = np.empty(len(ids))
+    scores[kinds == VOTE] = -unlabeled_value
+    scores[kinds == REPEAT] = -labeled_value[np.searchsorted(labeled, ids[kinds == REPEAT])]
+    if not np.isfinite(scores).all():
+        raise ArithmeticError('Nonfinite ActiveLab score')
+    return scores
+
+
 def select(study, config, method, seed, spent, evidence, model, ids, kinds, prices, remaining, audit, rng):
     features = study.pool.features
     if method.startswith('brier_'):
         depth = 1 if method == 'brier_one' else 2
         scores = brier_scores(study, config, seed, spent, evidence, model, ids, kinds, prices, remaining, audit, depth)
+    elif method == 'activelab':
+        scores = activelab_scores(features, evidence, model, ids, kinds)
     elif method in {'margin', 'bald', 'eer_mean', 'domain_uncertainty'}:
         response, _, rates = candidate_information(features, evidence, model, ids, kinds)
         scores = np.minimum(response, 1-response)
@@ -165,6 +189,8 @@ def trajectory(study, config, method, seed, opening, grid, checkpoints):
             spent = scoring_cost+oracle.spent
             remaining = target-spent
             followup = (REPEAT, REFERENCE) if method in MIXED and study.mode == 'noisy' else ()
+            if method == 'activelab':
+                followup = (REPEAT,)
             if method == 'repeat_first':
                 followup = (REPEAT,)
             elif method == 'fixed_reference' and oracle.spent in {4, 10, 20, 30}:
@@ -208,12 +234,17 @@ def main():
     for name in ('version-one', 'version-two', 'officehome', 'sources', 'output', 'checkpoints'):
         parser.add_argument(f'--{name}', type=Path, required=True)
     parser.add_argument('--dataset', required=True, choices=('officehome', 'camelyon17', 'cifar10n', 'midog25'))
-    parser.add_argument('--arm', default='core', choices=('core', 'paid', 'price'))
+    parser.add_argument('--arm', default='core', choices=('core', 'paid', 'price', 'relabeling'))
     args = parser.parse_args()
     raw = CONFIG.read_bytes()
     config = json.loads(raw)
     grid = config['budgets']
-    methods = config['core_methods'] if args.arm == 'core' else config['additional_arms'][args.arm]
+    if args.arm == 'relabeling':
+        if args.dataset not in ('midog25', 'cifar10n'):
+            parser.error('The relabeling test requires recorded first and repeat responses')
+        methods, grid = ['activelab'], [18, 36]
+    else:
+        methods = config['core_methods'] if args.arm == 'core' else config['additional_arms'][args.arm]
     if args.arm == 'price':
         if args.dataset == 'officehome':
             parser.error('OfficeHome has only clean labels in this benchmark')

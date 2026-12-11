@@ -1,5 +1,9 @@
 # Publication verdict for information–risk alignment
 
+## Final publication package
+
+The updated manuscript supports a study of posterior-specific exact screening and the empirical limits of information and fixed-proxy acquisition. The final logistic and nonlinear study gives no confirmatory predictive-superiority result. Paid-scoring differences are exploratory and CAMELYON17 uses simulated votes. The institutionally branded deck and complete review paper can support academic evaluation. Approval-dependent declarations, independent validation and submission remain open. [Final acceptance matrix](FINAL_COMPLETION_MATRIX.md) · [Confirmatory package](FINAL_CONFIRMATORY_PACKAGE.md)
+
 **The study supports a bounded mathematical and empirical failure characterization.** It does not establish a superior annotation method. On MIDOG, local information gave a median realized Spearman correlation of −0.611 in the matched plug-in head and −0.206 in the native joint head. Recomputing target gradients reversed the plug-in ranking, but full-refit acquisition raised MIDOG mean final worst-domain Brier from 0.203028 to 0.208495 at the same annotation budget. The paid residual also failed to improve consistently. [Alignment and native sensitivity](INFORMATION_RISK_GAP.md) · [Equal-budget results](FINAL_PREDICTIVE_EXPERIMENTS.md)
 
 | Acceptance criterion | Evidence-backed disposition |

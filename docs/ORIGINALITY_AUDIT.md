@@ -1,5 +1,11 @@
 # Originality and attribution audit
 
+## Final manuscript and research release
+
+The final manuscript and supplement attribute scenario sufficiency, projected covariance design, partial convexification, Douglas's lift, validated dual bounds, conditional expected loss and paid residuals to their primary precedents. The scientific priority review distinguishes the sharp posterior-specific boundary and contrast certificate from those foundations. The two-unit Bellman approximation and its paid score are evaluated as experimental adaptations. The evidence records both policy failures and the exploratory simulator gain. [Priority review](SCIENTIFIC_PRIORITY_REVIEW.md) · [Equivalence analysis](PRIOR_ART_EQUIVALENCE_ANALYSIS.md)
+
+A local scan of the final research prose found zero exact overlaps of 12 consecutive normalized words across 12 source files and 28 selected primary-source PDFs. This has narrow coverage. Institutional similarity, venue-specific AI disclosure and all-author approval remain external decisions. [Reproducible overlap audit](evidence/final_release/manuscript_text_overlap.json)
+
 ## Information–risk alignment follow-up
 
 | Material checked | Attribution and disposition |

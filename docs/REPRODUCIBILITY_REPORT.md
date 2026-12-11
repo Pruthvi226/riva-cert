@@ -33,3 +33,30 @@ The existing summarizers verified the simulated purchase ledgers and recomputed 
 The GitHub evidence contains aggregate scores and digests. The raw replays, fitted heads, label-free feature caches and working manifests are in a verified private Kaggle version. Oracle-label tables and source images are recovered from the original releases. See the [private restore check](ARTIFACT_RECOVERY.md) and [reproduction commands](RESUME.md).
 
 The comparison concerns development groups and simulated unit costs. The fixed scoring sets are reused across rounds. The CAMELYON17 outcome groups contain only two patients per hospital, and the NuCLS sites each have one patient. Novelty, unseen-hospital benefit, independent audit validity and journal readiness remain open. [Phase 0 decision](DECISION_LOG.md) · [Outer evaluation lock](PROTOCOL_LOCK.md)
+# Final publication replay
+
+The final protocol is in [final_development_replay.json](../configs/final_development_replay.json). On Python 3.13, run the commands below from the repository root after restoring authorized versioned caches. The four source paths identify the pinned private and development-only assets. The earlier label-restoration commands describe the public joins and their fingerprints. [Recovery](ARTIFACT_RECOVERY.md) · [Label joins](FINAL_PREDICTIVE_EXPERIMENTS.md#reproduction)
+
+```powershell
+python -m pip install -r requirements.txt
+python -m pip install -e ".[test]"
+$replay = @('--version-one', 'checkpoints/recovered_replay_v1/restored',
+            '--version-two', 'checkpoints/recovered_cps_v2/restored',
+            '--officehome', 'checkpoints/officehome_workbench',
+            '--sources', 'runs/information_risk_sources')
+$jobs = @(@('officehome','core'), @('camelyon17','core'), @('cifar10n','core'),
+          @('midog25','core'), @('midog25','paid'), @('camelyon17','paid'),
+          @('midog25','price'), @('camelyon17','price'),
+          @('midog25','relabeling'), @('cifar10n','relabeling'))
+foreach ($j in $jobs) {
+  $stem = $j[0] + '-' + $j[1]
+  python scripts/benchmark_final_development.py @replay --dataset $j[0] --arm $j[1] --output "runs/publication/$stem.json" --checkpoints "runs/publication/models/$stem"
+  if ($LASTEXITCODE) { throw "Failed replay $stem" }
+}
+python scripts/benchmark_final_mlp.py @replay --output runs/publication/mlp.json --checkpoints runs/publication/models/mlp
+python scripts/summarize_final_development.py runs/publication docs/evidence/final_release
+python scripts/build_publication_evidence.py
+python -m pytest tests -q
+```
+
+The published evidence includes GZIP trajectories, standard model hashes and aggregate sources. Runtime and process memory vary with machine, concurrent activity and thread libraries. The raw public report uses anonymized ordinal outcome units and excludes source identifiers and observed responses. The fitted weights stay in the authorized local checkpoint store. The release manifest records SHA-256 digests for code-adjacent deliverables, including the protocol, evidence, paper and slides. [Final manifest](FINAL_RELEASE_MANIFEST.json)

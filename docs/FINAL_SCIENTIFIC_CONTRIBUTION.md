@@ -1,5 +1,9 @@
 # Verified research contribution
 
+## Final publication release
+
+The strongest scoped contribution remains the posterior rank/support boundary and the certified adaptation to signed contrast support. The new equal-budget investigation shows that a two-unit continuation barely changes the repeat-heavy choices of the fixed-proxy Brier objective. Its improvement over one-step falls below the prespecified threshold across all cohorts and opening sizes. Separate paid observations can improve that proxy in the tested simulator. This is a development result under explicit grouping, prices and working observation laws. [Final completion](FINAL_PROJECT_COMPLETION.md) · [Allocation evidence](ANNOTATION_ALLOCATION_RESULTS.md)
+
 ## Information–risk alignment follow-up
 
 The follow-up's clearest contribution is an empirical characterization of when the posterior information criterion disagrees with observed predictive risk. In the main MIDOG analysis, RIVA's median Kendall association is −0.458. The original joint head also shows negative realized Spearman (−0.206). A paired mechanism intervention separates the effect of re-estimating target gradients from the effect of recomputing precision. Only the former reverses the median ranking in the shared plug-in model, and the reversal does not lead to a better equal-budget adaptive policy. [Diagnostic](INFORMATION_RISK_GAP.md) · [Regret](ACQUISITION_REGRET_ANALYSIS.md)

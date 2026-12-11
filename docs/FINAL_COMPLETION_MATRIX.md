@@ -1,0 +1,20 @@
+# Final scientific acceptance matrix
+
+| Gate | Status | Evidence, remaining work and completion criterion |
+|---|---|---|
+| A Mathematical correctness | Verified complete | Scoped posterior proofs, sharp rank boundary, rational checks and a two-step cost regression. [Supplement](../paper/overleaf/supplement.tex) |
+| B Scientific originality | Complete with limitations | Close antecedents credited and equation-level distinctions recorded. Absolute priority and external similarity review remain open. [Priority review](SCIENTIFIC_PRIORITY_REVIEW.md) |
+| C Fair published-method comparison | Complete with limitations | Matched implementations, adaptations and literature-only protocols documented. Canonical batch reproductions and PathAL require different training inputs and substantially more work. [Comparison](PUBLISHED_METHOD_COMPARISON.md) |
+| D Predictive superiority | Unsupported by evidence | The unpriced two-step rule misses the threshold. The priced arm has a simulator-specific favorable result and no independent test. [Predictive experiments](FINAL_PREDICTIVE_EXPERIMENTS.md) |
+| E Computational superiority | Complete with limitations | Conditional rank-one advantage, preserved test optima and ties, exact batch comparator often wins. [Compute](FINAL_COMPUTATIONAL_EXPERIMENTS.md) |
+| F Annotation efficiency | Complete with limitations | Measured actual charged ledgers under alternative prices. The scoring action is purchased on a fixed schedule and has no broad benefit established. [Allocation](ANNOTATION_ALLOCATION_RESULTS.md) |
+| G Real-world relevance | Complete with limitations | Genuine recorded responses on CIFAR-10N and MIDOG. Synthetic CAMELYON17 votes, benchmark consensus and retrospective groups limit deployment claims. [Data](FINAL_DATASET_UTILIZATION.md) |
+| H Statistical validity | Complete with limitations | Paired development estimates, grouped conditional intervals and no confirmation. More independent clinical units and an approved analysis are necessary. [Statistics](FINAL_STATISTICAL_ANALYSIS.md) |
+| I Dataset integrity and leakage prevention | Verified complete | Checksum-verified sources and explicit role separation within the executed development study. [Reproducibility](REPRODUCIBILITY_REPORT.md) |
+| J Reproducibility | Complete with limitations | Public code, frozen protocol, generated results and checkpoint hashes. Full replay still requires authorized archived features and responses. |
+| K Manuscript | Complete with limitations | Elsevier review manuscript and supplement compiled and inspected. Final declarations and venue requirements remain with the authors. |
+| L Institutional presentation | Verified complete | Updated 18-slide institutional source. All slides rendered locally. |
+| M Independent confirmatory evaluation | Blocked by external requirement | Outer labels require approved partitions, sufficient independent sampling units and supervisor sign-off. [Confirmatory package](FINAL_CONFIRMATORY_PACKAGE.md) |
+| N Author and external approval | Blocked by external requirement | All authors must approve contributions and declarations. Supervisor approval, venue disclosure and institutional similarity review remain pending. |
+
+The development extension used local CPU. Broader backbone comparisons or matched deep pathology baselines may require additional GPU time and explicitly permitted model/data access. Independent clinical evaluation also needs adequately powered clusters, available reference responses and formal authorization. None of those dependencies is necessary to reproduce the reported development evidence.

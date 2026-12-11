@@ -1,0 +1,42 @@
+% Overleaf: pdfLaTeX + BibTeX. Elsevier single-column review layout.
+\documentclass[preprint,12pt,numbers,sort&compress]{elsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,tabularx,array}
+\usepackage{microtype,xcolor}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\NA}{\textemdash}
+\newcommand{\tr}{\operatorname{tr}}
+\setlength{\tabcolsep}{4pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlength{\emergencystretch}{2em}
+% Use a target-journal name only after choosing the venue.
+\begin{document}
+\begin{frontmatter}
+\title{RIVA: Rank-Constrained Robust Information Design for Deployment-Aware Annotation Acquisition: Theory, Efficient Optimization and Predictive Limitations}
+\author[iiitnr]{Vijaya J\corref{cor1}}
+\ead{vijaya@iiitnr.edu.in}
+\author[iiitnr]{Annam Hema Kumar}
+\ead{annam@iiitnr.edu.in}
+\author[iiitnr]{Panduga Pruthvi Raj}
+\ead{panduga24100@iiitnr.edu.in}
+\author[iiitnr]{Eapu Rohit}
+\ead{eapu24100@iiitnr.edu.in}
+\cortext[cor1]{Corresponding author.}
+\address[iiitnr]{Department of Computer Science and Engineering, Indian Institute of Information Technology Naya Raipur, Chhattisgarh 493661, India}
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+\begin{keyword}
+Active learning \sep Computational pathology \sep Domain shift \sep Experimental design \sep Rank-constrained optimization \sep Annotation cost \sep Safe screening
+\end{keyword}
+\end{frontmatter}
+\input{body}
+\renewcommand{\bibfont}{\small}
+\setlength{\bibsep}{3pt}
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+\end{document}
