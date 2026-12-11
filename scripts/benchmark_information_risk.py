@@ -67,14 +67,14 @@ def purchase_scoring(study, rng, count):
     return np.array(indices, dtype=int), study.score_reference[indices]
 
 
-def shortlist(study, evidence, rng, count, remaining, followup=()):
+def shortlist(study, evidence, rng, count, remaining, followup=(), *, repeat_cost=1):
     candidate_ids, candidate_kinds, prices = [], [], []
     allowed = study.available
     for k in (VOTE, *followup):
         eligible = evidence[allowed, k] < 0
         if k != VOTE:
             eligible &= (evidence[allowed, VOTE] >= 0) & (evidence[allowed, REFERENCE] < 0)
-        price = study.reference_cost if k == REFERENCE else 1
+        price = (1, repeat_cost, study.reference_cost)[k]
         if price <= remaining:
             options = allowed[eligible]
             selected = rng.permutation(options)[:count]
