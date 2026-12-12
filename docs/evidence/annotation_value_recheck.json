@@ -1,0 +1,592 @@
+{
+  "source_commit": "10c316c4c729365bf89667e1d3e09cc3f12770cb",
+  "opening_first_votes": 64,
+  "additional_budget": 36,
+  "scope": "Exploratory paired recomputation of existing development replays",
+  "sources": {
+    "camelyon17-core.json.gz": "1266fb11ebb06eee622a41b2a82bb6933d468b7c80c9cbbb9c975937ce434284",
+    "camelyon17-paid.json.gz": "6bed57f9256319237812f01c83cfb8f4bc1e2a3fcd06cd4a70a542d52ccafa88",
+    "midog25-core.json.gz": "9c045b17a7bbb5faa1b1039a765d3f70222fdc46d58d38d6a5bbcee521797864",
+    "midog25-paid.json.gz": "9c5c2a6a54cf743f81b60a331a1a6f0e408c8d1830d3aa218f5cd10d972fd9fe",
+    "midog25-relabeling.json.gz": "3b54207902f348e5a71f239905a88d253ec9f7654222b39f3287773365618343"
+  },
+  "cohorts": {
+    "camelyon17": {
+      "methods": {
+        "brier_two": {
+          "pairs": [
+            {
+              "role": 0,
+              "seed": 95731,
+              "worst_brier": 0.43682352807130553,
+              "spend": {
+                "vote": 0,
+                "repeat": 36,
+                "reference": 0,
+                "score": 0
+              }
+            },
+            {
+              "role": 0,
+              "seed": 95747,
+              "worst_brier": 0.33629631005337196,
+              "spend": {
+                "vote": 0,
+                "repeat": 36,
+                "reference": 0,
+                "score": 0
+              }
+            },
+            {
+              "role": 1,
+              "seed": 95773,
+              "worst_brier": 0.5636360726281685,
+              "spend": {
+                "vote": 1,
+                "repeat": 35,
+                "reference": 0,
+                "score": 0
+              }
+            },
+            {
+              "role": 1,
+              "seed": 95789,
+              "worst_brier": 0.5586573119909785,
+              "spend": {
+                "vote": 6,
+                "repeat": 30,
+                "reference": 0,
+                "score": 0
+              }
+            }
+          ],
+          "means": {
+            "vote": 1.75,
+            "repeat": 34.25,
+            "reference": 0,
+            "score": 0,
+            "worst_brier": 0.4738533056859561
+          }
+        },
+        "brier_two_paid": {
+          "pairs": [
+            {
+              "role": 0,
+              "seed": 95731,
+              "worst_brier": 0.3338057297998926,
+              "spend": {
+                "vote": 0,
+                "repeat": 0,
+                "reference": 30,
+                "score": 6
+              }
+            },
+            {
+              "role": 0,
+              "seed": 95747,
+              "worst_brier": 0.28231033459021876,
+              "spend": {
+                "vote": 0,
+                "repeat": 0,
+                "reference": 30,
+                "score": 6
+              }
+            },
+            {
+              "role": 1,
+              "seed": 95773,
+              "worst_brier": 0.35937965996726995,
+              "spend": {
+                "vote": 0,
+                "repeat": 0,
+                "reference": 30,
+                "score": 6
+              }
+            },
+            {
+              "role": 1,
+              "seed": 95789,
+              "worst_brier": 0.3896397251492973,
+              "spend": {
+                "vote": 0,
+                "repeat": 0,
+                "reference": 30,
+                "score": 6
+              }
+            }
+          ],
+          "means": {
+            "vote": 0,
+            "repeat": 0,
+            "reference": 30,
+            "score": 6,
+            "worst_brier": 0.34128386237666963
+          }
+        },
+        "adaptive_info": {
+          "pairs": [
+            {
+              "role": 0,
+              "seed": 95731,
+              "worst_brier": 0.3363966250513661,
+              "spend": {
+                "vote": 6,
+                "repeat": 4,
+                "reference": 26,
+                "score": 0
+              }
+            },
+            {
+              "role": 0,
+              "seed": 95747,
+              "worst_brier": 0.31963356548358246,
+              "spend": {
+                "vote": 15,
+                "repeat": 3,
+                "reference": 18,
+                "score": 0
+              }
+            },
+            {
+              "role": 1,
+              "seed": 95773,
+              "worst_brier": 0.37332195824343517,
+              "spend": {
+                "vote": 1,
+                "repeat": 5,
+                "reference": 30,
+                "score": 0
+              }
+            },
+            {
+              "role": 1,
+              "seed": 95789,
+              "worst_brier": 0.3590507848649547,
+              "spend": {
+                "vote": 8,
+                "repeat": 2,
+                "reference": 26,
+                "score": 0
+              }
+            }
+          ],
+          "means": {
+            "vote": 7.5,
+            "repeat": 3.5,
+            "reference": 25,
+            "score": 0,
+            "worst_brier": 0.3471007334108346
+          }
+        },
+        "audit_spend_riva": {
+          "pairs": [
+            {
+              "role": 0,
+              "seed": 95731,
+              "worst_brier": 0.4042875250752517,
+              "spend": {
+                "vote": 30,
+                "repeat": 0,
+                "reference": 0,
+                "score": 6
+              }
+            },
+            {
+              "role": 0,
+              "seed": 95747,
+              "worst_brier": 0.3205329358338316,
+              "spend": {
+                "vote": 30,
+                "repeat": 0,
+                "reference": 0,
+                "score": 6
+              }
+            },
+            {
+              "role": 1,
+              "seed": 95773,
+              "worst_brier": 0.5688242042590615,
+              "spend": {
+                "vote": 30,
+                "repeat": 0,
+                "reference": 0,
+                "score": 6
+              }
+            },
+            {
+              "role": 1,
+              "seed": 95789,
+              "worst_brier": 0.540167317657753,
+              "spend": {
+                "vote": 30,
+                "repeat": 0,
+                "reference": 0,
+                "score": 6
+              }
+            }
+          ],
+          "means": {
+            "vote": 30,
+            "repeat": 0,
+            "reference": 0,
+            "score": 6,
+            "worst_brier": 0.45845299570647446
+          }
+        }
+      },
+      "paid_minus_comparator": {
+        "brier_two": {
+          "per_pair": [
+            -0.10301779827141294,
+            -0.0539859754631532,
+            -0.20425641266089856,
+            -0.16901758684168117
+          ],
+          "mean": -0.13256944330928647,
+          "pairs_better": 4
+        },
+        "adaptive_info": {
+          "per_pair": [
+            -0.0025908952514734906,
+            -0.0373232308933637,
+            -0.013942298276165221,
+            0.030588940284342614
+          ],
+          "mean": -0.00581687103416495,
+          "pairs_better": 3
+        },
+        "audit_spend_riva": {
+          "per_pair": [
+            -0.07048179527535908,
+            -0.03822260124361282,
+            -0.2094445442917916,
+            -0.15052759250845577
+          ],
+          "mean": -0.11716913332980482,
+          "pairs_better": 4
+        }
+      }
+    },
+    "midog25": {
+      "methods": {
+        "brier_two": {
+          "pairs": [
+            {
+              "role": 0,
+              "seed": 95731,
+              "worst_brier": 0.19020526341887425,
+              "spend": {
+                "vote": 0,
+                "repeat": 36,
+                "reference": 0,
+                "score": 0
+              }
+            },
+            {
+              "role": 0,
+              "seed": 95747,
+              "worst_brier": 0.19391406854472162,
+              "spend": {
+                "vote": 0,
+                "repeat": 36,
+                "reference": 0,
+                "score": 0
+              }
+            },
+            {
+              "role": 1,
+              "seed": 95773,
+              "worst_brier": 0.23723463104116296,
+              "spend": {
+                "vote": 0,
+                "repeat": 36,
+                "reference": 0,
+                "score": 0
+              }
+            },
+            {
+              "role": 1,
+              "seed": 95789,
+              "worst_brier": 0.24260896541755989,
+              "spend": {
+                "vote": 1,
+                "repeat": 35,
+                "reference": 0,
+                "score": 0
+              }
+            }
+          ],
+          "means": {
+            "vote": 0.25,
+            "repeat": 35.75,
+            "reference": 0,
+            "score": 0,
+            "worst_brier": 0.21599073210557967
+          }
+        },
+        "brier_two_paid": {
+          "pairs": [
+            {
+              "role": 0,
+              "seed": 95731,
+              "worst_brier": 0.17674073576080823,
+              "spend": {
+                "vote": 2,
+                "repeat": 2,
+                "reference": 18,
+                "score": 14
+              }
+            },
+            {
+              "role": 0,
+              "seed": 95747,
+              "worst_brier": 0.19025345263519827,
+              "spend": {
+                "vote": 2,
+                "repeat": 0,
+                "reference": 20,
+                "score": 14
+              }
+            },
+            {
+              "role": 1,
+              "seed": 95773,
+              "worst_brier": 0.23359963061030953,
+              "spend": {
+                "vote": 0,
+                "repeat": 0,
+                "reference": 22,
+                "score": 14
+              }
+            },
+            {
+              "role": 1,
+              "seed": 95789,
+              "worst_brier": 0.2299382081891176,
+              "spend": {
+                "vote": 0,
+                "repeat": 0,
+                "reference": 22,
+                "score": 14
+              }
+            }
+          ],
+          "means": {
+            "vote": 1,
+            "repeat": 0.5,
+            "reference": 20.5,
+            "score": 14,
+            "worst_brier": 0.2076330067988584
+          }
+        },
+        "adaptive_info": {
+          "pairs": [
+            {
+              "role": 0,
+              "seed": 95731,
+              "worst_brier": 0.1786445478959501,
+              "spend": {
+                "vote": 25,
+                "repeat": 3,
+                "reference": 8,
+                "score": 0
+              }
+            },
+            {
+              "role": 0,
+              "seed": 95747,
+              "worst_brier": 0.18614203095056472,
+              "spend": {
+                "vote": 25,
+                "repeat": 1,
+                "reference": 10,
+                "score": 0
+              }
+            },
+            {
+              "role": 1,
+              "seed": 95773,
+              "worst_brier": 0.2339359839416096,
+              "spend": {
+                "vote": 25,
+                "repeat": 3,
+                "reference": 8,
+                "score": 0
+              }
+            },
+            {
+              "role": 1,
+              "seed": 95789,
+              "worst_brier": 0.24596361396794852,
+              "spend": {
+                "vote": 27,
+                "repeat": 3,
+                "reference": 6,
+                "score": 0
+              }
+            }
+          ],
+          "means": {
+            "vote": 25.5,
+            "repeat": 2.5,
+            "reference": 8,
+            "score": 0,
+            "worst_brier": 0.21117154418901823
+          }
+        },
+        "audit_spend_riva": {
+          "pairs": [
+            {
+              "role": 0,
+              "seed": 95731,
+              "worst_brier": 0.18478593649243824,
+              "spend": {
+                "vote": 22,
+                "repeat": 0,
+                "reference": 0,
+                "score": 14
+              }
+            },
+            {
+              "role": 0,
+              "seed": 95747,
+              "worst_brier": 0.19688187397619086,
+              "spend": {
+                "vote": 22,
+                "repeat": 0,
+                "reference": 0,
+                "score": 14
+              }
+            },
+            {
+              "role": 1,
+              "seed": 95773,
+              "worst_brier": 0.25260585483723524,
+              "spend": {
+                "vote": 22,
+                "repeat": 0,
+                "reference": 0,
+                "score": 14
+              }
+            },
+            {
+              "role": 1,
+              "seed": 95789,
+              "worst_brier": 0.2447075459255695,
+              "spend": {
+                "vote": 22,
+                "repeat": 0,
+                "reference": 0,
+                "score": 14
+              }
+            }
+          ],
+          "means": {
+            "vote": 22,
+            "repeat": 0,
+            "reference": 0,
+            "score": 14,
+            "worst_brier": 0.21974530280785848
+          }
+        },
+        "activelab": {
+          "pairs": [
+            {
+              "role": 0,
+              "seed": 95731,
+              "worst_brier": 0.18337914567250896,
+              "spend": {
+                "vote": 36,
+                "repeat": 0,
+                "reference": 0,
+                "score": 0
+              }
+            },
+            {
+              "role": 0,
+              "seed": 95747,
+              "worst_brier": 0.18877150893650144,
+              "spend": {
+                "vote": 36,
+                "repeat": 0,
+                "reference": 0,
+                "score": 0
+              }
+            },
+            {
+              "role": 1,
+              "seed": 95773,
+              "worst_brier": 0.23066580124573924,
+              "spend": {
+                "vote": 36,
+                "repeat": 0,
+                "reference": 0,
+                "score": 0
+              }
+            },
+            {
+              "role": 1,
+              "seed": 95789,
+              "worst_brier": 0.23170897448034755,
+              "spend": {
+                "vote": 34,
+                "repeat": 2,
+                "reference": 0,
+                "score": 0
+              }
+            }
+          ],
+          "means": {
+            "vote": 35.5,
+            "repeat": 0.5,
+            "reference": 0,
+            "score": 0,
+            "worst_brier": 0.2086313575837743
+          }
+        }
+      },
+      "paid_minus_comparator": {
+        "brier_two": {
+          "per_pair": [
+            -0.013464527658066022,
+            -0.0036606159095233515,
+            -0.0036350004308534356,
+            -0.012670757228442298
+          ],
+          "mean": -0.008357725306721277,
+          "pairs_better": 4
+        },
+        "adaptive_info": {
+          "per_pair": [
+            -0.0019038121351418746,
+            0.004111421684633548,
+            -0.00033635333130008216,
+            -0.016025405778830937
+          ],
+          "mean": -0.0035385373901598363,
+          "pairs_better": 3
+        },
+        "audit_spend_riva": {
+          "per_pair": [
+            -0.008045200731630009,
+            -0.006628421340992591,
+            -0.019006224226925716,
+            -0.01476933773645192
+          ],
+          "mean": -0.01211229600900006,
+          "pairs_better": 4
+        },
+        "activelab": {
+          "per_pair": [
+            -0.006638409911700727,
+            0.001481943698696836,
+            0.0029338293645702895,
+            -0.0017707662912299638
+          ],
+          "mean": -0.0009983507849158912,
+          "pairs_better": 2
+        }
+      }
+    }
+  }
+}

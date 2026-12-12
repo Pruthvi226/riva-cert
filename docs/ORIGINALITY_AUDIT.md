@@ -1,5 +1,11 @@
 # Originality and attribution audit
 
+## Adaptive reference acquisition · 12 December 2026
+
+The equation-level review identifies active model comparison and selection, active surrogate estimation, prediction-powered active testing, and sequential decision design as close precedents. The weighted paired Brier residual and generic regret bound are applications of established results. The binary reference-purchase calculation gives the exact value of changing the continuation after a reference and is an application of expected value of sample information. The released scoring arm uses a fixed schedule. The study has yet to isolate the impact of a scoring reference under the same remaining action inventory. [Priority review](SCIENTIFIC_PRIORITY_REVIEW.md#adaptive-reference-acquisition-extension--12-december-2026) · [Evidence audit](ANNOTATION_VALUE_DIAGNOSTIC.md)
+
+A local scan found zero exact matches of 12 consecutive normalized words across eight selected sources, including the manuscript body and supplement, against 37 selected primary-source PDFs. The expanded corpus includes the versioned PPAT, Pro-Active Inference and Active Statistical Inference manuscripts, plus Active Model Selection, Active Surrogate Estimators, joint learning and testing, correlated knowledge gradient, active model comparison and agnostic multi-group acquisition. The result concerns exact phrases in that corpus. Paraphrase similarity, source code similarity, full-corpus plagiarism assessment and absolute scientific priority remain unverified. [Hashed comparison output](evidence/annotation_value_text_overlap.json)
+
 ## Final manuscript and research release
 
 The final manuscript and supplement attribute scenario sufficiency, projected covariance design, partial convexification, Douglas's lift, validated dual bounds, conditional expected loss and paid residuals to their primary precedents. The scientific priority review distinguishes the sharp posterior-specific boundary and contrast certificate from those foundations. The two-unit Bellman approximation and its paid score are evaluated as experimental adaptations. The evidence records both policy failures and the exploratory simulator gain. [Priority review](SCIENTIFIC_PRIORITY_REVIEW.md) · [Equivalence analysis](PRIOR_ART_EQUIVALENCE_ANALYSIS.md)

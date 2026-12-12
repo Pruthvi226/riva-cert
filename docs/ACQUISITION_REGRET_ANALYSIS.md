@@ -1,5 +1,7 @@
 # Finite-pool acquisition regret
 
+The reference-purchase review separates a fixed-inventory regret bound from the value of choosing an annotation after a scoring label. The first compares covered utility intervals for the selected and competing actions. The second must debit the lost training opportunity and compare feasible continuations at the same total budget. Both are applications of established statistical and decision-theoretic arguments. [Binary reference calculation](ADAPTIVE_REFERENCE_ACQUISITION.md) · [Paired utility and response-law error](UTILITY_ESTIMATION_THEOREM.md)
+
 For each initial fitted state and shortlist, define `Δ(a)` as the reduction in worst-domain Brier after buying and fitting the actual response. The diagnostic oracle's best action is `argmax_a Δ(a)` over that fixed shortlist. A policy score selects one of the same actions independently of outcome labels. Its regret is the difference in these two gains. It is a paired finite-pool opportunity cost with hindsight, including states where every feasible refit is harmful. It estimates neither an unrestricted global optimum nor a policy's attainable adaptive gain.
 
 | Cohort | Local information | Full-refit information | BAIT adaptation | Matched DAPA | Priced residual score |

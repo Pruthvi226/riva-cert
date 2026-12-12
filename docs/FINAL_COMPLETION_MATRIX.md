@@ -1,5 +1,7 @@
 # Final scientific acceptance matrix
 
+The follow-up priority review establishes prior art for paired residual estimation and sequential value of information. Novelty of an adaptive purchase policy and meaningful predictive gains remain unsupported by the released evidence. The controlled empirical comparison requires a tested policy, a same-inventory scoring-spend control and independent pathology authorization. The prior acceptance matrix below applies to the verified release. [Priority review](SCIENTIFIC_PRIORITY_REVIEW.md) · [Independent pathology status](INDEPENDENT_PATHOLOGY_VALIDATION.md)
+
 | Gate | Status | Evidence, remaining work and completion criterion |
 |---|---|---|
 | A Mathematical correctness | Verified complete | Scoped posterior proofs, sharp rank boundary, rational checks and a two-step cost regression. [Supplement](../paper/overleaf/supplement.tex) |

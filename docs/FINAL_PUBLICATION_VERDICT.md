@@ -1,5 +1,9 @@
 # Publication verdict for information–risk alignment
 
+## Reference-acquisition priority audit
+
+Shared-label risk differences, prediction-powered correction, adaptive testing and budgeted value of information have direct precedents. The proposed empirical distinction is to quantify the value of scoring-only references for a grouped annotation policy at equal cost. Current paid replays use a fixed scoring schedule and change the downstream purchase mix, leaving this effect unresolved. The sharp posterior rank/support boundary remains the strongest mathematical candidate for a narrow priority claim. [Priority review](SCIENTIFIC_PRIORITY_REVIEW.md) · [Paid replay audit](ANNOTATION_VALUE_DIAGNOSTIC.md) · [Originality audit](ORIGINALITY_AUDIT.md)
+
 ## Final publication package
 
 The updated manuscript supports a study of posterior-specific exact screening and the empirical limits of information and fixed-proxy acquisition. The final logistic and nonlinear study gives no confirmatory predictive-superiority result. Paid-scoring differences are exploratory and CAMELYON17 uses simulated votes. The institutionally branded deck and complete review paper can support academic evaluation. Approval-dependent declarations, independent validation and submission remain open. [Final acceptance matrix](FINAL_COMPLETION_MATRIX.md) · [Confirmatory package](FINAL_CONFIRMATORY_PACKAGE.md)
