@@ -34,3 +34,7 @@ The user explicitly authorized routine local development, lawful data acquisitio
 ## 9 December 2026 UTC · complementary acquisition development approval
 
 The user approved the narrower Phase 0 computational and empirical research direction for development-only implementation and experiments. This records the review decision for the restricted rank-one partner retrieval and the development studies in its review package. Protocol §10 assigns supervisor sign-off to the outer evaluation. The preregistration and outer lock remain closed. [Reviewer package](NOVELTY_VERIFICATION.md) · [Outer evaluation lock](PROTOCOL_LOCK.md)
+
+## 12 December 2026 · Decision identifiability extension
+
+The research brief authorizes the two development iterations. The Phase 0 review distinguishes class-conditional inverse correction, partial-identification minimax regret, and predictive active testing. The development question is whether the shared inverse-channel constraints sharpen acquisition comparisons and reduce reference expenditure. Work is limited to controlled data and the existing development split. The outer evaluation lock remains in force.

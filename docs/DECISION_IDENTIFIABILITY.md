@@ -1,0 +1,11 @@
+# Decision identifiability under binary annotation noise
+
+Let \(q(x)=f+(s-f)p(x)\) be the first-vote probability, where \(p(x)\) is the clean probability and sensitivity \(s\) exceeds false-positive rate \(f\) by at least \(\gamma>0\). Each specified block shares a class-conditional channel.
+
+Set \(\alpha=1/(s-f)\), \(\beta=-f/(s-f)\). The inverse is \(p(x)=\alpha q(x)+\beta\), \(f=-\beta/\alpha\), \(s=(1-\beta)/\alpha\). The constraints are \(1\le\alpha\le1/\gamma\), \(\beta\le0\), \(1-\beta\le\alpha\), and \(0\le\alpha q(x)+\beta\le1\). Bounds on \(s,f\) translate to \(s_L\alpha+\beta\le1\le s_U\alpha+\beta\) and \(f_L\alpha+\beta\le0\le f_U\alpha+\beta\). The essential extrema of \(q(x)\) suffice for the probability constraints. The region is a compact polytope. The inverse gives an admissible generative model at every feasible point, so continuous contrast extrema are attained by actual compatible noise models. Shared channels reuse a parameter block. Separate channels use a product of blocks, subject to any justified joint restrictions.
+
+Parameter and predictive probability identification require singleton projections, as does absolute risk identification. A ranking needs only a sign, and other rankings may vary while one action remains optimal. A common optimum exists exactly when an action has zero worst-case regret. A unique common optimum on a compact region with continuous risks has a strictly positive minimum gap from every competitor.
+
+For observable intervals \([q_{Lj},q_{Uj}]\), introduce \(v_j=p_j\) and impose \(\alpha q_{Lj}+\beta\le v_j\le\alpha q_{Uj}+\beta\), \(0\le v_j\le1\). This is a sharp lift for rectangular uncertainty with stratum-constant probabilities. The reverse construction takes \(q_j=(v_j-\beta)/\alpha\), draws \(Y\sim\operatorname{Bernoulli}(v_j)\), and applies the inverse channel. Trusted prevalence intervals intersect the \(v_j\) bounds. Using stratum means for Brier contrasts additionally needs constant predictions, constant latent probabilities, or a model that guarantees the required weighted moments.
+
+[Contrast proof](NOISE_INVARIANT_RISK_CONTRASTS.md) · [Finite-sample guarantees](FINITE_SAMPLE_GUARANTEES.md) · [Implementation](../src/riva_cert/risk/decision_identification.py)

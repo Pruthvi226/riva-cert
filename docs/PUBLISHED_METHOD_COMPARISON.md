@@ -17,3 +17,21 @@
 | Original DAPA and existing RIVA | DAPA's matched adapter retains its additive rule and substitutes paid coverage need. RIVA uses worst-domain local information. [Matched DAPA](MATCHED_DAPA_RESULTS.md) · [Prior development study](FINAL_PREDICTIVE_EXPERIMENTS.md) |
 
 All replay hyperparameters were held fixed using the corresponding configuration. The budget-grid experiment fixes a three-item shortlist per eligible action type, a common model, fixed ridge and the same acquisition seeds. Published scores are not numerically compared across mismatched methods, datasets or outcomes. At 36 units ActiveLab yielded mean worst Brier 0.11021 in CIFAR-10N and 0.20863 in MIDOG. Its class-consensus step warned of a missing rare class in some MIDOG states, while the shared likelihood classifier retained both binary outcomes. [Final metrics](evidence/final_release/final_development_metrics.csv) · [Earlier BADGE, BAIT, EPIG and BEMPS comparisons](FINAL_PREDICTIVE_EXPERIMENTS.md)
+# Decision-identification replay
+
+The development pilot used the same shortlist design, frozen feature families, compatible head and matched annotation spend. Methods with the same scoring allocation also shared their initial training purchases. Two steps and five initial candidates constrain all selection scores.
+
+| Method | Implementation and scope |
+| --- | --- |
+| ActiveLab | Official Cleanlab scorer on first-vote candidates in the CIFAR-10N and MIDOG recorded-vote cohorts. The first-vote menu tests new-item scoring only. Cleanlab emitted a warning that one MIDOG opening lost its positive class in its estimated consensus labels, while the acquisition scores remained finite. [Goh and Mueller](https://arxiv.org/abs/2301.11856) |
+| Robust Active Label Correction | Literature comparison only. Its expected model-change correction is for already labeled inputs, while this audit deliberately compares fresh-item actions. [Kremer et al.](https://proceedings.mlr.press/v84/kremer18a.html) |
+| BAIT-style Fisher trace | Shared binary frozen-head, one-item Fisher score; no published full batch selection or neural retraining. [Ash et al.](https://openreview.net/forum?id=DHnThtAyoPj) |
+| EPIG | Repository Laplace approximation to predictive mutual information, with the same head and the scoring feature distribution. [Bickford Smith et al.](https://proceedings.mlr.press/v206/bickfordsmith23a.html) |
+| BEMPS-style proper-score information | Repository Bayesian Brier comparator on the same candidate menu. This is a one-item proper-score analogue and does not reproduce the published diversity batching. [Tan et al.](https://arxiv.org/abs/2312.10116) |
+| Expected loss reduction | Exact conditional refits scored with mean-domain plug-in Brier, distinct from the worst-domain plug-in control. [Roy and McCallum](https://www.cs.cmu.edu/~roni/active-learning/papers/roy-mccallum-icml-2001.pdf) |
+| Adaptive information | Existing RIVA information criterion run at each decision on the first-vote menu. |
+| Paid one-step and two-step Brier | Existing paid residual objectives, with an identical audit purchase and shared opening for the bounded policies. The two-step planner uses its repository beam and continuation rule. |
+| Plug-in channel and fixed reference-spend controls | Channel and clean probabilities estimated from the shared training head. A parallel matched-total-spend arm allocates the unused scoring cost to training. |
+| Generic robust minimax regret | Exact finite-menu affine decision implemented in controlled fixtures via HiGHS. In development the action criterion is a conservative robust regret bound over unrestricted response probabilities and unknown scoring labels. This shares the same minimax principle, so the two are not independent method families. [Partially identified payoff decisions](https://arxiv.org/abs/2204.11748) |
+
+[Measured comparisons](evidence/decision_identification/development.csv) · [Design and results](DECISION_IDENTIFICATION_EXPERIMENTS.md)
