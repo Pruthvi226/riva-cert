@@ -7,7 +7,8 @@ This release continues the verified branch checkpoint at f5ed5f3. It includes 36
 - [Training](FINAL_TRAINING_REPORT.md) · [Data utilization](FINAL_DATASET_UTILIZATION.md) · [Allocation](ANNOTATION_ALLOCATION_RESULTS.md)
 - [Statistics](FINAL_STATISTICAL_ANALYSIS.md) · [Ablations](FINAL_ABLATION_STUDY.md) · [Information–risk gap](INFORMATION_RISK_GAP.md)
 - [Priority review](SCIENTIFIC_PRIORITY_REVIEW.md) · [Proof equivalences](PRIOR_ART_EQUIVALENCE_ANALYSIS.md) · [Originality](ORIGINALITY_AUDIT.md)
-- [23-page review manuscript](../paper/RIVA_Final_Manuscript.pdf) · [Nine-page proof supplement](../paper/RIVA_Final_Supplement.pdf) · [Overleaf project](../paper/RIVA_Overleaf_Final.zip) · [Institutional presentation](../paper/RIVA_Final_Research_Presentation.pptx)
+- [Review manuscript](../paper/RIVA_Final_Manuscript.pdf) · [Proof and evidence supplement](../paper/RIVA_Final_Supplement.pdf) · [Overleaf project](../paper/RIVA_Overleaf_Final.zip) · [Institutional presentation](../paper/RIVA_Final_Research_Presentation.pptx)
+- [Final headroom diagnostic](ACQUISITION_HEADROOM_ANALYSIS.md) · [Matched batch comparisons](BATCH_PUBLISHED_COMPARISON.md) · [Continued research ledger](AUTONOMOUS_RESEARCH_LEDGER.md)
 - [Reproducibility](REPRODUCIBILITY_REPORT.md) · [Release manifest](FINAL_RELEASE_MANIFEST.json)
 
 The remaining external work is supervisor approval of the proposed confirmatory package and locked partition, all-author review of manuscript and authorship, funding and ethics declarations, venue selection and mandatory disclosure checks, and the authorized institutional similarity check. A future performance claim requires additional independent evidence. [Outer protocol](FINAL_CONFIRMATORY_PACKAGE.md)

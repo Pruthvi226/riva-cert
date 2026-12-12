@@ -7,8 +7,8 @@
   "added_annotation_units": 23760,
   "checkpoint_count": 984,
   "paper_pages": {
-    "RIVA_Final_Manuscript.pdf": 25,
-    "RIVA_Final_Supplement.pdf": 10
+    "RIVA_Final_Manuscript.pdf": 27,
+    "RIVA_Final_Supplement.pdf": 11
   },
   "institutional_slides": 18,
   "consolidation": {
@@ -16,6 +16,14 @@
     "config_sha256": "af87325d5b4fb33a8182b958d02a162371cc09519f423cb44bbaf5bf8b8cc0e5",
     "trajectories": 232,
     "added_annotation_units": 8352
+  },
+  "pair_complementarity": {
+    "parent": "522e4c169a6ff71e1d62d3ceb2130cb8fc5d0278",
+    "config_sha256": "32272ff4d6e79b2c9490415080a475b15e2cad52ad9e1a99bf364933fc4653ab",
+    "validated_single_refits": 1536,
+    "complete_pair_menus": 11,
+    "candidate_pairs": 1320,
+    "gate_passed": false
   },
   "sha256_text_convention": "UTF-8 text with LF line endings, as in Git blobs",
   "restricted_assets": "Authorized local archives, labels and fitted checkpoints are excluded from this bundle",
@@ -27,6 +35,10 @@
     "configs/final_development_replay.json": {
       "sha256": "0620a3a3a1a5972e892553efbe84332c8e3e19582cea9d28c6ba896142ade2d2",
       "bytes": 1270
+    },
+    "configs/pair_complementarity.json": {
+      "sha256": "32272ff4d6e79b2c9490415080a475b15e2cad52ad9e1a99bf364933fc4653ab",
+      "bytes": 509
     },
     "docs/evidence/final_consolidation/allocation_effects.png": {
       "sha256": "fd2d638625e8f085e3043dd844fb1b0d546dac4e8cc92248fce4230720d6d4d7",
@@ -124,9 +136,77 @@
       "sha256": "c2738ac54c09371dae756080ce7ff9f2370f709c9e8b4941035e18acfda0aa2b",
       "bytes": 2177348
     },
+    "docs/evidence/pair_complementarity/camelyon17.json": {
+      "sha256": "e03cfdfe87218093590ad5d05ef1046495f4abec6a465c99c7f57bb73feade8e",
+      "bytes": 14535
+    },
+    "docs/evidence/pair_complementarity/cifar10n.json": {
+      "sha256": "dcfafaadcc080ba6f1ca9e8d424bcf96e2401faafe3e23c73fcfca77734f4753",
+      "bytes": 28385
+    },
+    "docs/evidence/pair_complementarity/headroom_and_pair_effects.pdf": {
+      "sha256": "19f900b2e0d320df261615a9bb7cdc920d53c87f9b01077e4a58f314dbe2b451",
+      "bytes": 21370
+    },
+    "docs/evidence/pair_complementarity/headroom_and_pair_effects.png": {
+      "sha256": "871e3b0e92d274ce88aadc4c31606b01c122c739b52efe2235a964aecf6d4953",
+      "bytes": 77274
+    },
+    "docs/evidence/pair_complementarity/midog25.json": {
+      "sha256": "404b891b4f8d2e76faed4a6593d55a26cf3a299af56fb87a2c3c9d0207a39dc4",
+      "bytes": 27727
+    },
+    "docs/evidence/pair_complementarity/officehome.json": {
+      "sha256": "7ee2fcd9440fbee4ca8d2e9ace43d922002574a50f87bf3a8bc01278ca5b6ed6",
+      "bytes": 19637
+    },
+    "docs/evidence/pair_complementarity/paired_results.csv": {
+      "sha256": "3f586d551db322be6dfde40119585007f124308ae73bb1eb62eb6f3063781722",
+      "bytes": 41238
+    },
+    "docs/evidence/pair_complementarity/report.json": {
+      "sha256": "a00057fd66319f3d098cf11e2016953e4f3d0c0b3f51c40e69a83ca259d89709",
+      "bytes": 42564
+    },
+    "docs/evidence/pair_complementarity/singleton_openings.csv": {
+      "sha256": "e8e605b8c9f3f6dbf2a8faf2dc3b153808bf607bbd9fefca8b8971e94c28adf4",
+      "bytes": 9535
+    },
+    "docs/evidence/pair_complementarity/singleton_sources/refit_approximation-camelyon17.json.gz": {
+      "sha256": "0165af18e346c7c1d082eaab3418a02f566eaac0011b4720738cb4e3d0811971",
+      "bytes": 12000
+    },
+    "docs/evidence/pair_complementarity/singleton_sources/refit_approximation-cifar10n.json.gz": {
+      "sha256": "57cdc9aefa54df9a1f6613f22f28f7b698b012b7066be1d6f929ff55b6b7ffce",
+      "bytes": 16141
+    },
+    "docs/evidence/pair_complementarity/singleton_sources/refit_approximation-midog25.json.gz": {
+      "sha256": "b9355674c8be8949f4d1eb917246358ddb719ef559fea35a0b975220322e80ac",
+      "bytes": 15426
+    },
+    "docs/evidence/pair_complementarity/singleton_sources/refit_approximation-officehome.json.gz": {
+      "sha256": "96117ce3ddc287cd6910a3e219c0ac3671f09dc1fd5b61b65e72855aa89f5107",
+      "bytes": 7738
+    },
+    "docs/evidence/pair_complementarity/singleton_sources/refit_margin-camelyon17.json.gz": {
+      "sha256": "8658259c5f3a39035e62b2feeccc99c9baaebeadfdbb29a396b07dce42fe9c87",
+      "bytes": 7552
+    },
+    "docs/evidence/pair_complementarity/singleton_sources/refit_margin-cifar10n.json.gz": {
+      "sha256": "54b1045be019549ad3de4b397323483911b2bb098882bb48706b7cd0500cedf1",
+      "bytes": 9310
+    },
+    "docs/evidence/pair_complementarity/singleton_sources/refit_margin-midog25.json.gz": {
+      "sha256": "80374adb4f044951f554786b87a7a121af1dbfd68d5d5862abc470b01e440e08",
+      "bytes": 11162
+    },
+    "docs/evidence/pair_complementarity/singleton_sources/refit_margin-officehome.json.gz": {
+      "sha256": "01f4ca31ee69e279e8ba7f8ee5df117d4508a0f58838e6d7ae3acf0583cd7df1",
+      "bytes": 4622
+    },
     "paper/overleaf/abstract.tex": {
-      "sha256": "5c8fc166e8eb0fda58f624cce97528fd9e30e9caa03d61ea243f1c67dddde43e",
-      "bytes": 1343
+      "sha256": "06c0ce3031f16164bc54e1bc3e75a25aad5abfa8b23ecde09a967cb2f045306e",
+      "bytes": 1325
     },
     "paper/overleaf/body.tex": {
       "sha256": "30c4f3d6b2d21095821318ec6e900e7265f352edd03278696370d35588aa57a8",
@@ -187,6 +267,10 @@
     "paper/overleaf/figures/cps_surrogate_and_brier.pdf": {
       "sha256": "8e353f34535ae183bc7f9c304403b0898be43999e76afced5a80d6e3d3cb11ac",
       "bytes": 36439
+    },
+    "paper/overleaf/figures/headroom_and_pair_effects.pdf": {
+      "sha256": "19f900b2e0d320df261615a9bb7cdc920d53c87f9b01077e4a58f314dbe2b451",
+      "bytes": 21370
     },
     "paper/overleaf/figures/information_risk_adaptive.pdf": {
       "sha256": "84d3ddcf7e30460faed9c3ac9470687d7b600742a83889f7255596b832d67e9f",
@@ -249,16 +333,16 @@
       "bytes": 942
     },
     "paper/overleaf/references.bib": {
-      "sha256": "4fffbf88e1189c6fb11543fe39fb2e2b1ea48030fd22d3ca81eebd47e19f283c",
-      "bytes": 15533
+      "sha256": "f0a8fd1eb5d11fbbae352f264b97eadf399980a2be031ee42e96bc3da5c85861",
+      "bytes": 16102
     },
     "paper/overleaf/results.tex": {
-      "sha256": "a2cef5321ec1f6cdecc0d0f1e73f76abc29ec3c00765bd977447e73984e2e56c",
-      "bytes": 11754
+      "sha256": "1eb9808fb96daeae20f268c3eb04e68082588a6e80dd9e414ec74877b72e4d9f",
+      "bytes": 15431
     },
     "paper/overleaf/supplement.tex": {
-      "sha256": "9de4230b31ee9661c2574da649063af12c8188a6849146802159ec1dcafcde95",
-      "bytes": 13633
+      "sha256": "e5f8b39dc9d8c12df763d87452d80de57c197e28f0ead570333a0be98a733ec9",
+      "bytes": 15648
     },
     "paper/overleaf/tables/adaptive_results.tex": {
       "sha256": "67a929936ff7be62f6540a09ffd4ea85dfa3d3f28efc5882d8aec2f45ebb09a6",
@@ -357,20 +441,20 @@
       "bytes": 829
     },
     "paper/RIVA_Final_Manuscript.pdf": {
-      "sha256": "809370b9ee9c21b0789f8293bc11e921252860bf705ef93cad2dbf4e0721bc6d",
-      "bytes": 227584
+      "sha256": "340a56b15def74df1872223a8edf5de7ae53d8f43ed73aedd265fcde9e1e1e89",
+      "bytes": 235311
     },
     "paper/RIVA_Final_Research_Presentation.pptx": {
-      "sha256": "c0ace30f7d06235fd51273b013c49a0b96b6cb0a93ba1a17ed998d269baa2a91",
-      "bytes": 2678871
+      "sha256": "e191abd4e5cfbc5053251e8bedd37536c8c2308a5dcf7c8e47b11920a1e14bf8",
+      "bytes": 2678960
     },
     "paper/RIVA_Final_Supplement.pdf": {
-      "sha256": "fc1ce5b94f3b2bdff55f56dc5a0fc5a2f6c06a6d5c0b96e94d4b931fd0b38c47",
-      "bytes": 190392
+      "sha256": "cacb6012591211c128a2eaa8b21cd66edb95b0fcd7785cfc2fc546652116e2da",
+      "bytes": 215929
     },
     "paper/RIVA_Overleaf_Final.zip": {
-      "sha256": "e9f11eaff98a3502ad751e3ae9b04acb03679221ebb42cb035d0ebcd4775d233",
-      "bytes": 635640
+      "sha256": "0d8687eda4ae98c9ec2d8c888bbbbbd7afc407edc473120a8c683cb9099b3756",
+      "bytes": 650416
     },
     "requirements.txt": {
       "sha256": "2276ac446d20cccaa0954a5b75c00765bcdc889462bbae7f1792361476a1fda7",

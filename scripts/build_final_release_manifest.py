@@ -11,6 +11,7 @@ import pypdfium2
 
 EVIDENCE = Path('docs/evidence/final_release')
 CONSOLIDATION = Path('docs/evidence/final_consolidation')
+PAIR_EVIDENCE = Path('docs/evidence/pair_complementarity')
 TEX = Path('paper/overleaf')
 PAPER = Path('paper')
 
@@ -62,6 +63,10 @@ def main():
             pages[pdf.name] = len(document)
     consolidation = json.loads((CONSOLIDATION/'report.json').read_text(encoding='utf-8'))
     latest = consolidation['trajectories']
+    pairs = json.loads((PAIR_EVIDENCE/'report.json').read_bytes())
+    for dataset, expected_hash in pairs['pair_sources'].items():
+        assert digest(release_bytes(PAIR_EVIDENCE/f'{dataset}.json')) == expected_hash
+    assert digest(release_bytes(Path('configs/pair_complementarity.json'))) == pairs['config_sha256']
     release = dict(
         scope='Development evidence, with locked outer evaluation excluded',
         parent_checkpoint='f5ed5f34def560e73b1b06b14f706a1741671a0c',
@@ -71,12 +76,19 @@ def main():
         consolidation=dict(parent='c9b251dd6ea9a1976e31e10e76aadbda3647afb9',
                            config_sha256=consolidation['config_sha256'], trajectories=len(latest),
                            added_annotation_units=sum(row['total_cost'] for row in latest)),
+        pair_complementarity=dict(parent='522e4c169a6ff71e1d62d3ceb2130cb8fc5d0278',
+                                  config_sha256=pairs['config_sha256'],
+                                  validated_single_refits=pairs['singleton_refits'],
+                                  complete_pair_menus=sum(v['openings'] for v in pairs['pairs'].values()),
+                                  candidate_pairs=sum(v['pairs'] for v in pairs['pairs'].values()),
+                                  gate_passed=pairs['gate_passed']),
         sha256_text_convention='UTF-8 text with LF line endings, as in Git blobs',
         restricted_assets='Authorized local archives, labels and fitted checkpoints are excluded from this bundle',
         artifacts=inventory([*project, manuscript, supplement, deck, overleaf,
                              *EVIDENCE.rglob('*.gz'), *EVIDENCE.glob('*.json'), *EVIDENCE.glob('*.csv'),
                              *EVIDENCE.glob('*.png'), Path('configs/final_development_replay.json'),
                              *(p for p in CONSOLIDATION.iterdir() if p.is_file()), Path('configs/final_consolidation.json'),
+                             *(p for p in PAIR_EVIDENCE.rglob('*') if p.is_file()), Path('configs/pair_complementarity.json'),
                              Path('requirements.txt')]),
     )
     (Path('docs')/'FINAL_RELEASE_MANIFEST.json').write_text(json.dumps(release, indent=2)+'\n', encoding='utf-8')

@@ -1,3 +1,5 @@
+from itertools import product
+
 import numpy as np
 from numpy.testing import assert_allclose
 from scipy.special import expit
@@ -39,3 +41,26 @@ def test_low_rank_newton_matches_direct_branch_system_for_clean_and_noisy_heads(
                 assert_allclose(influence[i, r], np.linalg.solve(h0, -g*u), atol=1e-11)
                 assert_allclose(newton[i, r], np.linalg.solve(h0+h*np.outer(u, u), -g*u), atol=1e-11)
         assert details["newton_fallbacks"] == 0
+
+
+def test_rank_two_newton_matches_dense_response_conditioned_updates():
+    x = np.random.default_rng(121).normal(size=(9, 12))*.3
+    state = np.full((len(x), 3), -1)
+    state[:6, 0] = [0, 1, 0, 1, 0, 1]
+    state[:4, 2] = [0, 1, 0, 1]
+    menu = np.array([6, 7, 8])
+    pairs = np.array([[0, 1], [0, 2], [1, 2]])
+    for mode, ridge in (("clean", 1.), ("noisy", .5)):
+        model = fit_evidence(x, state, mode)
+        _, _, details = fresh_vote_updates(x, state, model, menu, pair_indices=pairs)
+        paid = x[:6]
+        c = logit_terms(paid@model.coefficients, likelihood(state[:6], model.first, model.repeat, mode))[1]
+        h0 = ridge*np.eye(x.shape[1]) + (paid.T*c)@paid
+        rates = np.array([0., 1.]) if mode == "clean" else model.first
+        emissions = np.stack([1-rates, rates])
+        for i, u in enumerate(x[menu[pairs]]):
+            for j, response in enumerate(product((0, 1), repeat=2)):
+                g, h = logit_terms(u@model.coefficients, emissions[list(response)])
+                dense = np.linalg.solve(h0+(u.T*h)@u, -u.T@g)
+                assert_allclose(details["pair_deltas"][i, j], dense, atol=1e-11)
+        assert details["pair_fallbacks"] == 0
