@@ -12,6 +12,7 @@ import pypdfium2
 EVIDENCE = Path('docs/evidence/final_release')
 CONSOLIDATION = Path('docs/evidence/final_consolidation')
 PAIR_EVIDENCE = Path('docs/evidence/pair_complementarity')
+EXPANDED = Path('docs/evidence/expanded_supervision')
 TEX = Path('paper/overleaf')
 PAPER = Path('paper')
 
@@ -22,7 +23,7 @@ def digest(data):
 
 def release_bytes(path):
     data = path.read_bytes()
-    if path.suffix in {'.tex', '.bib', '.json', '.csv', '.md', '.txt'}:
+    if path.suffix in {'.tex', '.bib', '.json', '.csv', '.md', '.txt', '.svg'}:
         return data.replace(b'\r\n', b'\n')
     return data
 
@@ -35,6 +36,7 @@ def inventory(paths):
 def main():
     filenames = ('RIVA_Final_Manuscript.pdf', 'RIVA_Final_Supplement.pdf', 'RIVA_Final_Research_Presentation.pptx')
     manuscript, supplement, deck = [PAPER/name for name in filenames]
+    explanation = PAPER/'RIVA_Research_Explained.pdf'
     checkpoint_hashes = json.loads((EVIDENCE/'checkpoint_hashes.json').read_text(encoding='utf-8'))
     source_audit = json.loads((EVIDENCE/'final_development_summary.json').read_text(encoding='utf-8'))
     runs, annotation_cost = 0, 0
@@ -58,7 +60,7 @@ def main():
         n_slides = sum(p.startswith('ppt/slides/slide') and p.endswith('.xml') for p in slides.namelist())
         assert n_slides == 18 and slides.testzip() is None
     pages = {}
-    for pdf in (manuscript, supplement):
+    for pdf in (manuscript, supplement, explanation):
         with pypdfium2.PdfDocument(pdf) as document:
             pages[pdf.name] = len(document)
     consolidation = json.loads((CONSOLIDATION/'report.json').read_text(encoding='utf-8'))
@@ -67,6 +69,17 @@ def main():
     for dataset, expected_hash in pairs['pair_sources'].items():
         assert digest(release_bytes(PAIR_EVIDENCE/f'{dataset}.json')) == expected_hash
     assert digest(release_bytes(Path('configs/pair_complementarity.json'))) == pairs['config_sha256']
+    expanded = json.loads((EXPANDED/'report.json').read_bytes())
+    assert digest(release_bytes(Path(expanded['protocol']))) == expanded['protocol_sha256']
+    closure = [Path('docs')/name for name in ('FINAL_PROJECT_REPORT.md', 'FINAL_EXPERIMENT_MANIFEST.json',
+               'FINAL_PUBLISHED_METHOD_COMPARISON.md', 'FINAL_COMPLETION_MATRIX.md', 'FINAL_COMPUTATIONAL_RESULTS.md',
+               'FINAL_PREDICTIVE_SUPERIORITY.md', 'FINAL_STATISTICAL_ANALYSIS.md', 'FINAL_PUBLICATION_VERDICT.md',
+               'FINAL_MATHEMATICAL_CONTRIBUTION.md', 'FINAL_COMPETITIVE_RESULTS.md', 'FINAL_RESEARCH_LIMITATIONS.md',
+               'EXPANDED_DEVELOPMENT_SUPERVISION.md', 'SCIENTIFIC_PRIORITY_REVIEW.md', 'ORIGINALITY_AUDIT.md',
+               'REPRODUCIBILITY_REPORT.md', 'FINAL_CONFIRMATORY_PACKAGE.md')]
+    experiment_manifest = json.loads(closure[1].read_bytes())
+    for path, item in experiment_manifest['artifact_inventory'].items():
+        assert digest(release_bytes(Path(path))) == item['sha256'], path
     release = dict(
         scope='Development evidence, with locked outer evaluation excluded',
         parent_checkpoint='f5ed5f34def560e73b1b06b14f706a1741671a0c',
@@ -82,9 +95,14 @@ def main():
                                   complete_pair_menus=sum(v['openings'] for v in pairs['pairs'].values()),
                                   candidate_pairs=sum(v['pairs'] for v in pairs['pairs'].values()),
                                   gate_passed=pairs['gate_passed']),
+        expanded_supervision=dict(protocol_sha256=expanded['protocol_sha256'],
+                                  trajectories=sum(v['trajectories'] for v in expanded['cohorts'].values()),
+                                  additional_adaptive_votes=sum(v['additional_adaptive_votes'] for v in expanded['cohorts'].values()),
+                                  outer_evaluation='locked'),
         sha256_text_convention='UTF-8 text with LF line endings, as in Git blobs',
         restricted_assets='Authorized local archives, labels and fitted checkpoints are excluded from this bundle',
-        artifacts=inventory([*project, manuscript, supplement, deck, overleaf,
+        artifacts=inventory([*project, *closure, manuscript, supplement, deck, overleaf, explanation,
+                             PAPER/'research_explained.tex', Path(expanded['protocol']), *EXPANDED.iterdir(),
                              *EVIDENCE.rglob('*.gz'), *EVIDENCE.glob('*.json'), *EVIDENCE.glob('*.csv'),
                              *EVIDENCE.glob('*.png'), Path('configs/final_development_replay.json'),
                              *(p for p in CONSOLIDATION.iterdir() if p.is_file()), Path('configs/final_consolidation.json'),

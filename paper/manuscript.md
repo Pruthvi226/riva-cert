@@ -79,3 +79,7 @@ On 12 full-width, 48-action three-vote profiles, median complete batch selection
 ## Predictable annotation headroom and joint refits
 
 Six of 48 archived 16-candidate menus showed expected single-vote gain and a lead over the strongest published adaptation of at least .005. An exhaustive development diagnostic then evaluated 1,320 pairs under shared posterior response probabilities and a matched two-vote budget. The joint Newton scores closely matched exact refit scores, but their rankings transferred poorly to expected outcome improvement. The selected MIDOG pairs showed −.00384 mean interaction and −.00564 expected worst-domain balanced-accuracy gain relative to top-two singleton scoring. No cohort met the frozen continuation threshold. Independent evaluation remains subject to the existing authorization requirement. [Headroom](../docs/ACQUISITION_HEADROOM_ANALYSIS.md) · [Pair evidence](../docs/PREDICTIVE_COMPLEMENTARITY.md) · [Approximation and timing](../docs/JOINT_REFIT_APPROXIMATION.md)
+
+## Additional paid opening labels
+
+The final release verifies the existing policies with 64 and 256 opening votes on the same development roles. RIVA's worst-domain balanced-accuracy area rose from .40834 to .48008 in MIDOG, where BEMPS achieved .48642 at 256 votes. The larger opening did not yield a .01 advantage over the strongest matched control in any cohort. [Expanded training report](../docs/EXPANDED_DEVELOPMENT_SUPERVISION.md)

@@ -77,3 +77,9 @@ python -m pytest tests -q
 ```
 
 The released CSVs contain only opening hashes, aggregate probability error, selected-action summaries, costs and timing. Raw candidate diagnostics and verified feature caches remain local. [Fingerprints and gate](evidence/refit_approximation/verdict.json)
+
+## Final software and publication verification
+
+The complete repository test suite passed 88 tests. Existing tests cover role separation, checkpoint recovery, budgets, numerical updates and exact optimization. The final protocol, numerical tables and release hashes are recorded with the published aggregate artifacts. Unit-level sufficient statistics remain local. Start from the authorized development caches to regenerate the matched replay. [Expanded replay commands](EXPANDED_DEVELOPMENT_SUPERVISION.md) · [Experiment archive manifest](FINAL_EXPERIMENT_MANIFEST.json) · [Release manifest](FINAL_RELEASE_MANIFEST.json)
+
+The Overleaf project builds the manuscript and supplement separately. Generate the shared expanded-supervision table with 'python scripts/build_expanded_publication_table.py'. The beginner's guide uses 'paper/research_explained.tex' from within 'paper'. Rebuild the ZIP and artifact hashes using 'python scripts/build_final_release_manifest.py' after the PDFs and original-template PowerPoint are in their final repository paths.

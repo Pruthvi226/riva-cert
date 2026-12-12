@@ -12,3 +12,5 @@ This release continues the verified branch checkpoint at f5ed5f3. It includes 36
 - [Reproducibility](REPRODUCIBILITY_REPORT.md) · [Release manifest](FINAL_RELEASE_MANIFEST.json)
 
 The remaining external work is supervisor approval of the proposed confirmatory package and locked partition, all-author review of manuscript and authorship, funding and ethics declarations, venue selection and mandatory disclosure checks, and the authorized institutional similarity check. A future performance claim requires additional independent evidence. [Outer protocol](FINAL_CONFIRMATORY_PACKAGE.md)
+
+The final closure adds the [supervisor review package](FINAL_PROJECT_REPORT.md), the [expanded-supervision replay](EXPANDED_DEVELOPMENT_SUPERVISION.md) and a [beginner-friendly research explanation](../paper/RIVA_Research_Explained.pdf).

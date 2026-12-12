@@ -40,3 +40,24 @@ The development extension used local CPU. Broader backbone comparisons or matche
 | Strong external comparisons | Complete at the diagnostic stage with shared-head adaptations. Adaptive comparisons were conditional on a passed gate. [Baseline report](FINAL_EXTERNAL_BASELINE_COMPARISON.md) |
 | Predictive superiority and annotation efficiency | Unestablished under both prospective gates. [Superiority verdict](FINAL_PREDICTIVE_SUPERIORITY.md) |
 | Independent confirmation and superiority-conditioned publication release | Pending an eligible method and supervisor authorization. Existing manuscript, proofs and deck remain the prior release. [Validation report](INDEPENDENT_VALIDATION_REPORT.md) |
+
+## Final closure acceptance
+
+| Requirement | Status | Evidence or remaining requirement |
+|---|---|---|
+| Mathematical correctness | VERIFIED COMPLETE | [Proofs and numerical checks](FINAL_MATHEMATICAL_CONTRIBUTION.md) |
+| Scoped scientific contribution | VERIFIED COMPLETE | [Posterior-specific claim](FINAL_PROJECT_REPORT.md) |
+| Absolute scientific priority | NOT ESTABLISHED | [Equation-level review](SCIENTIFIC_PRIORITY_REVIEW.md) |
+| Software correctness | VERIFIED COMPLETE | Full suite, 88 passed. [Verification](REPRODUCIBILITY_REPORT.md) |
+| Computational evaluation | COMPLETE WITH LIMITATIONS | [Matched solvers, tolerances and timeout gaps](FINAL_COMPUTATIONAL_RESULTS.md) |
+| Published-method comparison | COMPLETE WITH LIMITATIONS | [Executed adapters and source comparisons](FINAL_PUBLISHED_METHOD_COMPARISON.md) |
+| Predictive superiority | NOT ESTABLISHED | [Paired development evidence](EXPANDED_DEVELOPMENT_SUPERVISION.md) |
+| Annotation efficiency | NOT ESTABLISHED | [Observed target costs](EXPANDED_DEVELOPMENT_SUPERVISION.md) |
+| Statistical validity | COMPLETE WITH LIMITATIONS | [Scope and grouped distributions](FINAL_STATISTICAL_ANALYSIS.md) |
+| Experimental reproducibility | COMPLETE WITH LIMITATIONS | [Evidence and authorized cache requirements](REPRODUCIBILITY_REPORT.md) |
+| Manuscript and Overleaf source | VERIFIED COMPLETE | [Release artifacts](FINAL_PROJECT_REPORT.md) |
+| Institutional PowerPoint | VERIFIED COMPLETE | Eighteen slides with the existing template. |
+| Supplement and introductory explanation | VERIFIED COMPLETE | [Release artifacts](FINAL_PROJECT_REPORT.md) |
+| Independent evaluation | BLOCKED BY EXTERNAL AUTHORIZATION | [Supervisor approval and frozen partition](FINAL_CONFIRMATORY_PACKAGE.md) |
+| Institutional similarity screening | BLOCKED BY EXTERNAL AUTHORIZATION | [Attribution audit scope](ORIGINALITY_AUDIT.md) |
+| Author approval | BLOCKED BY EXTERNAL AUTHORIZATION | Author verification and sign-off on declarations. |
