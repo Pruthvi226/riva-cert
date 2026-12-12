@@ -60,3 +60,20 @@ python -m pytest tests -q
 ```
 
 The published evidence includes GZIP trajectories, standard model hashes and aggregate sources. Runtime and process memory vary with machine, concurrent activity and thread libraries. The raw public report uses anonymized ordinal outcome units and excludes source identifiers and observed responses. The fitted weights stay in the authorized local checkpoint store. The release manifest records SHA-256 digests for code-adjacent deliverables, including the protocol, evidence, paper and slides. [Final manifest](FINAL_RELEASE_MANIFEST.json)
+
+## Response-conditioned refit investigation
+
+Use the verified local development features and the archived fixed-reference raw JSON in `runs/fixed_reference`. The new runner atomically checkpoints diagnostic cases after each opening. It checks the config fingerprints and prespecified seed prefix before resuming. An existing complete checkpoint is reused. Reported peak RSS covers the recorded process, and a resumed process can have a different peak. These diagnostics reused the existing classifier and cached representations. No candidate model qualified for final release, and the run does not export new fitted weights. [Prior run reproduction](FIXED_REFERENCE_COMPETITIVE_RESULTS.md#reproduction)
+
+```powershell
+foreach ($dataset in 'camelyon17','midog25','cifar10n','officehome') {
+  python scripts/benchmark_refit_approximation.py $dataset "runs/refit_approximation/$dataset.json"
+}
+foreach ($dataset in 'camelyon17','midog25','cifar10n','officehome') {
+  python scripts/benchmark_refit_approximation.py $dataset "runs/refit_margin/$dataset.json" --margin-config configs/refit_margin_diagnostic.json
+}
+python scripts/summarize_refit_approximation.py
+python -m pytest tests -q
+```
+
+The released CSVs contain only opening hashes, aggregate probability error, selected-action summaries, costs and timing. Raw candidate diagnostics and verified feature caches remain local. [Fingerprints and gate](evidence/refit_approximation/verdict.json)

@@ -1,0 +1,15 @@
+{
+  "reused_seeds": [95803, 95813, 95831, 95857],
+  "new_seeds": [95901, 95911, 95921, 95931],
+  "width": 16,
+  "weighted_epig_draws": 1024,
+  "prevalence_clip": 1e-8,
+  "minimum_curvature_fraction": 0.000001,
+  "minimum_paired_spearman_gain": 0.05,
+  "minimum_realized_regret_gain": 0.005,
+  "qualifying_cohorts": 2,
+  "required_cohort": "midog25",
+  "maximum_diagnostic_states": 48,
+  "maximum_total_cpu_seconds": 600,
+  "threads_per_process": 1
+}

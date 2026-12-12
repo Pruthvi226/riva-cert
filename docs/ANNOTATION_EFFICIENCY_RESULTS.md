@@ -31,3 +31,7 @@ Mean post-opening wall seconds for 16 votes were 11.66 versus 11.53 on CAMELYON1
 ## Direct decision diagnostic
 
 All 256 realized candidate probes used isolated one-vote ledgers from the common paid openings. The fixed-state gate stopped the study before a repeated budget trajectory. The measured one-step results do not identify expenditure at matched predictive quality. [Posterior update diagnostic](POSTERIOR_UPDATE_DIAGNOSTIC.md)
+
+## Refit and margin diagnostics
+
+Each of 768 candidate probes uses an isolated one-vote ledger and shares its opening expenditure with all comparators. Conditional fits are diagnostic computations before selection and incur no simulated extra annotations. The measured one-step cost and wall clocks do not provide cumulative expenditure at matched performance. Both continuation gates failed. [Cost ledger](evidence/refit_approximation/resources.csv) · [Predictive verdict](FINAL_PREDICTIVE_SUPERIORITY.md)

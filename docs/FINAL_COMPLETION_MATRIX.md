@@ -30,3 +30,13 @@ The development extension used local CPU. Broader backbone comparisons or matche
 | Pathology independent evidence | Broader development units within available data, locked confirmatory evaluation, verified analysis interface and an explicit authorization requirement. [Independent validation](INDEPENDENT_VALIDATION_REPORT.md) |
 | Statistical analysis | Specimen-paired intervals and family adjustment, curves, minority recall and timing. [Statistics](FINAL_STATISTICAL_ANALYSIS.md) |
 | Scientific verdict | Scoped mathematical contribution, exact computational performance with overhead, and transparent negative acquisition findings. [Verdict](FINAL_PUBLICATION_VERDICT.md) |
+
+## Refit investigation completion
+
+| Deliverable | Disposition |
+|---|---|
+| Controlled refit accuracy and runtime | Complete across 48 fixed states and 1,536 hypothetical branch fits. [Refit evidence](REFIT_APPROXIMATION_BENCHMARK.md) |
+| Deterministic margin and domain aggregation | Complete as a negative matched diagnostic. [Aggregation](ROBUST_AGGREGATION_ANALYSIS.md) |
+| Strong external comparisons | Complete at the diagnostic stage with shared-head adaptations. Adaptive comparisons were conditional on a passed gate. [Baseline report](FINAL_EXTERNAL_BASELINE_COMPARISON.md) |
+| Predictive superiority and annotation efficiency | Unestablished under both prospective gates. [Superiority verdict](FINAL_PREDICTIVE_SUPERIORITY.md) |
+| Independent confirmation and superiority-conditioned publication release | Pending an eligible method and supervisor authorization. Existing manuscript, proofs and deck remain the prior release. [Validation report](INDEPENDENT_VALIDATION_REPORT.md) |

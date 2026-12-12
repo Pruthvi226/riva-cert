@@ -24,3 +24,7 @@ CAMELYON17 had two outcome patients per hospital, so all its intervals were omit
 ## Fixed-state decision diagnostic
 
 Reported regret and Spearman correlation are descriptive paired opening statistics. Constant score or gain vectors make Spearman undefined. All candidates within an opening reuse the same outcome units, and the four openings within a cohort reuse those units. The decision to end before adaptive evaluation follows the fixed-state gate. This cycle supplies no new learning-curve confidence interval or test against the .01 primary target. [Paired diagnostic](DECISION_ACQUISITION_RESULTS.md)
+
+## Prospective refit diagnostics
+
+The gate was assessed on four additional openings per dataset for each iteration. It compares the mean rank difference on overlapping nonconstant states and the mean realized regret difference against each baseline. At least two paired rankings are required, and both thresholds must hold for at least two datasets including MIDOG. Zero outcome variation yields an undefined rank correlation. All opening comparisons remain descriptive because each dataset reuses the same outcome units. Neither gate passed, so the study supplies no new learning-curve confidence interval, family-adjusted superiority result or independent estimate of clinical performance. [Frozen prospective thresholds](../configs/refit_approximation.json) · [All paired metrics](evidence/refit_approximation/paired_actions.csv)

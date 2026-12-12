@@ -1,0 +1,8 @@
+{
+  "new_seeds": [96001, 96011, 96021, 96031],
+  "width": 16,
+  "primary": "newton_probit_worst",
+  "secondary": ["newton_probit_mean", "newton_probit_max_expected", "exact_probit_worst", "newton_weighted_log"],
+  "hypothesis": "Integrate classification decisions over opening curvature uncertainty without tuning a smoothing parameter. Compare hard and smooth risk on the same refit approximation.",
+  "gate_inherits": "configs/refit_approximation.json"
+}
