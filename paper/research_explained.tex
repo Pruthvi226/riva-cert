@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\definecolor{navy}{HTML}{173552}
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.7em}{}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\begin{document}
+
+{\Huge\bfseries\color{navy} RIVA explained}\par
+\vspace{0.4em}
+{\Large A guide to selecting annotations and checking exact decisions}\par
+\vspace{1em}
+Indian Institute of Information Technology Naya Raipur\\
+Research explanation for supervisor review and project defence
+
+\section{The problem}
+
+Computational pathology applies image analysis to digitized tissue slides. A classifier can learn to estimate whether a small patch contains a feature of interest, such as tumor tissue. An encoder turns the pixels into numerical features. A prediction head learns how to use those features. RIVA's development studies usually held the encoder fixed and refitted a regularized logistic head after buying annotations.
+
+A \emph{domain} is a setting in which the data distribution can differ, such as a hospital or tissue group. Robust optimization uses a rule that protects against the largest of several domain scores. Here the score is a model-based measure of uncertainty. An outcome study separately measures how well the resulting fitted classifier predicts.
+
+Active learning selects observations to label. Buying one new vote might cover a region that the classifier has rarely seen. A second vote on an existing item might clarify an ambiguous response. A reference can help estimate the reliability of a label source. Each uses part of the budget. A noisy response can disagree with the benchmark reference, and even two experts may make correlated judgments.
+
+\textbf{Hypothetical example.} A team has three units to spend. It could buy three first votes at one unit each or a first vote and a reference at two units. The reference only pays off if its decision value offsets the two first votes it replaces. The prices in this example explain opportunity cost. Actual experimental tariffs are documented with each protocol.
+
+\begin{center}
+\small
+\fbox{Available votes}\quad$\longrightarrow$\quad
+\fbox{Score affordable actions}\quad$\longrightarrow$\quad
+\fbox{Buy votes and refit}\\[0.6em]
+$\downarrow\ \text{Repeat at next budget stop}\hspace{4.8em}$\\[0.5em]
+Evaluate predictions on separate patients, specimens or images.
+\end{center}
+
+CAMELYON17 supplied development tissue patches and simulated reader responses. MIDOG supplied recorded expert votes for provided candidate-cell locations, with panel majority as a benchmark reference. CIFAR-10N uses recorded crowd labels and OfficeHome uses clean benchmark labels in the binary replay.
+
+\newpage
+\section{From uncertainty to an exact screening theorem}
+
+Fisher information measures how sensitively the observation distribution changes with the model parameters. In the local approximation, a possible vote contributes an information matrix. Precision is the inverse of covariance. A higher precision in a direction means less local posterior uncertainty in that direction.
+
+If several candidate votes carry almost the same information, their updates can lie in a low-dimensional subspace. The matrix rank counts independent update directions. A rank constraint specifies how many directions an admissible update may change. A positive semidefinite cap bounds how much any direction can change.
+
+In whitened coordinates let $P$ be the posterior covariance decrement with
+\[
+0\preceq P\preceq K\prec I,\qquad \operatorname{rank}(P)\le k.
+\]
+The residual covariance is $I-P$. For a fixed target matrix $T_d$, the domain uncertainty is $\operatorname{tr}(T_d(I-P))$. The worst-domain objective takes the maximum across domains. Screening removes a domain only after proving its score never exceeds the retained maximum over the admissible family.
+
+The theorem uses the dimension $m$ of the effective contrast support, the span needed by differences between target matrices. If $k\ge m-1$, a dominating fixed convex mixture exists whenever the target is redundant on the rank-constrained family. With two retained domains, the same completeness holds even below this boundary. For $1\le k\le m-2$ and any positive definite cap strictly below identity on that support, there are examples with three retained domains where every rank-feasible update is covered but no single fixed mixture certifies it. At $k=0$ the admissible set has one point. These statements concern deletion decisions, whose signs can agree even when the raw optimization margins differ.
+
+\textbf{Hypothetical reading.} Think of three retained hospitals whose curves take turns being the largest. Each admissible update has a hospital that covers the one being screened. The theorem identifies when that fact alone guarantees that one set of averaging weights also works across all updates. It explains how a failed convex certificate can leave rank-specific redundancy unresolved.
+
+Prior work supplies goal-oriented trace design, robust scenario deletion, two-criterion spectral results and partial convexification. RIVA's contribution is the sharp posterior-specific boundary, including the separation for arbitrary admissible caps. Verified contrast compression uses the smaller support while checking the resulting certificate on the original input.
+
+\newpage
+\section{What the experiments established}
+
+\begin{tabular}{@{}p{.53\linewidth}p{.38\linewidth}@{}}
+\toprule
+Experiment & Recorded result \\
+\midrule
+64-action complete inventory with shared constraints & Frank--Wolfe 3.06 ms, RIVA tangent B\&B 10.96 ms (medians)\\
+48-action fitted profile including refit & RIVA B\&B 209 ms, Frank--Wolfe 409 ms (medians)\\
+Archived singleton menus with meaningful expected headroom & 6 of 48\\
+Exhaustive two-vote diagnostic & 1,320 pairs over 11 openings. Zero cohorts passed the continuation gate.\\
+Newton approximation to exact pair scoring & 5.1--10.5\% of exact scoring-path wall time. Expected outcome rankings remained weak.\\
+\bottomrule
+\end{tabular}
+
+The variance score and predictive error answer different questions. For a binary outcome with true probability $q$ and a forecast $p$, expected Brier loss is $q(1-q)+(p-q)^2$. A narrower posterior around a biased forecast can leave its Brier loss unchanged or worse. Balanced accuracy also changes at a classification threshold, so a small probability error can change a decision near that threshold.
+
+BADGE encourages diverse gradients, BAIT targets Fisher information, EPIG targets information about test predictions, and ActiveLab handles new votes and relabeling. The released comparisons use adaptations with common data and a common head. The accompanying published-method comparison identifies which official scoring components were used.
+
+\input{overleaf/tables/expanded_summary}
+
+The paper supports exact mathematical screening and workload-dependent runtime claims. Added supervision and acquisition quality are distinct effects. The development results do not establish general predictive superiority, annotation savings or an independent clinical benefit.
+
+\section*{Finding the evidence}
+
+The release includes the manuscript, supplementary proofs, experiment manifest, runtime and learning curves, and the frozen evaluation proposal. The independent evaluation awaits supervisor approval. The reviewed literature supports a scoped attribution claim. A comprehensive institutional similarity check remains pending.
+\end{document}

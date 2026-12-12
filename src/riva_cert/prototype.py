@@ -10,7 +10,6 @@ from typing import Literal
 from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
 import numpy as np
-import pandas as pd
 from pydantic import BaseModel, Field
 import uvicorn
 
@@ -38,6 +37,8 @@ class ReplayData:
     """Load one fixed, artifact-linked OfficeHome development fold."""
 
     def __init__(self, workspace):
+        import pandas as pd
+
         project = workspace / "artifacts"
         self.source_path = workspace / "runs/recovery_officehome/low/art_42.json"
         self.source_hash = checksum(self.source_path)
@@ -65,6 +66,7 @@ class ReplayData:
             raise ValueError("Replay requires disjoint, development-only data")
         folds = folds.sort_values("sample_id").drop_duplicates(["split", "checksum"])
         self.pool = folds.loc[folds.split == "pool", "sample_id"].tolist()
+        self.pool_domains = folds.loc[folds.split == "pool", "domain_id"].to_numpy()
         self.pool_index = {sample: index for index, sample in enumerate(self.pool)}
         fit = folds.loc[folds.split == "fit"]
         ids = self.pool + fit.sample_id.tolist()
@@ -124,6 +126,11 @@ class ReplayData:
         brier = risk_vectors(weights, list(self.outcomes.values()))
         return dict(zip(self.outcomes, brier.tolist(), strict=True))
 
+    def development_oracle(self, budget):
+        """Provide a budgeted purchase interface over the verified development pool."""
+        return ReplayOracle({sample: value for sample, value in self.__pool_truth.items()
+                             if sample not in self.initial}, budget)
+
     def advance(self, policy, history):
         observed = self.initial | {event["sample_id"]: event["label"] for event in history}
         evidence = {self.pool_index[sample]: self.one_hot[label] for sample, label in observed.items()}
@@ -157,8 +164,8 @@ class PartnerQuery(BaseModel):
     budget: int = Field(ge=1, le=5, strict=True)
 
 
-def create_app(workspace: Path, database: Path, frontend: Path | None = None):
-    data = ReplayData(workspace)
+def create_app(workspace: Path, database: Path, frontend: Path | None = None, *, search_only=False):
+    data = None if search_only else ReplayData(workspace)
     database.parent.mkdir(parents=True, exist_ok=True)
     with closing(sqlite3.connect(database)) as connection:
         connection.executescript("""
@@ -176,7 +183,7 @@ def create_app(workspace: Path, database: Path, frontend: Path | None = None):
                 connection.execute("BEGIN IMMEDIATE")
             yield connection
 
-    initial_brier = data.measure(data.saved_model)
+    initial_brier = data.measure(data.saved_model) if data is not None else {}
 
     def session_payload(row):
         rounds = json.loads(row["rounds"])
@@ -209,7 +216,7 @@ def create_app(workspace: Path, database: Path, frontend: Path | None = None):
                 row for row in read_json(cps)["search"]
                 if row["dimension"] == 48 and row["size"] == 100_000 and row["scenario"] == "general"
             ]
-        return {"dataset": data.inventory, "model_domain_brier": initial_brier,
+        return {"dataset": data.inventory if data is not None else None, "model_domain_brier": initial_brier,
                 "reports": available}
 
     @app.post("/api/partner-search")
@@ -229,6 +236,8 @@ def create_app(workspace: Path, database: Path, frontend: Path | None = None):
 
     @app.get("/api/replays")
     def history():
+        if data is None:
+            return []
         with transaction() as connection:
             rows = connection.execute("SELECT * FROM replay WHERE source = ? ORDER BY id DESC LIMIT 25",
                                       (data.source_hash,)).fetchall()
@@ -236,6 +245,8 @@ def create_app(workspace: Path, database: Path, frontend: Path | None = None):
 
     @app.post("/api/replays", status_code=201)
     def create(body: NewSession):
+        if data is None:
+            raise HTTPException(503, "Acquisition replay requires verified OfficeHome artifacts")
         with transaction(write=True) as connection:
             session = connection.execute(
                 "INSERT INTO replay (source, policy, additional_units, rounds) VALUES (?, ?, ?, '[]')",
@@ -245,6 +256,8 @@ def create_app(workspace: Path, database: Path, frontend: Path | None = None):
 
     @app.post("/api/replays/{session_id}/round")
     def advance(session_id: int, body: NextRound):
+        if data is None:
+            raise HTTPException(503, "Acquisition replay requires verified OfficeHome artifacts")
         with transaction(write=True) as connection:
             row = fetch(connection, session_id)
             rounds = json.loads(row["rounds"])
@@ -266,6 +279,8 @@ def create_app(workspace: Path, database: Path, frontend: Path | None = None):
 
     @app.get("/api/replays/{session_id}/report")
     def report(session_id: int):
+        if data is None:
+            raise HTTPException(503, "Acquisition replay requires verified OfficeHome artifacts")
         with transaction() as connection:
             return session_payload(fetch(connection, session_id))
 
@@ -280,8 +295,10 @@ def main():
     parser.add_argument("--database", type=Path, default=Path("runs/riva_replay.sqlite"))
     parser.add_argument("--frontend", type=Path, default=Path("frontend/dist"))
     parser.add_argument("--port", type=int, default=8721)
+    parser.add_argument("--search-only", action="store_true", help="show evidence and controlled partner search")
     args = parser.parse_args()
-    uvicorn.run(create_app(args.workspace, args.database, args.frontend), host="127.0.0.1", port=args.port)
+    app = create_app(args.workspace, args.database, args.frontend, search_only=args.search_only)
+    uvicorn.run(app, host="127.0.0.1", port=args.port)
 
 
 if __name__ == "__main__":

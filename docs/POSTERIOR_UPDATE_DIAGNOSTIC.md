@@ -1,0 +1,14 @@
+# Posterior reweighting and refit diagnostic
+
+The development run used the previous verified representations, four matched openings per cohort, and 16 fresh-vote candidates per opening. A common threshold was selected once per opening using the existing paid scoring audit. All acquisition scores were computed from the opening evidence and unlabeled scoring features before any development outcome was scored. The evaluator refit the existing classifier for both hypothetical responses and then looked up the realized response through an isolated one-unit purchase ledger. The 256 candidate probes are fixed-state comparisons. Each is separate from every other probe and no outcome information advances the acquisition state. CAMELYON17 votes are simulated. MIDOG and CIFAR-10N use recorded responses. OfficeHome uses the clean dataset label. [Design](../configs/decision_diagnostic.json) · [Runner](../scripts/benchmark_decision_diagnostic.py) · [Artifact fingerprints](evidence/decision_diagnostic/gate.json)
+
+| Cohort | Samples at 64 matching the 256-draw top action | Median 64-draw prediction and score CPU | Median CPU for 32 hypothetical refits and their evaluation |
+|---|---:|---:|---:|
+| CAMELYON17 | 3/4 | 54.7 ms | 359.4 ms |
+| MIDOG 2025 | 2/4 | 15.6 ms | 203.1 ms |
+| CIFAR-10N | 2/4 | 15.6 ms | 148.4 ms |
+| OfficeHome | 2/4 | 15.6 ms | 218.8 ms |
+
+Across cohorts, 32, 64 and 128 draws agreed with the 256-draw top action in 8, 9 and 10 of 16 openings respectively. The 256-draw run is a finite stability reference. All comparisons use nested sample prefixes. Flat scores select the first shared menu item. The timings separate predictive matrix multiplication and risk calculations from the shared precision and factorization, which are included in the full grid clock. The Windows process clock has coarse resolution for these short operations. The right column includes evaluator work, so these measurements establish a cheaper diagnostic path than the explicit refit-and-evaluate loop. They do not establish a speed advantage over ordinary Bayesian EER, which shares the same computations.
+
+The finite-particle tests verify exact normalized branch probabilities, full predictive total expectation, clean/noisy cases, impossible responses, uninformative responses, extreme class mass, group weighting and cost scaling. Posterior reweighting approximates Bayesian prediction around one fitted parameter state. The refits instead optimize the shared marginal likelihood after inserting a response. For example, worst-domain decision scores had mean Spearman .257 against realized CIFAR-10N improvements and −.213 against response-weighted hypothetical refit improvements at the opening classifier's response probabilities. Computing cheaper hypothetical outcomes did not ensure better action choices. [Derivation](RIVA_DECISION_DERIVATION.md) · [Convergence and CPU ledger](evidence/decision_diagnostic/sample_convergence.csv)

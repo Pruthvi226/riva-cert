@@ -11,3 +11,6 @@ Use the reproduced Art fold head from `runs/reproduction_2026_12_09/officehome/l
 6. Compare the controlled demonstration to the fixed-matrix evidence and the measured Brier outcomes. Explain why the retained computational optimizer and the predictive pair policy had different acceptance decisions.
 
 The demonstration covers a verified local clean-label purchase and refit plus live controlled partner search. Live collection from human annotators and predictive CPS deployment remain open. [Browser capture](partner_workbench.png) · [Development findings](../docs/CPS_DEVELOPMENT_RESULTS.md)
+## Windows search demonstration
+
+Start the workbench with `--search-only` using the [Windows setup](../README.md#local-research-workbench). In Calibration partner search, enter a budget of 1 to see an infeasible pair, then enter 3 and compare the restricted result with dense exhaustive scoring. Switch the calibration action to Direct target and compare the general screened result. The [independent holdout figure](../paper/figures/cps_release_scaling.png) shows how timings changed with pool size, parameter width and the inclusion of setup.

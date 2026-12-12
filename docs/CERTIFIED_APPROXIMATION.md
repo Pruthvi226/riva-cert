@@ -1,0 +1,7 @@
+# Additive approximation of the robust objective
+
+Let `F(U)` be the maximum residual over every domain and `F_R(U)` the retained-domain maximum. When the same retained anchor certifies each omitted domain to within `ε ≥ 0`, the support bound proves `F_R(U) ≤ F(U) ≤ F_R(U)+ε` for every feasible candidate. If `Ū` is a `δ`-suboptimal minimizer of `F_R`, and `U*` minimizes `F`, then `F(Ū) ≤ F_R(Ū)+ε ≤ F_R(U*)+δ+ε ≤ F(U*)+δ+ε`.
+
+For several retained anchors with different tolerances, the guarantee uses the largest valid tolerance over omitted domains. Applying one retained anchor prevents accumulation through chains of discarded domains. The current finite-batch selector solves the retained objective exhaustively and returns that reduced risk. Its benchmark recomputes the full posterior objective of the chosen approximate action through a dense solve. That diagnostic audit is separate from the selection timing. No claim concerns statistical or clinical risk.
+
+The frozen synthetic study checks two tolerances, 1% and 5% of the maximum prior domain trace. The controlled example in the test suite changes the winning batch at positive epsilon and verifies a positive full-objective regret below its bound. The optimization certificate is exact-arithmetic, with roundoff limits described separately. [Benchmarks](COMPETITIVE_BENCHMARK_RESULTS.md) · [Numerical limits](SCIENTIFIC_FAILURE_ANALYSIS.md)

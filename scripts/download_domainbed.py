@@ -3,7 +3,6 @@ from pathlib import Path
 import shutil
 from zipfile import ZipFile
 
-from bs4 import BeautifulSoup
 import requests
 
 OFFICE_HOME_URL = (
@@ -14,6 +13,8 @@ OFFICE_HOME_BYTES = 1_132_166_928
 
 
 def download_officehome(root: Path) -> Path:
+    from bs4 import BeautifulSoup
+
     folder = root / "officehome"
     folder.mkdir(parents=True, exist_ok=True)
     archive = folder / "OfficeHomeDataset_10072016.zip"
@@ -54,4 +55,6 @@ def download_officehome(root: Path) -> Path:
 
 
 if __name__ == "__main__":
-    print(download_officehome(Path("/kaggle/working/datasets")))
+    from dataset_paths import dataset_root
+
+    print(download_officehome(dataset_root()))

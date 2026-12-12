@@ -1,0 +1,11 @@
+{
+  "protocol": "cps-development-planning-cap-v1",
+  "seeds": [88337, 88339, 88379],
+  "rounds": 2,
+  "batch": 8,
+  "shortlist": 20,
+  "beam": 8,
+  "planning_ms": 50,
+  "chunk": 64,
+  "threads": 1
+}

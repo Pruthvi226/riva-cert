@@ -5,6 +5,8 @@ from dataclasses import dataclass
 import numpy as np
 from scipy.linalg import cholesky, solve_triangular
 
+from riva_cert.acquisition.domain_dominance import refine_domains
+
 
 @dataclass(frozen=True)
 class PartnerChoice:
@@ -17,6 +19,11 @@ class PartnerChoice:
 class DomainCascadeChoice(PartnerChoice):
     domain_evaluations: int
     bound_survivors: int
+
+
+@dataclass(frozen=True)
+class DomainEnvelopeChoice(DomainCascadeChoice):
+    active_domains: int
 
 
 class PartnerDesign:
@@ -61,7 +68,7 @@ class PartnerDesign:
             raise ValueError("Budget and training cost must be finite nonnegative values")
         return np.flatnonzero(self.costs + training_cost <= budget)
 
-    def _reductions(self, query, indices):
+    def _reductions(self, query, indices, domains=None):
         alpha = 1 + query @ query
         coupling = self.normalized[indices] @ query
         denominator = 1 - coupling**2 / alpha
@@ -76,16 +83,18 @@ class PartnerDesign:
                                      + np.einsum("ij,ij->i", residual, residual)
                                      + parallel**2 / alpha)
             conditional = residual + (parallel / alpha)[:, None] * unit
-        for target, projected in zip(self.targets, self.projections, strict=True):
+        for domain in range(len(self.targets)) if domains is None else domains:
+            target, projected = self.targets[domain], self.projections[domain]
             direct = target @ query
             residual = projected[indices] - (coupling / alpha)[:, None] * direct
             if unstable.any():
                 residual[unstable] = conditional @ target.T
             yield direct @ direct / alpha + np.einsum("ij,ij->i", residual, residual) / denominator
 
-    def _scores(self, query, indices):
+    def _scores(self, query, indices, domains=None):
         worst = np.zeros(len(indices))
-        for prior, reduction in zip(self.prior, self._reductions(query, indices), strict=True):
+        prior_values = self.prior if domains is None else self.prior[domains]
+        for prior, reduction in zip(prior_values, self._reductions(query, indices, domains), strict=True):
             worst = np.maximum(worst, prior - reduction)
         return worst
 
@@ -143,13 +152,14 @@ class PartnerDesign:
         index = int(eligible[np.argmax(scores)])
         return PartnerChoice(index, float(self._scores(query, [index])[0]), 1)
 
-    def _bound(self, direct, coupling, indices):
+    def _bound(self, direct, coupling, indices, domains=None):
         coupling = np.minimum(np.abs(coupling), 1)
         denominator = np.maximum(1 - coupling**2, np.finfo(float).tiny)
-        other = self.magnitudes[:, indices]
+        other = self.magnitudes[:, indices] if domains is None else self.magnitudes[np.ix_(domains, indices)]
+        prior = self.prior if domains is None else self.prior[domains]
         with np.errstate(over="ignore", invalid="ignore"):
             gain = (direct**2 + other**2 + 2 * coupling * direct * other) / denominator
-        return np.max(self.prior[:, None] - gain, axis=0), denominator < 1e-5
+        return np.max(prior[:, None] - gain, axis=0), denominator < 1e-5
 
     def screened(self, training, budget, training_cost=0, *, chunk_size=1024):
         """Apply a per-pair Cauchy lower bound and score survivors exactly."""
@@ -202,8 +212,30 @@ class PartnerDesign:
             winner = min(winner, (float(values[pos]), int(survivors[pos])))
         return PartnerChoice(winner[1], winner[0], size + len(survivors))
 
-    def screened_domains(self, training, budget, training_cost=0, *, seed_size=32, cascade_min=128):
-        """Tighten batched bounds with exact residuals from a subset of domains."""
+    def _envelope_domains(self, direct, gain, alpha, eligible, tolerance):
+        """Keep every domain whose training residual can reach the leader's floor."""
+        residual = self.prior - gain
+        leader = int(np.argmax(residual))
+        factor = self.targets[leader]
+        g = direct[leader] / np.sqrt(alpha)
+        conditional_target_covariance = factor @ factor.T - np.outer(g, g)
+        if not np.isfinite(conditional_target_covariance).all():
+            return np.arange(len(residual))
+        try:
+            spectral_ceiling = np.linalg.eigvalsh(conditional_target_covariance)[-1]
+        except np.linalg.LinAlgError:
+            return np.arange(len(residual))
+        if not np.isfinite(spectral_ceiling):
+            return np.arange(len(residual))
+        leverage_ceiling = 1 - np.max(self.scales[eligible])**-2
+        floor = residual[leader] - leverage_ceiling * max(0., spectral_ceiling)
+        active = residual >= floor - tolerance
+        active[leader] = True
+        return np.flatnonzero(active)
+
+    def screened_domains(self, training, budget, training_cost=0, *, seed_size=32, cascade_min=128,
+                         domain_envelope=False, joint_envelope=False):
+        """Run the domain cascade with optional independent or joint elimination."""
         if min(seed_size, cascade_min) <= 0:
             raise ValueError("Seed size and cascade threshold must be positive")
         eligible = self._eligible(budget, training_cost)
@@ -214,21 +246,32 @@ class PartnerDesign:
         coupling = (self.normalized @ query)[eligible]
         direct = tuple(target @ query for target in self.targets)
         gain = np.array([g @ g for g in direct]) / alpha
-        lower, unstable = self._bound(np.sqrt(gain)[:, None], coupling / np.sqrt(alpha), eligible)
+        tolerance = 128 * np.finfo(float).eps * len(query) * max(1, self.prior.max())
+        domains = None
+        active = np.arange(len(direct))
+        if (domain_envelope or joint_envelope) and len(active) > 1:
+            active = self._envelope_domains(direct, gain, alpha, eligible, tolerance)
+            if joint_envelope and len(active) > 1:
+                budget_norm = np.sqrt(np.max(self.scales[eligible])**2 - 1)
+                active = refine_domains(self.targets, query, budget_norm, 1, self.prior - gain,
+                                        active, tolerance)
+            if len(active) < len(direct):
+                domains = active
+        lower, unstable = self._bound(np.sqrt(gain[active])[:, None], coupling / np.sqrt(alpha),
+                                      eligible, domains)
         size = min(seed_size, len(eligible))
         seed = np.sort(np.argpartition(lower, size - 1)[:size])
-        values = self._scores(query, eligible[seed])
+        values = self._scores(query, eligible[seed], domains)
         pos = int(np.argmin(values))
         winner = (float(values[pos]), int(eligible[seed[pos]]))
-        tolerance = 128 * np.finfo(float).eps * len(query) * max(1, self.prior.max())
         retain = (lower <= winner[0] + tolerance) | unstable | ~np.isfinite(lower)
         retain[seed] = False
         bound_survivors = int(retain.sum())
         candidates = np.flatnonzero(retain & ~unstable)
-        domain_evaluations = size * len(direct)
+        domain_evaluations = size * len(active)
         if len(candidates) >= cascade_min:
             # Any exact domain residual lower-bounds the worst-domain residual.
-            order = np.argsort(-(self.prior - gain), kind="stable")
+            order = active[np.argsort(-(self.prior - gain)[active], kind="stable")]
             denom = 1 - (coupling / np.sqrt(alpha))**2
             for domain in order[:-1]:
                 block = self.projections[domain][eligible[candidates]]
@@ -245,10 +288,13 @@ class PartnerDesign:
                     break
         survivors = eligible[retain]
         if len(survivors):
-            values = self._scores(query, survivors)
+            values = self._scores(query, survivors, domains)
             pos = int(np.argmin(values))
             winner = min(winner, (float(values[pos]), int(survivors[pos])))
-            domain_evaluations += len(survivors) * len(direct)
+            domain_evaluations += len(survivors) * len(active)
+        if domain_envelope or joint_envelope:
+            return DomainEnvelopeChoice(winner[1], winner[0], size + len(survivors),
+                                        domain_evaluations, bound_survivors, len(active))
         return DomainCascadeChoice(winner[1], winner[0], size + len(survivors),
                                    domain_evaluations, bound_survivors)
 

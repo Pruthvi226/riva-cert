@@ -7,7 +7,7 @@ import json
 import math
 from pathlib import Path
 import platform
-import resource
+from benchmark_platform import cpu_model, peak_rss_kib
 import subprocess
 import sys
 from time import perf_counter
@@ -133,7 +133,7 @@ def memory(config, method, size):
         config, config["seeds"][0], width, size, scenario)
     methods[method](queries[0], 4, 1)
     return {"method": method, "size": size, "width": width, "scenario": scenario,
-            "peak_rss_kib": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+            "peak_rss_kib": peak_rss_kib(),
             "setup_seconds": setup, "cache_bytes": cache}
 
 
@@ -175,12 +175,10 @@ def main():
     for method, size in product(("dense", "chunked", "streaming", "batched", "cascade"), config["memory_sizes"]):
         command = [sys.executable, __file__, "--config", str(args.config), "--memory-worker", method, str(size)]
         profiles.append(json.loads(subprocess.check_output(command, text=True)))
-    cpu = next((line.split(":", 1)[1].strip() for line in Path("/proc/cpuinfo").read_text().splitlines()
-                if line.startswith("model name")), platform.machine())
     result = {"git_sha": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
               "config_sha256": hashlib.sha256(payload).hexdigest(), "config": config,
               "source_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-              "hardware": cpu, "platform": platform.platform(), "python": platform.python_version(),
+              "hardware": cpu_model(), "platform": platform.platform(), "python": platform.python_version(),
               "numpy": np.__version__, "blas": threadpool_info(), "cases": results, "memory": profiles}
     temp = args.output.with_suffix(".tmp")
     temp.write_text(json.dumps(result, allow_nan=False, indent=2) + "\n")

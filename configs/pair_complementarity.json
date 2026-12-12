@@ -1,0 +1,16 @@
+{
+  "seeds": [96101, 96111, 96121],
+  "candidate_width": 16,
+  "response_posterior_draws": 256,
+  "response_sensitivity_draws": 1024,
+  "matched_target_rows_per_domain": 16,
+  "minimum_interaction": 0.005,
+  "minimum_predictable_gap": 0.005,
+  "minimum_refit_rank_correlation": 0.5,
+  "minimum_realized_regret_gain": 0.005,
+  "minimum_qualifying_cohorts": 2,
+  "required_cohort": "midog25",
+  "maximum_newton_to_exact_wall_ratio": 0.5,
+  "max_cpu_seconds_per_cohort": 210,
+  "meaningful_single_gain": 0.005
+}

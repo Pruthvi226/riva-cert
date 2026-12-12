@@ -10,12 +10,14 @@ requires-python = ">=3.13"
 dependencies = ["numpy==2.1.3", "scipy==1.16.3"]
 
 [project.optional-dependencies]
+benchmark = ["threadpoolctl"]
+predictive-benchmark = ["cleanlab==2.9.0", "threadpoolctl"]
 experiments = [
     "pandas==2.3.3", "pyarrow==23.0.1", "scikit-learn==1.6.1", "Pillow==13.0.0",
     "requests==2.34.2", "beautifulsoup4==4.13.5", "matplotlib==3.10.0",
 ]
 prototype = ["pandas==2.3.3", "pyarrow==23.0.1", "fastapi==0.141.1", "uvicorn==0.54.0"]
-test = ["pytest==8.4.2"]
+test = ["pytest==8.4.2", "pandas==2.3.3", "Pillow==13.0.0"]
 
 [project.scripts]
 riva-workbench = "riva_cert.prototype:main"

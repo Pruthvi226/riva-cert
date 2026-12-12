@@ -38,3 +38,4 @@ The NeurIPS 2026 program also lists *Correct, Route, Calibrate* by Xie, Ma and W
 ## Matched-protocol evidence in RIVA
 
 The current comparisons measure generalized EER and established controls on common OfficeHome and CAMELYON17 development budgets. The evidence does not include a matched implementation of the published VGG16 protocol or a candidate RIVA-JOINT result. [OfficeHome table](../paper/tables/officehome_matched_budget.md) · [CAMELYON17 table](../paper/tables/camelyon17_matched_budget.md)
+The independent holdout review compares objective equivalence and rejection predicates for goal-oriented design, nested risk and partial-distance evaluation. [Equation-level comparison](NOVELTY_VERIFICATION.md#domain-screening-comparison-for-the-independent-holdout)

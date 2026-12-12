@@ -1,0 +1,157 @@
+\section{Introduction}\label{sec:intro}
+
+Expert labels are expensive, and a useful label for one deployment domain may do little for another. Computational pathology adds another choice because a repeat annotation or a panel reference can resolve an ambiguous case or improve the model of annotation error. Domain shifts create a separate problem. A predictor can improve on average even as the least accurate domain deteriorates. WILDS documents distribution shift across real datasets, including hospitals in CAMELYON17. PathAL and SmartHisto illustrate pathology-specific approaches to selective annotation with different acquisition units and endpoints \citep{wilds,pathal,smarthisto}.
+
+We distinguish two questions. For a fixed local information objective, which computations can be removed while preserving the optimizer? Under adaptive data collection, does optimizing that objective buy labels that improve predictions? A computational certificate concerns the first question. Answering the second requires purchases, model refits and independent development outcomes. Our setup makes the cost of a reference or scoring label explicit and compares methods at the same spend.
+
+This paper makes three contributions. First, it specializes scenario deletion to rank-constrained posterior decrements and characterizes when fixed mixtures of retained domains suffice. Second, it verifies the resulting certificates after support compression and refits, and reports when their cost exceeds the scoring work they save. Third, it studies the mismatch between local information and realized risk in a finite annotation inventory. It traces the MIDOG inversion to the prediction gradient within the matched plug-in head, checks the sign with the native joint head and follows the resulting rules in paid replays.
+
+\section{Related work}\label{sec:related}
+
+\subsection{Active learning and predictive objectives}
+Uncertainty sampling uses the predicted response distribution. BALD measures information about posterior parameters, while EPIG uses information about predictions at target inputs \citep{bald,gal,epig}. BADGE selects diverse pseudo-gradient embeddings, and BAIT uses Fisher information to reduce an integrated parameter-uncertainty criterion \citep{badge,bait}. Our singleton experiments keep their scalar score or local matrix reduction where compatible with the same shortlist. This changes the batch procedures and allows the effects of the scores to be compared in a matched replay.
+
+Expected error reduction minimizes the expectation of future error after hypothetical labels \citep{roy,eer}. Soft MOCU and Bayesian estimation of mean proper scores extend decision-aware label selection, including squared-error predictive utility \citep{mocu,bemps}. Robust EER evaluates group loss separately for each hypothetical outcome. An expectation of maxima can exceed a maximum of expectations and can change which action is chosen. That distinction follows from convexity and is shared with stochastic decision formulations. Limited continuation fits naturally into sequential Bayesian design \citep{huan,lin}. Our contribution in that setting is a measured comparison of acquisition horizons and label prices for this inventory, with local information and risk estimates tested directly.
+
+\subsection{Annotation reliability and domain access}
+Dawid and Skene estimate observer error from repeated observations \citep{dawid}. Multi-source and cost-sensitive active learning consider quality and price jointly \citep{yan,deng}. ActiveLab estimates the value of a new label versus a repeat via model probabilities, available annotations and their estimated reliability \citep{activelab}. Active testing buys labels to evaluate a predictor, and prediction-powered inference corrects a prediction-based estimate with labeled residuals \citep{active_test,ppi,yu}. A scoring label has this distinct role in our priced arm. It enters the acquisition loss estimate and leaves the classifier training ledger unaffected.
+
+Domain-wise acquisition by He et al.\ uses unlabeled test-domain features to improve target-distribution approximation \citep{he24}. Distributionally robust acquisition has also been studied for Gaussian processes \citep{takeno}. We use development group features with disjoint outcome roles. The simple domain-weighted uncertainty control does not implement target-matching DAA. PathAL combines curriculum-based difficulty with noisy-label detection during deep prostate histopathology training \citep{pathal}. SmartHisto buys annotated regions for histology segmentation, and cost-aware crowdsourced nucleus detection has a distinct instance-level objective \citep{smarthisto,c2al}. Their reported accuracy or Dice scores cannot serve as matched worst-domain Brier results.
+
+\subsection{Exact screening and current theoretical scope}
+Goal-oriented design minimizes $\tr(WC)$ for a specified posterior covariance and downstream target \citep{goode,chamon,joshi}. For a collection of such scores, Fairbrother et al.'s scenario sufficiency contains pointwise deletion as a special case. Robust scenario reduction also considers preservation of decision objectives \citep{fairbrother,goerigk}. Rank relaxations and low-rank matrix geometry have extensive prior work in Fair-PCA, partial convexification and semidefinite programming \citep{fairpca,lixie,pataki,lipoon}. Our proof uses the normalized residual covariance and the multiplicity of its largest eigenvalue to obtain a posterior-specific sharp boundary under a positive cap.
+
+Safe screening for Lasso and experimental design finds variables or design points that can be excluded from optimization \citep{fercoq,ndiaye,sagnol,online}. Here the screened objects are deployment-domain objectives. Douglas factorization supplies the support lift, and verified linear optimization supplies the mechanism for checking dual residuals \citep{douglas,jansson}. RIVA applies these tools to signed posterior contrasts and certifies each numerical transformation at its supplied input. Exactness is conditional on the verified local posterior and candidate inventory.
+
+\section{Problem formulation}\label{sec:problem}
+
+\subsection{From DAPA to paid annotation actions}
+The recovered DAPA planner uses deployment need, uncertainty and assumed fidelity with coefficients $0.40$, $0.40$ and $0.20$. It divides this value by the action price. Its original evaluation used distinct fidelity prices and a separate protocol. The matched adapter preserves the additive score and uses the current paid coverage deficit for deployment need. For all matched methods, an action consists of an item and an eligible channel, with known positive price. Initial votes, repeats, panel references and scoring labels appear in the corresponding ledger. Budget limits are checked at the oracle before delivery of a response.
+
+\subsection{Predictor and observation model}
+Let $x_i$ denote a fixed feature vector and $p_i=\sigma(x_i^\top\theta)$. For binary latent label $Y$, let $T_1(y)$ denote the first response probability and $T_2(y,z_1)$ the repeat response probability conditional on $Y$ and the first response. The likelihood for an item contains
+\[
+ \sum_{y=0}^{1} P_\theta(Y=y\mid x_i)\,P(Z_1=z_1\mid y)\,
+ P(Z_2=z_2\mid y,z_1)\,P(R=r\mid y),
+\]
+with factors present only for purchased responses. A benchmark reference uses the identity channel. On MIDOG the panel can include the recorded experts, so this likelihood is a working model for the benchmark reference. The plug-in estimator smooths observed rates against paid tuples. The native joint sensitivity instead fits classifier coefficients and two nuisance rates together. In both cases, a repeated annotation changes the evidence for one item. The likelihood does not treat that repeat as a new independent training item.
+
+\subsection{Information and predictive endpoints}
+With local precision $M\succ0$ and nonnegative target matrices $W_d$, define
+\begin{equation}\label{eq:objective}
+ F(S)=\max_{d\in\mathcal D}\tr\!\left(W_d[M+X(S)]^{-1}\right),
+ \quad X(S)=\sum_{a\in S}u_a u_a^\top.
+\end{equation}
+The additive update uses fixed conditional Fisher factors. The formulation requires compatible conditioning for repeated responses. The experimental outcome uses a different quantity, patient-, specimen- or image-weighted Brier loss after refitting,
+\[
+ J(\pi)=\mathbb E_\pi\!\left[\max_d L_d(\theta_{\rm final})\right],
+ \qquad \sum_{a\ {\rm purchased}}c(a)\le B .
+\]
+The evaluation weights give equal total weight to each sampling unit within a domain. A local covariance does not include every source of predictive bias or annotation misspecification. Figure~\ref{fig:overview} shows how the research separates annotation scoring from outcome evaluation.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.97\linewidth,height=.38\textheight,keepaspectratio]{riva_overview.pdf}
+\caption{RIVA component overview. The adaptive replays enforce label roles and account for all purchased responses.}\label{fig:overview}
+\end{figure}
+
+\section{Acquisition and exact search}\label{sec:method}
+
+\subsection{Complementary partner search}
+For one training factor $u$ and partner $v$, rank-two Woodbury gives the joint reduction for each target. If $W_d^{1/2}M^{-1}v=0$ for all domains, $v$ can still help through coupling to the training action. Maximizing the affordable normalized absolute coupling attains an optimum in this case. With direct partner value, a Cauchy--Schwarz bound gives a candidate-specific lower bound on the remaining worst score. Partial evaluation of the maximum supplies a second lower bound. An exact scorer checks all candidates that can still tie or beat the incumbent \citep{woodbury,hager,ram,lakemond}.
+
+\subsection{Domain envelopes and reusable certificates}
+After factoring the conditioned covariance, the normalized residual is $I-P$, where $P$ is the posterior decrement. An independent envelope combines separate upper and lower bounds for two domains. Joint spectral screening uses their signed difference evaluated on the same update. A retained mixture gives a further sufficient certificate, and an exact rank proof can exclude violations that the mixture relaxation admits. A common support of the contrasts may be substantially smaller than the individual target supports. The verifier compresses these comparisons and evaluates the retained objective in its original coordinates. It can recheck prior signed proof rows after refits in the current whitened coordinates. When a check fails or the support cannot be verified, the target stays in the objective.
+
+\subsection{Budgeted search and exact fallback}
+The finite-inventory bound uses admissible directions and prices, which can remove witnesses feasible in a continuous norm ball. Tangent branch-and-bound uses convex tangent lower bounds on the residual objective and searches only feasible batches. Exact ties require one common retained set or sequential verification against current retained domains. The numerical benchmark includes vectorized and chunked exhaustive search and reports setup, scoring, certificates and search nodes separately. Figure~\ref{fig:screen} shows the previously designed screening hierarchy.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.97\linewidth,height=.39\textheight,keepaspectratio]{riva_screening_pipeline.pdf}
+\caption{Screening, certificate verification and fallback for the fixed-information objective. The predictive replay uses a separate experiment to assess decision quality.}\label{fig:screen}
+\end{figure}
+
+\subsection{Restricted predictive lookahead}
+The predictive experiment conditions on each possible first response and refits. Its scoring loss uses the current forecast as a fixed proxy for the conditional outcome mean. A paid arm augments it with groupwise residuals. The one-step policy ranks worst-domain Brier gain per price. The lookahead policy uses a two-unit window, keeps the best one-step root per eligible action type and enumerates terminal branches after the best affordable continuation. In the base price schedule a two-unit reference competes with two one-unit responses. An initial first response can make a second response on that item eligible. Only the root is purchased. The policy rebuilds the window after the actual observation.
+
+The terminal objective is an expectation of the maximum scoring-domain loss. The proxy is the same across branches within a decision. This prevents hypothetical changes to the score's target from being confused with forecast improvement. The finite horizon, shortlist and plug-in observation law approximate the full adaptive policy. Scoring labels are purchased as a fixed arm and compared against a matched-spend control. Section S.5 of the supplementary material gives the replay commands.
+
+\section{Mathematical analysis}\label{sec:theory}
+
+\subsection{Exact rank-one partner reduction}
+\begin{proposition}
+For $C=M^{-1}$, define $\alpha=1+u^\top Cu$, $\beta=1+v^\top Cv$, $\gamma=u^\top Cv$, $a=u^\top CW_dCu$, $b=v^\top CW_dCv$ and $c=u^\top CW_dCv$. The reduction from adding both factors is
+\[
+ G_d(u,v)=\frac{\beta a+\alpha b-2\gamma c}{\alpha\beta-\gamma^2}.
+\]
+If each partner has zero direct target value for all $d$, maximizing $\gamma^2/\beta$ over feasible partners attains a worst-domain optimum.
+\end{proposition}
+\begin{proof}
+Let $U=[u,v]$. Woodbury gives $C-C_{\rm post}=CU(I+U^\top CU)^{-1}U^\top C$. Inverting the positive definite $2$-by-$2$ middle matrix and taking the trace gives the stated expression. If $b=0$, positive semidefiniteness of $W_d$ implies $c=0$. Then $G_d=a/(\alpha-\gamma^2/\beta)$ is nondecreasing in the same scalar for every domain. Every residual score is therefore nonincreasing, as is their maximum. Other partners may tie when the worst score is flat.
+\end{proof}
+
+\subsection{Rank-constrained spectral dominance}
+\begin{theorem}
+Let $A\succ0$ be a conditioned covariance in the coordinates where a partner factor satisfies $UU^\top\preceq B^2I$. Write $P=I-(I+A^{1/2}UU^\top A^{1/2})^{-1}$. The image of factors of rank at most $k$ is
+\[
+ \mathcal P_k(K)=\{P:0\preceq P\preceq K,\ \operatorname{rank}P\le k\},
+ \qquad K=I-(I+B^2A)^{-1}.
+\]
+For one retained domain $a$, the maximum violation of deleting $e$ is $\tr(H_e-H_a)$ plus the sum of up to $k$ positive eigenvalues of $K^{1/2}(H_a-H_e)K^{1/2}$, in decreasing order. Here $H_d$ is the target in posterior coordinates.
+\end{theorem}
+\begin{proof}
+Inverse order gives the forward cap. Conversely, set $UU^\top=A^{-1/2}[(I-P)^{-1}-I]A^{-1/2}$. This is positive semidefinite, bounded by $B^2 I$ and has the same rank as $P$. For the second statement, substitute $P=K^{1/2}QK^{1/2}$, with $0\preceq Q\preceq I$ and rank at most $k$. The linear support function is attained on a projector onto the leading positive eigenvectors. This gives a witnessed maximum. A nonpositive violation means the retained score dominates for every feasible $P$. Equality preserves the values of tied objective choices.
+\end{proof}
+
+\subsection{Sharp rank/support boundary}
+\begin{theorem}
+For targets supported on an $m$-dimensional subspace with a strictly positive compressed cap, fixed mixtures suffice for pointwise deletion if $k\ge m-1$. For $1\le k\le m-2$ a strict separation between rank-aware deletion and fixed mixtures exists under every positive definite cap below $I$. Three retained domains are necessary and sufficient for existence of that separation.
+\end{theorem}
+The proof uses the normalized residual $(I-P)/\tr(I-P)$. An admissible rank-$k$ decrement leaves its largest eigenvalue with multiplicity at least $m-k$. At saturation every relaxed residual can be rescaled to a residual with a zero decrement eigenvalue while preserving all comparison signs. With only two retained scores, supporting faces of the relaxed payoff set have endpoints attainable by rank-feasible maximizers. The attainable maximizing projectors are connected through the tied eigenspace or through contraction of the null directions, so the whole Pareto face can be matched. For three retained scores, the construction forces a strict spectral gap inconsistent with the required multiplicity. The supplement proves the support lifting, the two-domain bound, and the extension to all caps and all ranks below saturation.
+
+\subsection{Contrast support and persistence}
+If $H_e-H_d=VG_dV^\top$ for an orthonormal basis $V$, the comparison depends only on $V^\top PV$. For $K_S=V^\top KV$ the lift
+\[
+ P=KVK_S^\dagger P_S K_S^\dagger V^\top K
+\]
+preserves the compressed decrement, its rank and the ambient cap. It is a Douglas-factorization construction. In computation, exact structural support is tested before whitening. A rational residual bounds the error of the represented Cholesky factor, and a signed dual inequality is verified in the current coordinates. If a common component cancels from these contrasts, it is still included when scoring the retained original targets. The full proof and verification bounds are in the supplement.
+
+\subsection{Information and Brier risk}
+For $q=P(Y=1\mid x)$ and a forecast $p$, $\mathbb E[(Y-p)^2\mid x]=q(1-q)+(q-p)^2$. With $p'=p+\delta$, the exact improvement is $2(q-p)\delta-\delta^2$. The information score governs forecast variance only under additional assumptions. If observations are linear and Gaussian, the predictor is the posterior mean and the target is linear, posterior predictive variance drops by the projected covariance decrement. The domainwise rankings agree for a fixed active domain. With a maximum across domains, the location of the maximum and the expectation matters. If $\phi(Z)$ is the vector of post-response risks, Jensen gives $\max_d\mathbb E[\phi_d]\le\mathbb E[\max_d\phi_d]$.
+
+In logistic models the squared prediction derivative is $[p(1-p)]^2$. A saturated forecast shrinks that factor even when it moves away from $q$. For example, at $q=0.6$ a change from $p=0.6$ to $p'=0.99$ raises expected Brier by $0.1521$. The derivative falls from $0.24$ to $0.0099$. A recomputed variance trace can therefore reward confidence without improving the outcome predictor. This is a mathematical counterexample and the measured mechanism depends on the fitted model.
+
+For a fixed proxy $\widetilde q$ the exact binary Brier residual is $(1-2p)(Y-\widetilde q)$. Its group mean can be estimated with paid independent scoring observations and added to the imputed risk \citep{ppi}. Reusing it to choose multiple actions does not inherit fixed-estimand inference guarantees. The exact budgeted value satisfies $V(s,b)=\min_a\mathbb E[V(s',b-c(a))\mid s,a]$ for affordable actions and has terminal loss as boundary condition. A reference can be preferred even when it leaves less continuation budget, provided it reduces that expected continuation loss sufficiently. Blackwell dominance gives a last-step sufficiency condition when a cheaper experiment can simulate the expensive one under the relevant state model \citep{blackwell}. The empirical test concerns a short approximation, with opportunity costs charged explicitly.
+
+\section{Data and experimental methodology}\label{sec:experiments}
+
+\subsection{Research cohorts and grouping}
+CAMELYON17-WILDS contributes 3,328 official training patches across 26 patients, 30 slides and three hospitals. Replay uses synthetic response errors with rates $0.12$ and $0.24$ for the two classes, with official patch labels as references. The outcome role has two patients per hospital per assignment. CIFAR-10N provides 8,000 verified cached training images in one domain. Two recorded noisy responses share an image and are not assumed to identify persistent annotators. The original binary grouping supplies the reference label \citep{cifarn}. MIDOG 2025 includes given candidate-cell locations from seven tumor groups. Outcome roles contain 121 and 71 specimens respectively. Two recorded responses and the panel majority remain distinct. This evaluates classification conditional on candidate locations \citep{midog,midog25}. OfficeHome is a clean binary task over three development domains with 979 images in each outcome assignment \citep{officehome}. Earlier OfficeHome experiments were multiclass. NuCLS remains exploratory because the available independent patient counts do not support inference across sites \citep{nucls}.
+
+\subsection{Representations, model fits and annotation budget}
+The experiment reuses checksum-verified frozen representations, including ResNet-50 development embeddings and pathology-specific sources where recorded \citep{resnet,phikon}. The archived noisy features are projected to 32 dimensions with one intercept. The clean logistic head uses ridge 1.0 and the plug-in noisy head ridge 0.5. Both use full-batch L-BFGS-B, up to 250 iterations, with function tolerance $10^{-13}$ and gradient tolerance $10^{-7}$. The 35-parameter native model checks joint annotation-rate sensitivity. The nonlinear sensitivity uses eight tanh units and 273 trainable parameters including both intercept stages. It re-estimates paid channel statistics for the noisy cohort and warm-starts each refit. Frozen encoders are kept in evaluation mode during feature extraction. The adaptive phase trains only prediction heads and, where specified, channel rates.
+
+The final development protocol uses four new paired seeds across two development role assignments. Opening votes are 24 or 64 for noisy cohorts, with four repeat-and-reference pairs additionally paid. OfficeHome starts with 64 or 94 observations. Additional budget stops are 18, 36 and 72, with deterministic carry-forward at intermediate costs and a primary 36-unit endpoint. Each checkpoint is reached with an affordable action. The primary comparison contrasts horizon depth on the same score; an allocation comparison uses an information policy with the same action types. Price sensitivity increases repeat cost from one to two and reference cost from two to three. A separate arm buys one scoring label per domain. Distinct outcome units never enter scoring. The locked outer evaluation remains subject to written approval and the controlling preregistration.
+
+\subsection{Measures and comparators}
+All matched trajectories use a shared shortlist rule and the same opening evidence. First-vote baselines include random, entropy, margin, BADGE, BAIT, EPIG, BALD, mean and robust EER, a BEMPS-compatible Brier estimator, domain-weighted uncertainty, matched DAPA and RIVA. The report distinguishes configurations because the original 18-unit broad comparison and the new budget-grid experiment use different seeds and shortlist sizes. ActiveLab is evaluated as an additional library-based relabeling arm on recorded responses, with any unsupported comparator retained as a literature comparison. Metrics include worst and mean grouped Brier, balanced accuracy, macro-F1, accuracy, precision, recall, AUROC, AUPRC, log loss, calibration error and normalized spend-curve area. Precision uses zero if a model predicts no positives. Rank metrics require both classes for a domain. Absolute gains and effective workload depend on the cost of an observation.
+
+\section{Results and comparative evaluation}\label{sec:results}
+\input{results}
+
+\section{Discussion and limitations}\label{sec:discussion}
+Published work already establishes goal-oriented design, pointwise dominance, partial convexification, expected loss reduction, and nonmyopic experimental design. The posterior-specific boundary and verified contrast checks compose these ideas under explicit assumptions. They offer precise deletion or failure statements for a fixed model. Their usefulness depends on domain geometry, inventory and the cost of construction relative to the fastest exact baseline.
+
+The MIDOG inversion demonstrates that an informative response under one surrogate can have a harmful realized update under a predictive endpoint. Relative relationships depended on the fitted head, response model and metric. The largest effect of target-gradient recalculation appeared in the plug-in head. The native joint head retained the negative rank correlation, with no improvement in its finite-pool regret. The repeated policy experiment is necessary because a first-step ranking leaves the next fitted state and available action set unresolved.
+
+The pathology cohorts have clustered observations. CAMELYON17 reuses three development hospitals, with two patients in each outcome hospital per assignment. MIDOG's panel reference can depend on the individual response being evaluated. Neither repeated seeds nor correlated patches substitute for independent sites. Simulation prices do not measure annotation wages or elapsed clinical time. Historical multiclass OfficeHome results and binary development results describe different tasks. The nonlinear arm tests local architecture sensitivity while keeping the encoder fixed. A test on a new encoder or backbone fine-tuning would answer a different question and requires separate validated assets.
+
+\paragraph{Negative follow-up experiments.}
+The adaptive-reference search did not support a distinct acquisition method. The later decision-identifiability study supplied exact restricted risk and regret calculations. Its conservative development bound covered all 96 observed scoring regrets but certified no optimal choice, and scoring labels changed none of its 32 matched decisions. The final factorial isolates how scoring information can change training choices under matched expenditure. Its two pathology cohorts did not establish a consistent predictive advantage.
+
+\section{Conclusion}\label{sec:conclusion}
+RIVA gives an exact way to reason about domain deletion for rank-constrained posterior information and to verify the result at the supplied input. Matched paid acquisition exposes a gap between optimizing the local information objective and improving the fitted predictor. The evidence supports this mathematical and empirical characterization, with computational gains confined to particular workloads and development-only evidence for predictive decisions.
+
+\section*{Declarations}
+\begingroup\sloppy
+The author list and correspondence follow the supplied manuscript. CRediT roles, funding, competing interests, ethics determinations and acknowledgments await author verification. The analyses use benchmark development assets and archived features subject to their existing access and license conditions. The public research branch contains analysis code, configuration and derived evidence. Recorded observations and restricted caches are recovered through separately authorized access. AI assistance was used for code, literature review, evidence synthesis and drafting. The authors must verify the manuscript and approve the venue-specific disclosure before submission.
+\par\endgroup

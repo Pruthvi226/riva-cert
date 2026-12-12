@@ -1,0 +1,16 @@
+{
+  "seeds": [96301, 96311, 96321, 96331],
+  "opening_votes": 64,
+  "expanded_opening_votes": 256,
+  "scoring_references_per_domain": 8,
+  "updates": 16,
+  "candidate_width": 32,
+  "checkpoints": [0, 4, 8, 12, 16],
+  "methods": ["E", "bait", "badge", "epig", "bemps", "activelab", "entropy", "random"],
+  "meaningful_area_difference": 0.01,
+  "target_balanced_accuracy": 0.55,
+  "target_minority_recall": 0.30,
+  "bootstrap_draws": 4000,
+  "bootstrap_seed": 96341,
+  "threads": 1
+}

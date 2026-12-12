@@ -33,3 +33,53 @@ The existing summarizers verified the simulated purchase ledgers and recomputed 
 The GitHub evidence contains aggregate scores and digests. The raw replays, fitted heads, label-free feature caches and working manifests are in a verified private Kaggle version. Oracle-label tables and source images are recovered from the original releases. See the [private restore check](ARTIFACT_RECOVERY.md) and [reproduction commands](RESUME.md).
 
 The comparison concerns development groups and simulated unit costs. The fixed scoring sets are reused across rounds. The CAMELYON17 outcome groups contain only two patients per hospital, and the NuCLS sites each have one patient. Novelty, unseen-hospital benefit, independent audit validity and journal readiness remain open. [Phase 0 decision](DECISION_LOG.md) · [Outer evaluation lock](PROTOCOL_LOCK.md)
+# Final publication replay
+
+The final protocol is in [final_development_replay.json](../configs/final_development_replay.json). On Python 3.13, run the commands below from the repository root after restoring authorized versioned caches. The four source paths identify the pinned private and development-only assets. The earlier label-restoration commands describe the public joins and their fingerprints. [Recovery](ARTIFACT_RECOVERY.md) · [Label joins](FINAL_PREDICTIVE_EXPERIMENTS.md#reproduction)
+
+```powershell
+python -m pip install -r requirements.txt
+python -m pip install -e ".[test]"
+$replay = @('--version-one', 'checkpoints/recovered_replay_v1/restored',
+            '--version-two', 'checkpoints/recovered_cps_v2/restored',
+            '--officehome', 'checkpoints/officehome_workbench',
+            '--sources', 'runs/information_risk_sources')
+$jobs = @(@('officehome','core'), @('camelyon17','core'), @('cifar10n','core'),
+          @('midog25','core'), @('midog25','paid'), @('camelyon17','paid'),
+          @('midog25','price'), @('camelyon17','price'),
+          @('midog25','relabeling'), @('cifar10n','relabeling'))
+foreach ($j in $jobs) {
+  $stem = $j[0] + '-' + $j[1]
+  python scripts/benchmark_final_development.py @replay --dataset $j[0] --arm $j[1] --output "runs/publication/$stem.json" --checkpoints "runs/publication/models/$stem"
+  if ($LASTEXITCODE) { throw "Failed replay $stem" }
+}
+python scripts/benchmark_final_mlp.py @replay --output runs/publication/mlp.json --checkpoints runs/publication/models/mlp
+python scripts/summarize_final_development.py runs/publication docs/evidence/final_release
+python scripts/build_publication_evidence.py
+python -m pytest tests -q
+```
+
+The published evidence includes GZIP trajectories, standard model hashes and aggregate sources. Runtime and process memory vary with machine, concurrent activity and thread libraries. The raw public report uses anonymized ordinal outcome units and excludes source identifiers and observed responses. The fitted weights stay in the authorized local checkpoint store. The release manifest records SHA-256 digests for code-adjacent deliverables, including the protocol, evidence, paper and slides. [Final manifest](FINAL_RELEASE_MANIFEST.json)
+
+## Response-conditioned refit investigation
+
+Use the verified local development features and the archived fixed-reference raw JSON in `runs/fixed_reference`. The new runner atomically checkpoints diagnostic cases after each opening. It checks the config fingerprints and prespecified seed prefix before resuming. An existing complete checkpoint is reused. Reported peak RSS covers the recorded process, and a resumed process can have a different peak. These diagnostics reused the existing classifier and cached representations. No candidate model qualified for final release, and the run does not export new fitted weights. [Prior run reproduction](FIXED_REFERENCE_COMPETITIVE_RESULTS.md#reproduction)
+
+```powershell
+foreach ($dataset in 'camelyon17','midog25','cifar10n','officehome') {
+  python scripts/benchmark_refit_approximation.py $dataset "runs/refit_approximation/$dataset.json"
+}
+foreach ($dataset in 'camelyon17','midog25','cifar10n','officehome') {
+  python scripts/benchmark_refit_approximation.py $dataset "runs/refit_margin/$dataset.json" --margin-config configs/refit_margin_diagnostic.json
+}
+python scripts/summarize_refit_approximation.py
+python -m pytest tests -q
+```
+
+The released CSVs contain only opening hashes, aggregate probability error, selected-action summaries, costs and timing. Raw candidate diagnostics and verified feature caches remain local. [Fingerprints and gate](evidence/refit_approximation/verdict.json)
+
+## Final software and publication verification
+
+The complete repository test suite passed 88 tests. Existing tests cover role separation, checkpoint recovery, budgets, numerical updates and exact optimization. The final protocol, numerical tables and release hashes are recorded with the published aggregate artifacts. Unit-level sufficient statistics remain local. Start from the authorized development caches to regenerate the matched replay. [Expanded replay commands](EXPANDED_DEVELOPMENT_SUPERVISION.md) · [Experiment archive manifest](FINAL_EXPERIMENT_MANIFEST.json) · [Release manifest](FINAL_RELEASE_MANIFEST.json)
+
+The Overleaf project builds the manuscript and supplement separately. Generate the shared expanded-supervision table with 'python scripts/build_expanded_publication_table.py'. The beginner's guide uses 'paper/research_explained.tex' from within 'paper'. Rebuild the ZIP and artifact hashes using 'python scripts/build_final_release_manifest.py' after the PDFs and original-template PowerPoint are in their final repository paths.

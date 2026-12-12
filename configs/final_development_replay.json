@@ -1,0 +1,30 @@
+{
+  "execution_scope": "Development only. No locked evaluation labels or outer feature loading.",
+  "primary_endpoint": "Worst-domain Brier at 36 additional annotation units",
+  "meaningful_improvement": 0.005,
+  "initial_votes": [24, 64],
+  "office_initial": [64, 94],
+  "budgets": [18, 36, 72],
+  "seeds_by_role": [[95731, 95747], [95773, 95789]],
+  "shortlist_per_action": 3,
+  "lookahead_root_beam_per_action": 1,
+  "lookahead_cost_window": 2,
+  "posterior_draws": 32,
+  "reference_cost": 2,
+  "repeat_cost": 1,
+  "error_rates_simulated": [0.12, 0.24],
+  "scoring_labels_per_domain": 1,
+  "bootstrap_replicates": 1500,
+  "thread_limit": 1,
+  "primary_comparator": "brier_one",
+  "allocation_comparator": "adaptive_info",
+  "core_methods": ["riva", "random", "margin", "bald", "eer_mean", "domain_uncertainty", "adaptive_info", "brier_one", "brier_two"],
+  "additional_arms": {
+    "paid": ["brier_two_paid", "audit_spend_riva"],
+    "price": ["adaptive_info", "brier_one", "fixed_reference", "repeat_first"],
+    "architecture": ["random", "margin", "brier_one"]
+  },
+  "price_sensitivity": {"reference_cost": 3, "repeat_cost": 2, "budget": 36},
+  "mlp": {"width": 8, "ridge": 0.5, "maxiter": 400, "ftol": 1e-10, "gtol": 1e-6},
+  "maximum_lookahead_iterations": 1
+}

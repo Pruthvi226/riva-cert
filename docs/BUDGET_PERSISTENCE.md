@@ -1,0 +1,7 @@
+# Budgets, inventories and norm caps
+
+Deletion certified on a set of actions remains valid on any subset when their geometry and targets stay fixed. A smaller monetary budget gives set inclusion if action identities, costs and other eligibility conditions retain their meaning. Changed costs can admit new actions even when the monetary budget falls. The operator-norm cap `B` is a geometric quantity. Convert a monetary budget to it only using a bound for its actual eligible updates.
+
+For the rank-one pairwise screen with `δ≥0`, conditioned covariance `A≻0` and contrast `D`, let `K_B=I−(I+B²A)⁻¹`. At `B>0` the test is `λ_max(K_B^{1/2}DK_B^{1/2})≤δ`. Congruence gives `D≼δK_B⁻¹=δ(I+B⁻²A⁻¹)`. For `δ>0`, set `Λ=λ_max(A^{1/2}(D−δI)A^{1/2})`. The valid caps are exactly `B²≤δ/Λ` when `Λ>0`, including equality. When `Λ≤0`, all caps pass. If `δ=0`, any positive cap requires `D≼0`. At zero cap, only the zero update matters, so the test is `δ≥0`. If `δ<0`, zero already fails.
+
+At larger rank, the exact worst decrement is the positive top-`k` spectral sum. This is continuous and nondecreasing with `B` by feasible-set inclusion, so bracket the first threshold numerically. The rank-one closed form follows from a single matrix inequality and does not generally evaluate the rank-`k` sum. The cap-free rank certificate covers newly affordable or previously absent actions when their current rank remains within the proof limit. [Static support](RANK_K_SCREENING.md) · [Refit proof](CERTIFICATE_LIFETIME_THEOREM.md)

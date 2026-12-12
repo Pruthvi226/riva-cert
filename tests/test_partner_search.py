@@ -27,6 +27,8 @@ def test_general_search_and_heterogeneous_costs():
         assert (batched.index, batched.risk) == (expected, pytest.approx(risks[expected]))
         cascade = design.screened_domains(query, 5, 2, seed_size=3, cascade_min=1)
         assert (cascade.index, cascade.risk) == (expected, pytest.approx(risks[expected]))
+        envelope = design.screened_domains(query, 5, 2, seed_size=3, cascade_min=1, domain_envelope=True)
+        assert (envelope.index, envelope.risk) == (expected, pytest.approx(risks[expected]))
         with pytest.raises(ValueError, match="zero direct"):
             design.restricted(query, 5, 2)
 
@@ -56,6 +58,52 @@ def test_nearly_parallel_whitened_actions():
     np.testing.assert_allclose(design.residuals(query, [0, 1, 2]), risks, rtol=1e-12)
     assert design.screened(query, 2, chunk_size=1).index == int(np.argmin(risks))
     assert design.screened_domains(query, 2, seed_size=1, cascade_min=1).index == int(np.argmin(risks))
+    assert design.screened_domains(query, 2, seed_size=1, cascade_min=1,
+                                   domain_envelope=True).index == int(np.argmin(risks))
+
+
+def test_domain_envelope_affordability_and_switch():
+    # A strong partner can switch the worst domain. When it is unaffordable,
+    # the weak affordable partner cannot bring the leader below domain 1.
+    design = PartnerDesign(np.eye(2), [[2., 0.], [0., 1.]],
+                           [[.1, 0.], [6., 0.], [-6., 0.]], [1, 4, 4])
+    for budget, domains in ((2, 1), (5, 2)):
+        screened = design.screened_domains([0., 0.], budget, 1, seed_size=1,
+                                           cascade_min=1, domain_envelope=True)
+        exact = design.exhaustive([0., 0.], budget, 1)
+        assert screened.active_domains == domains
+        assert (screened.index, screened.risk) == (exact.index, exact.risk)
+
+
+def test_domain_envelope_retains_near_tied_domains():
+    design = PartnerDesign(np.eye(2), [[1., 0.], [0., 1. + 1e-15]],
+                           [[0., 0.], [0., 0.]], [1, 1])
+    screened = design.screened_domains([0., 0.], 1, seed_size=1, domain_envelope=True)
+    assert screened.active_domains == 2
+    assert screened.index == 0
+
+
+def test_domain_envelope_preserves_each_feasible_objective():
+    rng = np.random.default_rng(4402)
+    width = 12
+    matrix = rng.normal(size=(width, width))
+    precision = np.eye(width) + matrix @ matrix.T
+    targets = [rng.normal(size=(5, width)) * scale for scale in (3., 1., .5)]
+    actions = rng.normal(size=(100, width)) / 2
+    costs = rng.integers(1, 5, len(actions))
+    design = PartnerDesign(precision, targets, actions, costs)
+    indices = np.flatnonzero(costs <= 2)
+    query = rng.normal(size=width)
+    whitened = design._query(query)
+    alpha = 1 + whitened @ whitened
+    direct = tuple(target @ whitened for target in design.targets)
+    gain = np.array([g @ g for g in direct]) / alpha
+    active = design._envelope_domains(direct, gain, alpha, indices, 1e-12)
+    assert 0 < len(active) < len(targets)
+    full = [scalar_residual(precision, targets, query, actions[i]) for i in indices]
+    reduced = [scalar_residual(precision, [targets[d] for d in active], query, actions[i])
+               for i in indices]
+    np.testing.assert_allclose(full, reduced, atol=1e-12, rtol=1e-12)
 
 
 def test_domain_cascade_prunes_loose_unsigned_bounds_and_preserves_ties():

@@ -1,0 +1,17 @@
+{
+  "scope": "Development only. Do not access outer evaluation.",
+  "prediction_datasets": ["midog25", "cifar10n", "camelyon17"],
+  "optimization_datasets": ["officehome", "midog25", "camelyon17", "cifar10n"],
+  "seeds_by_role": [95731, 95773],
+  "optimization_seeds": [95731, 95773],
+  "widths": [4, 16, 64, 128, 192],
+  "updates": 8,
+  "joint_updates": 4,
+  "cpu_cap": 0.5,
+  "opening_votes": 64,
+  "scoring_references_per_domain": 12,
+  "optimizer_actions": [24, 32, 48, 64],
+  "optimizer_projection": 3,
+  "optimizer_seconds": 2.0,
+  "tolerance": 1e-8
+}

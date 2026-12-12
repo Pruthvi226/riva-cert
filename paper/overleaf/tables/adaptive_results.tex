@@ -1,0 +1,19 @@
+\begin{table}[!htbp]\centering\scriptsize
+\caption{Final mean worst-domain Brier scores (lower is better); four development trajectories per policy and cohort. Baseline implementations include adaptations.}\label{tab:adaptive}
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}\toprule
+Policy & OfficeHome & CAMELYON17 & CIFAR-10N & MIDOG 2025\\\midrule
+RIVA information & 0.015633 & 0.424273 & 0.107941 & 0.203028\\
+Full-refit RIVA trace & 0.015874 & 0.440649 & 0.109379 & 0.208495\\
+Random & 0.016048 & 0.439881 & 0.113263 & 0.206139\\
+Entropy & 0.015977 & 0.429131 & 0.109696 & 0.202621\\
+Singleton BADGE & 0.015977 & 0.429131 & 0.110701 & 0.202621\\
+Singleton BAIT adaptation & 0.015731 & 0.406233 & 0.107149 & 0.208999\\
+Laplace EPIG & 0.015750 & 0.432361 & 0.111109 & 0.207607\\
+Fixed predictive-proxy expected loss & 0.016144 & 0.469983 & 0.122920 & 0.204617\\
+Proper Bayesian Brier lookahead & 0.015744 & 0.437473 & 0.113275 & 0.206518\\
+Robust self-risk EER & 0.015814 & 0.472410 & 0.109408 & 0.207297\\
+Matched DAPA & 0.016179 & 0.441845 & 0.110701 & 0.205386\\
+Priced scoring residual & 0.016248 & 0.427476 & 0.122139 & 0.201577\\
+RIVA with matched scoring expenditure & 0.015792 & 0.447442 & 0.108796 & 0.200755\\
+\bottomrule\end{tabularx}\end{table}
+% Source: docs/FINAL_PREDICTIVE_EXPERIMENTS.md

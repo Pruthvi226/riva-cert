@@ -1,0 +1,79 @@
+{
+  "config_sha256": "29848e5657a7654c67cfd82f181f0fd0fff373e7cf0e12ad9b260353427e5595",
+  "margin_config_sha256": "e84f8e6493243359b270c61f214151b489e903c7d72056fde476f15978ed2f76",
+  "source_sha256": {
+    "refit_approximation/camelyon17": "80190ba2193b5802c877469d6b852fe5a8599c2c4c7b2dab050ceac7b4e79ee7",
+    "refit_approximation/midog25": "48f701473e39c9677af8a31024ee586d49fb749991bb481cc24c6758cfbb2ad8",
+    "refit_approximation/cifar10n": "dbccfd8239139629e8903d304d2667323564255d1c2c4ffa6c85e75358a28158",
+    "refit_approximation/officehome": "62e692b061b032db09aac26107f1086a97eca0c4132b3cddc2e32e4d2a852e7e",
+    "refit_margin/camelyon17": "b7770ea3d8c9b74aa0e2ba12562bd3883dae96447eb80f005fbb931adb1d979d",
+    "refit_margin/midog25": "cd243e39407083977d49e78f90ff284389fd82017f9a3601e7dbbe8a88fd8763",
+    "refit_margin/cifar10n": "44e530350a624489f42dead35eb504f5c2351712b39c651d3fc3219d9c4b480f",
+    "refit_margin/officehome": "7910e7a4ca11f9d36a6c42394686b1488ea3f934b30608c6f960d0797f57252d"
+  },
+  "states": 48,
+  "candidate_checks": 768,
+  "total_cpu_seconds": 124.125,
+  "cycles": {
+    "refit_approximation": {
+      "primary": "newton_worst",
+      "cohorts": {
+        "camelyon17": {
+          "spearman_gain": -0.3116556907630943,
+          "regret_gain": -0.005940802697270264,
+          "worst_regret_comparison": "fixed_reference",
+          "passed": false
+        },
+        "midog25": {
+          "spearman_gain": 0.02965837056971836,
+          "regret_gain": -0.00018569554382624753,
+          "worst_regret_comparison": "epig",
+          "passed": false
+        },
+        "cifar10n": {
+          "spearman_gain": -0.389372913243592,
+          "regret_gain": -0.006513303769401346,
+          "worst_regret_comparison": "mezl",
+          "passed": false
+        },
+        "officehome": {
+          "spearman_gain": null,
+          "regret_gain": 0.0,
+          "worst_regret_comparison": "weighted_epig",
+          "passed": false
+        }
+      },
+      "gate_passed": false
+    },
+    "refit_margin": {
+      "primary": "newton_probit_worst",
+      "cohorts": {
+        "camelyon17": {
+          "spearman_gain": -0.2969003135666104,
+          "regret_gain": -0.029884127119366083,
+          "worst_regret_comparison": "weighted_epig",
+          "passed": false
+        },
+        "midog25": {
+          "spearman_gain": 0.08719083794273377,
+          "regret_gain": -0.0481005336383199,
+          "worst_regret_comparison": "epig",
+          "passed": false
+        },
+        "cifar10n": {
+          "spearman_gain": 0.04934762501180042,
+          "regret_gain": -0.007020114032309149,
+          "worst_regret_comparison": "fixed_reference",
+          "passed": false
+        },
+        "officehome": {
+          "spearman_gain": null,
+          "regret_gain": 0.0,
+          "worst_regret_comparison": "weighted_epig",
+          "passed": false
+        }
+      },
+      "gate_passed": false
+    }
+  }
+}

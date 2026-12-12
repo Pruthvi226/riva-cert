@@ -1,0 +1,23 @@
+{
+  "protocol": "cps-affordable-domain-envelope-v1",
+  "seeds": [24421, 24443, 24469],
+  "queries": 6,
+  "width": 48,
+  "sizes": [100, 10000, 100000],
+  "target_ranks": [4, 16],
+  "targets": {
+    "isotropic": 8,
+    "shared": 8,
+    "separated": 8,
+    "near_parallel": 3
+  },
+  "threads": 1,
+  "training_cost": 1,
+  "budget": 4,
+  "chunk_size": 512,
+  "seed_size": 32,
+  "cascade_min": 128,
+  "absolute_tolerance": 1e-10,
+  "relative_tolerance": 1e-9,
+  "success": "Zero objective or partner discrepancies. Report setup, query and amortized speed for every scenario, including regressions."
+}

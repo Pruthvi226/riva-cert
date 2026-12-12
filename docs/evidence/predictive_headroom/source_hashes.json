@@ -1,0 +1,11 @@
+{
+  "oracle-camelyon17.json": "38d6d74e016a70203c929fd535f9d1e79e8ef07c83201741ba2820164618fc3f",
+  "oracle-cifar10n.json": "044590094231e3b7d76737c34b86b577f543607af887ca83d1d9fb33ea9a0ede",
+  "oracle-midog25-dino.json": "2b82732fb3ac8bbbbfd4b79a89db2e47e0e2a299495f7faeede15f6d9165a3d2",
+  "oracle-midog25.json": "f24542e8a14ab32b6f24928d2ff42a22b30a27ea1b09c522dd2e7be41604c5f5",
+  "oracle-officehome.json": "13451ddf4bd0bed0a3e46aaf79500cbf8264ce28855aae82b9fdcfb15f6bd9f3",
+  "active-camelyon17.json": "2f8eae784f163f92ee719066cc6355f1e4ceaf5e58ed88da6e2cf6e434f39383",
+  "active-midog25.json": "8e65810b57c7b9d0f996b2ca4e10ca0051dadf5c33965c6b5989ff60ad7360f7",
+  "active-cifar10n.json": "e254973148915f982e1a18b2d93cdf588b8d281b28a13f550429b4662236c5d7",
+  "slides.json": "3c7636e61f4bfb1fa5e9ae77d98c6899835d44014c1df52121019838072148d4"
+}

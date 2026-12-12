@@ -2,7 +2,7 @@
 
 Development study · manuscript draft
 
-The expanded development manuscript includes the complementary search derivation, real human and expert-vote studies, larger-budget OfficeHome controls, and the paired uncertainty analysis. This Markdown record preserves the original scoring-label study and its evidence. [Compiled expanded manuscript](manuscript.pdf) · [LaTeX source](manuscript.tex) · [Development results](../docs/CPS_DEVELOPMENT_RESULTS.md)
+The expanded development manuscript covers complementary search, human and expert-vote studies, larger-budget OfficeHome controls, paired uncertainty analysis, and the independent computational holdout. This Markdown record preserves the original scoring-label study and its evidence. [Compiled manuscript](manuscript.pdf) · [LaTeX source](manuscript.tex) · [Independent holdout](../docs/CPS_RELEASE_RESULTS.md)
 
 ## Abstract
 
@@ -58,3 +58,28 @@ The OfficeHome figure links each control's equal-training endpoint to its equal-
 The plotted learning curves use the intersection of spend checkpoints shared across the included policies and replicates. The CSV tables carry the experiment IDs and source digests. Published results under their original protocols are documented separately. [Learning curves](figures/matched_budget_learning_curves.pdf) · [Solver resources](figures/officehome_newton_resources.pdf) · [OfficeHome table](tables/officehome_matched_budget.md) · [CAMELYON17 table](tables/camelyon17_matched_budget.md) · [Hospital table](tables/camelyon17_hospital_brier.md) · [Published comparison](../docs/RELATED_WORK_MATRIX.md)
 
 See the manuscript [claim source register](CLAIM_SOURCES.md) for the artifact and configuration behind each quantitative result.
+
+## Decision identifiability under unknown annotation noise
+
+An auxiliary analysis asks whether the preferred first-vote acquisition can be identified when the annotation channel cannot. With frozen response-specific refits and known first-vote probabilities, inverse-channel coordinates make the domain risks affine. Linear programming then gives sharp risk contrasts and worst-case regret over compatible binary channels. Two compatible worlds with the same observable first-vote law can still reverse the preferred query. Conversely, the synthetic shared-channel example identifies a decision from cross-stratum ordering without recovering either error rate. These are specializations of loss correction and partially identified decision theory. [Proof and assumptions](../docs/DECISION_IDENTIFIABILITY.md) · [Scientific priority](../docs/SCIENTIFIC_PRIORITY_REVIEW.md)
+
+In the development replay, the conservative scoring-cohort bound covered all 96 checked immediate scoring regrets. No decision was certified as optimal, and using the paid scoring labels changed none of the 32 decisions paired with an audit-blind control. The matched-budget pilot did not establish predictive superiority or savings in reference purchases. [Experiments](../docs/DECISION_IDENTIFICATION_EXPERIMENTS.md) · [Scientific verdict](../docs/FINAL_SCIENTIFIC_VERDICT.md)
+
+## Final matched pathology development study
+
+The final cycle measured calibration, scoring information and the acquisition criterion using 144 factorial trajectories and 88 common-menu comparator trajectories. At 36 units, exposing already purchased scoring references reduced the risk rule's worst-domain Brier by 0.03012 in simulated CAMELYON17, while the same intervention increased it by 0.00086 in MIDOG with recorded votes. Against information acquisition that spent its additional budget entirely on training, the scoring arm was worse by 0.04810 in CAMELYON17 and better by only 0.00014 in MIDOG. These comparisons separate the use of scoring labels from purchase cost for one-step first-vote acquisition. [Controlled allocation](../docs/CONTROLLED_ALLOCATION_RESULTS.md) · [External comparison](../docs/FINAL_EXTERNAL_BASELINE_COMPARISON.md)
+
+The strongest mathematical result is the posterior rank/support boundary with its arbitrary-cap three-domain construction. The paper also reports exact screening with workload-dependent savings and the observed divergence between information scores and predictive risk. The independent pathology test remains subject to protocol freezing and supervisor approval. [Proofs and prior art](../docs/FINAL_MATHEMATICAL_CONTRIBUTION.md) · [Validation scope](../docs/INDEPENDENT_VALIDATION_REPORT.md)
+
+## Representation-level predictive limits
+
+The full-reference logistic diagnostic raised CAMELYON17 development worst-hospital balanced accuracy from 0.809 with the legacy projection to 0.913 with native ResNet-50 features. On identical MIDOG crops, the full-reference DINOv2 PCA128 probe reached 0.514 worst-domain balanced accuracy. The selected representations improved all eight acquisition policies on CAMELYON17 and binary CIFAR-10N. With 16 new votes on MIDOG, RIVA achieved 0.1800 mean worst-domain Brier and 0.476 worst-domain balanced accuracy across two openings. Every estimable adjusted MIDOG interval included zero across final paired comparisons and representation interactions. No MIDOG trajectory achieved the frozen joint BA and recall target. [Supervised headroom](../docs/PREDICTIVE_HEADROOM_ANALYSIS.md) · [Matched acquisition and paired analysis](../docs/STRONG_MODEL_ACQUISITION_RESULTS.md)
+
+On 12 full-width, 48-action three-vote profiles, median complete batch selection, verification and refit cost was 209 ms for exact branch-and-bound and 409 ms for the optional Frank–Wolfe backend. This complements the earlier smaller-width workload on which Frank–Wolfe was faster. The new fitted legacy screening profiles found no additional rank-specific deletion. The sharp posterior rank/support boundary remains a scoped mathematical characterization. The predictive experiments characterize its practical limitations and leave independent confirmation open. [Optimizer and screening results](../docs/FRANK_WOLFE_BACKEND.md) · [Priority review](../docs/SCIENTIFIC_PRIORITY_REVIEW.md)
+## Predictable annotation headroom and joint refits
+
+Six of 48 archived 16-candidate menus showed expected single-vote gain and a lead over the strongest published adaptation of at least .005. An exhaustive development diagnostic then evaluated 1,320 pairs under shared posterior response probabilities and a matched two-vote budget. The joint Newton scores closely matched exact refit scores, but their rankings transferred poorly to expected outcome improvement. The selected MIDOG pairs showed −.00384 mean interaction and −.00564 expected worst-domain balanced-accuracy gain relative to top-two singleton scoring. No cohort met the frozen continuation threshold. Independent evaluation remains subject to the existing authorization requirement. [Headroom](../docs/ACQUISITION_HEADROOM_ANALYSIS.md) · [Pair evidence](../docs/PREDICTIVE_COMPLEMENTARITY.md) · [Approximation and timing](../docs/JOINT_REFIT_APPROXIMATION.md)
+
+## Additional paid opening labels
+
+The final release verifies the existing policies with 64 and 256 opening votes on the same development roles. RIVA's worst-domain balanced-accuracy area rose from .40834 to .48008 in MIDOG, where BEMPS achieved .48642 at 256 votes. The larger opening did not yield a .01 advantage over the strongest matched control in any cohort. [Expanded training report](../docs/EXPANDED_DEVELOPMENT_SUPERVISION.md)

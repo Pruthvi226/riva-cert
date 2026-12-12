@@ -1,0 +1,9 @@
+{
+  "additional_development_seeds": [95803, 95813, 95831, 95857],
+  "draw_grid": [64, 128, 256, 512, 1024],
+  "reference_draws": 1024,
+  "minimum_top_set_agreement": 0.9,
+  "tie_tolerance": 1e-12,
+  "prevalence_clip": 1e-8,
+  "gate_source": "configs/decision_diagnostic.json"
+}

@@ -1,5 +1,11 @@
 # Claims ledger
 
+| Affordable-domain elimination claim | Status | Evidence |
+|---|---|---|
+| A domain can be removed for the whole affordable pool while preserving each partner's robust objective | Proved in exact arithmetic under the stated rank-one model | Conditional spectral bound and the affordable leverage cap. All 432 synthetic and 96 OfficeHome-geometry queries matched exhaustive selection. [Proof and results](CPS_DOMAIN_ENVELOPE.md) |
+| The spectral cap can remove domains that the trace cap retains | Verified under measured regimes | The 100,000-candidate shared-direction rank-16 case retained two domains with the spectral cap and eight with the trace cap. [Ablation](evidence/cps_domain_envelope.json) |
+| The rule is universally faster or establishes scientific priority | Open outside the tested regimes | Dense won at 100 candidates and chunked dense won in the near-parallel case. The prior review documents related exact design screening. [Equation comparison](EQUATION_LEVEL_COMPARISON.md) |
+
 ## Complementary partner screening · 9 December 2026 UTC
 
 | Claim | Status | Evidence |
@@ -57,7 +63,7 @@ The 5 December reviews below refer to the artifacts available on that date. [Cur
 | Point rule falls within generalized EER | Analytic | NOVELTY_MATRIX.md |
 | Conditional simultaneous audit bound | Analytic under protocol assumptions | RESEARCH_PROTOCOL.md §6 and NOVELTY_MATRIX.md |
 | Improved budget efficiency, real annotation savings or external robustness | Unevaluated | No runs |
-| Historical DAPA results | Unverified | RESEARCH_PROTOCOL.md §2 |
+| Historical DAPA results | Source and three-seed aggregates recovered | The recovered CSV reproduces the reported means. Historical execution provenance and a matched RIVA comparison remain open. [Recovery record](DAPA_SOURCE_RECOVERY.md) |
 
 | Claim | Status | Evidence |
 |---|---|---|

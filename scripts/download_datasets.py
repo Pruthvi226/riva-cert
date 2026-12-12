@@ -5,9 +5,10 @@ import shutil
 import subprocess
 from zipfile import ZipFile
 
+from dataset_paths import dataset_root
 from download_domainbed import download_officehome
 
-ROOT = Path("/kaggle/working/datasets")
+ROOT = dataset_root()
 WILDS_BYTES = 10_658_894_493
 SINGLE_BYTES = 804_928_754
 REFERENCE_ID = "1HhNDlk0xgk4VS4H9gTGe593m7JHhQTVW"
@@ -15,8 +16,9 @@ REFERENCE_BYTES = 2_863_336
 
 
 def acquire(dataset: str) -> None:
+    ROOT.mkdir(parents=True, exist_ok=True)
     if dataset == "camelyon17":
-        if shutil.disk_usage(ROOT.parent).free < WILDS_BYTES:
+        if shutil.disk_usage(ROOT).free < WILDS_BYTES:
             raise RuntimeError(f"Official archive alone requires {WILDS_BYTES:,} bytes. Attach a verified read-only copy.")
         raise RuntimeError("Attach a verified WILDS 1.0 copy or provision space for both archive and extraction.")
     if dataset == "pacs":
@@ -33,7 +35,7 @@ def acquire(dataset: str) -> None:
                 if bad := zipped.testzip():
                     raise RuntimeError(f"NuCLS archive failed CRC: {bad}")
         else:
-            if shutil.disk_usage(ROOT.parent).free < 2 * SINGLE_BYTES + 256 * 1024**2:
+            if shutil.disk_usage(ROOT).free < 2 * SINGLE_BYTES + 256 * 1024**2:
                 raise RuntimeError("Insufficient space for NuCLS archive and extraction")
             folder.mkdir(parents=True, exist_ok=True)
             subprocess.run(["kaggle", "datasets", "download", "-d", "andreacamilloni/nucls-single-rater",
@@ -43,7 +45,7 @@ def acquire(dataset: str) -> None:
         folder = ROOT / "nucls-multi-reference"
         target = folder / "anchors.csv"
         if not target.exists():
-            if shutil.disk_usage(ROOT.parent).free < REFERENCE_BYTES + 256 * 1024**2:
+            if shutil.disk_usage(ROOT).free < REFERENCE_BYTES + 256 * 1024**2:
                 raise RuntimeError("Insufficient space for the evaluation reference table")
             folder.mkdir(parents=True, exist_ok=True)
             subprocess.run(["gdown", "--continue", "--no-cookies",

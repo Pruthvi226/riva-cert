@@ -1,0 +1,828 @@
+{
+  "camelyon17": [
+    {
+      "seed": 42,
+      "fit_budget": 48,
+      "spent": 48,
+      "fit_ms": 20.859799988102168,
+      "candidates": 10,
+      "training_labels": 42,
+      "reference_labels": 6,
+      "setup_ms": 1.2958000297658145,
+      "queries": 12,
+      "domains": 3,
+      "methods": {
+        "dense": {
+          "query_ms": 0.341750041116029,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "cascade": {
+          "query_ms": 0.4922499938402325,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "independent": {
+          "query_ms": 0.7889000116847456,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 1.0
+        },
+        "joint": {
+          "query_ms": 0.8882499823812395,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 1.0
+        }
+      }
+    },
+    {
+      "seed": 42,
+      "fit_budget": 68,
+      "spent": 68,
+      "fit_ms": 8.262599993031472,
+      "candidates": 0,
+      "training_labels": 52,
+      "reference_labels": 16,
+      "queries": 0
+    },
+    {
+      "seed": 43,
+      "fit_budget": 48,
+      "spent": 48,
+      "fit_ms": 7.437000051140785,
+      "candidates": 10,
+      "training_labels": 42,
+      "reference_labels": 6,
+      "setup_ms": 0.8159999852068722,
+      "queries": 12,
+      "domains": 3,
+      "methods": {
+        "dense": {
+          "query_ms": 0.23689999943599105,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "cascade": {
+          "query_ms": 0.4039499908685684,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "independent": {
+          "query_ms": 0.5683499912265688,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 1.0
+        },
+        "joint": {
+          "query_ms": 0.5982999864500016,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 1.0
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "fit_budget": 68,
+      "spent": 68,
+      "fit_ms": 9.235700010322034,
+      "candidates": 0,
+      "training_labels": 52,
+      "reference_labels": 16,
+      "queries": 0
+    },
+    {
+      "seed": 44,
+      "fit_budget": 48,
+      "spent": 48,
+      "fit_ms": 7.277400000020862,
+      "candidates": 10,
+      "training_labels": 42,
+      "reference_labels": 6,
+      "setup_ms": 0.7800000021234155,
+      "queries": 12,
+      "domains": 3,
+      "methods": {
+        "dense": {
+          "query_ms": 0.29880000511184335,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "cascade": {
+          "query_ms": 0.5385999684222043,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "independent": {
+          "query_ms": 0.8077999809756875,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 2.0
+        },
+        "joint": {
+          "query_ms": 1.6952499863691628,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 2.0
+        }
+      }
+    },
+    {
+      "seed": 44,
+      "fit_budget": 68,
+      "spent": 68,
+      "fit_ms": 8.468199986964464,
+      "candidates": 0,
+      "training_labels": 52,
+      "reference_labels": 16,
+      "queries": 0
+    },
+    {
+      "seed": 45,
+      "fit_budget": 48,
+      "spent": 48,
+      "fit_ms": 7.240299950353801,
+      "candidates": 10,
+      "training_labels": 42,
+      "reference_labels": 6,
+      "setup_ms": 0.7780999876558781,
+      "queries": 12,
+      "domains": 3,
+      "methods": {
+        "dense": {
+          "query_ms": 0.2793500025290996,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "cascade": {
+          "query_ms": 0.4401000333018601,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "independent": {
+          "query_ms": 0.7118500070646405,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 2.0
+        },
+        "joint": {
+          "query_ms": 1.6010999970603734,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 2.0
+        }
+      }
+    },
+    {
+      "seed": 45,
+      "fit_budget": 68,
+      "spent": 68,
+      "fit_ms": 10.339899978134781,
+      "candidates": 0,
+      "training_labels": 52,
+      "reference_labels": 16,
+      "queries": 0
+    },
+    {
+      "seed": 46,
+      "fit_budget": 48,
+      "spent": 48,
+      "fit_ms": 9.431600046809763,
+      "candidates": 10,
+      "training_labels": 42,
+      "reference_labels": 6,
+      "setup_ms": 0.8655000128783286,
+      "queries": 12,
+      "domains": 3,
+      "methods": {
+        "dense": {
+          "query_ms": 0.26844997773878276,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "cascade": {
+          "query_ms": 0.4946999833919108,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "independent": {
+          "query_ms": 0.7016000163275748,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 1.0
+        },
+        "joint": {
+          "query_ms": 0.6668499845545739,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 1.0
+        }
+      }
+    },
+    {
+      "seed": 46,
+      "fit_budget": 68,
+      "spent": 68,
+      "fit_ms": 7.36059999326244,
+      "candidates": 0,
+      "training_labels": 52,
+      "reference_labels": 16,
+      "queries": 0
+    }
+  ],
+  "cifar10n": [
+    {
+      "seed": 42,
+      "fit_budget": 48,
+      "spent": 48,
+      "fit_ms": 8.275900036096573,
+      "candidates": 10,
+      "training_labels": 42,
+      "reference_labels": 6,
+      "setup_ms": 0.7340000011026859,
+      "queries": 12,
+      "domains": 1,
+      "methods": {
+        "dense": {
+          "query_ms": 0.13500003842636943,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "cascade": {
+          "query_ms": 0.25630000163801014,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "independent": {
+          "query_ms": 0.26944998535327613,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 1.0
+        },
+        "joint": {
+          "query_ms": 0.26604998856782913,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 1.0
+        }
+      }
+    },
+    {
+      "seed": 42,
+      "fit_budget": 68,
+      "spent": 68,
+      "fit_ms": 7.09700002335012,
+      "candidates": 0,
+      "training_labels": 52,
+      "reference_labels": 16,
+      "queries": 0
+    },
+    {
+      "seed": 43,
+      "fit_budget": 48,
+      "spent": 48,
+      "fit_ms": 8.314199978485703,
+      "candidates": 10,
+      "training_labels": 42,
+      "reference_labels": 6,
+      "setup_ms": 0.8032000041566789,
+      "queries": 12,
+      "domains": 1,
+      "methods": {
+        "dense": {
+          "query_ms": 0.13810000382363796,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "cascade": {
+          "query_ms": 0.2769499842543155,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "independent": {
+          "query_ms": 0.2687499800231308,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 1.0
+        },
+        "joint": {
+          "query_ms": 0.2800000074785203,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 1.0
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "fit_budget": 68,
+      "spent": 68,
+      "fit_ms": 8.893800026271492,
+      "candidates": 0,
+      "training_labels": 52,
+      "reference_labels": 16,
+      "queries": 0
+    },
+    {
+      "seed": 44,
+      "fit_budget": 48,
+      "spent": 48,
+      "fit_ms": 7.361099997069687,
+      "candidates": 10,
+      "training_labels": 42,
+      "reference_labels": 6,
+      "setup_ms": 0.781899958383292,
+      "queries": 12,
+      "domains": 1,
+      "methods": {
+        "dense": {
+          "query_ms": 0.1343999756500125,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "cascade": {
+          "query_ms": 0.2795500331558287,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "independent": {
+          "query_ms": 0.26664999313652515,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 1.0
+        },
+        "joint": {
+          "query_ms": 0.2719000040087849,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 1.0
+        }
+      }
+    },
+    {
+      "seed": 44,
+      "fit_budget": 68,
+      "spent": 68,
+      "fit_ms": 7.681599992793053,
+      "candidates": 0,
+      "training_labels": 52,
+      "reference_labels": 16,
+      "queries": 0
+    },
+    {
+      "seed": 45,
+      "fit_budget": 48,
+      "spent": 48,
+      "fit_ms": 7.845799962524325,
+      "candidates": 10,
+      "training_labels": 42,
+      "reference_labels": 6,
+      "setup_ms": 0.7114000036381185,
+      "queries": 12,
+      "domains": 1,
+      "methods": {
+        "dense": {
+          "query_ms": 0.15130001702345908,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "cascade": {
+          "query_ms": 0.29014996835030615,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "independent": {
+          "query_ms": 0.28894998831674457,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 1.0
+        },
+        "joint": {
+          "query_ms": 0.28660002863034606,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 1.0
+        }
+      }
+    },
+    {
+      "seed": 45,
+      "fit_budget": 68,
+      "spent": 68,
+      "fit_ms": 7.250700029544532,
+      "candidates": 0,
+      "training_labels": 52,
+      "reference_labels": 16,
+      "queries": 0
+    },
+    {
+      "seed": 46,
+      "fit_budget": 48,
+      "spent": 48,
+      "fit_ms": 7.146399992052466,
+      "candidates": 10,
+      "training_labels": 42,
+      "reference_labels": 6,
+      "setup_ms": 0.681100005749613,
+      "queries": 12,
+      "domains": 1,
+      "methods": {
+        "dense": {
+          "query_ms": 0.13649999164044857,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "cascade": {
+          "query_ms": 0.25939999613910913,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "independent": {
+          "query_ms": 0.2657000150065869,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 1.0
+        },
+        "joint": {
+          "query_ms": 0.26175001403316855,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 1.0
+        }
+      }
+    },
+    {
+      "seed": 46,
+      "fit_budget": 68,
+      "spent": 68,
+      "fit_ms": 7.888599997386336,
+      "candidates": 0,
+      "training_labels": 52,
+      "reference_labels": 16,
+      "queries": 0
+    }
+  ],
+  "midog25": [
+    {
+      "seed": 42,
+      "fit_budget": 48,
+      "spent": 48,
+      "fit_ms": 7.3031000210903585,
+      "candidates": 12,
+      "training_labels": 40,
+      "reference_labels": 4,
+      "setup_ms": 1.1502999695949256,
+      "queries": 12,
+      "domains": 7,
+      "methods": {
+        "dense": {
+          "query_ms": 0.3962499904446304,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "cascade": {
+          "query_ms": 0.6004000024404377,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "independent": {
+          "query_ms": 0.759149988880381,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 2.0
+        },
+        "joint": {
+          "query_ms": 1.3927499821875244,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 1.0
+        }
+      }
+    },
+    {
+      "seed": 42,
+      "fit_budget": 68,
+      "spent": 68,
+      "fit_ms": 7.867700012866408,
+      "candidates": 6,
+      "training_labels": 48,
+      "reference_labels": 10,
+      "setup_ms": 1.1594000388868153,
+      "queries": 12,
+      "domains": 7,
+      "methods": {
+        "dense": {
+          "query_ms": 0.4081999941263348,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "cascade": {
+          "query_ms": 0.6393500370904803,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "independent": {
+          "query_ms": 0.7896000170148909,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 1.0
+        },
+        "joint": {
+          "query_ms": 0.7332999957725406,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 1.0
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "fit_budget": 48,
+      "spent": 48,
+      "fit_ms": 7.178200001362711,
+      "candidates": 12,
+      "training_labels": 40,
+      "reference_labels": 4,
+      "setup_ms": 1.2244000099599361,
+      "queries": 12,
+      "domains": 7,
+      "methods": {
+        "dense": {
+          "query_ms": 0.42799999937415123,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "cascade": {
+          "query_ms": 0.6546000076923519,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "independent": {
+          "query_ms": 0.8753000001888722,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 4.0
+        },
+        "joint": {
+          "query_ms": 2.5725500017870218,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 2.0
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "fit_budget": 68,
+      "spent": 68,
+      "fit_ms": 7.31920002726838,
+      "candidates": 6,
+      "training_labels": 48,
+      "reference_labels": 10,
+      "setup_ms": 1.1434999760240316,
+      "queries": 12,
+      "domains": 7,
+      "methods": {
+        "dense": {
+          "query_ms": 0.44124998385086656,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "cascade": {
+          "query_ms": 0.6090000097174197,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "independent": {
+          "query_ms": 0.706499966327101,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 1.0
+        },
+        "joint": {
+          "query_ms": 0.725150021025911,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 1.0
+        }
+      }
+    },
+    {
+      "seed": 44,
+      "fit_budget": 48,
+      "spent": 48,
+      "fit_ms": 9.261199971660972,
+      "candidates": 12,
+      "training_labels": 40,
+      "reference_labels": 4,
+      "setup_ms": 1.1481000110507011,
+      "queries": 12,
+      "domains": 7,
+      "methods": {
+        "dense": {
+          "query_ms": 0.40684998384676874,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "cascade": {
+          "query_ms": 0.6063499895390123,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "independent": {
+          "query_ms": 0.6498500006273389,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 1.0
+        },
+        "joint": {
+          "query_ms": 0.6564999930560589,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 1.0
+        }
+      }
+    },
+    {
+      "seed": 44,
+      "fit_budget": 68,
+      "spent": 68,
+      "fit_ms": 8.506999991368502,
+      "candidates": 6,
+      "training_labels": 48,
+      "reference_labels": 10,
+      "setup_ms": 1.1959999683313072,
+      "queries": 12,
+      "domains": 7,
+      "methods": {
+        "dense": {
+          "query_ms": 0.378249998902902,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "cascade": {
+          "query_ms": 0.587950024055317,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "independent": {
+          "query_ms": 0.6565999938175082,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 1.0
+        },
+        "joint": {
+          "query_ms": 0.6258499925024807,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 1.0
+        }
+      }
+    },
+    {
+      "seed": 45,
+      "fit_budget": 48,
+      "spent": 48,
+      "fit_ms": 8.368599985260516,
+      "candidates": 12,
+      "training_labels": 40,
+      "reference_labels": 4,
+      "setup_ms": 1.397100044414401,
+      "queries": 12,
+      "domains": 7,
+      "methods": {
+        "dense": {
+          "query_ms": 0.3962500486522913,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "cascade": {
+          "query_ms": 0.5941000126767904,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "independent": {
+          "query_ms": 0.6482000462710857,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 1.0
+        },
+        "joint": {
+          "query_ms": 0.6501999741885811,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 1.0
+        }
+      }
+    },
+    {
+      "seed": 45,
+      "fit_budget": 68,
+      "spent": 68,
+      "fit_ms": 11.098100047092885,
+      "candidates": 6,
+      "training_labels": 48,
+      "reference_labels": 10,
+      "setup_ms": 1.5374000067822635,
+      "queries": 12,
+      "domains": 7,
+      "methods": {
+        "dense": {
+          "query_ms": 0.42019999818876386,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "cascade": {
+          "query_ms": 0.6427499756682664,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "independent": {
+          "query_ms": 0.7524499960709363,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 1.0
+        },
+        "joint": {
+          "query_ms": 0.752049993025139,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 1.0
+        }
+      }
+    },
+    {
+      "seed": 46,
+      "fit_budget": 48,
+      "spent": 48,
+      "fit_ms": 8.548200014047325,
+      "candidates": 12,
+      "training_labels": 40,
+      "reference_labels": 4,
+      "setup_ms": 1.1594999814406037,
+      "queries": 12,
+      "domains": 7,
+      "methods": {
+        "dense": {
+          "query_ms": 0.378249998902902,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "cascade": {
+          "query_ms": 0.6188499974086881,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "independent": {
+          "query_ms": 0.662450009258464,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 1.0
+        },
+        "joint": {
+          "query_ms": 0.6543499766848981,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 1.0
+        }
+      }
+    },
+    {
+      "seed": 46,
+      "fit_budget": 68,
+      "spent": 68,
+      "fit_ms": 10.076799953822047,
+      "candidates": 6,
+      "training_labels": 48,
+      "reference_labels": 10,
+      "setup_ms": 1.1768999975174665,
+      "queries": 12,
+      "domains": 7,
+      "methods": {
+        "dense": {
+          "query_ms": 0.38645000313408673,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "cascade": {
+          "query_ms": 0.5944499862380326,
+          "index_matches": 12,
+          "max_error": 0.0
+        },
+        "independent": {
+          "query_ms": 0.6674000178463757,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 1.0
+        },
+        "joint": {
+          "query_ms": 0.6340499967336655,
+          "index_matches": 12,
+          "max_error": 0.0,
+          "active_domains": 1.0
+        }
+      }
+    }
+  ]
+}

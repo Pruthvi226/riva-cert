@@ -1,0 +1,14 @@
+{
+  "scope": "Fixed development openings using existing balanced factorial representations and roles",
+  "seeds": [95731, 95747, 95773, 95789],
+  "candidate_width": 16,
+  "posterior_draws": [32, 64, 128, 256],
+  "primary_draws": 64,
+  "chunk": 8,
+  "continuation": {
+    "minimum_mean_regret_improvement": 0.005,
+    "minimum_spearman_improvement": 0.05,
+    "qualifying_cohorts": 2,
+    "required_cohort": "midog25"
+  }
+}

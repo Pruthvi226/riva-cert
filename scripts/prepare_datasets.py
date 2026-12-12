@@ -13,7 +13,9 @@ from zipfile import ZipFile
 import pandas as pd
 from PIL import Image
 
-ROOT = Path("/kaggle/working/datasets/nucls-single")
+from dataset_paths import dataset_root
+
+ROOT = dataset_root() / "nucls-single"
 MIRROR = "https://www.kaggle.com/datasets/andreacamilloni/nucls-single-rater"
 FOV = re.compile(r"(?P<slide>TCGA-(?P<site>[A-Z0-9]+)-[A-Z0-9]+-DX\d+)_id-[a-f0-9]+_left-.*")
 CLASS_MAP = {"tumor_any": "tumor", "nonTIL_stromal": "stromal", "sTIL": "sTIL"}
@@ -29,10 +31,11 @@ def extract(archive: Path, destination: Path) -> None:
         entries = files.infolist()
         seen = set()
         for entry in entries:
-            path = PurePosixPath(entry.filename)
-            if (path.is_absolute() or ".." in path.parts or "\\" in entry.filename
+            name = entry.orig_filename
+            path = PurePosixPath(name)
+            if (path.is_absolute() or ".." in path.parts or "\\" in name or ":" in name or "\0" in name
                     or path in seen or stat.S_ISLNK(entry.external_attr >> 16)):
-                raise ValueError(f"Unsafe or duplicate ZIP member: {entry.filename}")
+                raise ValueError(f"Unsafe or duplicate ZIP member: {name}")
             seen.add(path)
         if sum(entry.file_size for entry in entries) + 256 * 1024**2 > shutil.disk_usage(destination.parent).free:
             raise OSError("Insufficient disk for extraction and verification")

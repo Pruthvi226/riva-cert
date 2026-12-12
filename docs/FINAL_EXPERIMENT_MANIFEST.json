@@ -1,0 +1,1347 @@
+{
+  "scientific_checkpoint": "13f0bfc",
+  "scope": "Released development and mathematical evidence",
+  "counting_rule": "Never sum trajectories, probes, bootstrap draws and nested refits as independent observations.",
+  "access_rule": "Historical private archive inventories are referenced in existing study provenance. No sealed outer data are inventoried.",
+  "studies": [
+    {
+      "study": "final_release",
+      "hypothesis": "Can horizon depth and priced references reduce predictive risk?",
+      "datasets": "CAMELYON17, MIDOG25, CIFAR-10N and OfficeHome as reported by cohort",
+      "model_and_representation": "Archived frozen representations and logistic/MLP heads",
+      "annotation_protocol": "Measured purchased votes, repeats and references",
+      "comparison_methods": "Information, Brier lookahead and adapted published methods",
+      "evaluation_units": "Development patients, specimens or images reused across paired openings",
+      "primary_metric": "Worst-domain Brier at 36 units",
+      "secondary_metrics": "Balanced accuracy, macro-F1, recall, AUROC and compute",
+      "main_result": "Two-step Brier missed the threshold",
+      "scientific_verdict": "Two-step Brier missed the threshold",
+      "statistical_uncertainty": "Grouped and paired sensitivity",
+      "source_report": "docs/FINAL_PREDICTIVE_EXPERIMENTS.md",
+      "source_evidence": [
+        "docs/evidence/final_release/checkpoint_hashes.json",
+        "docs/evidence/final_release/final_development_metrics.csv",
+        "docs/evidence/final_release/final_development_summary.json",
+        "docs/evidence/final_release/final_mlp.json",
+        "docs/evidence/final_release/manuscript_text_overlap.json",
+        "docs/evidence/final_release/release_allocation.png",
+        "docs/evidence/final_release/release_learning.png",
+        "docs/evidence/final_release/release_predictive_metrics.png",
+        "docs/evidence/final_release/release_roles_memory.png",
+        "docs/evidence/final_release/trajectories/camelyon17-core.json.gz",
+        "docs/evidence/final_release/trajectories/camelyon17-paid.json.gz",
+        "docs/evidence/final_release/trajectories/camelyon17-price.json.gz",
+        "docs/evidence/final_release/trajectories/cifar10n-core.json.gz",
+        "docs/evidence/final_release/trajectories/cifar10n-relabeling.json.gz",
+        "docs/evidence/final_release/trajectories/midog25-core.json.gz",
+        "docs/evidence/final_release/trajectories/midog25-paid.json.gz",
+        "docs/evidence/final_release/trajectories/midog25-price.json.gz",
+        "docs/evidence/final_release/trajectories/midog25-relabeling.json.gz",
+        "docs/evidence/final_release/trajectories/officehome-core.json.gz"
+      ],
+      "counting": {
+        "count_type": "trajectories",
+        "count": 368,
+        "added_ledger_units": 23760
+      }
+    },
+    {
+      "study": "final_consolidation",
+      "hypothesis": "Separate paid scoring and calibration knowledge from annotation spend",
+      "datasets": "CAMELYON17 and MIDOG25",
+      "model_and_representation": "Regularized binary clean or noisy logistic prediction head and verified frozen features",
+      "annotation_protocol": "Same annotation spend with blinded controls",
+      "comparison_methods": "Information, risk and external adaptations",
+      "evaluation_units": "Development patients, specimens or images reused across paired openings",
+      "primary_metric": "Worst-domain Brier",
+      "secondary_metrics": "Normalized BA, recall, macro-F1 and time",
+      "main_result": "The scoring-use effects differed between the two cohorts",
+      "scientific_verdict": "The scoring-use effects differed between the two cohorts",
+      "statistical_uncertainty": "Paired grouped conditional intervals",
+      "source_report": "docs/CONTROLLED_ALLOCATION_RESULTS.md",
+      "source_evidence": [
+        "docs/evidence/final_consolidation/allocation_effects.png",
+        "docs/evidence/final_consolidation/curves.csv",
+        "docs/evidence/final_consolidation/endpoints.csv",
+        "docs/evidence/final_consolidation/learning_curves.png",
+        "docs/evidence/final_consolidation/report.json"
+      ],
+      "counting": {
+        "count_type": "trajectories",
+        "count": 232,
+        "added_ledger_units": 8352
+      }
+    },
+    {
+      "study": "competitive_release",
+      "hypothesis": "Test matched robust design optimization and acquisition",
+      "datasets": "CAMELYON17, MIDOG25, CIFAR-10N and OfficeHome as reported by cohort",
+      "model_and_representation": "Regularized binary clean or noisy logistic prediction head with frozen features",
+      "annotation_protocol": "Matched priced replay and separate finite solver catalogs",
+      "comparison_methods": "Domain exchange, exhaustive, inverse MILP and compatible acquisition adaptations",
+      "evaluation_units": "Development patients, specimens or images reused across paired openings",
+      "primary_metric": "Exact trace objective and replay risk",
+      "secondary_metrics": "Certification, preprocessing, latency and memory",
+      "main_result": "Conditional speed and predictive effects",
+      "scientific_verdict": "Conditional speed and predictive effects",
+      "statistical_uncertainty": "Workload summaries and paired outcomes",
+      "source_report": "docs/COMPETITIVE_BENCHMARK_RESULTS.md",
+      "source_evidence": [
+        "docs/evidence/competitive_release/optimization.csv",
+        "docs/evidence/competitive_release/optimization.png",
+        "docs/evidence/competitive_release/paired_target_costs.csv",
+        "docs/evidence/competitive_release/predictions.png",
+        "docs/evidence/competitive_release/predictive.csv",
+        "docs/evidence/competitive_release/run_summary.json",
+        "docs/evidence/competitive_release/target_hits.csv"
+      ],
+      "counting": {
+        "source": "docs/COMPETITIVE_BENCHMARK_RESULTS.md",
+        "scope": "See stratified protocol denominators and costs in the source study"
+      }
+    },
+    {
+      "study": "equal_resource",
+      "hypothesis": "Remove differences in eligible actions and compare computational envelopes",
+      "datasets": "CAMELYON17, MIDOG25, CIFAR-10N and OfficeHome as reported by cohort",
+      "model_and_representation": "Regularized binary clean or noisy logistic prediction head with fitted catalog geometries",
+      "annotation_protocol": "Identical vote costs and explicit computation limits",
+      "comparison_methods": "RIVA, published singleton adaptations and common-objective exact solvers",
+      "evaluation_units": "Development patients, specimens or images reused across paired openings",
+      "primary_metric": "Normalized worst BA and certified trace",
+      "secondary_metrics": "Brier, minority recall, CPU and gaps",
+      "main_result": "Mixed predictive results and workload-dependent solver timing",
+      "scientific_verdict": "Mixed predictive results and workload-dependent solver timing",
+      "statistical_uncertainty": "Matched opening effects and measured solver time",
+      "source_report": "docs/FINAL_COMPETITIVE_RESULTS.md",
+      "source_evidence": [
+        "docs/evidence/equal_resource/analysis.json",
+        "docs/evidence/equal_resource/audit_ledger.csv",
+        "docs/evidence/equal_resource/candidate_width.png",
+        "docs/evidence/equal_resource/learning_curves.csv",
+        "docs/evidence/equal_resource/learning_curves.png",
+        "docs/evidence/equal_resource/optimization.csv",
+        "docs/evidence/equal_resource/optimization.png",
+        "docs/evidence/equal_resource/predictive.csv",
+        "docs/evidence/equal_resource/rank_audit.csv"
+      ],
+      "counting": {
+        "count_type": "matched acquisition trajectories",
+        "count": 270,
+        "added_ledger_units": 2160,
+        "optimizer_cases": 32,
+        "optimizer_case_units": "catalogs, with separate solver runs"
+      }
+    },
+    {
+      "study": "predictive_headroom",
+      "hypothesis": "Test representation and minority-discrimination bottlenecks",
+      "datasets": "CAMELYON17, MIDOG25, CIFAR-10N and OfficeHome as reported by cohort",
+      "model_and_representation": "ResNet-50 native or projected, MIDOG DINOv2, archived Phikon bags, logistic and MLP",
+      "annotation_protocol": "Full diagnostic references or matched initial and additional paid first votes",
+      "comparison_methods": "Logistic, balanced heads, MLP, common-head acquisition methods and solver controls",
+      "evaluation_units": "Development patients, specimens or images reused across paired openings",
+      "primary_metric": "Grouped worst balanced accuracy",
+      "secondary_metrics": "Recall, macro-F1, calibration, rank metrics and confusion",
+      "main_result": "Several cohorts benefited from representation; MIDOG remained weak",
+      "scientific_verdict": "Several cohorts benefited from representation; MIDOG remained weak",
+      "statistical_uncertainty": "Grouped conditional comparisons and reused development units",
+      "source_report": "docs/REPRESENTATION_BENCHMARK.md",
+      "source_evidence": [
+        "docs/evidence/predictive_headroom/active_configurations.csv",
+        "docs/evidence/predictive_headroom/budget_results.csv",
+        "docs/evidence/predictive_headroom/learning_curves.csv",
+        "docs/evidence/predictive_headroom/learning_curves.png",
+        "docs/evidence/predictive_headroom/oracle_confusion_and_metrics.json",
+        "docs/evidence/predictive_headroom/oracle_models.csv",
+        "docs/evidence/predictive_headroom/paired_effects.csv",
+        "docs/evidence/predictive_headroom/screening_profiles.csv",
+        "docs/evidence/predictive_headroom/slides_owkin_noncommercial.json",
+        "docs/evidence/predictive_headroom/solver_profiles.csv",
+        "docs/evidence/predictive_headroom/solver_runtime.png",
+        "docs/evidence/predictive_headroom/source_hashes.json"
+      ],
+      "counting": {
+        "count_type": "reported binary supervised fit configurations",
+        "count": 120
+      }
+    },
+    {
+      "study": "balanced_factorial",
+      "hypothesis": "Separate balance from minimax under a shared predictor",
+      "datasets": "CAMELYON17, MIDOG25, CIFAR-10N and OfficeHome as reported by cohort",
+      "model_and_representation": "Regularized binary clean or noisy logistic prediction head with frozen selected representations",
+      "annotation_protocol": "Fixed initial evidence, equal paid first votes and common candidate menus",
+      "comparison_methods": "Factorial mean/minimax targets, legacy RIVA and eight matched controls",
+      "evaluation_units": "Development patients, specimens or images reused across paired openings",
+      "primary_metric": "Normalized worst balanced-accuracy area",
+      "secondary_metrics": "Recall, specificity, macro-F1, Brier, AUPRC and compute",
+      "main_result": "No robust superiority or annotation savings",
+      "scientific_verdict": "No robust superiority or annotation savings",
+      "statistical_uncertainty": "Paired sampled-unit intervals where estimable",
+      "source_report": "docs/CORRECTED_FACTORIAL_RESULTS.md",
+      "source_evidence": [
+        "docs/evidence/balanced_factorial/budget_results.csv",
+        "docs/evidence/balanced_factorial/curves.csv",
+        "docs/evidence/balanced_factorial/factorial_effects.pdf",
+        "docs/evidence/balanced_factorial/learning_curves.pdf",
+        "docs/evidence/balanced_factorial/manifest.json",
+        "docs/evidence/balanced_factorial/paired_effects.csv",
+        "docs/evidence/balanced_factorial/paired_target_costs.csv",
+        "docs/evidence/balanced_factorial/prevalence.csv",
+        "docs/evidence/balanced_factorial/runtime.pdf"
+      ],
+      "counting": {
+        "count_type": "trajectories including prespecified sensitivity arms",
+        "count": 272,
+        "added_ledger_units": 4352
+      }
+    },
+    {
+      "study": "decision_identification",
+      "hypothesis": "Can paid audit labels certify the preferred action under unknown noise?",
+      "datasets": "Synthetic channels and admitted development cohorts",
+      "model_and_representation": "Frozen refits, inverse-channel coordinates and grouped outcomes",
+      "annotation_protocol": "Fixed-state matched audits",
+      "comparison_methods": "Identified linear programs and audit-blind control",
+      "evaluation_units": "Development patients, specimens or images reused across paired openings",
+      "primary_metric": "Decision coverage and regret",
+      "secondary_metrics": "Decisiveness and changed decisions",
+      "main_result": "No certified optimal action on the replay",
+      "scientific_verdict": "No certified optimal action on the replay",
+      "statistical_uncertainty": "Conditional coverage and paired audit checks",
+      "source_report": "docs/DECISION_IDENTIFICATION_EXPERIMENTS.md",
+      "source_evidence": [
+        "docs/evidence/decision_identification/controlled.csv",
+        "docs/evidence/decision_identification/controlled.png",
+        "docs/evidence/decision_identification/controlled_trials.json",
+        "docs/evidence/decision_identification/development.csv",
+        "docs/evidence/decision_identification/development.png",
+        "docs/evidence/decision_identification/development_runs.json",
+        "docs/evidence/decision_identification/input_digests.json"
+      ],
+      "counting": {
+        "count_type": "development replay rows",
+        "count": 216,
+        "actions_and_costs": "Separate by arm in the archived run and study report"
+      }
+    },
+    {
+      "study": "decision_diagnostic",
+      "hypothesis": "Can direct Bayesian decision risk select better first votes?",
+      "datasets": "CAMELYON17, MIDOG25, CIFAR-10N and OfficeHome as reported by cohort",
+      "model_and_representation": "Regularized binary clean or noisy logistic prediction head with shared posterior predictive draws",
+      "annotation_protocol": "Fixed-state paid single-vote branches",
+      "comparison_methods": "MEZL, information and entropy",
+      "evaluation_units": "Development patients, specimens or images reused across paired openings",
+      "primary_metric": "Acquisition Spearman and realized regret",
+      "secondary_metrics": "Runtime, recall and specificity",
+      "main_result": "Development gate failed",
+      "scientific_verdict": "Development gate failed",
+      "statistical_uncertainty": "Prespecified paired opening contrasts",
+      "source_report": "docs/DECISION_ACQUISITION_RESULTS.md",
+      "source_evidence": [
+        "docs/evidence/decision_diagnostic/gate.json",
+        "docs/evidence/decision_diagnostic/paired_fixed_states.csv",
+        "docs/evidence/decision_diagnostic/sample_convergence.csv"
+      ],
+      "counting": {
+        "count_type": "fixed openings",
+        "count": 16
+      }
+    },
+    {
+      "study": "fixed_reference",
+      "hypothesis": "Do fixed class denominators correct acquisition decisions?",
+      "datasets": "CAMELYON17, MIDOG25, CIFAR-10N and OfficeHome as reported by cohort",
+      "model_and_representation": "Regularized binary clean or noisy logistic prediction head and checked frozen features",
+      "annotation_protocol": "Paid training/analyzed scoring with fixed states",
+      "comparison_methods": "Posterior normalization, weighted EPIG and shared controls",
+      "evaluation_units": "Development patients, specimens or images reused across paired openings",
+      "primary_metric": "Acquisition rank and regret",
+      "secondary_metrics": "Worst-domain switching, Brier and CPU",
+      "main_result": "Corrected risk failed the original gate",
+      "scientific_verdict": "Corrected risk failed the original gate",
+      "statistical_uncertainty": "Paired openings, shared outcome units",
+      "source_report": "docs/FIXED_REFERENCE_COMPETITIVE_RESULTS.md",
+      "source_evidence": [
+        "docs/evidence/fixed_reference/gate.json",
+        "docs/evidence/fixed_reference/paired_results.csv",
+        "docs/evidence/fixed_reference/sample_stability.csv"
+      ],
+      "counting": {
+        "count_type": "fixed opening records",
+        "count": 32,
+        "overlap": "Includes previously observed openings"
+      }
+    },
+    {
+      "study": "refit_approximation",
+      "hypothesis": "Are inaccurate refit predictions or hard margins the acquisition bottleneck?",
+      "datasets": "CAMELYON17, MIDOG25, CIFAR-10N and OfficeHome as reported by cohort",
+      "model_and_representation": "Regularized binary clean or noisy logistic prediction head under opening influence/Newton and explicit refits",
+      "annotation_protocol": "Two hypothetical responses and one actual vote per probe",
+      "comparison_methods": "Influence, exact, Newton, smooth margins and previously adapted baselines",
+      "evaluation_units": "Development patients, specimens or images reused across paired openings",
+      "primary_metric": "Within-opening rank and top-action regret",
+      "secondary_metrics": "Probability error, threshold switches and timing",
+      "main_result": "High numerical fidelity with weak acquisition decisions",
+      "scientific_verdict": "High numerical fidelity with weak acquisition decisions",
+      "statistical_uncertainty": "Paired repeated openings, no independent site inference",
+      "source_report": "docs/REFIT_APPROXIMATION_BENCHMARK.md",
+      "source_evidence": [
+        "docs/evidence/refit_approximation/approximation.csv",
+        "docs/evidence/refit_approximation/paired_actions.csv",
+        "docs/evidence/refit_approximation/refit_and_decision.pdf",
+        "docs/evidence/refit_approximation/resources.csv",
+        "docs/evidence/refit_approximation/verdict.json"
+      ],
+      "counting": {
+        "count_type": "candidate probes",
+        "count": 768,
+        "hypothetical_fits_nested": 1536,
+        "ledger_units_per_probe": 1
+      }
+    },
+    {
+      "study": "pair_complementarity",
+      "hypothesis": "Can joint branch scoring identify useful complementary annotations?",
+      "datasets": "CAMELYON17, MIDOG25, CIFAR-10N and OfficeHome as reported by cohort",
+      "model_and_representation": "Regularized binary clean or noisy logistic prediction head with frozen representations",
+      "annotation_protocol": "Two votes, 16 candidates and shared joint posterior",
+      "comparison_methods": "Newton, exact, batch adaptations and sequential entropy",
+      "evaluation_units": "Development patients, specimens or images reused across paired openings",
+      "primary_metric": "Worst-domain balanced-accuracy gain and regret",
+      "secondary_metrics": "Recall, specificity, macro-F1, Brier and timing",
+      "main_result": "No cohort passed the frozen gate",
+      "scientific_verdict": "No cohort passed the frozen gate",
+      "statistical_uncertainty": "Observed paired openings, CAMELYON17 partial",
+      "source_report": "docs/PREDICTIVE_COMPLEMENTARITY.md",
+      "source_evidence": [
+        "docs/evidence/pair_complementarity/camelyon17.json",
+        "docs/evidence/pair_complementarity/cifar10n.json",
+        "docs/evidence/pair_complementarity/headroom_and_pair_effects.pdf",
+        "docs/evidence/pair_complementarity/headroom_and_pair_effects.png",
+        "docs/evidence/pair_complementarity/midog25.json",
+        "docs/evidence/pair_complementarity/officehome.json",
+        "docs/evidence/pair_complementarity/paired_results.csv",
+        "docs/evidence/pair_complementarity/report.json",
+        "docs/evidence/pair_complementarity/singleton_openings.csv",
+        "docs/evidence/pair_complementarity/singleton_sources/refit_approximation-camelyon17.json.gz",
+        "docs/evidence/pair_complementarity/singleton_sources/refit_approximation-cifar10n.json.gz",
+        "docs/evidence/pair_complementarity/singleton_sources/refit_approximation-midog25.json.gz",
+        "docs/evidence/pair_complementarity/singleton_sources/refit_approximation-officehome.json.gz",
+        "docs/evidence/pair_complementarity/singleton_sources/refit_margin-camelyon17.json.gz",
+        "docs/evidence/pair_complementarity/singleton_sources/refit_margin-cifar10n.json.gz",
+        "docs/evidence/pair_complementarity/singleton_sources/refit_margin-midog25.json.gz",
+        "docs/evidence/pair_complementarity/singleton_sources/refit_margin-officehome.json.gz"
+      ],
+      "counting": {
+        "count_type": "pair catalogs",
+        "count": 11,
+        "pairs_nested": 1320,
+        "ledger_units_per_pair": 2
+      }
+    },
+    {
+      "study": "expanded_supervision",
+      "hypothesis": "Does more paid training supervision reveal an advantage for existing RIVA?",
+      "datasets": "CAMELYON17, MIDOG25, CIFAR-10N and OfficeHome as reported by cohort",
+      "model_and_representation": "Regularized binary clean or noisy logistic prediction head with fixed ResNet-50 and MIDOG DINOv2 representations",
+      "annotation_protocol": "64 vs 256 nested opening first votes and 16 matched later votes",
+      "comparison_methods": "RIVA, BAIT, BADGE, EPIG, BEMPS, ActiveLab, entropy and random",
+      "evaluation_units": "Development patients, specimens or images reused across paired openings",
+      "primary_metric": "Normalized worst balanced-accuracy area",
+      "secondary_metrics": "Brier, macro-F1, recall, AUPRC, paid target and timing",
+      "main_result": "See the measured cohort-level primary comparison",
+      "scientific_verdict": "See the measured cohort-level primary comparison",
+      "statistical_uncertainty": "Paired development-unit bootstrap with family adjustment",
+      "source_report": "docs/EXPANDED_DEVELOPMENT_SUPERVISION.md",
+      "source_evidence": [
+        "docs/evidence/expanded_supervision/curves.csv",
+        "docs/evidence/expanded_supervision/learning_curves.pdf",
+        "docs/evidence/expanded_supervision/learning_curves.png",
+        "docs/evidence/expanded_supervision/paired_area.csv",
+        "docs/evidence/expanded_supervision/report.json"
+      ],
+      "counting": {
+        "count_type": "trajectories",
+        "count": 256,
+        "added_ledger_units": 4096,
+        "including_opening_and_audits": 57344
+      }
+    }
+  ],
+  "historical_ledger": [
+    {
+      "experiment_id": "cps-matrix-grid",
+      "dataset_version": "vectors-controlled-v2",
+      "method": "dense chunked restricted streaming batched",
+      "seed": "42-44",
+      "status": "COMPLETED",
+      "hardware": "Single-thread CPU",
+      "artifact": "runs/cps_development_2026_12_09/search_batched.json",
+      "details": "864 queries across widths 24 48 96 and 100 to 100000 candidates",
+      "artifact_review": "VERIFIED_2026_12_09",
+      "workspace_availability_2026_12_09": "PRIVATE_KAGGLE_V2_RESTORED"
+    },
+    {
+      "experiment_id": "cps-matrix-memory",
+      "dataset_version": "process-rss-width48",
+      "method": "dense chunked restricted streaming batched",
+      "seed": "42",
+      "status": "COMPLETED",
+      "hardware": "Single-thread CPU",
+      "artifact": "runs/cps_development_2026_12_09/memory",
+      "details": "Fresh-process profiles include design cache",
+      "artifact_review": "VERIFIED_2026_12_09",
+      "workspace_availability_2026_12_09": "PRIVATE_KAGGLE_V2_RESTORED"
+    },
+    {
+      "experiment_id": "cps-camelyon-replay",
+      "dataset_version": "official-wilds-training-cached",
+      "method": "random entropy fixed greedy exact and screened pairs",
+      "seed": "42-46",
+      "status": "COMPLETED",
+      "hardware": "CPU",
+      "artifact": "runs/cps_development_2026_12_09/replay",
+      "details": "Simulated channels on real frozen features and patient-macro Brier",
+      "artifact_review": "VERIFIED_2026_12_09",
+      "workspace_availability_2026_12_09": "PRIVATE_KAGGLE_V2_RESTORED"
+    },
+    {
+      "experiment_id": "cps-cifar-replay",
+      "dataset_version": "cifar10n-49df7d8",
+      "method": "random entropy fixed greedy exact and screened pairs",
+      "seed": "42-46",
+      "status": "COMPLETED",
+      "hardware": "Tesla T4 features and CPU",
+      "artifact": "runs/cps_development_2026_12_09/replay",
+      "details": "Actual first human vote and original class reference",
+      "artifact_review": "VERIFIED_2026_12_09",
+      "workspace_availability_2026_12_09": "PRIVATE_KAGGLE_V2_RESTORED"
+    },
+    {
+      "experiment_id": "cps-midog25-replay",
+      "dataset_version": "zenodo-15188326",
+      "method": "random entropy fixed greedy pairs and paired ablations",
+      "seed": "42-46",
+      "status": "COMPLETED",
+      "hardware": "Tesla T4 features and CPU",
+      "artifact": "runs/cps_development_2026_12_09/midog",
+      "details": "First expert and panel response with TIFF-grouped outcomes",
+      "artifact_review": "VERIFIED_2026_12_09",
+      "workspace_availability_2026_12_09": "PRIVATE_KAGGLE_V2_RESTORED"
+    },
+    {
+      "experiment_id": "cps-matched-ablations",
+      "dataset_version": "camelyon17-and-cifar10n",
+      "method": "pair myopic and pair without nuisance",
+      "seed": "42-46",
+      "status": "COMPLETED",
+      "hardware": "CPU",
+      "artifact": "runs/cps_development_2026_12_09/ablations",
+      "details": "Verified matched initial evidence and roles",
+      "artifact_review": "VERIFIED_2026_12_09",
+      "workspace_availability_2026_12_09": "PRIVATE_KAGGLE_V2_RESTORED"
+    },
+    {
+      "experiment_id": "cps-officehome-larger",
+      "dataset_version": "officehome-sha256-4b3ee939",
+      "method": "random entropy frozen-head BADGE",
+      "seed": "42-44",
+      "status": "COMPLETED",
+      "hardware": "CPU",
+      "artifact": "runs/cps_development_2026_12_09/officehome",
+      "details": "12 paired fold-seed regimes at 130 260 520 and 1040 units",
+      "artifact_review": "VERIFIED_2026_12_09",
+      "workspace_availability_2026_12_09": "PRIVATE_KAGGLE_V2_RESTORED"
+    },
+    {
+      "experiment_id": "cps-conditional-uncertainty",
+      "dataset_version": "development-paired-outcomes",
+      "method": "conditional stratified aggregate bootstrap",
+      "seed": "20261209",
+      "status": "COMPLETED",
+      "hardware": "CPU",
+      "artifact": "docs/evidence/cps_conditional_uncertainty_2026_12_09.json",
+      "details": "4000 evaluation-unit resamples at fixed models and 130 units",
+      "artifact_review": "VERIFIED_2026_12_09",
+      "workspace_availability_2026_12_09": "AVAILABLE"
+    },
+    {
+      "experiment_id": "audit-seed42",
+      "dataset_version": "synthetic-fixed-loss-v1",
+      "method": "rectangular-and-paired",
+      "seed": "42",
+      "status": "COMPLETED",
+      "hardware": "CPU",
+      "artifact": "artifacts/paired_audit/seed42.json",
+      "details": "1000 replicates per scenario and audit size",
+      "artifact_review": "MISSING_AT_RECORDED_PATH",
+      "workspace_availability_2026_12_09": "MISSING_AT_RECORDED_PATH"
+    },
+    {
+      "experiment_id": "audit-seed42-joint",
+      "dataset_version": "synthetic-fixed-loss-v1",
+      "method": "switch-sensitive-combination",
+      "seed": "42",
+      "status": "COMPLETED",
+      "hardware": "CPU",
+      "artifact": "artifacts/paired_audit/seed42_joint.json",
+      "details": "1000 replicates per scenario and audit size",
+      "artifact_review": "MISSING_AT_RECORDED_PATH",
+      "workspace_availability_2026_12_09": "MISSING_AT_RECORDED_PATH"
+    },
+    {
+      "experiment_id": "audit-seed42-recheck",
+      "dataset_version": "synthetic-fixed-loss-v1",
+      "method": "rectangular paired and combined",
+      "seed": "42",
+      "status": "COMPLETED",
+      "hardware": "CPU",
+      "artifact": "artifacts/paired_audit/seed42_recheck_263846e.json",
+      "details": "1000 replicates per scenario and audit size",
+      "artifact_review": "VERIFIED_2026_12_05",
+      "workspace_availability_2026_12_09": "MISSING_AT_RECORDED_PATH"
+    },
+    {
+      "experiment_id": "officehome-recovery-94",
+      "dataset_version": "officehome-sha256-4b3ee939",
+      "method": "random entropy EER robust-EER",
+      "seed": "42-46",
+      "status": "COMPLETED",
+      "hardware": "Tesla T4 features and CPU refits",
+      "artifact": "runs/recovery_officehome/low_summary.json",
+      "details": "20 fold-seed pairs at 94 total units with equal-training analysis",
+      "artifact_review": "VERIFIED_2026_12_05",
+      "workspace_availability_2026_12_09": "MISSING_AT_RECORDED_PATH"
+    },
+    {
+      "experiment_id": "officehome-newton",
+      "dataset_version": "officehome-sha256-4b3ee939",
+      "method": "dense versus matrix-free Newton",
+      "seed": "42",
+      "status": "COMPLETED",
+      "hardware": "CPU",
+      "artifact": "runs/officehome_newton/comparison.json",
+      "details": "four identical candidates at 32 64 and 96 projected features",
+      "artifact_review": "VERIFIED_2026_12_05",
+      "workspace_availability_2026_12_09": "MISSING_AT_RECORDED_PATH"
+    },
+    {
+      "experiment_id": "camelyon17-dev-68",
+      "dataset_version": "camelyon17-v1.0-sha256-9895fa1f",
+      "method": "matched-cost replay including cross-fitted robust EER",
+      "seed": "42-46",
+      "status": "COMPLETED",
+      "hardware": "Tesla T4 features and CPU refits",
+      "artifact": "runs/camelyon17_development/comparison.json",
+      "details": "3328 patches and 26 development patients with six outcome patients",
+      "artifact_review": "VERIFIED_2026_12_05",
+      "workspace_availability_2026_12_09": "MISSING_AT_RECORDED_PATH"
+    },
+    {
+      "experiment_id": "nucls-anchor-inventory",
+      "dataset_version": "nucls-anchors-sha256-c648f5ef",
+      "method": "aggregate status and patient inventory",
+      "seed": "NA",
+      "status": "COMPLETED",
+      "hardware": "CPU",
+      "artifact": "artifacts/nucls_anchor_inventory.json",
+      "details": "1358 anchors and five patients without consensus columns",
+      "artifact_review": "VERIFIED_2026_12_05",
+      "workspace_availability_2026_12_09": "REPLACED_BY_REPRODUCTION"
+    },
+    {
+      "experiment_id": "local-information-complementarity",
+      "dataset_version": "linear-Gaussian-two-parameter-toys",
+      "method": "exact subsets versus greedy",
+      "seed": "NA",
+      "status": "COMPLETED",
+      "hardware": "CPU",
+      "artifact": "artifacts/local_information/complementarity.json",
+      "details": "two controlled local information scenarios",
+      "artifact_review": "VERIFIED_2026_12_05",
+      "workspace_availability_2026_12_09": "REPLACED_BY_REPRODUCTION"
+    },
+    {
+      "experiment_id": "officehome-reproduction-20261209",
+      "dataset_version": "officehome-sha256-4b3ee939",
+      "method": "random entropy EER robust-EER",
+      "seed": "42-46",
+      "status": "COMPLETED",
+      "hardware": "Tesla T4 features and CPU refits",
+      "artifact": "runs/reproduction_2026_12_09/officehome/low_summary.json",
+      "details": "20 fold-seed pairs at 94 total units with verified roles",
+      "artifact_review": "VERIFIED_2026_12_09",
+      "workspace_availability_2026_12_09": "PRESENT"
+    },
+    {
+      "experiment_id": "camelyon17-reproduction-20261209",
+      "dataset_version": "camelyon17-v1.0-sha256-9895fa1f",
+      "method": "matched-cost replay including cross-fitted robust EER",
+      "seed": "42-46",
+      "status": "COMPLETED",
+      "hardware": "Tesla T4 features and CPU refits",
+      "artifact": "runs/reproduction_2026_12_09/camelyon17/comparison.json",
+      "details": "five paired seeds and 26 development patients with verified roles",
+      "artifact_review": "VERIFIED_2026_12_09",
+      "workspace_availability_2026_12_09": "PRESENT"
+    },
+    {
+      "experiment_id": "officehome-newton-reproduction-20261209",
+      "dataset_version": "officehome-sha256-4b3ee939",
+      "method": "dense versus matrix-free Newton",
+      "seed": "42",
+      "status": "COMPLETED",
+      "hardware": "CPU",
+      "artifact": "runs/reproduction_2026_12_09/newton/comparison.json",
+      "details": "four candidates at 32 64 and 96 projected features",
+      "artifact_review": "VERIFIED_2026_12_09",
+      "workspace_availability_2026_12_09": "PRESENT"
+    },
+    {
+      "experiment_id": "audit-reproduction-20261209",
+      "dataset_version": "synthetic-fixed-loss-v1",
+      "method": "rectangular paired and combined",
+      "seed": "42",
+      "status": "COMPLETED",
+      "hardware": "CPU",
+      "artifact": "runs/reproduction_2026_12_09/paired_audit.json",
+      "details": "1000 replicates per scenario and audit size",
+      "artifact_review": "VERIFIED_2026_12_09",
+      "workspace_availability_2026_12_09": "PRESENT"
+    },
+    {
+      "experiment_id": "nucls-inventory-reproduction-20261209",
+      "dataset_version": "nucls-anchors-sha256-c648f5ef",
+      "method": "aggregate vote and patient inventory",
+      "seed": "NA",
+      "status": "COMPLETED",
+      "hardware": "CPU",
+      "artifact": "artifacts/nucls_anchor_inventory.json",
+      "details": "1358 anchors and five patients without consensus columns",
+      "artifact_review": "VERIFIED_2026_12_09",
+      "workspace_availability_2026_12_09": "PRESENT"
+    },
+    {
+      "experiment_id": "local-information-reproduction-20261209",
+      "dataset_version": "linear-Gaussian-two-parameter-toys",
+      "method": "exact subsets versus greedy",
+      "seed": "NA",
+      "status": "COMPLETED",
+      "hardware": "CPU",
+      "artifact": "artifacts/local_information/complementarity.json",
+      "details": "two controlled local information scenarios",
+      "artifact_review": "VERIFIED_2026_12_09",
+      "workspace_availability_2026_12_09": "PRESENT"
+    },
+    {
+      "experiment_id": "reference-check-20261209",
+      "dataset_version": "synthetic-binary-fixtures",
+      "method": "scalar refit and repeat-vote enumeration",
+      "seed": "NA",
+      "status": "COMPLETED",
+      "hardware": "CPU",
+      "artifact": "artifacts/local_information/independent_reference.json",
+      "details": "independent checks of logits and outcome probabilities",
+      "artifact_review": "VERIFIED_2026_12_09",
+      "workspace_availability_2026_12_09": "PRESENT"
+    },
+    {
+      "experiment_id": "workbench-reproduction-20261209",
+      "dataset_version": "officehome-sha256-4b3ee939",
+      "method": "Chromium and API replay",
+      "seed": "42",
+      "status": "COMPLETED",
+      "hardware": "CPU",
+      "artifact": "runs/reproduction_2026_12_09/workbench_playwright.json",
+      "details": "two checks passed against the reproduced Art fold model",
+      "artifact_review": "VERIFIED_2026_12_09",
+      "workspace_availability_2026_12_09": "PRESENT"
+    },
+    {
+      "experiment_id": "phase0-dataset-feasibility-20261209",
+      "dataset_version": "crowdgleason-v1_and_camelyon17-v1.0_and_midogpp",
+      "method": "publisher digest and development metadata audit",
+      "seed": "NA",
+      "status": "COMPLETED",
+      "hardware": "CPU",
+      "artifact": "docs/evidence/phase0_dataset_feasibility_2026_12_09.json",
+      "details": "development vote overlap and official training-group counts without any curated test labels",
+      "artifact_review": "VERIFIED_2026_12_09",
+      "workspace_availability_2026_12_09": "PRESENT"
+    }
+  ],
+  "artifact_inventory": {
+    "configs/.gitkeep": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "configs/balanced_factorial.json": {
+      "bytes": 786,
+      "sha256": "88051f0c457fc1f386c6feac5332fa173f2e87b5b31d7e3e0389f6c9ea3dd4f0"
+    },
+    "configs/competitive_benchmark.json": {
+      "bytes": 422,
+      "sha256": "7b01f9487ad928a735f5aa8b49675ed0faba1f0c22ed362bd051e91750ee1733"
+    },
+    "configs/cps_collective_rank.json": {
+      "bytes": 412,
+      "sha256": "55b137ea80df9210506f066cf5b25637027e649c2d97944ded71c8ed5964023a"
+    },
+    "configs/cps_domain_envelope_benchmark.json": {
+      "bytes": 595,
+      "sha256": "77cc08294c1891e474eb3fdc9e528e51d42f788d13c6411607079102dc3cc4d1"
+    },
+    "configs/cps_final_planning_budget.json": {
+      "bytes": 199,
+      "sha256": "03d4bf6984d5b735ae8583760ec3b24327901167283c0d553036cf6812755727"
+    },
+    "configs/cps_final_validation.json": {
+      "bytes": 477,
+      "sha256": "f6279dc59180aa7f7f4332a2b424d174dbd47251ef4dedf3ac2def49dba4f8cf"
+    },
+    "configs/cps_joint_dominance.json": {
+      "bytes": 745,
+      "sha256": "18fd5ae93336506dd0826784795b129626b97006b8dd6a62e3e56b18461a2d80"
+    },
+    "configs/cps_persist_benchmark.json": {
+      "bytes": 880,
+      "sha256": "cbfad5bf9eebee5e0965ceb2607f109599990e25b4481cd4990e68f155d125cb"
+    },
+    "configs/cps_release_benchmark.json": {
+      "bytes": 977,
+      "sha256": "39a7651e25f1e48bfa00cab0a675b50c96096f6ffed415b04adcc6d11cc2bc1b"
+    },
+    "configs/decision_diagnostic.json": {
+      "bytes": 423,
+      "sha256": "94425a6229aa5d2dde5d18e0b70104641ee11f046e3a0b77ba9bcc01bdb43134"
+    },
+    "configs/equal_resource_validation.json": {
+      "bytes": 558,
+      "sha256": "9fd0d98277a476d89aa74a5de6f69061002950e551dac44e1b33e174d6d0a5a6"
+    },
+    "configs/expanded_development_supervision.json": {
+      "bytes": 482,
+      "sha256": "1985efe917c764887a479e21ad366650be436d3455091bc851b8f55ca3f11117"
+    },
+    "configs/final_consolidation.json": {
+      "bytes": 429,
+      "sha256": "af87325d5b4fb33a8182b958d02a162371cc09519f423cb44bbaf5bf8b8cc0e5"
+    },
+    "configs/final_development_replay.json": {
+      "bytes": 1270,
+      "sha256": "0620a3a3a1a5972e892553efbe84332c8e3e19582cea9d28c6ba896142ade2d2"
+    },
+    "configs/fixed_reference_decision.json": {
+      "bytes": 278,
+      "sha256": "54d3d578ef6338c78670707701878e0b38409bd382085293daef09569ae8c574"
+    },
+    "configs/information_risk_protocol.json": {
+      "bytes": 502,
+      "sha256": "3cb31420053e712c204ab4f87ca9c6c946b157a14e2979edb32468343d73822e"
+    },
+    "configs/pair_complementarity.json": {
+      "bytes": 509,
+      "sha256": "32272ff4d6e79b2c9490415080a475b15e2cad52ad9e1a99bf364933fc4653ab"
+    },
+    "configs/predictive_headroom.json": {
+      "bytes": 380,
+      "sha256": "c3974f2d724331de565a10ca4ead6e6a85199429341ab707fcec14d3042c3015"
+    },
+    "configs/refit_approximation.json": {
+      "bytes": 450,
+      "sha256": "29848e5657a7654c67cfd82f181f0fd0fff373e7cf0e12ad9b260353427e5595"
+    },
+    "configs/refit_margin_diagnostic.json": {
+      "bytes": 457,
+      "sha256": "e84f8e6493243359b270c61f214151b489e903c7d72056fde476f15978ed2f76"
+    },
+    "docs/EXPERIMENT_LEDGER.csv": {
+      "bytes": 6581,
+      "sha256": "6e526c9ec7ea9bf644ddd806bf84b028117bd62e7506575c2feb38b78424e2dc"
+    },
+    "docs/evidence/annotation_value_recheck.json": {
+      "bytes": 15605,
+      "sha256": "d201b91a14d246f3e2e506b62a2bad2dfb0e350d636d1dc18a3242a8e80068aa"
+    },
+    "docs/evidence/annotation_value_text_overlap.json": {
+      "bytes": 18056,
+      "sha256": "e814f40c9f7ce0afbf061bcd0d7c1722f0bbfb5965a8b91e5adb333bfede85f2"
+    },
+    "docs/evidence/balanced_factorial/budget_results.csv": {
+      "bytes": 303133,
+      "sha256": "4ad551a883c378185bbb6b1dd9438f4898ddd6abc24c341e68c5c2c02afe92f5"
+    },
+    "docs/evidence/balanced_factorial/curves.csv": {
+      "bytes": 1447985,
+      "sha256": "1d32c0dc24069a3380f9b4de04d16135548e196ce8b02c20c67a7f7e96fd3ee2"
+    },
+    "docs/evidence/balanced_factorial/factorial_effects.pdf": {
+      "bytes": 21426,
+      "sha256": "6826bd472410d49788b61a7d2e61f2addd92a3e7a8d3489b03425a22708c18fd"
+    },
+    "docs/evidence/balanced_factorial/learning_curves.pdf": {
+      "bytes": 23747,
+      "sha256": "4921fc10f8d5875e7d297f272fdbe0354a2204e8ecf4497e8134129e5fc72c38"
+    },
+    "docs/evidence/balanced_factorial/manifest.json": {
+      "bytes": 6793,
+      "sha256": "1ceafa319629579bf0579451d3b0087be958e51b0892b356144e98121e7ee3f2"
+    },
+    "docs/evidence/balanced_factorial/paired_effects.csv": {
+      "bytes": 71266,
+      "sha256": "74965ca81afb18e065d10ba0ac95232a5de3ebf267aa22ea12bce738f54d5ab9"
+    },
+    "docs/evidence/balanced_factorial/paired_target_costs.csv": {
+      "bytes": 22571,
+      "sha256": "2ece71ccc15bef3c38b27e29857732ce2a05be8a23792e345b09f5cf93fe8b84"
+    },
+    "docs/evidence/balanced_factorial/prevalence.csv": {
+      "bytes": 377767,
+      "sha256": "1eaf41dd5290d96e516b99affe5f3ff56c3696e2ee23dd0a1eb71b1d230910c0"
+    },
+    "docs/evidence/balanced_factorial/runtime.pdf": {
+      "bytes": 20515,
+      "sha256": "bbab4e8319b6a4fe884aefa249c16a44ff79c8e583e3a9965bcfdd4a90a046be"
+    },
+    "docs/evidence/competitive_release/optimization.csv": {
+      "bytes": 20762,
+      "sha256": "b0ccf31e93e629106cbd90d548cb2d648b3d45e8692b1c51d3db6242b4841b23"
+    },
+    "docs/evidence/competitive_release/optimization.png": {
+      "bytes": 197529,
+      "sha256": "1228f23e2784f70acecd906e725065cdacfae0fd73c8883254f0267e5f73d02b"
+    },
+    "docs/evidence/competitive_release/paired_target_costs.csv": {
+      "bytes": 6838,
+      "sha256": "05ca435dfa9ba12666682822a60936afc25af620fd76f19fa0bd0fd6f3eaa49c"
+    },
+    "docs/evidence/competitive_release/predictions.png": {
+      "bytes": 80928,
+      "sha256": "b6eed71acb8788ae946bdf5a708b1f699af110970497b87d113f9f1a01cc704a"
+    },
+    "docs/evidence/competitive_release/predictive.csv": {
+      "bytes": 13730,
+      "sha256": "9512de206b1fa91ab441143b59a879057309dc3309dda7b3a2a6fe67b7be3fb9"
+    },
+    "docs/evidence/competitive_release/run_summary.json": {
+      "bytes": 462411,
+      "sha256": "45aaeb5a636b82022508761225bb22eba3f503275991d5b430ad1502f2dbd355"
+    },
+    "docs/evidence/competitive_release/target_hits.csv": {
+      "bytes": 8563,
+      "sha256": "93890130418b92b74e6a7ea72fa4640cb618e939db9b9e77f5a3a885d6c269ce"
+    },
+    "docs/evidence/cps_collective_benchmark.svg": {
+      "bytes": 84908,
+      "sha256": "8083f10bd95be40726f7bb52a3215c9b0d84caf1323b0c444e5774cab48d4704"
+    },
+    "docs/evidence/cps_collective_rank.json": {
+      "bytes": 63468,
+      "sha256": "a22a617152517f12678458f96b29c8540016abb32bd6690f342be37adf099bde"
+    },
+    "docs/evidence/cps_collective_real.json": {
+      "bytes": 56861,
+      "sha256": "d7d2cb37e576aef5416765fa355ea6f8bf780f80fc8544ea3a45175fa9fa7888"
+    },
+    "docs/evidence/cps_collective_real.svg": {
+      "bytes": 25988,
+      "sha256": "87ca77acc35ffc54675224c13ccb73a712be17ab018cce8f838a84fb63018670"
+    },
+    "docs/evidence/cps_collective_text_overlap.json": {
+      "bytes": 10831,
+      "sha256": "4a3d203a9bccf7b054db7de9cd704ff4627ebc8b4cc67c05bc8937ea25f00858"
+    },
+    "docs/evidence/cps_conditional_uncertainty_2026_12_09.json": {
+      "bytes": 4709,
+      "sha256": "c918acd498ced1ac9f54369c99bb6844fc5310835777a43b69951462f0b05867"
+    },
+    "docs/evidence/cps_development_2026_12_09.json": {
+      "bytes": 1041365,
+      "sha256": "bf905394e3bbd4a2ee1f8c8c7f675a34586b3224a4abe2233054ca8b33634dea"
+    },
+    "docs/evidence/cps_domain_envelope.json": {
+      "bytes": 18689,
+      "sha256": "236a3b54d2f499f82c8dca54a34b6a8094c240494371f75b519f33f4b6305675"
+    },
+    "docs/evidence/cps_domain_envelope_officehome.json": {
+      "bytes": 39515,
+      "sha256": "66081df2eef2ad97f5b73bf5231896018aaf4c1a3ec55900f1fce79b71d545f8"
+    },
+    "docs/evidence/cps_final_adaptive.json": {
+      "bytes": 172048,
+      "sha256": "25deb1925dee1725b06ffac678e460f35a21c16a9d2257f12db38338d7939b47"
+    },
+    "docs/evidence/cps_final_adaptive.svg": {
+      "bytes": 35169,
+      "sha256": "89a8988e8f4f4efe7992b9aad5377bfba719d397ded22d84a5cd86780f6a998d"
+    },
+    "docs/evidence/cps_final_batches.json": {
+      "bytes": 14144,
+      "sha256": "ef0adc1ab281c478c1dd78d8a12ba2f1b174d207153c3181db38673c8d486530"
+    },
+    "docs/evidence/cps_final_planning_budget.json": {
+      "bytes": 9640,
+      "sha256": "b5575622e5a9df2629d18681077398ec7d6dc029c6e4c80b2aa5a8db8bbfd589"
+    },
+    "docs/evidence/cps_final_supervised_budget.json": {
+      "bytes": 12281,
+      "sha256": "eb2900d9fb51d510c2d32fd8cbbae5d2882112d13021033b8a8c0c3a175ba65b"
+    },
+    "docs/evidence/cps_final_support.json": {
+      "bytes": 81974,
+      "sha256": "50cd5feb628cda66d23b4660dab327bc2d9f12af71ce577b5bd631f70acac75c"
+    },
+    "docs/evidence/cps_final_text_overlap.json": {
+      "bytes": 13738,
+      "sha256": "9b622d1f493b62ed269519a2a92f657f8399e2e21a7909876e1733cd5fb1eab4"
+    },
+    "docs/evidence/cps_final_validation.svg": {
+      "bytes": 42526,
+      "sha256": "27d251e30f6716cef56f0670fede40ed3d0e97985a03d0ae9dd4b0d12a10fc8f"
+    },
+    "docs/evidence/cps_joint_dominance.json": {
+      "bytes": 27206,
+      "sha256": "f990170fcab2590d8d5858873b7153c6929acc8d750912c1036d1e2774b3de2a"
+    },
+    "docs/evidence/cps_joint_officehome.json": {
+      "bytes": 57513,
+      "sha256": "86139f1dd521ab3db4f41ef0f36b6dc478646b86783cc559966d1f09529d8719"
+    },
+    "docs/evidence/cps_joint_real.json": {
+      "bytes": 19975,
+      "sha256": "d289644d4de589289a565bff67ad73330fda2714e3eff90bde4f654e414e4867"
+    },
+    "docs/evidence/cps_joint_text_overlap.json": {
+      "bytes": 6098,
+      "sha256": "6735fb798cd8f8a3f1714017e7bcba8dd4296c363a2f1e73868bc7980a4b8dee"
+    },
+    "docs/evidence/cps_persist_midog_witness.json": {
+      "bytes": 630,
+      "sha256": "6a15616bc972013f65a9891e6a944bf9963b58c13404f60f4ecaa51c4a243776"
+    },
+    "docs/evidence/cps_persist_real.json": {
+      "bytes": 131013,
+      "sha256": "e9f62afcd887a6cca24e0f9b36c29926fb4d5305af9b09a2b3615a9bbf31421a"
+    },
+    "docs/evidence/cps_persist_real.svg": {
+      "bytes": 45279,
+      "sha256": "1a3a08bd7656d6a96a7c38b0c26878a6dcff45141dde7b07638ea752538c4bae"
+    },
+    "docs/evidence/cps_persist_synthetic.json": {
+      "bytes": 304311,
+      "sha256": "595fba52a9d1508bd3a57be6f7dc9fc3eb6685a24225a3112e4eb0df3c1aa671"
+    },
+    "docs/evidence/cps_persist_synthetic.svg": {
+      "bytes": 75513,
+      "sha256": "917ea983fa7ad89cbdc0d07810ebc1423a0d10eed5f072e092ed496a81914fde"
+    },
+    "docs/evidence/cps_persist_text_overlap.json": {
+      "bytes": 16899,
+      "sha256": "d779e03522a1b9c852f286d130b686d5fa0841b72c5481b8c91d9d3711b1ea83"
+    },
+    "docs/evidence/cps_release_pinned_reference_qr.json": {
+      "bytes": 13308,
+      "sha256": "7c31e7deeab7057ec0ecf07003356ba2a014ed966e8774d3a78c6b646bbc513f"
+    },
+    "docs/evidence/cps_release_pinned_windows.json": {
+      "bytes": 4856,
+      "sha256": "2e6524fdf2dbab63ca8e3c6e765d30ed60e43dff656e31e51597a49697421fe8"
+    },
+    "docs/evidence/cps_release_reference_qr.json": {
+      "bytes": 13314,
+      "sha256": "aed8737138cb2d17c2c9e89d89da2878c2be3a8e5d2accc089d5dae22acb74c6"
+    },
+    "docs/evidence/cps_release_windows.json": {
+      "bytes": 4868,
+      "sha256": "156b16215b2f40094befcf10d60ddf304250257711d4e2fa05e0986a2e6fc253"
+    },
+    "docs/evidence/decision_diagnostic/gate.json": {
+      "bytes": 1673,
+      "sha256": "d0ceadb0ddd4308677d19d07586785666daa6db7534708584f3f2d32e66dbc13"
+    },
+    "docs/evidence/decision_diagnostic/paired_fixed_states.csv": {
+      "bytes": 23259,
+      "sha256": "cf6d9191346b84ff5c1ed372e63f4c57a8e2c7811d9f54b5c5484a383108d011"
+    },
+    "docs/evidence/decision_diagnostic/sample_convergence.csv": {
+      "bytes": 4849,
+      "sha256": "05b77ac531f7086675bf6abea6130bd3e983e29c9fc2fbca1d8422cc255792af"
+    },
+    "docs/evidence/decision_identification/controlled.csv": {
+      "bytes": 952,
+      "sha256": "bf13ce9fd66892b28df83998ed9420a612c10cfacc38b4c8795822487e8900c5"
+    },
+    "docs/evidence/decision_identification/controlled.png": {
+      "bytes": 48286,
+      "sha256": "2ed2885412ad880ba62428b648f124353c72b54f034d69cc4a71a9f1b5f05580"
+    },
+    "docs/evidence/decision_identification/controlled_trials.json": {
+      "bytes": 334130,
+      "sha256": "4587e32052f438caefa209c2706b34e8a3f502bfb4e9c9b3d5719cfd6b99821f"
+    },
+    "docs/evidence/decision_identification/development.csv": {
+      "bytes": 6460,
+      "sha256": "47811e435813c0192594f6f5a89b98e654351ca0469c41898f6dace824e18db9"
+    },
+    "docs/evidence/decision_identification/development.png": {
+      "bytes": 54756,
+      "sha256": "c6d036242c6474e6f7ac95b7ca6f9d7be2e35e096dfe215eec0610645017de81"
+    },
+    "docs/evidence/decision_identification/development_runs.json": {
+      "bytes": 106718,
+      "sha256": "a04c1ddd5fb81e1769f3066171ff9a3a67ef43c11f07adeadf4f0315f1725e77"
+    },
+    "docs/evidence/decision_identification/input_digests.json": {
+      "bytes": 417,
+      "sha256": "da83af281deb54ebab535f68a29ed836b604288c68ab770dd26bdf64abb3d48b"
+    },
+    "docs/evidence/development_reproduction_2026_12_09.json": {
+      "bytes": 135344,
+      "sha256": "8c483e14c38e268e28dfa4d5445f8a8f4ed9fa286be568d87dc0db57d0fdcfb7"
+    },
+    "docs/evidence/equal_resource/analysis.json": {
+      "bytes": 277534,
+      "sha256": "aaf142a04eafcde08d1d2c5c7f5695c66b0b769ef0a0b689d2020bae7681f34a"
+    },
+    "docs/evidence/equal_resource/audit_ledger.csv": {
+      "bytes": 24749,
+      "sha256": "3b774eefab08644b6e457ce71dac1e22533138f33c9d2159e50820729143aae0"
+    },
+    "docs/evidence/equal_resource/candidate_width.png": {
+      "bytes": 364917,
+      "sha256": "80171bad46688d2f2b12b4e943aa25b67ed9b6285d41c61374f3479839a80d64"
+    },
+    "docs/evidence/equal_resource/learning_curves.csv": {
+      "bytes": 435758,
+      "sha256": "bed038dd3f83b30d8a9381ef456675ec979d6b7514d0ef5f1215b1ea05a8f56a"
+    },
+    "docs/evidence/equal_resource/learning_curves.png": {
+      "bytes": 222911,
+      "sha256": "4c6d32b7fd4c3b4fb105fdae40eaa56ea17ea76b546e19ba9a8426336c6baa58"
+    },
+    "docs/evidence/equal_resource/optimization.csv": {
+      "bytes": 57709,
+      "sha256": "a44a0be55cefec6f52a317fd014a3b595ec999ea520329fa556a4e2a3b27f78d"
+    },
+    "docs/evidence/equal_resource/optimization.png": {
+      "bytes": 106331,
+      "sha256": "c8a7d4d969931ea43d07e0b1e65a6e8d72a65a7b67d280b845c65f86073bd534"
+    },
+    "docs/evidence/equal_resource/predictive.csv": {
+      "bytes": 69495,
+      "sha256": "5d17dc891f17ff126b4a9229cc46e86a36883d222bfd6d81116139b525d89fef"
+    },
+    "docs/evidence/equal_resource/rank_audit.csv": {
+      "bytes": 1222,
+      "sha256": "28b81206d771d39f7e518a4293fc7b4d9ca17d02e4ad1b505b0f705e4a3ac447"
+    },
+    "docs/evidence/expanded_supervision/curves.csv": {
+      "bytes": 1003026,
+      "sha256": "fca4456b0e8b3f9892c1e129bb154be5b8e132880682317761387489ac38060d"
+    },
+    "docs/evidence/expanded_supervision/learning_curves.pdf": {
+      "bytes": 22023,
+      "sha256": "b18fdf1c0a4443215b52077788cb19f61f89fceb0781220bc716a8dabaed4e73"
+    },
+    "docs/evidence/expanded_supervision/learning_curves.png": {
+      "bytes": 268690,
+      "sha256": "71d36909227d36cdf92cad8dd29a2920437f761e7d93bde784bab0e95a2e9771"
+    },
+    "docs/evidence/expanded_supervision/paired_area.csv": {
+      "bytes": 6720,
+      "sha256": "044d72303a0040528e9ec9b9b0fde9af091d07fb196fda29e6a086a166ebd695"
+    },
+    "docs/evidence/expanded_supervision/report.json": {
+      "bytes": 58453,
+      "sha256": "ceaa5dceff23dc032d02dcd3d478d2b935d2dcfbf30d9467d2651ab7475a5553"
+    },
+    "docs/evidence/final_consolidation/allocation_effects.png": {
+      "bytes": 61605,
+      "sha256": "fd2d638625e8f085e3043dd844fb1b0d546dac4e8cc92248fce4230720d6d4d7"
+    },
+    "docs/evidence/final_consolidation/curves.csv": {
+      "bytes": 253425,
+      "sha256": "556d05ff551aeedae807a65cdaa5b0f6f205e7ed6256dd3b546033da74f14920"
+    },
+    "docs/evidence/final_consolidation/endpoints.csv": {
+      "bytes": 22694,
+      "sha256": "aab0b295b44d7b87d9ea1ed5290d0c8824fec384a8fbee39e0eb5484045e58a1"
+    },
+    "docs/evidence/final_consolidation/learning_curves.png": {
+      "bytes": 155337,
+      "sha256": "0d6985be82af30b329e1c4ce870d1177f1c1835ba7281334fe7140f3985e0baf"
+    },
+    "docs/evidence/final_consolidation/report.json": {
+      "bytes": 1620056,
+      "sha256": "94fc122d4d1d02b0ba6653d81ca7bcf977b48cef27abea0546807d2e4c49fd68"
+    },
+    "docs/evidence/final_release/checkpoint_hashes.json": {
+      "bytes": 172295,
+      "sha256": "03e501b7ac739f3c4a8de72a510562ce53d2d49dc36291e6b4e7999251ab42e6"
+    },
+    "docs/evidence/final_release/final_development_metrics.csv": {
+      "bytes": 79943,
+      "sha256": "f54883c7231a84c5c37c54c7599304a01910d0c0f08ed32e14c124520afb9a4b"
+    },
+    "docs/evidence/final_release/final_development_summary.json": {
+      "bytes": 48248,
+      "sha256": "56be562003e5cb6deaeeb3c8bee55cea0b0fcb3fc16d87ee02de87e76f7ded95"
+    },
+    "docs/evidence/final_release/final_mlp.json": {
+      "bytes": 100357,
+      "sha256": "3c35406c67e2ea838cc9388bc21e6badd2d883f357995a0bba369cb3422e9e6f"
+    },
+    "docs/evidence/final_release/manuscript_text_overlap.json": {
+      "bytes": 18543,
+      "sha256": "2f0b4cd0ba25f9369da5856ada69576f97988637bd05e5f8e976f0be27bae156"
+    },
+    "docs/evidence/final_release/release_allocation.png": {
+      "bytes": 108919,
+      "sha256": "444fa2e912cacb83a0faaf4f32279118e80742891df1f83e0f8e4c48fe5fb0ef"
+    },
+    "docs/evidence/final_release/release_learning.png": {
+      "bytes": 330916,
+      "sha256": "5c81e2cbbac6083b1f0ff022f64f60bf9eb6722385a46db82917b09f1668b1c5"
+    },
+    "docs/evidence/final_release/release_predictive_metrics.png": {
+      "bytes": 151635,
+      "sha256": "b4e73d0016fa66cee566dc4fc45434cafae33fe33c0d704cc5902100018dfbc9"
+    },
+    "docs/evidence/final_release/release_roles_memory.png": {
+      "bytes": 78234,
+      "sha256": "88618b7e9d7b5ab67a0b5e6d1da2ff4874b931dcc932c0e8b5eb9bc2cbbd2530"
+    },
+    "docs/evidence/final_release/trajectories/camelyon17-core.json.gz": {
+      "bytes": 233877,
+      "sha256": "1266fb11ebb06eee622a41b2a82bb6933d468b7c80c9cbbb9c975937ce434284"
+    },
+    "docs/evidence/final_release/trajectories/camelyon17-paid.json.gz": {
+      "bytes": 23832,
+      "sha256": "6bed57f9256319237812f01c83cfb8f4bc1e2a3fcd06cd4a70a542d52ccafa88"
+    },
+    "docs/evidence/final_release/trajectories/camelyon17-price.json.gz": {
+      "bytes": 19075,
+      "sha256": "5c653b0fb45f33b9009ea44b7d31eb494503f838606db7855d4f108356a4958a"
+    },
+    "docs/evidence/final_release/trajectories/cifar10n-core.json.gz": {
+      "bytes": 3385810,
+      "sha256": "d7c566ab1244b91bcc895d3e9c3a97bcf6f38752ceec8d7714aa6a842c2ef536"
+    },
+    "docs/evidence/final_release/trajectories/cifar10n-relabeling.json.gz": {
+      "bytes": 126589,
+      "sha256": "a81489d2e08968feaa4f1adcaf44c7a65cb458eb4c620d6bc13a6be20b47df8f"
+    },
+    "docs/evidence/final_release/trajectories/midog25-core.json.gz": {
+      "bytes": 465373,
+      "sha256": "9c045b17a7bbb5faa1b1039a765d3f70222fdc46d58d38d6a5bbcee521797864"
+    },
+    "docs/evidence/final_release/trajectories/midog25-paid.json.gz": {
+      "bytes": 50803,
+      "sha256": "9c5c2a6a54cf743f81b60a331a1a6f0e408c8d1830d3aa218f5cd10d972fd9fe"
+    },
+    "docs/evidence/final_release/trajectories/midog25-price.json.gz": {
+      "bytes": 38918,
+      "sha256": "b2daaf193d49ee4e1e989269aaa4a49c81d5187bfde7e5a30b060d93d817d18f"
+    },
+    "docs/evidence/final_release/trajectories/midog25-relabeling.json.gz": {
+      "bytes": 19186,
+      "sha256": "3b54207902f348e5a71f239905a88d253ec9f7654222b39f3287773365618343"
+    },
+    "docs/evidence/final_release/trajectories/officehome-core.json.gz": {
+      "bytes": 2177348,
+      "sha256": "c2738ac54c09371dae756080ce7ff9f2370f709c9e8b4941035e18acfda0aa2b"
+    },
+    "docs/evidence/fixed_reference/gate.json": {
+      "bytes": 2983,
+      "sha256": "e104d131cb3b7f4e68de9bf1a937f564c1b43b6211e797f14d0dc3afb3fa9831"
+    },
+    "docs/evidence/fixed_reference/paired_results.csv": {
+      "bytes": 104208,
+      "sha256": "454a3cf791cdedf9ac19af3f88df94b2d1a3809a89371dd9eaaad057acda3b56"
+    },
+    "docs/evidence/fixed_reference/sample_stability.csv": {
+      "bytes": 199152,
+      "sha256": "705b9028e25e32f47c35ad9904b4ab2b6c47ed10f4d753d8383d6048ab4607ae"
+    },
+    "docs/evidence/information_risk_adaptive.json": {
+      "bytes": 4500074,
+      "sha256": "c33ca7a88017b4874904a8389d841815df22b86b03eb48be18e2547989618f09"
+    },
+    "docs/evidence/information_risk_adaptive.svg": {
+      "bytes": 67429,
+      "sha256": "3a8a9edf4e82103264e74a72e58836eff408c6520b18ef6ccd1cf2daf44a065f"
+    },
+    "docs/evidence/information_risk_alignment.svg": {
+      "bytes": 56566,
+      "sha256": "b31ad3699e58d4de33b1c35106cfeeabef273e8113a3f75b61f9bda21e35f36b"
+    },
+    "docs/evidence/information_risk_allocation.svg": {
+      "bytes": 29126,
+      "sha256": "c2e16a92198aa55a075238939cee167b7db88366c723d72223d7fd1949d271e3"
+    },
+    "docs/evidence/information_risk_controls.json": {
+      "bytes": 305109,
+      "sha256": "cd459fe06eb845117d7efbd031efc9d3c59bd5691f7b9686bb760cbb98312729"
+    },
+    "docs/evidence/information_risk_diagnostic.json": {
+      "bytes": 1268464,
+      "sha256": "c8eabbfe41fb8e5d64d6d69dc4f6b64963e804eae7d0bc815f9164a5a41fe54c"
+    },
+    "docs/evidence/information_risk_fixed_state.svg": {
+      "bytes": 32760,
+      "sha256": "cb1dab7fbca76a9fc70a96c1ca9ef560168ef96b8d02db4de4e3f7a10473432c"
+    },
+    "docs/evidence/information_risk_native.json": {
+      "bytes": 66520,
+      "sha256": "5a4eae7a9f3909ffb26036f14ace91503ceb92ad9247ffa923a99c2d240c0e58"
+    },
+    "docs/evidence/information_risk_text_overlap.json": {
+      "bytes": 18035,
+      "sha256": "c6cc7dcd9b2cdbd15cc8742e5498fb7b6719ceea2e1ba79d8eb8f0e062f66e82"
+    },
+    "docs/evidence/pair_complementarity/camelyon17.json": {
+      "bytes": 14535,
+      "sha256": "e03cfdfe87218093590ad5d05ef1046495f4abec6a465c99c7f57bb73feade8e"
+    },
+    "docs/evidence/pair_complementarity/cifar10n.json": {
+      "bytes": 28385,
+      "sha256": "dcfafaadcc080ba6f1ca9e8d424bcf96e2401faafe3e23c73fcfca77734f4753"
+    },
+    "docs/evidence/pair_complementarity/headroom_and_pair_effects.pdf": {
+      "bytes": 21370,
+      "sha256": "19f900b2e0d320df261615a9bb7cdc920d53c87f9b01077e4a58f314dbe2b451"
+    },
+    "docs/evidence/pair_complementarity/headroom_and_pair_effects.png": {
+      "bytes": 77274,
+      "sha256": "871e3b0e92d274ce88aadc4c31606b01c122c739b52efe2235a964aecf6d4953"
+    },
+    "docs/evidence/pair_complementarity/midog25.json": {
+      "bytes": 27727,
+      "sha256": "404b891b4f8d2e76faed4a6593d55a26cf3a299af56fb87a2c3c9d0207a39dc4"
+    },
+    "docs/evidence/pair_complementarity/officehome.json": {
+      "bytes": 19637,
+      "sha256": "7ee2fcd9440fbee4ca8d2e9ace43d922002574a50f87bf3a8bc01278ca5b6ed6"
+    },
+    "docs/evidence/pair_complementarity/paired_results.csv": {
+      "bytes": 41238,
+      "sha256": "3f586d551db322be6dfde40119585007f124308ae73bb1eb62eb6f3063781722"
+    },
+    "docs/evidence/pair_complementarity/report.json": {
+      "bytes": 42564,
+      "sha256": "a00057fd66319f3d098cf11e2016953e4f3d0c0b3f51c40e69a83ca259d89709"
+    },
+    "docs/evidence/pair_complementarity/singleton_openings.csv": {
+      "bytes": 9535,
+      "sha256": "e8e605b8c9f3f6dbf2a8faf2dc3b153808bf607bbd9fefca8b8971e94c28adf4"
+    },
+    "docs/evidence/pair_complementarity/singleton_sources/refit_approximation-camelyon17.json.gz": {
+      "bytes": 12000,
+      "sha256": "0165af18e346c7c1d082eaab3418a02f566eaac0011b4720738cb4e3d0811971"
+    },
+    "docs/evidence/pair_complementarity/singleton_sources/refit_approximation-cifar10n.json.gz": {
+      "bytes": 16141,
+      "sha256": "57cdc9aefa54df9a1f6613f22f28f7b698b012b7066be1d6f929ff55b6b7ffce"
+    },
+    "docs/evidence/pair_complementarity/singleton_sources/refit_approximation-midog25.json.gz": {
+      "bytes": 15426,
+      "sha256": "b9355674c8be8949f4d1eb917246358ddb719ef559fea35a0b975220322e80ac"
+    },
+    "docs/evidence/pair_complementarity/singleton_sources/refit_approximation-officehome.json.gz": {
+      "bytes": 7738,
+      "sha256": "96117ce3ddc287cd6910a3e219c0ac3671f09dc1fd5b61b65e72855aa89f5107"
+    },
+    "docs/evidence/pair_complementarity/singleton_sources/refit_margin-camelyon17.json.gz": {
+      "bytes": 7552,
+      "sha256": "8658259c5f3a39035e62b2feeccc99c9baaebeadfdbb29a396b07dce42fe9c87"
+    },
+    "docs/evidence/pair_complementarity/singleton_sources/refit_margin-cifar10n.json.gz": {
+      "bytes": 9310,
+      "sha256": "54b1045be019549ad3de4b397323483911b2bb098882bb48706b7cd0500cedf1"
+    },
+    "docs/evidence/pair_complementarity/singleton_sources/refit_margin-midog25.json.gz": {
+      "bytes": 11162,
+      "sha256": "80374adb4f044951f554786b87a7a121af1dbfd68d5d5862abc470b01e440e08"
+    },
+    "docs/evidence/pair_complementarity/singleton_sources/refit_margin-officehome.json.gz": {
+      "bytes": 4622,
+      "sha256": "01f4ca31ee69e279e8ba7f8ee5df117d4508a0f58838e6d7ae3acf0583cd7df1"
+    },
+    "docs/evidence/phase0_dataset_feasibility_2026_12_09.json": {
+      "bytes": 2273,
+      "sha256": "cf99867df94a0da9b25ab3726ca06d97e95167cbc180515c1f571ffd77c56356"
+    },
+    "docs/evidence/predictive_headroom/active_configurations.csv": {
+      "bytes": 656,
+      "sha256": "e48283c9ae7046bfb85195b425bf0370514bb6ab5a8752613142a08879aba6ef"
+    },
+    "docs/evidence/predictive_headroom/budget_results.csv": {
+      "bytes": 82179,
+      "sha256": "74095b0c8699bc02758bcd11dde61f5d184ec38e0ff6c7f97c6a43399a9b4950"
+    },
+    "docs/evidence/predictive_headroom/learning_curves.csv": {
+      "bytes": 443967,
+      "sha256": "faa1da6fe83d37937190502d0087d8353438ea4a5e806505f30cc4c90deada0c"
+    },
+    "docs/evidence/predictive_headroom/learning_curves.png": {
+      "bytes": 676053,
+      "sha256": "3f4f1aec9d61a0ae30c9643b030a1ce8dbc972fa1e2b88272f0a89d5799864a8"
+    },
+    "docs/evidence/predictive_headroom/oracle_confusion_and_metrics.json": {
+      "bytes": 1137459,
+      "sha256": "de4e79f3ea0953e5948ec06db366df5b3dbc6721f7f531d8cf5c6481b8de0b75"
+    },
+    "docs/evidence/predictive_headroom/oracle_models.csv": {
+      "bytes": 40518,
+      "sha256": "247d8bdf873101e04311971c9b429cca5a21f9892b661d8b564769235b136e72"
+    },
+    "docs/evidence/predictive_headroom/paired_effects.csv": {
+      "bytes": 100183,
+      "sha256": "efc1a6c7d4923918f9118309d1adf957e2ab3a66921b40d30a78604d7c924c0d"
+    },
+    "docs/evidence/predictive_headroom/screening_profiles.csv": {
+      "bytes": 1071,
+      "sha256": "d732c05a0b6448f3ac97d7b61a9f7f5ce62ebfc2864fd32767c1732be2081ea3"
+    },
+    "docs/evidence/predictive_headroom/slides_owkin_noncommercial.json": {
+      "bytes": 24401,
+      "sha256": "a366eecf51e444f46602a98d2a254f987c2a8acaf9f3ed9483a26c4345fe2a9e"
+    },
+    "docs/evidence/predictive_headroom/solver_profiles.csv": {
+      "bytes": 5903,
+      "sha256": "f79c4b8880d9e615e82d1a4b6d6926447e8c9a1d7d8cf96172b282e29b9478ca"
+    },
+    "docs/evidence/predictive_headroom/solver_runtime.png": {
+      "bytes": 68786,
+      "sha256": "83f965516e711bd7323eb58a31e1acb5690ba5b467165bc08670410d0b499343"
+    },
+    "docs/evidence/predictive_headroom/source_hashes.json": {
+      "bytes": 848,
+      "sha256": "71877d5c280a025e2c3b52e8837e5e934a714dbe76e3d6c8b1de37a001362ec4"
+    },
+    "docs/evidence/refit_approximation/approximation.csv": {
+      "bytes": 25003,
+      "sha256": "0f1031ec3950ef9b3dfa8e2008d02c3c5f03827e0dbb2566f9c891746ce5a26d"
+    },
+    "docs/evidence/refit_approximation/paired_actions.csv": {
+      "bytes": 305979,
+      "sha256": "c8d01823bb9d7a67a9a7b303c325ae756b5d1022e3ec9611cf98d3dd94c00149"
+    },
+    "docs/evidence/refit_approximation/refit_and_decision.pdf": {
+      "bytes": 19998,
+      "sha256": "b27950a2ffc29809c4971dfb82a08916cd0e5f1f95bcb6f8c93bf92a5f6f5a72"
+    },
+    "docs/evidence/refit_approximation/resources.csv": {
+      "bytes": 31210,
+      "sha256": "95b8ceaa9fb5e1c3b2249134c43bb3511afe29b52daf15101af9b3818e62944e"
+    },
+    "docs/evidence/refit_approximation/verdict.json": {
+      "bytes": 2946,
+      "sha256": "c46f74d3ba09c8834ada29e4e6dc4144a040260ab2bd4f30a778c8ffea1dbd6d"
+    }
+  }
+}

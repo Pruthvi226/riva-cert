@@ -1,0 +1,25 @@
+{
+  "scope": "Archived development roles only, fold zero, seeds paired on the same outcome units",
+  "seeds": [95731, 95747, 95773, 95789],
+  "opening_votes": 64,
+  "scoring_references_per_domain": 8,
+  "updates": 16,
+  "candidate_width": 32,
+  "checkpoints": [0, 4, 8, 12, 16],
+  "cpu_cap_seconds": 1.0,
+  "joint_cap": 8,
+  "primary_meaningful_difference": 0.01,
+  "development_brier_difference": 0.005,
+  "balanced_accuracy_target": 0.55,
+  "minority_recall_target": 0.30,
+  "bootstrap_draws": 4000,
+  "representations": {
+    "camelyon17": "resnet50_native",
+    "midog25": "dino_pca128",
+    "cifar10n": "resnet50_pca128",
+    "officehome": "resnet50_legacy"
+  },
+  "cbal_lambda": 1.0,
+  "prevalence_sensitivity": ["opening", "pooled", "half_odds", "double_odds"],
+  "threads": 1
+}

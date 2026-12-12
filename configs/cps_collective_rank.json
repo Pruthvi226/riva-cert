@@ -1,0 +1,13 @@
+{
+  "protocol": "cps-collective-rank-v1",
+  "seeds": [57041, 57047, 57059],
+  "candidate_sizes": [100, 10000, 100000],
+  "cases": [["three", 3, 1], ["entry", 3, 1], ["entry", 5, 2], ["entry", 7, 4],
+            ["rotated", 5, 2], ["no_gap", 3, 1]],
+  "chunk_size": 512,
+  "rank_certificate_max_rank": 4,
+  "timing_threads": 1,
+  "convex_tolerance": 1e-8,
+  "feasible_norm_cap": 1.0,
+  "score_tolerance": 1e-10
+}

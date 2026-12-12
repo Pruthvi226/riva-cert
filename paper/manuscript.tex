@@ -4,16 +4,17 @@
 \usepackage[hidelinks]{hyperref}
 \title{Complementary Annotation Partner Search under Distribution Shift}
 \author{RIVA-Cert research project}
-\date{9 December 2026. Development manuscript}
+\date{10 December 2026. Development manuscript}
 
 \begin{document}
 \maketitle
 \begin{abstract}
 We study how to choose annotation actions under a common budget when candidate actions inform both a classifier and its annotation channel. We derive an exact affordable-partner ordering for rank-one calibration actions with zero direct value in a local predictive target. For calibration actions with direct value, we implement an exact Cauchy-bound screen against optimized dense, chunked, and direct-solve references. At 100,000 candidates and width 48 on one CPU thread, the restricted search took 4.53 ms versus 20.12 ms for dense search. In the separate general instance, the batched bound took 9.28 ms versus 22.33 ms and preserved the tested optimum. Development replay with simulated CAMELYON17 votes, real CIFAR-10N human votes, and real MIDOG 2025 expert votes found no consistent predictive advantage over simpler acquisition at 130 simulated units. The evidence supports efficient optimization of a fixed-information surrogate under the tested designs. It leaves transfer and predictive performance as separate questions.
+In a second, frozen synthetic holdout, all applicable screened methods selected the exhaustive partner across 1,098 queries. Partial-domain evaluation improved median query time from 73.16 ms to 43.96 ms against chunked exhaustive search in one 100,000-candidate, width-48 shared-direction setting. The speedup was 1.27-fold including shared setup amortized over six queries.
 \end{abstract}
 
 \section{Research question and lineage}
-Deployment-Aware Annotation Planning (DAPA) asked how annotation effort should be distributed across heterogeneous pathology sources. Its historical report used frozen Phikon features and a weighted acquisition heuristic. Available project files do not specify the original planner, split, and budget configuration well enough for a matched replication. We retain the historical task framing and evaluate the current procedures with explicit label roles, prices, and raw purchase ledgers.
+Deployment-Aware Annotation Planning (DAPA) asked how annotation effort should be distributed across heterogeneous pathology sources. Its historical report used frozen Phikon features and a weighted acquisition heuristic. The recovered legacy planner scores deployment need, uncertainty, and assumed fidelity, then applies greedy value-per-cost selection. The archived three-seed CSV reproduces the 60.62\% full-planner accuracy at the reported 20\% budget. Its precise execution revision and matched splits remain unresolved. The current study uses explicit label roles, prices, and purchase ledgers.
 
 Our first development study charged expected error reduction (EER) for the labels used in scoring. On OfficeHome, at 94 units averaged across 20 fold--seed pairs, worst-domain balanced accuracy was 13.44\% with random acquisition, 13.32\% with entropy, and 11.99\% with robust EER. At 68 units on CAMELYON17, worst-hospital patient-macro Brier was 0.11279 for shortlist entropy, 0.17775 for cross-fitted robust EER, and 0.27131 for paid robust EER. These clean-label comparisons motivate asking which paid annotation actions share useful information. The noisy-channel experiments below use different observation processes and should be read independently of those absolute clean-label risks.
 
@@ -44,6 +45,9 @@ G_d(u,v)\leq\frac{A^2+B^2+2\lambda AB}{1-\lambda^2}.
 \]
 The maximum over domains of prior target trace minus this bound lower-bounds residual risk. A candidate can be dropped when this lower bound exceeds the best fully evaluated objective. The batched implementation evaluates 32 candidates with the smallest bounds as an incumbent seed, then exactly reranks all remaining eligible candidates whose bounds still permit improvement. It preserves ties within a roundoff safeguard. The streaming variant uses a bounded working block. For near-parallel whitened actions we compute the conditional denominator via a sum of squared orthogonal and parallel components. Numerically unstable bound cases are retained.
 
+\paragraph{Partial-domain evaluation.}
+For any evaluated domain subset, its maximum exact residual lower-bounds the full maximum. The algorithm applies this second lower bound after the original Cauchy screen. It visits domains in descending training-only residual order and eliminates candidates whose partial maximum strictly exceeds the incumbent. This preserves candidate ties and the optimum in exact arithmetic. The domain order affects computation. The implementation keeps the full coupling scan and evaluates the remaining candidates with the exact scorer. Partial evaluation is an established optimization strategy \cite{lakemond}.
+
 \paragraph{Complexity.}
 For \(N\) candidates at width \(p\), whitening uses triangular solves and precomputes normalized projected candidates. Dense per-query scoring requires \(O(Np+N\sum_d r_d)\) work with target ranks \(r_d\). The restricted dot-product scan uses \(O(Np)\) per query and one full pair scoring operation. The batched bound uses \(O(Np+ND+S\sum_d r_d)\) per query, where \(D\) is the number of targets and \(S\) the number of surviving exact scores including incumbent seeds. It still scans every candidate and has no sublinear guarantee. Rank-\(k\) actions and simultaneous dependent repeats fall outside the pair identity's assumptions.
 
@@ -62,6 +66,17 @@ We generated 864 fixed-matrix queries across two scenarios, three widths, four c
 \centering
 \includegraphics[width=.90\linewidth]{figures/cps_search_scaling.pdf}
 \caption{Runtime and fraction of feasible candidates scored exactly at width 48. Query time excludes construction of the design cache. The exact restricted method still computes coupling for the candidate pool.}
+\end{figure}
+
+\paragraph{Independent synthetic holdout.}
+The frozen Windows holdout used 183 cases, three fresh seeds, six queries per case, widths 24--384, and pools up to 200,000. In the shared-direction case at width 48 and 100,000 candidates, median one-thread query times were 92.08 ms for vectorized dense search, 73.16 ms for chunked exhaustive search, 122.95 ms for the Cauchy-only batched screen, and 43.96 ms for domain screening. Domain screening fully evaluated 1.41\% of affordable partners and computed 14.90\% of exhaustive domain residuals at the median. Cache construction took 387.66 ms, yielding a 1.27-fold speedup over chunked search when amortized over six queries. Dense search won at 100 candidates throughout both primary scenarios.
+
+Across 1,098 queries, each applicable method selected the exhaustive partner. The direct precision solve exceeded tolerance in 23 of 48 near-parallel checks. An augmented QR diagnostic agreed with the cached evaluator in all 48, with maximum absolute error \(7.55\times 10^{-15}\). The estimated updated-precision condition numbers reached \(1.64\times 10^{10}\). A repeat of the same cases with repository-pinned numerical dependencies matched every exhaustive index. At width 48 and 100,000 shared-direction candidates, the domain screen took 42.41 ms and the chunked scan took 67.78 ms. These checks characterize finite-precision agreement and timings under the tested conditions.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/cps_release_scaling.png}
+\caption{Median one-thread search time on the independent Windows holdout. The bottom-right panel adds common cache construction amortized over six queries.}
 \end{figure}
 
 \subsection{Prediction and failure analysis}
@@ -106,6 +121,7 @@ An AI coding assistant contributed to implementation, literature triage, artifac
 \bibitem{goode} A.~Attia, A.~Alexanderian, and A.~K. Saibaba. Goal-Oriented Optimal Design of Experiments for Large-Scale Bayesian Linear Inverse Problems. 2018. \url{https://arxiv.org/abs/1802.06517}.
 \bibitem{chamon} L.~F.~O. Chamon and A.~Ribeiro. Approximate Supermodularity Bounds for Experimental Design. NeurIPS, 2017. \url{https://arxiv.org/abs/1711.01501}.
 \bibitem{ram} P.~Ram and A.~G. Gray. Maximum Inner-Product Search using Tree Data-structures. 2012. \url{https://arxiv.org/abs/1202.6101}.
+\bibitem{lakemond} R.~Lakemond, C.~Fookes, and S.~Sridharan. Fast Exact Nearest Neighbour Matching in High Dimensions Using d-D Sort. 2013. \url{https://doi.org/10.1155/2013/405680}.
 \bibitem{badge} J.~T. Ash et al. Deep Batch Active Learning by Diverse, Uncertain Gradient Lower Bounds. ICLR, 2020. \url{https://arxiv.org/abs/1906.03671}.
 \bibitem{resnet} K.~He et al. Deep Residual Learning for Image Recognition. CVPR, 2016. \url{https://arxiv.org/abs/1512.03385}.
 \bibitem{wilds} P.~W. Koh et al. WILDS: A Benchmark of in-the-Wild Distribution Shifts. ICML, 2021. \url{https://proceedings.mlr.press/v139/koh21a.html}.

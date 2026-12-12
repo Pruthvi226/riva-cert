@@ -1,5 +1,11 @@
 # Resume checkpoint
 
+The Windows release adds an independent computational holdout with a frozen
+configuration, an augmented QR diagnostic and a separate result table. Its
+commands work from the same repository checkout on Kaggle. The controlled
+workbench can run while the private replay workspace is being restored.
+[Benchmark commands](../README.md#independent-search-benchmark) · [Holdout results](CPS_RELEASE_RESULTS.md)
+
 The latest complementary search benchmark used source `3ef20b4`; the primary CAMELYON17 and CIFAR-10N replays used `8b22331`, and their allocation-matched follow-ups used `b78afc3`. Larger-budget OfficeHome ran from `78dd927`. The benchmark and replay source fingerprints are recorded in the raw artifacts. The verified version 2 restore regenerates the aggregate without having to rerun any completed study. [Pinned recovery](ARTIFACT_RECOVERY.md) · [Findings](CPS_DEVELOPMENT_RESULTS.md)
 
 To reproduce the development analysis after authorized source preparation, run these commands from the repository. Retain outer partition boundaries and use a distinct new path for any replay rerun.

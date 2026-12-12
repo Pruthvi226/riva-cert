@@ -33,6 +33,58 @@ The runner measures development-domain outcomes. With `--audit-free-controls`, r
 
 ## Local research workbench
 
+On Windows, run these commands from the repository root in PowerShell. To enable
+artifact-backed model refits, prepare the replay workspace described in
+[RESUME](docs/RESUME.md) and omit `--search-only`. Pass `--workspace` when the
+restored files are in a separate directory.
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e '.[prototype,test,benchmark]'
+npm.cmd --prefix frontend ci
+npm.cmd --prefix frontend run build
+$env:OPENBLAS_NUM_THREADS = '1'
+$env:OMP_NUM_THREADS = '1'
+.\.venv\Scripts\python.exe -m riva_cert.prototype --search-only
+```
+
+The search-only workbench displays recorded evidence and the controlled exact
+partner comparison. A verified OfficeHome workspace enables acquisition replay.
+Restore its model, feature cache and scoped label table using the
+[workbench recovery instructions](docs/ARTIFACT_RECOVERY.md#officehome-workbench-label-recovery).
+For the recovered Windows workspace, launch with
+`.\.venv\Scripts\python.exe -m riva_cert.prototype --workspace checkpoints/officehome_workbench`.
+
+### Independent search benchmark
+
+With the `benchmark` extra installed, use the same frozen configuration on
+Windows and Kaggle. On Windows, substitute `.\.venv\Scripts\python.exe` for
+`python`. The plotting script also needs Matplotlib.
+
+```bash
+python scripts/benchmark_cps_release.py --output runs/cps_release.json
+python scripts/check_cps_reference_stability.py runs/cps_release.json runs/cps_reference_qr.json
+python scripts/summarize_cps_release.py runs/cps_release.json runs/cps_release.csv runs/cps_release_summary.json
+python scripts/plot_cps_release.py runs/cps_release.csv runs/cps_release_scaling.png
+```
+
+See the [independent Windows results](docs/CPS_RELEASE_RESULTS.md) and
+[private artifact recovery instructions](docs/ARTIFACT_RECOVERY.md).
+For the optional affordable-domain elimination rule, see the
+[proof, synthetic holdout and OfficeHome diagnostic](docs/CPS_DOMAIN_ENVELOPE.md).
+
+To render the crossover and numerical-stability figure, add
+`--diagnostics runs/cps_release_summary.json runs/cps_reference_qr.json runs/cps_release_diagnostics.png`
+to the plotting command.
+
+Set `RIVA_DATASET_ROOT` to the dataset directory if archives are stored outside
+the platform default. Keep raw and restricted inputs outside tracked files.
+
+Regenerate the descriptive paired development table from the verified aggregate
+with `python scripts/summarize_cps_paired.py docs/evidence/cps_development_2026_12_09.json runs/cps_development_pairs.csv`.
+
+### Artifact-backed replay on Linux
+
 Build the frontend and launch the loopback server after producing `runs/recovery_officehome/low/art_42.json` and its matching feature and split artifacts.
 
 ```bash

@@ -1,0 +1,200 @@
+{
+  "git_sha": "10a9255d85c57013a17b087c905eb311dc6cd85e",
+  "config_sha256": "ca3d5e95924dbc71a4ba27db01ff693841b0478b7222f78a29c2dc1bf6ab73c9",
+  "source_sha256": "474ec61628fa41015697a226bf23bc70918fac7e3ab948c625240e49602237f6",
+  "hardware": "13th Gen Intel(R) Core(TM) i7-13620H",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.7",
+  "numpy": "2.5.3",
+  "memory": [
+    {
+      "method": "dense",
+      "size": 1000,
+      "width": 96,
+      "scenario": "shared",
+      "peak_rss_kib": 58340,
+      "setup_seconds": 0.005853299982845783,
+      "cache_bytes": 2251944
+    },
+    {
+      "method": "dense",
+      "size": 10000,
+      "width": 96,
+      "scenario": "shared",
+      "peak_rss_kib": 91548,
+      "setup_seconds": 0.06420439999783412,
+      "cache_bytes": 21412944
+    },
+    {
+      "method": "dense",
+      "size": 100000,
+      "width": 96,
+      "scenario": "shared",
+      "peak_rss_kib": 369764,
+      "setup_seconds": 0.5310827000066638,
+      "cache_bytes": 213022944
+    },
+    {
+      "method": "chunked",
+      "size": 1000,
+      "width": 96,
+      "scenario": "shared",
+      "peak_rss_kib": 58328,
+      "setup_seconds": 0.006670000031590462,
+      "cache_bytes": 2251944
+    },
+    {
+      "method": "chunked",
+      "size": 10000,
+      "width": 96,
+      "scenario": "shared",
+      "peak_rss_kib": 91364,
+      "setup_seconds": 0.050046300049871206,
+      "cache_bytes": 21412944
+    },
+    {
+      "method": "chunked",
+      "size": 100000,
+      "width": 96,
+      "scenario": "shared",
+      "peak_rss_kib": 369896,
+      "setup_seconds": 0.5497672999626957,
+      "cache_bytes": 213022944
+    },
+    {
+      "method": "streaming",
+      "size": 1000,
+      "width": 96,
+      "scenario": "shared",
+      "peak_rss_kib": 58604,
+      "setup_seconds": 0.008692800009157509,
+      "cache_bytes": 2251944
+    },
+    {
+      "method": "streaming",
+      "size": 10000,
+      "width": 96,
+      "scenario": "shared",
+      "peak_rss_kib": 91448,
+      "setup_seconds": 0.0814937999821268,
+      "cache_bytes": 21412944
+    },
+    {
+      "method": "streaming",
+      "size": 100000,
+      "width": 96,
+      "scenario": "shared",
+      "peak_rss_kib": 369844,
+      "setup_seconds": 0.5745507999672554,
+      "cache_bytes": 213022944
+    },
+    {
+      "method": "batched",
+      "size": 1000,
+      "width": 96,
+      "scenario": "shared",
+      "peak_rss_kib": 58700,
+      "setup_seconds": 0.0062247999594546854,
+      "cache_bytes": 2251944
+    },
+    {
+      "method": "batched",
+      "size": 10000,
+      "width": 96,
+      "scenario": "shared",
+      "peak_rss_kib": 91580,
+      "setup_seconds": 0.04878909996477887,
+      "cache_bytes": 21412944
+    },
+    {
+      "method": "batched",
+      "size": 100000,
+      "width": 96,
+      "scenario": "shared",
+      "peak_rss_kib": 369704,
+      "setup_seconds": 0.5580870000412688,
+      "cache_bytes": 213022944
+    },
+    {
+      "method": "cascade",
+      "size": 1000,
+      "width": 96,
+      "scenario": "shared",
+      "peak_rss_kib": 58680,
+      "setup_seconds": 0.006374399992637336,
+      "cache_bytes": 2251944
+    },
+    {
+      "method": "cascade",
+      "size": 10000,
+      "width": 96,
+      "scenario": "shared",
+      "peak_rss_kib": 91428,
+      "setup_seconds": 0.05454819998703897,
+      "cache_bytes": 21412944
+    },
+    {
+      "method": "cascade",
+      "size": 100000,
+      "width": 96,
+      "scenario": "shared",
+      "peak_rss_kib": 369712,
+      "setup_seconds": 0.6535607000114396,
+      "cache_bytes": 213022944
+    }
+  ],
+  "blas": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 16,
+      "prefix": "libscipy_openblas",
+      "version": "0.3.34.106.0",
+      "threading_layer": "pthreads",
+      "architecture": "Haswell"
+    },
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 16,
+      "prefix": "libscipy_openblas",
+      "version": "0.3.31.dev",
+      "threading_layer": "pthreads",
+      "architecture": "Haswell"
+    }
+  ],
+  "cases": 183,
+  "direct_checks": {
+    "conditioned": {
+      "checks": 48,
+      "max_absolute_error": 9.264167211142649e-11,
+      "outside_tolerance": 0
+    },
+    "isotropic": {
+      "checks": 264,
+      "max_absolute_error": 4.440892098500626e-16,
+      "outside_tolerance": 0
+    },
+    "near_parallel": {
+      "checks": 48,
+      "max_absolute_error": 6.38582653422759e-09,
+      "outside_tolerance": 23
+    },
+    "restricted": {
+      "checks": 48,
+      "max_absolute_error": 2.220446049250313e-16,
+      "outside_tolerance": 0
+    },
+    "shared": {
+      "checks": 276,
+      "max_absolute_error": 4.884981308350689e-15,
+      "outside_tolerance": 0
+    },
+    "sparse": {
+      "checks": 47,
+      "max_absolute_error": 2.220446049250313e-16,
+      "outside_tolerance": 0
+    }
+  },
+  "failures": []
+}

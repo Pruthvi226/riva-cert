@@ -1,0 +1,795 @@
+{
+  "licensor": "Owkin, Inc.",
+  "licenses": {
+    "phikon": "https://github.com/owkin/HistoSSLscaling/blob/main/LICENSE.txt",
+    "phikon_v2": "https://huggingface.co/owkin/phikon-v2/blob/2ae989a9c40cffaa27f0a6cb29cc94d1d6f9a5fd/LICENSE.pdf"
+  },
+  "results": [
+    {
+      "encoder": "phikon",
+      "head": "mean_native",
+      "native_width": 768,
+      "tiles": 8,
+      "slides": 44,
+      "positive_slides": 18,
+      "patients": 40,
+      "fold_patients": [
+        7,
+        8,
+        8,
+        9,
+        8
+      ],
+      "seconds": 0.05330580000008922,
+      "attention_converged": 0,
+      "metrics": {
+        "domains": [
+          {
+            "domain": "0",
+            "units": 12,
+            "minority_units": 5,
+            "prevalence": 0.3888888888888889,
+            "confusion": [
+              0.08333333333333333,
+              0.5277777777777777,
+              0.0,
+              0.3888888888888889
+            ],
+            "confusion_counts": [
+              1,
+              7,
+              0,
+              7
+            ],
+            "balanced_accuracy": 0.5681818181818182,
+            "minority_recall": 1.0,
+            "macro_f1": 0.4178723404255319,
+            "auroc": 0.47077922077922085,
+            "auprc": 0.41991341991341996,
+            "brier": 0.263351213526106
+          },
+          {
+            "domain": "3",
+            "units": 14,
+            "minority_units": 6,
+            "prevalence": 0.42857142857142855,
+            "confusion": [
+              0.07142857142857142,
+              0.5,
+              0.07142857142857142,
+              0.3571428571428571
+            ],
+            "confusion_counts": [
+              1,
+              7,
+              1,
+              5
+            ],
+            "balanced_accuracy": 0.4791666666666667,
+            "minority_recall": 0.8333333333333334,
+            "macro_f1": 0.3777777777777777,
+            "auroc": 0.53125,
+            "auprc": 0.5622405372405372,
+            "brier": 0.25461524510322364
+          },
+          {
+            "domain": "4",
+            "units": 14,
+            "minority_units": 5,
+            "prevalence": 0.3571428571428571,
+            "confusion": [
+              0.5357142857142857,
+              0.10714285714285714,
+              0.3571428571428571,
+              0.0
+            ],
+            "confusion_counts": [
+              8,
+              2,
+              5,
+              0
+            ],
+            "balanced_accuracy": 0.4166666666666667,
+            "minority_recall": 0.0,
+            "macro_f1": 0.3488372093023256,
+            "auroc": 0.22222222222222218,
+            "auprc": 0.2823376623376624,
+            "brier": 0.3010179630732889
+          }
+        ],
+        "balanced_accuracy": 0.48800505050505055,
+        "worst_balanced_accuracy": 0.4166666666666667,
+        "minority_recall": 0.6111111111111112,
+        "macro_f1": 0.3814957758352117,
+        "auroc": 0.40808381433381435,
+        "auprc": 0.4214972064972065,
+        "brier": 0.27299480723420616,
+        "worst_brier": 0.3010179630732889
+      },
+      "provenance": {
+        "model_name": "phikon",
+        "cohort": "expanded",
+        "source_slides": 74,
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "tiles_per_slide_seed": 8,
+        "embedding_shape": [
+          370,
+          8,
+          768
+        ],
+        "compute_device": "cuda",
+        "split_manifest_sha256": "51c83018854f48a763ec70b3e3542e9ec4a34e85f76cb6dd67442e3999088028",
+        "data_policy": "original source pixels only; no synthetic data",
+        "source_policy": "Missing WSIs were sampled via HTTP byte ranges; no full WSI download; expected whole-object MD5 recorded but not verified for range-sampled sources.",
+        "model_checkpoint_sha256": "d01642bfeb683c6b039622eca273e0a8e4208065a4595b63edba178c1c4cfa68",
+        "tile_manifest_sha256": "78b04aa9bced75659440e69f07a9f7a9128e28df6e4b6a8b55683b43c0fcb8fe",
+        "feature_sha256": "40069ab849f3ec2f522e7fb6148eb84c6367bf763849061b79b74f5d04e320f2",
+        "metadata_sha256": "5198b9f28f8d758ee5b915cc10a38a879a460cfd2154e7e1a5009209246cd347",
+        "source_range_slides": 39,
+        "source_range_bytes": 727112307,
+        "source_whole_md5_verified_slides": 35
+      }
+    },
+    {
+      "encoder": "phikon",
+      "head": "mean_pca16",
+      "native_width": 768,
+      "tiles": 8,
+      "slides": 44,
+      "positive_slides": 18,
+      "patients": 40,
+      "fold_patients": [
+        7,
+        8,
+        8,
+        9,
+        8
+      ],
+      "seconds": 0.1752807999982906,
+      "attention_converged": 0,
+      "metrics": {
+        "domains": [
+          {
+            "domain": "0",
+            "units": 12,
+            "minority_units": 5,
+            "prevalence": 0.3888888888888889,
+            "confusion": [
+              0.0,
+              0.611111111111111,
+              0.0,
+              0.3888888888888889
+            ],
+            "confusion_counts": [
+              0,
+              8,
+              0,
+              7
+            ],
+            "balanced_accuracy": 0.5,
+            "minority_recall": 1.0,
+            "macro_f1": 0.28,
+            "auroc": 0.38311688311688313,
+            "auprc": 0.39682539682539686,
+            "brier": 0.26587210138044554
+          },
+          {
+            "domain": "3",
+            "units": 14,
+            "minority_units": 6,
+            "prevalence": 0.42857142857142855,
+            "confusion": [
+              0.07142857142857142,
+              0.5,
+              0.07142857142857142,
+              0.3571428571428571
+            ],
+            "confusion_counts": [
+              1,
+              7,
+              1,
+              5
+            ],
+            "balanced_accuracy": 0.4791666666666667,
+            "minority_recall": 0.8333333333333334,
+            "macro_f1": 0.3777777777777777,
+            "auroc": 0.53125,
+            "auprc": 0.5622405372405372,
+            "brier": 0.2513860689528533
+          },
+          {
+            "domain": "4",
+            "units": 14,
+            "minority_units": 5,
+            "prevalence": 0.3571428571428571,
+            "confusion": [
+              0.46428571428571425,
+              0.17857142857142855,
+              0.3571428571428571,
+              0.0
+            ],
+            "confusion_counts": [
+              7,
+              3,
+              5,
+              0
+            ],
+            "balanced_accuracy": 0.3611111111111111,
+            "minority_recall": 0.0,
+            "macro_f1": 0.3170731707317073,
+            "auroc": 0.18888888888888888,
+            "auprc": 0.27373626373626375,
+            "brier": 0.3103251061117469
+          }
+        ],
+        "balanced_accuracy": 0.4467592592592593,
+        "worst_balanced_accuracy": 0.3611111111111111,
+        "minority_recall": 0.6111111111111112,
+        "macro_f1": 0.3249503161698284,
+        "auroc": 0.367751924001924,
+        "auprc": 0.41093406593406595,
+        "brier": 0.2758610921483486,
+        "worst_brier": 0.3103251061117469
+      },
+      "provenance": {
+        "model_name": "phikon",
+        "cohort": "expanded",
+        "source_slides": 74,
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "tiles_per_slide_seed": 8,
+        "embedding_shape": [
+          370,
+          8,
+          768
+        ],
+        "compute_device": "cuda",
+        "split_manifest_sha256": "51c83018854f48a763ec70b3e3542e9ec4a34e85f76cb6dd67442e3999088028",
+        "data_policy": "original source pixels only; no synthetic data",
+        "source_policy": "Missing WSIs were sampled via HTTP byte ranges; no full WSI download; expected whole-object MD5 recorded but not verified for range-sampled sources.",
+        "model_checkpoint_sha256": "d01642bfeb683c6b039622eca273e0a8e4208065a4595b63edba178c1c4cfa68",
+        "tile_manifest_sha256": "78b04aa9bced75659440e69f07a9f7a9128e28df6e4b6a8b55683b43c0fcb8fe",
+        "feature_sha256": "40069ab849f3ec2f522e7fb6148eb84c6367bf763849061b79b74f5d04e320f2",
+        "metadata_sha256": "5198b9f28f8d758ee5b915cc10a38a879a460cfd2154e7e1a5009209246cd347",
+        "source_range_slides": 39,
+        "source_range_bytes": 727112307,
+        "source_whole_md5_verified_slides": 35
+      }
+    },
+    {
+      "encoder": "phikon",
+      "head": "attention_pca16",
+      "native_width": 768,
+      "tiles": 8,
+      "slides": 44,
+      "positive_slides": 18,
+      "patients": 40,
+      "fold_patients": [
+        7,
+        8,
+        8,
+        9,
+        8
+      ],
+      "seconds": 0.16793850000249222,
+      "attention_converged": 5,
+      "metrics": {
+        "domains": [
+          {
+            "domain": "0",
+            "units": 12,
+            "minority_units": 5,
+            "prevalence": 0.3888888888888889,
+            "confusion": [
+              0.0,
+              0.611111111111111,
+              0.0,
+              0.3888888888888889
+            ],
+            "confusion_counts": [
+              0,
+              8,
+              0,
+              7
+            ],
+            "balanced_accuracy": 0.5,
+            "minority_recall": 1.0,
+            "macro_f1": 0.28,
+            "auroc": 0.4123376623376624,
+            "auprc": 0.40714285714285714,
+            "brier": 0.26354888790289954
+          },
+          {
+            "domain": "3",
+            "units": 14,
+            "minority_units": 6,
+            "prevalence": 0.42857142857142855,
+            "confusion": [
+              0.0,
+              0.5714285714285714,
+              0.0,
+              0.42857142857142855
+            ],
+            "confusion_counts": [
+              0,
+              8,
+              0,
+              6
+            ],
+            "balanced_accuracy": 0.5,
+            "minority_recall": 1.0,
+            "macro_f1": 0.3,
+            "auroc": 0.5520833333333334,
+            "auprc": 0.5696479446479447,
+            "brier": 0.25220270817183693
+          },
+          {
+            "domain": "4",
+            "units": 14,
+            "minority_units": 5,
+            "prevalence": 0.3571428571428571,
+            "confusion": [
+              0.5714285714285714,
+              0.07142857142857142,
+              0.3571428571428571,
+              0.0
+            ],
+            "confusion_counts": [
+              9,
+              1,
+              5,
+              0
+            ],
+            "balanced_accuracy": 0.4444444444444445,
+            "minority_recall": 0.0,
+            "macro_f1": 0.36363636363636365,
+            "auroc": 0.13333333333333328,
+            "auprc": 0.26313519813519815,
+            "brier": 0.27256565579760805
+          }
+        ],
+        "balanced_accuracy": 0.48148148148148145,
+        "worst_balanced_accuracy": 0.4444444444444445,
+        "minority_recall": 0.6666666666666666,
+        "macro_f1": 0.3145454545454546,
+        "auroc": 0.36591810966810967,
+        "auprc": 0.413308666642,
+        "brier": 0.26277241729078155,
+        "worst_brier": 0.27256565579760805
+      },
+      "provenance": {
+        "model_name": "phikon",
+        "cohort": "expanded",
+        "source_slides": 74,
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "tiles_per_slide_seed": 8,
+        "embedding_shape": [
+          370,
+          8,
+          768
+        ],
+        "compute_device": "cuda",
+        "split_manifest_sha256": "51c83018854f48a763ec70b3e3542e9ec4a34e85f76cb6dd67442e3999088028",
+        "data_policy": "original source pixels only; no synthetic data",
+        "source_policy": "Missing WSIs were sampled via HTTP byte ranges; no full WSI download; expected whole-object MD5 recorded but not verified for range-sampled sources.",
+        "model_checkpoint_sha256": "d01642bfeb683c6b039622eca273e0a8e4208065a4595b63edba178c1c4cfa68",
+        "tile_manifest_sha256": "78b04aa9bced75659440e69f07a9f7a9128e28df6e4b6a8b55683b43c0fcb8fe",
+        "feature_sha256": "40069ab849f3ec2f522e7fb6148eb84c6367bf763849061b79b74f5d04e320f2",
+        "metadata_sha256": "5198b9f28f8d758ee5b915cc10a38a879a460cfd2154e7e1a5009209246cd347",
+        "source_range_slides": 39,
+        "source_range_bytes": 727112307,
+        "source_whole_md5_verified_slides": 35
+      }
+    },
+    {
+      "encoder": "phikon_v2",
+      "head": "mean_native",
+      "native_width": 1024,
+      "tiles": 8,
+      "slides": 44,
+      "positive_slides": 18,
+      "patients": 40,
+      "fold_patients": [
+        7,
+        8,
+        8,
+        9,
+        8
+      ],
+      "seconds": 0.0535143999986758,
+      "attention_converged": 0,
+      "metrics": {
+        "domains": [
+          {
+            "domain": "0",
+            "units": 12,
+            "minority_units": 5,
+            "prevalence": 0.3888888888888889,
+            "confusion": [
+              0.08333333333333333,
+              0.5277777777777777,
+              0.0,
+              0.3888888888888889
+            ],
+            "confusion_counts": [
+              1,
+              7,
+              0,
+              7
+            ],
+            "balanced_accuracy": 0.5681818181818182,
+            "minority_recall": 1.0,
+            "macro_f1": 0.4178723404255319,
+            "auroc": 0.5097402597402598,
+            "auprc": 0.46814058956916105,
+            "brier": 0.26283889569835556
+          },
+          {
+            "domain": "3",
+            "units": 14,
+            "minority_units": 6,
+            "prevalence": 0.42857142857142855,
+            "confusion": [
+              0.07142857142857142,
+              0.5,
+              0.07142857142857142,
+              0.3571428571428571
+            ],
+            "confusion_counts": [
+              1,
+              7,
+              1,
+              5
+            ],
+            "balanced_accuracy": 0.4791666666666667,
+            "minority_recall": 0.8333333333333334,
+            "macro_f1": 0.3777777777777777,
+            "auroc": 0.53125,
+            "auprc": 0.5823713323713324,
+            "brier": 0.258793095485492
+          },
+          {
+            "domain": "4",
+            "units": 14,
+            "minority_units": 5,
+            "prevalence": 0.3571428571428571,
+            "confusion": [
+              0.5714285714285714,
+              0.07142857142857142,
+              0.3571428571428571,
+              0.0
+            ],
+            "confusion_counts": [
+              9,
+              1,
+              5,
+              0
+            ],
+            "balanced_accuracy": 0.4444444444444445,
+            "minority_recall": 0.0,
+            "macro_f1": 0.36363636363636365,
+            "auroc": 0.4666666666666666,
+            "auprc": 0.3706130127182759,
+            "brier": 0.2630593023470919
+          }
+        ],
+        "balanced_accuracy": 0.49726430976430974,
+        "worst_balanced_accuracy": 0.4444444444444445,
+        "minority_recall": 0.6111111111111112,
+        "macro_f1": 0.3864288272798911,
+        "auroc": 0.5025523088023088,
+        "auprc": 0.4737083115529231,
+        "brier": 0.2615637645103132,
+        "worst_brier": 0.2630593023470919
+      },
+      "provenance": {
+        "model_name": "phikon_v2",
+        "cohort": "expanded",
+        "source_slides": 74,
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "tiles_per_slide_seed": 8,
+        "embedding_shape": [
+          370,
+          8,
+          1024
+        ],
+        "compute_device": "cuda",
+        "split_manifest_sha256": "51c83018854f48a763ec70b3e3542e9ec4a34e85f76cb6dd67442e3999088028",
+        "data_policy": "original source pixels only; no synthetic data",
+        "source_policy": "Missing WSIs were sampled via HTTP byte ranges; no full WSI download; expected whole-object MD5 recorded but not verified for range-sampled sources.",
+        "model_checkpoint_sha256": "261ae680fa699b3b951597fd57aa19c02ef735805acb104b93af69b36d928569",
+        "tile_manifest_sha256": "78b04aa9bced75659440e69f07a9f7a9128e28df6e4b6a8b55683b43c0fcb8fe",
+        "feature_sha256": "7bc10bbbe4b0fd1cdd1eb315c14d18e56242acfdcb8c5fd578f0e67438842cf9",
+        "metadata_sha256": "5198b9f28f8d758ee5b915cc10a38a879a460cfd2154e7e1a5009209246cd347",
+        "source_range_slides": 39,
+        "source_range_bytes": 727112307,
+        "source_whole_md5_verified_slides": 35
+      }
+    },
+    {
+      "encoder": "phikon_v2",
+      "head": "mean_pca16",
+      "native_width": 1024,
+      "tiles": 8,
+      "slides": 44,
+      "positive_slides": 18,
+      "patients": 40,
+      "fold_patients": [
+        7,
+        8,
+        8,
+        9,
+        8
+      ],
+      "seconds": 0.21113210000112304,
+      "attention_converged": 0,
+      "metrics": {
+        "domains": [
+          {
+            "domain": "0",
+            "units": 12,
+            "minority_units": 5,
+            "prevalence": 0.3888888888888889,
+            "confusion": [
+              0.0,
+              0.611111111111111,
+              0.0,
+              0.3888888888888889
+            ],
+            "confusion_counts": [
+              0,
+              8,
+              0,
+              7
+            ],
+            "balanced_accuracy": 0.5,
+            "minority_recall": 1.0,
+            "macro_f1": 0.28,
+            "auroc": 0.5097402597402598,
+            "auprc": 0.46814058956916105,
+            "brier": 0.2647531356144867
+          },
+          {
+            "domain": "3",
+            "units": 14,
+            "minority_units": 6,
+            "prevalence": 0.42857142857142855,
+            "confusion": [
+              0.07142857142857142,
+              0.5,
+              0.07142857142857142,
+              0.3571428571428571
+            ],
+            "confusion_counts": [
+              1,
+              7,
+              1,
+              5
+            ],
+            "balanced_accuracy": 0.4791666666666667,
+            "minority_recall": 0.8333333333333334,
+            "macro_f1": 0.3777777777777777,
+            "auroc": 0.5937500000000001,
+            "auprc": 0.6795935545935547,
+            "brier": 0.2543036405873216
+          },
+          {
+            "domain": "4",
+            "units": 14,
+            "minority_units": 5,
+            "prevalence": 0.3571428571428571,
+            "confusion": [
+              0.5714285714285714,
+              0.07142857142857142,
+              0.3571428571428571,
+              0.0
+            ],
+            "confusion_counts": [
+              9,
+              1,
+              5,
+              0
+            ],
+            "balanced_accuracy": 0.4444444444444445,
+            "minority_recall": 0.0,
+            "macro_f1": 0.36363636363636365,
+            "auroc": 0.3555555555555555,
+            "auprc": 0.3233701901813357,
+            "brier": 0.2746805999374451
+          }
+        ],
+        "balanced_accuracy": 0.47453703703703703,
+        "worst_balanced_accuracy": 0.4444444444444445,
+        "minority_recall": 0.6111111111111112,
+        "macro_f1": 0.3404713804713804,
+        "auroc": 0.48634860509860517,
+        "auprc": 0.4903681114480172,
+        "brier": 0.26457912537975115,
+        "worst_brier": 0.2746805999374451
+      },
+      "provenance": {
+        "model_name": "phikon_v2",
+        "cohort": "expanded",
+        "source_slides": 74,
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "tiles_per_slide_seed": 8,
+        "embedding_shape": [
+          370,
+          8,
+          1024
+        ],
+        "compute_device": "cuda",
+        "split_manifest_sha256": "51c83018854f48a763ec70b3e3542e9ec4a34e85f76cb6dd67442e3999088028",
+        "data_policy": "original source pixels only; no synthetic data",
+        "source_policy": "Missing WSIs were sampled via HTTP byte ranges; no full WSI download; expected whole-object MD5 recorded but not verified for range-sampled sources.",
+        "model_checkpoint_sha256": "261ae680fa699b3b951597fd57aa19c02ef735805acb104b93af69b36d928569",
+        "tile_manifest_sha256": "78b04aa9bced75659440e69f07a9f7a9128e28df6e4b6a8b55683b43c0fcb8fe",
+        "feature_sha256": "7bc10bbbe4b0fd1cdd1eb315c14d18e56242acfdcb8c5fd578f0e67438842cf9",
+        "metadata_sha256": "5198b9f28f8d758ee5b915cc10a38a879a460cfd2154e7e1a5009209246cd347",
+        "source_range_slides": 39,
+        "source_range_bytes": 727112307,
+        "source_whole_md5_verified_slides": 35
+      }
+    },
+    {
+      "encoder": "phikon_v2",
+      "head": "attention_pca16",
+      "native_width": 1024,
+      "tiles": 8,
+      "slides": 44,
+      "positive_slides": 18,
+      "patients": 40,
+      "fold_patients": [
+        7,
+        8,
+        8,
+        9,
+        8
+      ],
+      "seconds": 0.20216530000107014,
+      "attention_converged": 5,
+      "metrics": {
+        "domains": [
+          {
+            "domain": "0",
+            "units": 12,
+            "minority_units": 5,
+            "prevalence": 0.3888888888888889,
+            "confusion": [
+              0.0,
+              0.611111111111111,
+              0.0,
+              0.3888888888888889
+            ],
+            "confusion_counts": [
+              0,
+              8,
+              0,
+              7
+            ],
+            "balanced_accuracy": 0.5,
+            "minority_recall": 1.0,
+            "macro_f1": 0.28,
+            "auroc": 0.45129870129870137,
+            "auprc": 0.45202020202020204,
+            "brier": 0.2634254576970795
+          },
+          {
+            "domain": "3",
+            "units": 14,
+            "minority_units": 6,
+            "prevalence": 0.42857142857142855,
+            "confusion": [
+              0.0,
+              0.5714285714285714,
+              0.0,
+              0.42857142857142855
+            ],
+            "confusion_counts": [
+              0,
+              8,
+              0,
+              6
+            ],
+            "balanced_accuracy": 0.5,
+            "minority_recall": 1.0,
+            "macro_f1": 0.3,
+            "auroc": 0.59375,
+            "auprc": 0.6526806526806528,
+            "brier": 0.25259189236494983
+          },
+          {
+            "domain": "4",
+            "units": 14,
+            "minority_units": 5,
+            "prevalence": 0.3571428571428571,
+            "confusion": [
+              0.5714285714285714,
+              0.07142857142857142,
+              0.3571428571428571,
+              0.0
+            ],
+            "confusion_counts": [
+              9,
+              1,
+              5,
+              0
+            ],
+            "balanced_accuracy": 0.4444444444444445,
+            "minority_recall": 0.0,
+            "macro_f1": 0.36363636363636365,
+            "auroc": 0.13333333333333328,
+            "auprc": 0.26313519813519815,
+            "brier": 0.27038779338836166
+          }
+        ],
+        "balanced_accuracy": 0.48148148148148145,
+        "worst_balanced_accuracy": 0.4444444444444445,
+        "minority_recall": 0.6666666666666666,
+        "macro_f1": 0.3145454545454546,
+        "auroc": 0.39279401154401156,
+        "auprc": 0.455945350945351,
+        "brier": 0.262135047816797,
+        "worst_brier": 0.27038779338836166
+      },
+      "provenance": {
+        "model_name": "phikon_v2",
+        "cohort": "expanded",
+        "source_slides": 74,
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "tiles_per_slide_seed": 8,
+        "embedding_shape": [
+          370,
+          8,
+          1024
+        ],
+        "compute_device": "cuda",
+        "split_manifest_sha256": "51c83018854f48a763ec70b3e3542e9ec4a34e85f76cb6dd67442e3999088028",
+        "data_policy": "original source pixels only; no synthetic data",
+        "source_policy": "Missing WSIs were sampled via HTTP byte ranges; no full WSI download; expected whole-object MD5 recorded but not verified for range-sampled sources.",
+        "model_checkpoint_sha256": "261ae680fa699b3b951597fd57aa19c02ef735805acb104b93af69b36d928569",
+        "tile_manifest_sha256": "78b04aa9bced75659440e69f07a9f7a9128e28df6e4b6a8b55683b43c0fcb8fe",
+        "feature_sha256": "7bc10bbbe4b0fd1cdd1eb315c14d18e56242acfdcb8c5fd578f0e67438842cf9",
+        "metadata_sha256": "5198b9f28f8d758ee5b915cc10a38a879a460cfd2154e7e1a5009209246cd347",
+        "source_range_slides": 39,
+        "source_range_bytes": 727112307,
+        "source_whole_md5_verified_slides": 35
+      }
+    }
+  ]
+}

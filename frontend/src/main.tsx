@@ -20,7 +20,7 @@ type Research = {
     base_units: number;
     source_sha256: string;
     maximum_additional_units: number;
-  };
+  } | null;
   model_domain_brier: Brier;
   reports: {
     officehome?: { cohorts: { fold_seed_count: number; mean_endpoints: Record<string, Endpoint>;
@@ -211,39 +211,41 @@ function App() {
   }
 
   const last = current?.rounds.at(-1);
+  const dataset = data?.dataset;
   return <>
     <header className="site-header"><a className="wordmark" href="#">RIVA <span>AI</span></a>
-      <nav aria-label="Workbench"><a href="#dataset">Data and model</a>
-        <a href="#lab">Replay lab</a><a href="#partners">Partner search</a><a href="#evidence">Evidence</a></nav></header>
+      <nav aria-label="Workbench">{dataset && <><a href="#dataset">Data and model</a>
+        <a href="#lab">Replay lab</a></>}<a href="#partners">Partner search</a><a href="#evidence">Evidence</a></nav></header>
     <main>
       <div className="intro"><div><h1>Research workbench</h1>
         <p>Annotation budgets, development-domain risk, and reproducible acquisition results.</p></div>
         <span className="scope">Development evaluation</span></div>
       {error && <p className="error" role="alert">{error}</p>}
       {!data && !error && <p role="status">Loading verified run artifacts…</p>}
-      {data && <>
+      {data && !dataset && <p role="status">Acquisition replay requires verified OfficeHome artifacts.</p>}
+      {dataset && data && <>
         <div className="overview" id="dataset">
           <section className="paper"><h2>OfficeHome dataset</h2>
-            <p>{data.dataset.classes.length} classes · Held-out domain {data.dataset.held_out}</p>
+            <p>{dataset.classes.length} classes · Held-out domain {dataset.held_out}</p>
             <table><thead><tr><th>Development domain</th><th>Replay pool</th><th>Outcome set</th></tr></thead>
-              <tbody>{Object.entries(data.dataset.domains).map(([domain, counts]) =>
+              <tbody>{Object.entries(dataset.domains).map(([domain, counts]) =>
                 <tr key={domain}><th>{domain}</th><td>{counts.pool.toLocaleString()}</td>
                   <td>{counts.outcome.toLocaleString()}</td></tr>)}</tbody></table>
           </section>
-          <section className="paper"><h2>Loaded model</h2><p>{data.dataset.model}</p>
+          <section className="paper"><h2>Loaded model</h2><p>{dataset.model}</p>
             <ScoreBars scores={data.model_domain_brier} />
             <p>Normalized Brier loss · lower is better</p>
           </section>
         </div>
         <section className="paper laboratory" id="lab">
           <div><h2>Acquisition replay</h2>
-            <p>Start from the saved {data.dataset.base_units}-unit model. Each replay buys one simulated label and refits.</p></div>
+            <p>Start from the saved {dataset.base_units}-unit model. Each replay buys one simulated label and refits.</p></div>
           <form onSubmit={start}>
             <label>Policy<select value={policy} onChange={event => setPolicy(event.target.value)}>
               {["random", "entropy", "entropy_full"].map(key => <option key={key} value={key}>{names[key]}</option>)}
             </select></label>
             <label>Additional label units<input type="number" required min={1}
-              max={data.dataset.maximum_additional_units} value={budget} onChange={event => setBudget(Number(event.target.value))} /></label>
+              max={dataset.maximum_additional_units} value={budget} onChange={event => setBudget(Number(event.target.value))} /></label>
             <button disabled={busy}>Start replay</button>
           </form>
           {current && <div className="session">
@@ -262,6 +264,8 @@ function App() {
               {names[item.policy]} · {item.spent_additional_units}/{item.additional_units} units
             </button>)}</div>}
         </section>
+      </>}
+      {data && <>
         <PartnerLab />
         <section id="evidence"><h2 className="section-heading">Experiment evidence</h2><Reports reports={data.reports} /></section>
       </>}
