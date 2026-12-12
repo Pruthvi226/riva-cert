@@ -20,3 +20,13 @@ The follow-up priority review establishes prior art for paired residual estimati
 | N Author and external approval | Blocked by external requirement | All authors must approve contributions and declarations. Supervisor approval, venue disclosure and institutional similarity review remain pending. |
 
 The development extension used local CPU. Broader backbone comparisons or matched deep pathology baselines may require additional GPU time and explicitly permitted model/data access. Independent clinical evaluation also needs adequately powered clusters, available reference responses and formal authorization. None of those dependencies is necessary to reproduce the reported development evidence.
+## Final scientific consolidation
+
+| Task | Verified outcome |
+| --- | --- |
+| Mathematical boundary, separation, dominance and compressed support | Consolidated analytical proofs and comparisons. [Mathematics](FINAL_MATHEMATICAL_CONTRIBUTION.md) |
+| Controlled allocation | 144 matched trajectories with calibration and scoring knowledge controls. [Allocation](CONTROLLED_ALLOCATION_RESULTS.md) |
+| Published acquisition comparison | 88 additional common-menu trajectories. Official ActiveLab scoring and documented singleton adaptations for other research algorithms. Original end-to-end benchmark recreations are outside this shared-head evidence. [Comparisons](FINAL_EXTERNAL_BASELINE_COMPARISON.md) |
+| Pathology independent evidence | Broader development units within available data, locked confirmatory evaluation, verified analysis interface and an explicit authorization requirement. [Independent validation](INDEPENDENT_VALIDATION_REPORT.md) |
+| Statistical analysis | Specimen-paired intervals and family adjustment, curves, minority recall and timing. [Statistics](FINAL_STATISTICAL_ANALYSIS.md) |
+| Scientific verdict | Scoped mathematical contribution, exact computational performance with overhead, and transparent negative acquisition findings. [Verdict](FINAL_PUBLICATION_VERDICT.md) |

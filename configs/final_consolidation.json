@@ -1,0 +1,13 @@
+{
+  "scope": "Exploratory pathology development only. Outer data remain locked.",
+  "datasets": ["camelyon17", "midog25"],
+  "budgets": [18, 36],
+  "opening_votes": 64,
+  "seeds_by_role": [[95731, 95747], [95773, 95789]],
+  "development_brier_threshold": 0.005,
+  "scoring_references_per_domain": 1,
+  "calibration_references": 2,
+  "candidate_votes": 4,
+  "bootstrap_replicates": 2000,
+  "minimum_outcome_units_per_domain": 5
+}

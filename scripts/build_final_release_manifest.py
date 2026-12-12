@@ -10,6 +10,7 @@ import pypdfium2
 
 
 EVIDENCE = Path('docs/evidence/final_release')
+CONSOLIDATION = Path('docs/evidence/final_consolidation')
 TEX = Path('paper/overleaf')
 PAPER = Path('paper')
 
@@ -59,17 +60,23 @@ def main():
     for pdf in (manuscript, supplement):
         with pypdfium2.PdfDocument(pdf) as document:
             pages[pdf.name] = len(document)
+    consolidation = json.loads((CONSOLIDATION/'report.json').read_text(encoding='utf-8'))
+    latest = consolidation['trajectories']
     release = dict(
         scope='Development evidence, with locked outer evaluation excluded',
         parent_checkpoint='f5ed5f34def560e73b1b06b14f706a1741671a0c',
         frozen_protocol_sha256=source_audit['protocol_sha256'],
         logistic_trajectories=runs, nonlinear_trajectories=len(mlp), added_annotation_units=annotation_cost,
         checkpoint_count=len(checkpoint_hashes), paper_pages=pages, institutional_slides=n_slides,
+        consolidation=dict(parent='c9b251dd6ea9a1976e31e10e76aadbda3647afb9',
+                           config_sha256=consolidation['config_sha256'], trajectories=len(latest),
+                           added_annotation_units=sum(row['total_cost'] for row in latest)),
         sha256_text_convention='UTF-8 text with LF line endings, as in Git blobs',
         restricted_assets='Authorized local archives, labels and fitted checkpoints are excluded from this bundle',
         artifacts=inventory([*project, manuscript, supplement, deck, overleaf,
                              *EVIDENCE.rglob('*.gz'), *EVIDENCE.glob('*.json'), *EVIDENCE.glob('*.csv'),
                              *EVIDENCE.glob('*.png'), Path('configs/final_development_replay.json'),
+                             *(p for p in CONSOLIDATION.iterdir() if p.is_file()), Path('configs/final_consolidation.json'),
                              Path('requirements.txt')]),
     )
     (Path('docs')/'FINAL_RELEASE_MANIFEST.json').write_text(json.dumps(release, indent=2)+'\n', encoding='utf-8')

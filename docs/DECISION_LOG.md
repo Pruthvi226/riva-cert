@@ -38,3 +38,7 @@ The user approved the narrower Phase 0 computational and empirical research dire
 ## 12 December 2026 · Decision identifiability extension
 
 The research brief authorizes the two development iterations. The Phase 0 review distinguishes class-conditional inverse correction, partial-identification minimax regret, and predictive active testing. The development question is whether the shared inverse-channel constraints sharpen acquisition comparisons and reduce reference expenditure. Work is limited to controlled data and the existing development split. The outer evaluation lock remains in force.
+
+## Final consolidation review
+
+The requested cycle tests existing information and Brier acquisition objectives in a fixed factorial with audit blinding. Shared role, seed, price, menu and endpoint choices are recorded in the consolidation configuration. The study uses cached development assets only. The scientific priority review focuses on the posterior-specific rank boundary because scenario redundancy, matrix majorization and goal-oriented trace criteria already have established precedents.

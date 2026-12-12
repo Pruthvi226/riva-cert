@@ -14,3 +14,5 @@
 | NuCLS has five recovered evaluation patients, one per site | `nucls-inventory-reproduction-20261209`, aggregate `nucls` | Counts describe the public anchor CSV and do not extend to the full dataset. [Evidence](../docs/evidence/development_reproduction_2026_12_09.json) · [Inventory method](../scripts/audit_nucls_reference.py) |
 
 Paths to the raw outputs, configuration hashes and run checksums are in the [aggregate evidence](../docs/evidence/development_reproduction_2026_12_09.json). The archived development files are available through the [private Kaggle restore](../docs/ARTIFACT_RECOVERY.md).
+
+The last controlled pathology cycle uses the distinct [factorial configuration](../configs/final_consolidation.json). Its endpoint and timing claims use the [endpoint table](../docs/evidence/final_consolidation/endpoints.csv). Its paired effects, role counts and corrected intervals use the [aggregate run record](../docs/evidence/final_consolidation/report.json). The mathematical proof and equation-level precedents are in the [consolidated contribution](../docs/FINAL_MATHEMATICAL_CONTRIBUTION.md).

@@ -7,16 +7,46 @@
   "added_annotation_units": 23760,
   "checkpoint_count": 984,
   "paper_pages": {
-    "RIVA_Final_Manuscript.pdf": 23,
-    "RIVA_Final_Supplement.pdf": 9
+    "RIVA_Final_Manuscript.pdf": 25,
+    "RIVA_Final_Supplement.pdf": 10
   },
   "institutional_slides": 18,
+  "consolidation": {
+    "parent": "c9b251dd6ea9a1976e31e10e76aadbda3647afb9",
+    "config_sha256": "af87325d5b4fb33a8182b958d02a162371cc09519f423cb44bbaf5bf8b8cc0e5",
+    "trajectories": 232,
+    "added_annotation_units": 8352
+  },
   "sha256_text_convention": "UTF-8 text with LF line endings, as in Git blobs",
   "restricted_assets": "Authorized local archives, labels and fitted checkpoints are excluded from this bundle",
   "artifacts": {
+    "configs/final_consolidation.json": {
+      "sha256": "af87325d5b4fb33a8182b958d02a162371cc09519f423cb44bbaf5bf8b8cc0e5",
+      "bytes": 429
+    },
     "configs/final_development_replay.json": {
       "sha256": "0620a3a3a1a5972e892553efbe84332c8e3e19582cea9d28c6ba896142ade2d2",
       "bytes": 1270
+    },
+    "docs/evidence/final_consolidation/allocation_effects.png": {
+      "sha256": "fd2d638625e8f085e3043dd844fb1b0d546dac4e8cc92248fce4230720d6d4d7",
+      "bytes": 61605
+    },
+    "docs/evidence/final_consolidation/curves.csv": {
+      "sha256": "556d05ff551aeedae807a65cdaa5b0f6f205e7ed6256dd3b546033da74f14920",
+      "bytes": 253425
+    },
+    "docs/evidence/final_consolidation/endpoints.csv": {
+      "sha256": "aab0b295b44d7b87d9ea1ed5290d0c8824fec384a8fbee39e0eb5484045e58a1",
+      "bytes": 22694
+    },
+    "docs/evidence/final_consolidation/learning_curves.png": {
+      "sha256": "0d6985be82af30b329e1c4ce870d1177f1c1835ba7281334fe7140f3985e0baf",
+      "bytes": 155337
+    },
+    "docs/evidence/final_consolidation/report.json": {
+      "sha256": "94fc122d4d1d02b0ba6653d81ca7bcf977b48cef27abea0546807d2e4c49fd68",
+      "bytes": 1620056
     },
     "docs/evidence/final_release/checkpoint_hashes.json": {
       "sha256": "03e501b7ac739f3c4a8de72a510562ce53d2d49dc36291e6b4e7999251ab42e6",
@@ -95,16 +125,20 @@
       "bytes": 2177348
     },
     "paper/overleaf/abstract.tex": {
-      "sha256": "44eff4fdc038a44c274341866ca88eaa6c9b64de2fafdac1bb443503583c808e",
-      "bytes": 1413
+      "sha256": "5c8fc166e8eb0fda58f624cce97528fd9e30e9caa03d61ea243f1c67dddde43e",
+      "bytes": 1343
     },
     "paper/overleaf/body.tex": {
-      "sha256": "bf03cc565ff53f1dcfd01f142e1d17bc135e326935865ab86d598c479a1a06ab",
-      "bytes": 26262
+      "sha256": "30c4f3d6b2d21095821318ec6e900e7265f352edd03278696370d35588aa57a8",
+      "bytes": 26837
     },
     "paper/overleaf/figures/camelyon17_development_brier.pdf": {
       "sha256": "a2e6484fa7056477f911faf084f918f815ab00d0bef87e8a4c73b9580b3da348",
       "bytes": 20974
+    },
+    "paper/overleaf/figures/consolidation_curves.pdf": {
+      "sha256": "fc95f37e2dc9329d7cb4f7fc72879859244163a3bfffba3eb63f161ae2cf980d",
+      "bytes": 19614
     },
     "paper/overleaf/figures/cps_collective_benchmark.pdf": {
       "sha256": "ffd0397657d44a6fea5c23be35bc3aaafe814d0815e1a714712e247eba3b84fa",
@@ -219,12 +253,12 @@
       "bytes": 15533
     },
     "paper/overleaf/results.tex": {
-      "sha256": "4c164dd915b94f6760f0decdb4ef794d11d08bc863c820d1e21bc15fe83d5dc7",
-      "bytes": 9706
+      "sha256": "a2cef5321ec1f6cdecc0d0f1e73f76abc29ec3c00765bd977447e73984e2e56c",
+      "bytes": 11754
     },
     "paper/overleaf/supplement.tex": {
-      "sha256": "40729b4f0197c4f809918a3d1f99d3f2308ad246e4adecdff54b8a4e7b2173d0",
-      "bytes": 11712
+      "sha256": "9de4230b31ee9661c2574da649063af12c8188a6849146802159ec1dcafcde95",
+      "bytes": 13633
     },
     "paper/overleaf/tables/adaptive_results.tex": {
       "sha256": "67a929936ff7be62f6540a09ffd4ea85dfa3d3f28efc5882d8aec2f45ebb09a6",
@@ -237,6 +271,10 @@
     "paper/overleaf/tables/camelyon17_matched_budget.csv": {
       "sha256": "0cb5ec3d2488e4b35424b1a2fe216cb78e1e9fc4ef21d7da9a22f78affdd91a9",
       "bytes": 1256
+    },
+    "paper/overleaf/tables/consolidation_effects.tex": {
+      "sha256": "fbfdb0ef41df39d8a95ba1970ac7f5a4da34fafe259be0e5d2e34efd78d4e100",
+      "bytes": 746
     },
     "paper/overleaf/tables/cps_joint_dominance.csv": {
       "sha256": "3fd8bd8796e14994efb7801933042913f19d64822495f70328b798bd937fd728",
@@ -319,20 +357,20 @@
       "bytes": 829
     },
     "paper/RIVA_Final_Manuscript.pdf": {
-      "sha256": "e1f63ddd9439842b95543d742b23cd6b1107235828500a3eb1a530876e78e1a4",
-      "bytes": 204144
+      "sha256": "809370b9ee9c21b0789f8293bc11e921252860bf705ef93cad2dbf4e0721bc6d",
+      "bytes": 227584
     },
     "paper/RIVA_Final_Research_Presentation.pptx": {
-      "sha256": "79aad39d92b15be1eb492cd6f4ceb845243d2f64dd6739984ca172a2d939628b",
-      "bytes": 2678869
+      "sha256": "c0ace30f7d06235fd51273b013c49a0b96b6cb0a93ba1a17ed998d269baa2a91",
+      "bytes": 2678871
     },
     "paper/RIVA_Final_Supplement.pdf": {
-      "sha256": "17efded669c415f7693dfb618c0584d5eb19eedd11755340a094240218048943",
-      "bytes": 187142
+      "sha256": "fc1ce5b94f3b2bdff55f56dc5a0fc5a2f6c06a6d5c0b96e94d4b931fd0b38c47",
+      "bytes": 190392
     },
     "paper/RIVA_Overleaf_Final.zip": {
-      "sha256": "1be4b166c861e629aa2e4b041f115c86f02dc3ea96ac50c3c76a12b185227164",
-      "bytes": 618790
+      "sha256": "e9f11eaff98a3502ad751e3ae9b04acb03679221ebb42cb035d0ebcd4775d233",
+      "bytes": 635640
     },
     "requirements.txt": {
       "sha256": "2276ac446d20cccaa0954a5b75c00765bcdc889462bbae7f1792361476a1fda7",

@@ -16,6 +16,17 @@ Under repeat cost two and reference cost three, CAMELYON17 adaptive information 
 \caption{Allocation and acquisition computation at 36 additional units and the larger opening. Values average four fixed development trajectories for expenditure and take the median for time.}\label{fig:allocation}
 \end{figure}
 
+\subsection{Matched reference allocation in pathology development}
+A final cycle compared information and one-step Brier selection over identical first-vote menus at matched total cost. Additional training-calibration labels and separate acquisition-scoring labels each had a blinded purchase control. Across 144 factorial trajectories, using scoring references changed 104 of 120 common choices in CAMELYON17 and 75 of 88 in MIDOG. At 36 units the scoring-label use effect within the risk rule was $-0.03012$ in simulated CAMELYON17 and $+0.00086$ in recorded-vote MIDOG. The total risk-with-scoring effect relative to training-only information was $+0.04810$ and $-0.00014$, respectively. These signed differences concern worst-domain Brier, where lower values are better.
+
+\input{tables/consolidation_effects}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{consolidation_curves.pdf}
+\caption{Matched spending with a shared fresh-vote candidate schedule. Four development trajectories contribute to each mean. Risk scoring uses labels only in the unblinded audit arm.}\label{fig:consolidation}
+\end{figure}
+
+An additional 88 trajectories compared external scores on four fresh candidates and one reserved repeat. EPIG-style gave the lowest mean Brier in simulated CAMELYON17 ($0.41472$), and expected error reduction gave the lowest in MIDOG ($0.19394$) with minority recall near zero. Official Cleanlab supplied the ActiveLab score. Other named procedures use shared-head singleton adaptations. The re-active comparison measures the local expected change in ambiguity of a single acquired response, a restricted analogue of re-active impact sampling \citep{lin}. The released run tables include all methods, spend curves and paired specimen-based intervals where supported. The separate development roles reach 126 and 128 MIDOG specimens and six and nine CAMELYON17 patients. Roles overlap across the dataset partitions used for the two fold assignments. The outer evaluation still awaits a frozen and authorized protocol.
+
 \subsection{Computational performance}
 All applicable methods agreed with the exhaustive selected index in the pinned 1,098-query partner holdout. At width 48 and 100,000 correlated candidates, partial-domain scoring took 42.41 ms versus 67.78 ms for chunked exhaustive scoring. Including shared setup over six queries reduced the relative improvement to 1.27-fold. Vectorized scoring won at 100 candidates. At the largest archived batches, tangent branch-and-bound was the fastest measured exact path. With 125,970 feasible subsets in the CAMELYON17 case, it took 4.78 ms, visited 137 nodes and exactly scored two leaves after shared setup. Exhaustive scoring took 1,489.28 ms. Joint and inventory screening with the same branch search took 26.59 ms. The batch process peaked at 596,824 KiB across the methods.
 
