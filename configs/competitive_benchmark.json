@@ -1,0 +1,12 @@
+{
+  "scope": "Development only. The external pathology evaluation remains locked.",
+  "budgets": [6, 12, 18],
+  "planning_cpu_seconds": 0.35,
+  "predictive_targets": {
+    "camelyon17": {"worst_brier": 0.35, "worst_balanced_accuracy": 0.55},
+    "midog25": {"worst_brier": 0.20, "worst_balanced_accuracy": 0.55}
+  },
+  "seeds_by_role": [[95731, 95747], [95773, 95789]],
+  "wide_candidates": 64,
+  "narrow_candidates": 4
+}

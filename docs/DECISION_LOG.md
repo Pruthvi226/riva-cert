@@ -42,3 +42,6 @@ The research brief authorizes the two development iterations. The Phase 0 review
 ## Final consolidation review
 
 The requested cycle tests existing information and Brier acquisition objectives in a fixed factorial with audit blinding. Shared role, seed, price, menu and endpoint choices are recorded in the consolidation configuration. The study uses cached development assets only. The scientific priority review focuses on the posterior-specific rank boundary because scenario redundancy, matrix majorization and goal-oriented trace criteria already have established precedents.
+## Published-optimizer comparison review
+
+The user authorized two focused development iterations. The objective is a fixed finite-inventory minimax posterior trace. Domain exchange, convex supporting cuts and exact replication-free design MILPs have compatible counterparts. Single-target design and variable screening are reviewed at their own scope. This cycle compares exact solvers and investigates predictive opportunity cost without reopening the locked evaluation.
