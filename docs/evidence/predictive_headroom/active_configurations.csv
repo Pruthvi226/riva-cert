@@ -1,0 +1,7 @@
+dataset,hardware,cleanlab,arm,encoder,representation,width,transform_ms
+camelyon17,13th Gen Intel(R) Core(TM) i7-13620H,2.9.0,legacy,resnet50,legacy,32,70.60940000155824
+camelyon17,13th Gen Intel(R) Core(TM) i7-13620H,2.9.0,selected,resnet50,pca128,128,1478.830799998832
+midog25,13th Gen Intel(R) Core(TM) i7-13620H,2.9.0,legacy,resnet50,legacy,32,228.00790000110283
+midog25,13th Gen Intel(R) Core(TM) i7-13620H,2.9.0,selected,dino,pca128,128,972.4959000013769
+cifar10n,13th Gen Intel(R) Core(TM) i7-13620H,2.9.0,legacy,resnet50,legacy,32,189.0752999970573
+cifar10n,13th Gen Intel(R) Core(TM) i7-13620H,2.9.0,selected,resnet50,pca128,128,3768.364899999142

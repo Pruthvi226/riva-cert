@@ -1,0 +1,14 @@
+{
+  "scope": "Verified development training, scoring and outcome roles only",
+  "seed": 95731,
+  "limited_references": 64,
+  "reductions": ["legacy", "pca128", "native"],
+  "logistic_C": [1.0, 10.0],
+  "hidden_units": 16,
+  "minority_target": 0.30,
+  "balanced_accuracy_target": 0.55,
+  "acquisition_steps": 16,
+  "candidate_width": 32,
+  "cpu_cap_seconds": 1.0,
+  "threads": 1
+}

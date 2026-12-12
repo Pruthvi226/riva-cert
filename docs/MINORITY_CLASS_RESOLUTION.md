@@ -1,0 +1,15 @@
+# Minority-class discrimination on development data
+
+| Full-supervision PCA128 logistic | Worst BA | Mean minority recall | Mean AUROC | Mean minority AP | Worst Brier |
+|---|---:|---:|---:|---:|---:|
+| CAMELYON17, ResNet-50 | .889 | .925 | .972 | .969 | .0860 |
+| MIDOG, ResNet-50 | .478 | .199 | .622 | .219 | .1799 |
+| MIDOG, DINOv2 | .514 | .421 | .611 | .237 | .1751 |
+| CIFAR-10N, ResNet-50 | .983 | .986 | .999 | .998 | .0124 |
+| OfficeHome, ResNet-50 | .894 | .933 | .997 | .887 | .0082 |
+
+Reported minority recall and average precision target the less prevalent class of each domain. Pathology metrics weight each patient or specimen equally within domain. The MIDOG outcome contains 121 specimens over seven tumor domains. Human neuroendocrine tumor has minority-labeled crops in just three of 12 specimens, and specimen-weighted positive prevalence is 4.3%. Approximately perfect minority recall is achievable by predicting almost every crop positive. In MIDOG that behavior occurs at some scoring-selected thresholds while worst-domain BA stays at .500. The DINOv2 full-label PCA128 probe improved the minority recall operating point, while its domain-mean AUROC fell from .622 to .611. The native DINOv2 probe had a lower worst Brier and weaker worst-domain BA than its PCA128 probe. These results expose threshold and calibration sensitivity as well as weak between-class ranking. [Per-domain prevalence, sensitivity and specificity inputs](evidence/predictive_headroom/oracle_confusion_and_metrics.json)
+
+With PCA128 and full reference supervision, the four heads returned worst balanced accuracy of .478, .502, .458 and .217 on ResNet-50 MIDOG, in the order logistic, class-weighted logistic, MLP and balanced MLP. The corresponding DINOv2 values were .514, .492, .358 and .412. The balanced MLP used deterministic minority oversampling. The fixed 16-unit MLP and its balanced version hit their iteration limit in some configurations. OfficeHome's class-weighted PCA128 logistic reached .976 in this binary diagnostic, with five, one and four positive outcome images across its three domains. The OfficeHome 65-class PCA128 logistic outcome BA was .703 in Clipart, .880 in Product and .861 in Real World. Some classes were absent in outcome domains, so those estimates average only observed classes. [Fit and convergence ledger](evidence/predictive_headroom/oracle_models.csv) · [Multiclass confusion matrices](evidence/predictive_headroom/oracle_confusion_and_metrics.json)
+
+The paid-label comparison used one shared noisy-likelihood binary head per representation, and calibrated the operating threshold once per opening against identically purchased scoring references. This retained the probabilistic inputs available to all methods. The oracle-head comparison measures what the features can support under known development labels. The reported acquisition experiment does not test a shared noisy MLP or multiclass acquisition. No clinical threshold or independent pathology conclusion follows from these operating points.

@@ -49,3 +49,7 @@ The user authorized two focused development iterations. The objective is a fixed
 ## Equal-resource validation review
 
 The final development cycle fixes shared candidate inventories, completed-update CPU limits, and a common calibration audit before replay. It tests the existing minimax objective against exact inverse-information formulations and a Frank–Wolfe mixed-integer comparator, and measures how often existing rank certificates add deletions. The locked confirmatory endpoint and authorization requirements continue to govern independent evaluation.
+
+## Predictive headroom review
+
+The final bounded diagnostic uses permitted reference labels for supervised comparisons only. Active learning starts from the common priced opening and only receives purchased responses. Model and projection selection use the separate development scoring role. The recovered feature and raw-image inventories determine which encoder comparisons are feasible. The outer lock remains in force.

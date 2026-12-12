@@ -26,3 +26,19 @@ def test_frank_wolfe_bounds_same_minimax_objective(monkeypatch):
     skipped = np.array([False, False, False, True, False])
     best = linear_oracle(gradient, costs, 2, 3, forced, skipped)
     assert gradient@best == min(sum(gradient[list(s)]) for s in feasible if 2 in s and 3 not in s)
+
+
+def test_optional_batch_backend_matches_exact_branch_at_one_price():
+    from riva_cert.acquisition.frank_wolfe import optimize_batch
+
+    m = np.array([[2., .3], [.3, 1.5]])
+    atoms = np.array([[.4, .9], [-.2, .6], [.7, -.5], [.4, .1], [-.6, .2]])
+    goals = np.array([[[1., .3], [.3, .4]], [[.4, -.1], [-.1, 1.]]])
+    args = (m, goals, atoms, np.ones(len(atoms), dtype=int), 2, 2)
+    exact = optimize_batch(*args)
+    optional = optimize_batch(*args, backend="frank_wolfe")
+    timed = optimize_batch(*args, backend="frank_wolfe", seconds=0.)
+    assert optional["certified"]
+    assert abs(optional["objective"]-exact["objective"]) <= 1e-8
+    assert timed["timed_out"]
+    assert timed["lower_bound"] <= exact["objective"] <= timed["objective"]+1e-8
