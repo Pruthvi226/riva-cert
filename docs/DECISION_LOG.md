@@ -57,3 +57,7 @@ The final bounded diagnostic uses permitted reference labels for supervised comp
 ## Corrected class-balanced factorial review
 
 Commit `c8cda01` completed the prior-art and derivation gate. The user directed execution of the corrected development factorial with ordinary and balanced Fisher each crossed with mean and maximum, with legacy RIVA as a fifth arm. The frozen development scope, matched costs and thresholds are in `configs/balanced_factorial.json`. Only available verified development caches enter the replay. CSW-AL remains the closest approach by problem setting. Exact cohort comparisons require a compatible implementation and the authority-controlled outer evaluation stays locked.
+
+## Direct Bayesian decision diagnostic gate
+
+The prior-art comparison identifies Bayesian MEZL as the same posterior prediction and a special case of the acquisition rule. The fixed-state experiment tests grouped balanced loss and the per-response maximum as an empirical specialization. It uses one existing paid opening per seed and disjoint diagnostic outcomes. Before running, the development gate requires a gain of at least .05 in average within-opening Spearman and .005 reduction in mean top-action regret against the strongest measured comparator on each metric, in at least two cohorts including MIDOG. Flat rankings are undefined and a cohort requires at least two defined RIVA-Decision correlations. Relative speed against hypothetical refitting is a separate implementation diagnostic. The independent evaluation stays locked.

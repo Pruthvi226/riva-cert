@@ -103,3 +103,7 @@ The representation cycle adds a controlled empirical test of the 32-dimensional 
 ## Proposed class-balanced target
 
 The class-balanced coefficient is the product of the standard prior-shift density ratio and the Fisher curvature of the prior-adjusted Bernoulli prediction. Its combination with group-normalized, noisy-channel minimax posterior design is a scoped specialization. The public-source review found established precedents for each component and no explicit occurrence of the full construction in the sources reviewed. The current mean-Fisher and legacy minimax targets use different unbalanced weights. A factorial comparison must hold the target fixed when changing aggregation, with legacy RIVA as an additional comparator. [Derivation and equation-level priority audit](BALANCED_TARGET_DERIVATION.md)
+
+## Direct Bayesian decision acquisition
+
+Mussmann et al.'s MEZL already computes the response-target joint predictions from shared parameter samples and avoids hypothetical refits. RIVA's proposed variant substitutes group-normalized class-balanced loss and a per-response domain maximum under its existing noisy-vote model. This is a narrow empirical specialization. Absolute priority and exhaustive text or code similarity remain unverified. The fixed-state experiment failed its continuation gate. [Bayesian EER priority audit](BAYESIAN_EER_PRIOR_ART.md) · [Diagnostic evidence](DECISION_ACQUISITION_RESULTS.md)

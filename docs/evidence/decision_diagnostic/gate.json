@@ -1,0 +1,60 @@
+{
+  "config_sha256": "94425a6229aa5d2dde5d18e0b70104641ee11f046e3a0b77ba9bcc01bdb43134",
+  "source_sha256": {
+    "camelyon17": "a1b8f1807b9790dc25497124bbb20151d16e59b62628da104da9f83c6450a2dd",
+    "cifar10n": "bb8a436a7582b55081407268d90de77293c345fe80d3158b114d4e3010c07996",
+    "midog25": "27cedb492c17a1da19290c45fdfd63ec7b2d18602170311a1af75b6309b603f4",
+    "officehome": "2278097d3ea297b1f4406bfdd31d02b6c0de09c2d8a345c9e155a8ec3909abca"
+  },
+  "cohorts": {
+    "camelyon17": {
+      "worst_paired_spearman_gain": null,
+      "regret_gain": -0.033941167351368096,
+      "paired_spearman_counts": {
+        "mezl": 0,
+        "entropy": 1,
+        "bait": 1,
+        "legacy": 1,
+        "balanced": 1
+      },
+      "passed": false
+    },
+    "cifar10n": {
+      "worst_paired_spearman_gain": 0.10384292723762081,
+      "regret_gain": -0.0002850807728856375,
+      "paired_spearman_counts": {
+        "mezl": 4,
+        "entropy": 4,
+        "bait": 4,
+        "legacy": 4,
+        "balanced": 4
+      },
+      "passed": false
+    },
+    "midog25": {
+      "worst_paired_spearman_gain": 0.17166734334731798,
+      "regret_gain": -0.0012047467593740563,
+      "paired_spearman_counts": {
+        "mezl": 0,
+        "entropy": 2,
+        "bait": 2,
+        "legacy": 2,
+        "balanced": 2
+      },
+      "passed": false
+    },
+    "officehome": {
+      "worst_paired_spearman_gain": 0.07791154456462562,
+      "regret_gain": 0.00039828599681371313,
+      "paired_spearman_counts": {
+        "mezl": 0,
+        "entropy": 2,
+        "bait": 2,
+        "legacy": 2,
+        "balanced": 2
+      },
+      "passed": false
+    }
+  },
+  "adaptive_gate_passed": false
+}
