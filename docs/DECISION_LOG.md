@@ -45,3 +45,7 @@ The requested cycle tests existing information and Brier acquisition objectives 
 ## Published-optimizer comparison review
 
 The user authorized two focused development iterations. The objective is a fixed finite-inventory minimax posterior trace. Domain exchange, convex supporting cuts and exact replication-free design MILPs have compatible counterparts. Single-target design and variable screening are reviewed at their own scope. This cycle compares exact solvers and investigates predictive opportunity cost without reopening the locked evaluation.
+
+## Equal-resource validation review
+
+The final development cycle fixes shared candidate inventories, completed-update CPU limits, and a common calibration audit before replay. It tests the existing minimax objective against exact inverse-information formulations and a Frank–Wolfe mixed-integer comparator, and measures how often existing rank certificates add deletions. The locked confirmatory endpoint and authorization requirements continue to govern independent evaluation.

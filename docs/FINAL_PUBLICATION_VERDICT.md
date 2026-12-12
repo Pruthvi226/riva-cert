@@ -32,3 +32,7 @@ The matched-cost pathology work showed that scoring information helped Brier-bas
 ## Competitive optimizer follow-up
 
 The comparison adds measured exact-design baselines. Solver performance depends on catalog size, domain switching and formulation. Caching helped the constructed switching workload and lost to ordinary exchange on the real 30,000-batch workloads. The wider exact search improved descriptive simulator Brier, while results on recorded expert votes did not establish a reliable gain or savings in labels. The paper remains suitable for internal methodological review. Independent predictive confirmation remains subject to the outer lock. [Competitive results](FINAL_COMPETITIVE_RESULTS.md)
+
+## Equal-resource final verdict
+
+Retain the posterior rank/support proof and exact optimization evidence as the paper's methodological contribution. In the complete-inventory lane, a compatible published-style Frank–Wolfe comparator was faster than RIVA at 64 actions. The realistic rank audit showed zero additional rank-only deletions. Equal candidate access removed the previous width confound. RIVA achieved low descriptive Brier in some configurations, but the compute-constrained results were mixed and the focused pathology threshold audit did not solve near-chance worst-domain balanced accuracy. Internal methodological review is supported. Independent predictive confirmation and absolute priority are unverified. [Final competitive results](FINAL_COMPETITIVE_RESULTS.md)

@@ -1,0 +1,28 @@
+from itertools import combinations
+from pathlib import Path
+
+import numpy as np
+
+
+def test_frank_wolfe_bounds_same_minimax_objective(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1]/"scripts"))
+    from equal_resource_fw import linear_oracle, solve_fw
+
+    m = np.array([[2., .3], [.3, 1.5]])
+    a = np.array([[.4, .9], [-.2, .6], [.7, -.5], [.4, .1], [-.6, .2]])
+    h = np.array([[[1., .3], [.3, .4]], [[.4, -.1], [-.1, 1.]]])
+    costs = np.array([1, 2, 2, 1, 1])
+    feasible = [s for s in combinations(range(len(a)), 2) if sum(costs[list(s)]) <= 3]
+    optimum = min(np.einsum("dij,ji->d", h, np.linalg.inv(m+a[list(s)].T@a[list(s)])).max()
+                  for s in feasible)
+    result = solve_fw(m, h, a, costs, 2, 3, 5., 1e-8)
+    assert result["certified"]
+    assert result["lower_bound"] <= optimum+1e-12 <= result["objective"]+1e-8
+    assert abs(result["objective"]-optimum) < 1e-8
+    timeout = solve_fw(m, h, a, costs, 2, 3, 0., 1e-8)
+    assert timeout["lower_bound"] <= optimum <= timeout["objective"]
+    gradient = np.array([1., -7., -6., -.1, 1.])
+    forced = np.array([False, False, True, False, False])
+    skipped = np.array([False, False, False, True, False])
+    best = linear_oracle(gradient, costs, 2, 3, forced, skipped)
+    assert gradient@best == min(sum(gradient[list(s)]) for s in feasible if 2 in s and 3 not in s)
