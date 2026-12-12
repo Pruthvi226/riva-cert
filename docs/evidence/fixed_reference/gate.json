@@ -1,0 +1,105 @@
+{
+  "config_sha256": "54d3d578ef6338c78670707701878e0b38409bd382085293daef09569ae8c574",
+  "source_sha256": {
+    "camelyon17": "95266a64643d9ecf303c026f962ed6c37dd7d668880d646e5bf8f4fb7f3e6512",
+    "midog25": "a6b534b434f2c9a886ebb61f47840e796bd7fa9f264be704b277045f62f12479",
+    "cifar10n": "13c9810665f3bfd7405f6e63bb30fbe3a1cae1664e255572040fe43410343e13",
+    "officehome": "7395d6a4288e42a7ee9fd4d14d4da9c80aab67016c690fc46d5c573adf684adf"
+  },
+  "selected_draws": 1024,
+  "top_set_agreement": {
+    "64": {
+      "reused": 0.25,
+      "new_opening": 0.1875
+    },
+    "128": {
+      "reused": 0.4375,
+      "new_opening": 0.4375
+    },
+    "256": {
+      "reused": 0.5625,
+      "new_opening": 0.4375
+    },
+    "512": {
+      "reused": 0.5625,
+      "new_opening": 0.4375
+    },
+    "1024": {
+      "reused": 1,
+      "new_opening": 1
+    }
+  },
+  "cohort_gate": {
+    "camelyon17": {
+      "spearman_gain": null,
+      "regret_gain": 0.0,
+      "comparator_regret": {
+        "mezl": 0.0,
+        "weighted_epig": 0.0,
+        "entropy": 0.0,
+        "bait": 0.0,
+        "legacy": 0.0,
+        "balanced": 0.0
+      },
+      "qualified_pairwise_spearman_gain": {},
+      "passed": false
+    },
+    "midog25": {
+      "spearman_gain": -0.6519607843137255,
+      "regret_gain": -0.016527354387800633,
+      "comparator_regret": {
+        "mezl": 0.029789399056998803,
+        "weighted_epig": 0.007485593452909375,
+        "entropy": 0.02705885782739545,
+        "bait": 0.007485593452909375,
+        "legacy": 0.007485593452909375,
+        "balanced": 0.004538300019768127
+      },
+      "qualified_pairwise_spearman_gain": {
+        "mezl": -0.2144274387795821,
+        "weighted_epig": -0.6009803921568627,
+        "entropy": -0.5392156862745099,
+        "bait": -0.6519607843137255,
+        "legacy": -0.5794117647058823,
+        "balanced": -0.4235294117647059
+      },
+      "passed": false
+    },
+    "cifar10n": {
+      "spearman_gain": 0.055009685948705485,
+      "regret_gain": -0.0018662232076865903,
+      "comparator_regret": {
+        "mezl": 0.0014201245908562754,
+        "weighted_epig": 0.010611339879632586,
+        "entropy": 0.006331168831168826,
+        "bait": 0.0011561609122584804,
+        "legacy": 0.0011561609122584804,
+        "balanced": 0.0011561609122584804
+      },
+      "qualified_pairwise_spearman_gain": {
+        "mezl": 0.055009685948705485,
+        "weighted_epig": 0.307860316130459,
+        "entropy": 0.2800103582542041,
+        "bait": 0.15714268917317664,
+        "legacy": 0.12302824616829698,
+        "balanced": 0.23352488381201567
+      },
+      "passed": false
+    },
+    "officehome": {
+      "spearman_gain": null,
+      "regret_gain": 0.0,
+      "comparator_regret": {
+        "mezl": 0.0,
+        "weighted_epig": 0.0,
+        "entropy": 0.0,
+        "bait": 0.0,
+        "legacy": 0.0,
+        "balanced": 0.0
+      },
+      "qualified_pairwise_spearman_gain": {},
+      "passed": false
+    }
+  },
+  "passed": false
+}

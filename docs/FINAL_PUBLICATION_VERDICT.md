@@ -50,3 +50,7 @@ CSW-AL was evaluated against the published description. Its end-to-end performan
 ## Direct Bayesian decision extension
 
 Retain the new experiment as a negative fixed-state diagnostic. Despite cheaper posterior scoring than explicit response-conditioned refit evaluation, the worst-domain balanced surrogate did not meet its continuation rule in any cohort. The reported MEZL comparison uses the same predictive samples and response likelihood. The experiment yields neither a primary learning-curve improvement nor annotation savings. The paper's strongest mathematical contribution remains the posterior rank/support result. [Diagnostic](DECISION_ACQUISITION_RESULTS.md) · [Priority review](BAYESIAN_EER_PRIOR_ART.md)
+
+## Fixed-reference correction
+
+Freezing the class denominator eliminates the earlier single-domain counterexample when decisions stay unchanged. A response-dependent worst domain can still give a negative score. The measured normalization correction did not improve the strongest matched comparison or pass the original continuation gate. The study stopped at 32 fixed openings, including 16 additional opening states evaluated on the same development cohorts. Preserve the negative result, the existing posterior rank/support theorem and the independent evaluation lock. [Mathematics](FIXED_REFERENCE_RISK_DERIVATION.md) · [Switching](WORST_DOMAIN_SWITCHING_ANALYSIS.md) · [Competitive evidence](FIXED_REFERENCE_COMPETITIVE_RESULTS.md)
