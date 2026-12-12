@@ -98,6 +98,7 @@ def activelab_scores(features, evidence, model, ids, kinds):
     p_unseen = expit(features[unseen]@model.coefficients)
     responses = evidence[labeled, :2].astype(float)
     responses[responses < 0] = np.nan
+    responses = responses[:, np.isfinite(responses).any(axis=0)]
     labeled_value, unlabeled_value = get_active_learning_scores(
         labels_multiannotator=responses, pred_probs=np.column_stack([1-p_labeled, p_labeled]),
         pred_probs_unlabeled=np.column_stack([1-p_unseen, p_unseen]),

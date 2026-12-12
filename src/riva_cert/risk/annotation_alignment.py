@@ -126,6 +126,44 @@ def information_scores(precision, groups, p, actions):
     return start.max()-(start-by_domain).max(axis=1), mean_fisher, by_domain
 
 
+def posterior_target_weights(groups, p, target, *, prevalence=None):
+    """Group-weighted target curvature with fixed plug-in prevalence."""
+    p = np.asarray(p, dtype=float)
+    if p.shape != (len(groups.features),) or not np.isfinite(p).all() or np.any((p < 0) | (p > 1)):
+        raise ValueError("Each target row needs a finite probability in [0, 1]")
+    fisher = p*(1-p)
+    if target == "legacy":
+        return groups.weights*fisher[:, None]**2
+    if target == "ordinary":
+        return groups.weights*fisher[:, None]
+    if target != "balanced":
+        raise ValueError("Unknown posterior target")
+    pi = groups.reduce(p) if prevalence is None else np.asarray(prevalence, dtype=float)
+    if pi.shape != (len(groups.names),) or not np.isfinite(pi).all() or np.any((pi < 0) | (pi > 1)):
+        raise ValueError("Each domain needs a finite prevalence in [0, 1]")
+    positive, negative = p[:, None], (1-p)[:, None]
+    denominator = positive*(1-pi)+negative*pi
+    # Give degenerate domains zero curvature and retain the ratio for tiny
+    # positive denominators without imposing a numerical floor.
+    coefficient = np.divide(fisher[:, None], denominator, out=np.zeros_like(denominator), where=denominator > 0)/2
+    return groups.weights*coefficient
+
+
+def posterior_target_scores(precision, groups, p, actions, *, target, aggregation, prevalence=None):
+    """Evaluate all singleton posterior objectives with one Cholesky factorization."""
+    weights = posterior_target_weights(groups, p, target, prevalence=prevalence)
+    factor = np.linalg.cholesky(precision)
+    x = solve_triangular(factor, groups.features.T, lower=True).T
+    u = solve_triangular(factor, actions.T, lower=True).T
+    reduction = ((u@x.T)**2@weights)/(1+np.sum(u*u, axis=1))[:, None]
+    if aggregation == "mean":
+        return reduction.mean(axis=1)
+    if aggregation != "minimax":
+        raise ValueError("Unknown posterior target aggregation")
+    start = np.sum(x*x, axis=1)@weights
+    return start.max()-(start-reduction).max(axis=1)
+
+
 def predictive_information(features, groups, model, precision, index, rates, rng, *, brier=False):
     """Singleton EPIG or proper Brier reduction under a Laplace posterior."""
     factor = np.linalg.cholesky(precision)

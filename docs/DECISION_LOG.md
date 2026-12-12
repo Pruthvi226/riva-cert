@@ -53,3 +53,7 @@ The final development cycle fixes shared candidate inventories, completed-update
 ## Predictive headroom review
 
 The final bounded diagnostic uses permitted reference labels for supervised comparisons only. Active learning starts from the common priced opening and only receives purchased responses. Model and projection selection use the separate development scoring role. The recovered feature and raw-image inventories determine which encoder comparisons are feasible. The outer lock remains in force.
+
+## Corrected class-balanced factorial review
+
+Commit `c8cda01` completed the prior-art and derivation gate. The user directed execution of the corrected development factorial with ordinary and balanced Fisher each crossed with mean and maximum, with legacy RIVA as a fifth arm. The frozen development scope, matched costs and thresholds are in `configs/balanced_factorial.json`. Only available verified development caches enter the replay. CSW-AL remains the closest approach by problem setting. Exact cohort comparisons require a compatible implementation and the authority-controlled outer evaluation stays locked.

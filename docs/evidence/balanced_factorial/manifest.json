@@ -1,0 +1,160 @@
+{
+  "config_sha256": "88051f0c457fc1f386c6feac5332fa173f2e87b5b31d7e3e0389f6c9ea3dd4f0",
+  "datasets": {
+    "cifar10n": {
+      "sha256": "7cf5876d1ea3dc4b25361effcfe101999f2badd2ac2953b6ca8283712b7c8a3b",
+      "domains": {
+        "0.0": 2000
+      },
+      "width": 128,
+      "hardware": "13th Gen Intel(R) Core(TM) i7-13620H",
+      "representation_setup_wall": 4.226831699998002,
+      "provenance": {
+        "source_sha256": "57fd1f796146fc49ddfa3dd533bda63f8ae2b2bbf9b1fb1500b13228d73aabad",
+        "fold": 0,
+        "feature_provenance": {
+          "source_git_sha": "49df7d8a69e355470c77c1c2f2424916325a394b",
+          "source_sha256": {
+            "CIFAR-10_human.pt": "873e69c39cb9b5e97fb6bae2d60bb59b38a5cbc31d2b868f7903dcb2b9dd2310",
+            "side_info_cifar10N.csv": "50fcbe619a003d0b804a20ece51447dcdb48978c60e1202371d08302b2e14351",
+            "image_order_c10.npy": "db41bd6c919c154739e796d50ea811feffc77a8ab13a72639b9806cf708f1724"
+          },
+          "image_sha256": "6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce",
+          "image_md5": "c58f30108f718f92721af3b95e74349a",
+          "reference_order_matches": 50000,
+          "worker_rows": 5000,
+          "worker_unique_ids": 747,
+          "cache_sha256": "41fa8375ff7503a63c28718b70dace4fa3cc6fe9f7a0f4dcf3ff9c681bf74c8e",
+          "split_sha256": "1d8405b6ac87ca2edb2fdd875c2a2c7fd6911194de5eb1ec5468f12b113220f7",
+          "split_seed": 413,
+          "task": "animal versus vehicle, first vote pooled over workers",
+          "representation": "ImageNet ResNet-50 V2, 96px bilinear resize, no crop",
+          "weights_sha256": "11ad3fa62ca79e40addfd354a8ec4b7c75143b3038b8d2a807fbc68deab379ca",
+          "device": "Tesla T4",
+          "torch": "2.11.0+cu130",
+          "elapsed_seconds": 13.48641259499982
+        },
+        "simulated_votes": false,
+        "known_channel": false,
+        "group_unit": "image"
+      }
+    },
+    "midog25": {
+      "sha256": "d6b488badd17ec88050354f2efb617d4fc2cfd0a57ac27f53d6860317cd1679e",
+      "domains": {
+        "canine cutaneous mast cell tumor": 13,
+        "canine lung cancer": 11,
+        "canine lymphoma": 14,
+        "canine soft tissue sarcoma": 25,
+        "human breast cancer": 34,
+        "human melanoma": 12,
+        "human neuroendocrine tumor": 12
+      },
+      "width": 128,
+      "hardware": "13th Gen Intel(R) Core(TM) i7-13620H",
+      "representation_setup_wall": 1.1415957999997772,
+      "provenance": {
+        "source_sha256": "4fccce2d7cfda65c17650077fa0ee63fea0fe16aca552c8e2dc4dd8e6c89f671",
+        "fold": 0,
+        "feature_provenance": {
+          "source": "10.5281/zenodo.15188326",
+          "license": "CC-BY-NC-4.0",
+          "source_md5": {
+            "train.csv": "73afb530b32854568e14262190d8544a",
+            "train.zip": "c68b09c51dda154aef798e8df094b8dc"
+          },
+          "dropped_duplicate_id_rows": 4,
+          "parent": {
+            "known_mitosis_coordinates_matching_parent": 11594,
+            "unique_training_coordinates": 11937,
+            "checked_shard": {
+              "filename": "547.tiff",
+              "shape": [
+                5412,
+                7215
+              ],
+              "matched_in_bounds": 6,
+              "sha256": "6752f9e5cf1c4a04c36003f5a75fe53cb9aa9483decc1252fae7c84a1eca1f34"
+            }
+          },
+          "split_seed": 2025,
+          "specimens_by_role": {
+            "outcome": 121,
+            "pool": 283,
+            "scoring": 71
+          },
+          "crops": 11935,
+          "domains": 7,
+          "third_expert_missing": 7127,
+          "task": "Atypical versus normal conditional on provided mitotic figure locations",
+          "cache_sha256": "20c10b00634eb6867ee55d15ea2547e2b976950a9f7205a7eb2dfab596f0f374",
+          "representation": "ImageNet ResNet-50 V2, 96px bilinear resize, no crop",
+          "weights_sha256": "11ad3fa62ca79e40addfd354a8ec4b7c75143b3038b8d2a807fbc68deab379ca",
+          "device": "Tesla T4",
+          "torch": "2.11.0+cu130",
+          "elapsed_seconds": 32.09208951999972
+        },
+        "simulated_votes": false,
+        "known_channel": false,
+        "group_unit": "specimen or patient",
+        "model": "facebook/dinov2-small",
+        "revision": "8c0210022ead0e9012784aecff426ff6613bf835",
+        "model_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+        "image_archive_md5": "c68b09c51dda154aef798e8df094b8dc",
+        "preprocessing": "direct RGB resize 112px, CLS token",
+        "rows": 11935,
+        "width": 384,
+        "elapsed_seconds": 43.799154699998326,
+        "device": "cuda",
+        "embedding_sha256": "7e607f454c49a760742440218249651dc353e0baf4e366a9b240e141e393074e"
+      }
+    },
+    "officehome": {
+      "sha256": "65cfe6873c86b6712f2688568eec470da3fb6ff97ab29ea0019673aa570d9db0",
+      "domains": {
+        "Clipart": 313,
+        "Product": 328,
+        "Real World": 338
+      },
+      "width": 32,
+      "hardware": "13th Gen Intel(R) Core(TM) i7-13620H",
+      "representation_setup_wall": 0.0,
+      "provenance": {
+        "archive_sha256": "64039560da516a23aed9dd8df76bcfd4626a0393be01992ce4da7706799348b7",
+        "fold": 0,
+        "positive_class": 6,
+        "scope": "Development fit split divided within domain before studying outcomes"
+      }
+    },
+    "camelyon17": {
+      "sha256": "31dfa1e353b55804f463a63bea7835fd8c7621c92a92fbd4af0155da8240559b",
+      "domains": {
+        "0": 2,
+        "3": 2,
+        "4": 2
+      },
+      "width": 2048,
+      "hardware": "13th Gen Intel(R) Core(TM) i7-13620H",
+      "representation_setup_wall": 0.29867550000199117,
+      "provenance": {
+        "source_sha256": "6d1a626b32ed811e1a2278c7539783754747388aec1195c158a36410339977be",
+        "fold": 0,
+        "feature_provenance": {
+          "manifest_sha256": "1cf7a87618e4c5175d3cd9d380ba501e252ff593fa773379afc2a964c64adcbe",
+          "embedding_chunks": {
+            "00000000.npz": "95e6e216e5017a95333921db88dd308a39408d64cf6c1557c5372927874bab8b",
+            "00000512.npz": "8adc06cce22874ce89434572ecde8b8bee0c304b71541da0b41f058311acc726",
+            "00001024.npz": "84615bc4b849c2d14f13e3d59c2000d09e6eff258125a96c210a036c62bcfee3",
+            "00001536.npz": "4cb58ca43e5510b642dc115f29ae8cddc50e601854528acf7444b0b685302129",
+            "00002048.npz": "59872ac2ed8492e67f4db95da21342ab094b5f7f759a1e52e4331a3aa0a76c61",
+            "00002560.npz": "0fd58e7fd035252cde8544700619321c58a122ca9bd4de9a26e61d5057d94b30",
+            "00003072.npz": "e238beae50b2542355fc5fdeaacdade9e9225986d7884b30fca94e3a913a0364"
+          }
+        },
+        "simulated_votes": true,
+        "known_channel": false,
+        "group_unit": "specimen or patient"
+      }
+    }
+  }
+}
