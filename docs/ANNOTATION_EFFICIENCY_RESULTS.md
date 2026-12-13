@@ -35,3 +35,13 @@ All 256 realized candidate probes used isolated one-vote ledgers from the common
 ## Refit and margin diagnostics
 
 Each of 768 candidate probes uses an isolated one-vote ledger and shares its opening expenditure with all comparators. Conditional fits are diagnostic computations before selection and incur no simulated extra annotations. The measured one-step cost and wall clocks do not provide cumulative expenditure at matched performance. Both continuation gates failed. [Cost ledger](evidence/refit_approximation/resources.csv) · [Predictive verdict](FINAL_PREDICTIVE_SUPERIORITY.md)
+
+## Multi-domain annotation and computation efficiency
+
+The frozen threshold for this analysis is a joint outcome of at least .70 worst-domain balanced accuracy and .60 minority recall. Report the first observed paid checkpoint meeting both. Missing attainment is censored at the actual trajectory end. Reference purchases, simulated calibration tuples when applicable, and the warm-up label budget are charged at their stated tariff. The costs measure protocol units, and cannot support monetary or clinical labor savings.
+
+For equal computation, take the last actual completed model at 1, 3 and 8 process CPU seconds beyond the common opening. Record its paid cost, completed updates and balanced accuracy. This interval includes acquisition, solver preparation and verification, annotation ledger and refit. End-to-end trajectory wall time and actual refit and acquisition wall times are stored separately. Common extraction is accounted once and independent evaluation overhead is recorded in process and trajectory timings. [Performance and timing ledger](evidence/multidomain/report.json)
+
+MIDOG and OfficeHome provide heterogeneous low-headroom and rare-class controls. CIFAR-10N often reaches the target at opening, leaving no scope for observed annotation savings under this target. Report a target tie at opening as a tie. [Development results](MULTIDOMAIN_PREDICTIVE_RESULTS.md)
+
+On clean DomainNet, RIVA and BAIT both meet the target at opening in six of ten histories. RIVA reaches it later in one other history, with three right-censored. BAIT reaches it in the four remaining histories at total costs of 356–396. In the three simulated histories, RIVA reaches the target once at total cost 536. BAIT reaches it in all three, at costs of 476–564. At three process-CPU seconds, clean-run RIVA completes 62 of 128 additional votes on average, and BAIT, batch EPIG, BEMPS and entropy each complete 128. Equal annotation spending therefore does not amount to equal processing cost. [Cost and timing by history](evidence/multidomain/report.json)

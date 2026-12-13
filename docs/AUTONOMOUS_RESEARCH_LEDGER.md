@@ -28,3 +28,15 @@ Reproduce the evidence from an authorized development cache at the role paths do
 | J | The practical gate against BAIT and the strongest compatible control did not pass. Closed the bounded pilot at 64 votes, with held-out confirmation still locked. |
 
 The runner retains paid-state channel parameters and model coefficients at the prescribed checkpoints in ignored local run records. It restarts completed trajectories from those records when the protocol and dataset provenance match. The summary releases aggregate metrics, raw-run hashes, exact and capped optimization evidence, and learning curves. Reproduce with `python scripts/benchmark_original_riva_scaling.py DATASET COMMAND --lane LANE` using an authorized cache and the frozen configuration. Use `diagnostic`, `profile`, `exact`, `mixed`, `eer` and `replay` for the corresponding recorded lanes. Run `python scripts/summarize_original_riva_scaling.py` after the planned records and the BAIT fixtures are complete. [Manifest](EXPANDED_DATASET_MANIFEST.md) · [Run records and resource accounting](evidence/original_riva_scaling/report.json)
+
+## Multi-domain continuation from aeb3828
+
+| Experiment | Evidence and decision |
+| --- | --- |
+| Metadata gate | Six official DomainNet training lists, public iWildCam train-sequence metadata and a GDC lung-site inventory verified the candidate task support. DomainNet qualified. The iWildCam and proposed clinical cohorts did not enter replay. |
+| Asset and common-model gate | Encoded 19,567 selected DomainNet images, retained 19,391 after fingerprint audit, and completed 16 shared-head representation and supervision fits. |
+| Acquisition | Completed 140 clean DomainNet trajectories, 18 simulated-noise trajectories and 54 continuity trajectories at 128 added votes. Also completed 14 full-pool 32-vote trials, three singleton EER trials and four mixed-action measurements in two openings. |
+| Optimization and statistics | Audited two six-domain and two seven-domain fitted openings, including full-pool objectives and certified small catalogs. Reported adjusted paired intervals and carried over all adverse and unsupported findings. |
+| Stop | The primary benchmark favored BAIT. The two-family independent confirmation gate remained closed. The study ended at the frozen 128-vote main horizon, with the original acquisition framework. |
+
+Run fingerprints, group counts, representations, solver gaps, treatment costs, timings, memory and per-arm outputs are indexed in the public report. The reported sum of completed job clocks is 1,410.95 process-CPU seconds and 3,041,672 KiB peak worker RSS. The resumed Windows trajectory's process clock includes its final invocation, with complete algorithm CPU provided separately from committed checkpoints. The feature extraction clocks are separate. [Protocol](LARGE_SCALE_RESEARCH_PROTOCOL.md) · [Resource and result manifests](evidence/multidomain/report.json)

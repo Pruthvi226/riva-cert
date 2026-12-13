@@ -5,7 +5,7 @@ from dataclasses import replace
 from hashlib import sha256
 import json
 from pathlib import Path
-from time import perf_counter, process_time
+from time import perf_counter, process_time, sleep
 from types import SimpleNamespace
 
 import numpy as np
@@ -35,7 +35,14 @@ DEST = Path("runs/scaled")
 def archive(path, record):
     temp = path.with_suffix(".tmp")
     temp.write_text(json.dumps(record, allow_nan=False, separators=(",", ":"))+"\n", encoding="utf-8")
-    temp.replace(path)
+    for attempt in range(5):
+        try:
+            temp.replace(path)
+            return
+        except PermissionError:
+            if attempt == 4:
+                raise
+            sleep(.05*2**attempt)
 
 
 def setup(name, lane, cfg, replay):
@@ -226,7 +233,7 @@ def trajectory(method, study, seed, opening, cost, order, cutoff, head, width, c
     algorithm_cpu = 0.
     start = perf_counter()
     for used in range(0, cfg["horizon"]+1, size):
-        audit = used in (0, 16, 32, 48, 64)
+        audit = used in cfg.get("audit_grid", (0, 16, 32, 48, 64))
         result, groups = evaluated(study, outcome, head, cutoff, audit)
         points.append(result | dict(added=oracle.spent, cost=cost+oracle.spent, algorithm_cpu=algorithm_cpu))
         if audit:
