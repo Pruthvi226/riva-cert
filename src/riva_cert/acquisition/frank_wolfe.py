@@ -74,7 +74,7 @@ def solve_fw(precision, goals, atoms, costs, size, budget, seconds, tolerance):
     # Any node whose explained gap falls below tolerance can be closed at its bound.
     closed_lower = np.inf
     while queue and perf_counter()-start < seconds:
-        inherited, _, fixed, banned, x = heapq.heappop(queue)
+        inherited, ticket, fixed, banned, x = heapq.heappop(queue)
         if inherited >= upper-tolerance:
             closed_lower = min(closed_lower, inherited)
             continue
@@ -104,7 +104,7 @@ def solve_fw(precision, goals, atoms, costs, size, budget, seconds, tolerance):
             closed_lower = min(closed_lower, bound)
             continue
         if perf_counter()-start >= seconds:
-            heapq.heappush(queue, (bound, serial, fixed, banned, x))
+            heapq.heappush(queue, (bound, ticket, fixed, banned, x))
             break
         undecided = np.flatnonzero(~(fixed | banned))
         if not len(undecided):

@@ -1,0 +1,15 @@
+# Strongest matched controls
+
+In the expanded-pool and expanded-scoring cell, original joint RIVA scores .70097. BEMPS scores .71530, the mean of RIVA's identical targets .71058, ordinary mean Fisher .70785 and batch EPIG .70386. RIVA minus BEMPS is −.01433, with four of five paired differences negative. RIVA minus the identical-target mean is −.00961. This comparison isolates domain aggregation within the same information geometry and solver. The average scoring expansion effect is +.00216 for joint RIVA, +.00529 for the identical-target mean and +.01106 for batch EPIG. The measured scoring gain is not disproportionately larger for RIVA.
+
+Published-method comparisons use the shared frozen head. Batch EPIG targets the same permitted scoring features through grouped samples and exact binary response sums within each selected size-four batch, conditional on its posterior draws. BEMPS uses the Brier functional and shared available scoring features. The ActiveLab scorer ranks first votes before the top-four wrapper. Faithful BAIT keeps its own pool Fisher target. BADGE, entropy and random use the same eligible candidates and paid fits. [Adaptations](CANONICAL_BAIT_REPRODUCTION.md) · [Controlled paired results](POOL_SCORING_FACTORIAL_RESULTS.md)
+
+## Common-model checks on the other cohorts
+
+These are supervised diagnostics. The same sampled 512 labels and the full permitted development training labels are used across unweighted and class-weighted logistic models. Compare native and PCA128 representations, using the existing development scoring role to pick the cutoff and a fixed regularization value.
+
+- **MIDOG.** With full observed reference supervision, native DINOv2 with class weighting reaches .5149 worst-domain BA and .8679 minority recall, with .3197 worst Brier. PCA128 class-weighted gives .5133, .8799 and .3246. The native unweighted fit reaches .4887 BA even after calibration. High recall can coexist with poor specificity. Neither restoring native features nor balancing the head repairs the weak worst-domain discrimination.
+- **OfficeHome.** With ten positive examples among the 512 sampled labels, PCA128 class weighting raises worst-domain BA from .5000 to .9416 and minority recall from zero to 1.0000. Worst Brier grows from .0138 to .0518. The outcome domains contain only five, one and four rare-class examples. The apparent threshold gain needs a larger independent minority sample before an acquisition replay would support a scientific conclusion.
+- **CIFAR-10N.** The archived supervised sample reaches .9783 at 512 labels and .9844 at full supervision using the same balanced PCA128 head. Its measured remaining headroom is .0061. The earlier 50,000-image replay separately measured near-saturation under recorded noisy votes.
+
+The new diagnostics leave the acquisition head common across all factorial methods. They provide no basis for modifying it after observing these outcomes. [Full confusion matrices, thresholds, discrimination and Brier](evidence/information_quality/report.json)

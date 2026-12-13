@@ -1,4 +1,4 @@
-from itertools import combinations
+from itertools import chain, combinations, repeat
 from pathlib import Path
 
 import numpy as np
@@ -42,3 +42,28 @@ def test_optional_batch_backend_matches_exact_branch_at_one_price():
     assert abs(optional["objective"]-exact["objective"]) <= 1e-8
     assert timed["timed_out"]
     assert timed["lower_bound"] <= exact["objective"] <= timed["objective"]+1e-8
+
+
+def test_timeout_requeues_node_with_its_unique_ticket(monkeypatch):
+    from riva_cert.acquisition import frank_wolfe
+
+    # Force timeout after the first child starts. The two children share a bound.
+    clock = chain(repeat(0., 20), repeat(10.))
+    monkeypatch.setattr(frank_wolfe, "perf_counter", lambda: next(clock))
+    original = frank_wolfe.heapq.heappush
+    seen = []
+
+    def checked_push(queue, record):
+        assert record[1] not in {entry[1] for entry in queue}
+        seen.append(record[1])
+        original(queue, record)
+
+    monkeypatch.setattr(frank_wolfe.heapq, "heappush", checked_push)
+    rng = np.random.default_rng(92)
+    atoms = rng.normal(size=(10, 5))
+    roots = rng.normal(size=(3, 5, 5))
+    result = frank_wolfe.solve_fw(np.eye(5), roots @ roots.swapaxes(1, 2), atoms,
+                                 np.ones(10, dtype=int), 4, 4, 1., 1e-8)
+    assert result["timed_out"]
+    assert len(seen) >= 3
+    assert result["lower_bound"] <= result["objective"]

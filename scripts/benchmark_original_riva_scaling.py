@@ -199,9 +199,9 @@ def choose(method, study, head, state, ids, size, rng, cfg):
     goals = moments(scoring, head, "ordinary" if method == "mean_fisher" else "legacy")
     if method == "greedy_minimax":
         return greedy(precision, goals, atoms, size), {}
-    if method == "mean_fisher":
+    if method in {"mean_fisher", "mean_same_target"}:
         goals = goals.mean(axis=0, keepdims=True)
-    if cfg.get("exact_catalog") and method in {"riva_joint", "mean_fisher"} and size > 1:
+    if cfg.get("exact_catalog") and method in {"riva_joint", "mean_fisher", "mean_same_target"} and size > 1:
         compared = BatchDesign(precision, goals, atoms, np.ones(len(atoms), int)).exhaustive(size, size,
                                                                                           tolerance=cfg["tolerance"])
         minimum = compared["risk"]
@@ -216,17 +216,19 @@ def choose(method, study, head, state, ids, size, rng, cfg):
     return chosen, info | dict(verify_wall=perf_counter()-tick)
 
 
-def trajectory(method, study, seed, opening, cost, order, cutoff, head, width, cfg, outcome):
+def trajectory(method, study, seed, opening, cost, order, cutoff, head, width, cfg, outcome, *, selector=choose):
     paid = opening.copy()
     oracle = study.open_pool(cfg["horizon"], seed, paid)
+    policy = SimpleNamespace(pool=study.pool, scoring=study.scoring)
     size = cfg["batch_size"]
     points, checks, stats, model_checkpoints = [], [], [], []
     acquisition = refit = 0.
+    algorithm_cpu = 0.
     start = perf_counter()
     for used in range(0, cfg["horizon"]+1, size):
         audit = used in (0, 16, 32, 48, 64)
         result, groups = evaluated(study, outcome, head, cutoff, audit)
-        points.append(result | dict(added=oracle.spent, cost=cost+oracle.spent))
+        points.append(result | dict(added=oracle.spent, cost=cost+oracle.spent, algorithm_cpu=algorithm_cpu))
         if audit:
             stats.append(groups)
             model_checkpoints.append(dict(votes=oracle.spent, coefficients=head.coefficients.tolist(),
@@ -239,13 +241,14 @@ def trajectory(method, study, seed, opening, cost, order, cutoff, head, width, c
             raise ValueError("The common menu is exhausted or repeated")
         steps = size if method == "riva_sequential" else 1
         for _ in range(steps):
+            cpu_started = process_time()
             tick = perf_counter()
             if method == "riva_sequential":
                 eligible = ids[paid[ids, VOTE] < 0]
-                choice, info = choose("riva_joint", study, head, paid, eligible, 1, np.random.default_rng(seed), cfg)
+                choice, info = selector("riva_joint", policy, head, paid, eligible, 1, np.random.default_rng(seed), cfg)
                 selected = eligible[choice]
             else:
-                choice, info = choose(method, study, head, paid, ids, size,
+                choice, info = selector(method, policy, head, paid, ids, size,
                                       np.random.default_rng([seed, used, 414]), cfg)
                 selected = ids[choice]
             acquisition += perf_counter()-tick
@@ -256,6 +259,7 @@ def trajectory(method, study, seed, opening, cost, order, cutoff, head, width, c
             tick = perf_counter()
             head = fit_evidence(study.pool.features, paid, study.mode, start=head.coefficients)
             refit += perf_counter()-tick
+            algorithm_cpu += process_time()-cpu_started
     if oracle.spent != cfg["horizon"]:
         raise ArithmeticError("Trajectory did not charge the full vote budget")
     return dict(method=method, seed=seed, width=width, points=points, statistics=stats, solve=checks,
