@@ -1,0 +1,7 @@
+# Scoring information convergence
+
+For each fixed fitted opening, compare \(W_d=\sum_i w_{id}[p_i(1-p_i)]^2 x_i x_i^\top\) against the corresponding full admitted scoring set. At each row cap from one to 64, nest samples within every patient, specimen or image and recompute group-normalized weights. Evaluate relative Frobenius error and its effect on exact singleton rankings for the same 128 candidates. Neither posterior ranking requires scoring labels. The paid references are used only for the shared cutoff.
+
+CIFAR-10N and the deduplicated OfficeHome scoring lane have one row per image. Their within-group sample comparison is an identity check. The pathology convergence results can change across sampling caps without changing the number of independent outcome groups. [Observed matrix and ranking data](evidence/original_riva_scaling/scoring_convergence.csv)
+
+On expanded CAMELYON17, raising the cap from one to 64 patches per scoring patient reduces the median relative matrix error from .739–.804 to .077–.097 across two openings. The top singleton still differs from the answer obtained using all 18,177 scoring rows in both openings. On MIDOG, one row per specimen gives error .430–.502 and a different top candidate in both openings. At 64 per specimen, error drops to .007–.017 and the top candidate agrees in both. Better target estimates are measurable. This diagnostic does not identify their independent contribution to predictive performance because the expanded CAMELYON17 run increases both pool and scoring features.

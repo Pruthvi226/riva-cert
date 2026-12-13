@@ -1,0 +1,20 @@
+{
+  "seeds": [96501, 96511, 96521, 96531, 96541],
+  "opening_votes": 512,
+  "scoring_references": 32,
+  "horizon": 64,
+  "batch_size": 4,
+  "width": 80,
+  "runtime_seconds": 0.25,
+  "tolerance": 1e-8,
+  "threads": 1,
+  "area_checkpoints": [0, 16, 32, 48, 64],
+  "practical_area": 0.01,
+  "methods": ["riva_joint", "greedy_minimax", "bait_paper", "mean_fisher", "mean_same_target", "batch_epig", "badge", "bemps", "activelab", "entropy", "random"],
+  "scoring_caps": [16, 64, 128, 256, 512, "all"],
+  "cap_methods": ["riva_joint", "mean_same_target", "batch_epig"],
+  "compute_widths": [24, 32, 128, 512, 2048, "full"],
+  "compute_times_cpu_seconds": [0.5, 1.5],
+  "compute_methods": ["greedy", "branch", "frank_wolfe", "screened_branch"],
+  "max_cpu_seconds_per_job": 1200
+}

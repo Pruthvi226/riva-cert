@@ -125,3 +125,26 @@ The scoped mathematical priority claim remains the posterior-specific sharp rank
 ## Release attribution
 
 The final comparison distinguishes the normalized moment and spectral antecedents from RIVA's uniform posterior-cap result, and reports which published acquisition or solver components ran. Additional training supervision is the variable in the closure replay. The sharp rank/support result and the three-retained-domain construction remain the scientific claims proposed for author and supervisor review. [Source comparison](FINAL_PUBLISHED_METHOD_COMPARISON.md) · [Proof and assumptions](FINAL_MATHEMATICAL_CONTRIBUTION.md)
+
+## Scaling cycle equation-level check
+
+The executable study uses \(P=I-(I+M^{-1/2}XM^{-1/2})^{-1}\) and \(T_d=M^{-1/2}W_dM^{-1/2}\). The residual \(\operatorname{tr}[T_d(I-P)]\) follows by cyclicity of trace. Inverting the change of variables under \(0\preceq P\preceq C\prec I\) gives \(X=M^{1/2}[(I-P)^{-1}-I]M^{1/2}\), with the same rank as \(P\). Pairwise contrasts depend on compressions to the joint support of the contrast matrices. Direct inversion and complete finite catalogs check the implemented transform and domain deletion. [Consolidated proofs](FINAL_MATHEMATICAL_CONTRIBUTION.md) ? [Fitted-geometry check](RANK_SUPPORT_LARGE_SCALE_VALIDATION.md)
+
+| Precedent | Shared mathematical step and scope of RIVA's claim |
+| --- | --- |
+| Fair-PCA | A common scalar cap and fixed rank admit a lifted projector formulation for affine trace payoffs, with two-criterion exactness and precedents for low-rank separation. [Tantipongpipat et al.](https://arxiv.org/abs/1902.11281) |
+| Partial convexification | Under \(P=C^{1/2}ZC^{1/2}\), the contraction hull is \(0\preceq Z\preceq I,\ \operatorname{tr}Z\leq k\). The sharp sign-only support boundary and common penalty in RIVA's arbitrary-cap separation concern the additional posterior intercept constraint. [Li and Xie](https://link.springer.com/article/10.1007/s10107-025-02316-y) |
+| Robust scenario reduction | Exact deletion is the pointwise envelope condition \(\max_{j\in K}f_j(x)=\max_j f_j(x)\) for every feasible \(x\). RIVA specializes the feasible set and proves a posterior-specific sufficiency and separation result. [Fairbrother, Goerigk and Khosravi](https://arxiv.org/abs/2410.08863) |
+| Goal-oriented A-design | An A-optimal target covariance has trace \(\operatorname{tr}(Q^\top Q\Gamma_{\mathrm{post}})\). RIVA uses this established form with grouped probability-gradient targets and a finite-domain maximum. [Attia, Alexanderian and Saibaba](https://arxiv.org/abs/1802.06517) |
+
+The strongest defensible priority claim remains the posterior-specific sharp rank/support boundary and the arbitrary positive-definite-cap separation using three retained domains. The scaling experiment adds empirical evidence about practical limits. The BAIT forward/backward implementation is attributed and was tested against the authors' pinned source. This scoped source review does not establish absolute originality or comprehensive plagiarism clearance.
+
+## Original information-quality follow-up
+
+The proof audit rechecked the inverse order-and-rank transformation and the sign-only saturation at effective rank one below support dimension. In the arbitrary-cap proof, the common residual penalty is nonnegative by PSD cap slack. The off-diagonal block of that slack gives the stated quadratic norm bound, and the Schur complement of the saturated block reduces the feasibility check to rank one. Independently reconstructed rotated anisotropic cases at ranks 1, 2, 4 and 8 recover the exact convex-witness margin. The sampled negative rank-feasible margins check the construction numerically. The analytic proof establishes the universal statement. [Proof and attribution](FINAL_MATHEMATICAL_CONTRIBUTION.md) · [Audit outputs](evidence/information_quality/report.json)
+
+The three fitted CAMELYON17 domains retain at most two competitors after one deletion. The two-criterion exactness result explains why this experiment cannot demonstrate a three-retained-domain separation. The deployed target matrices use full coordinate support in this geometry. No priority claim arises from using more patches, reusing inverses, or exercising an existing optimizer. The mathematical priority claim remains the scoped posterior rank/support and arbitrary-cap separation result, with Fair-PCA, partial convexification, goal-oriented design, scenario reduction and BAIT credited in their respective roles.
+
+## Multi-domain validation and attribution
+
+The DomainNet study is a derived binary replay on an existing six-domain visual benchmark. The independent group audit and new fitted geometries test the scope of the same theorem. The prior proof record separates the posterior-specific sign saturation and arbitrary-cap construction from the Fair-PCA two-criterion result, the convex spectral hull, scenario sufficiency and established A-optimal trace criteria. The six canonical BAIT selector fixtures were re-executed and matched. The larger data study adds measured evidence and no mathematical priority claim. [Scoped proof](FINAL_MATHEMATICAL_CONTRIBUTION.md) · [Fitted tests](RANK_SUPPORT_REAL_WORLD_VALIDATION.md) · [BAIT reference execution](LARGE_SCALE_BAIT_COMPARISON.md)
