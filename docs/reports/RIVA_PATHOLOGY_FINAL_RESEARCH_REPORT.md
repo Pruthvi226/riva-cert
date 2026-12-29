@@ -70,11 +70,13 @@ Authors: Vijaya J, Annam Hema Kumar, Panduga Pruthvi Raj, Eapu Rohit
   (+0.0019, 95% CI [-0.0071, +0.0109], p=0.677, 39/80 wins) and is not a
   statistically supported superiority result. `riva_br_screen` (0.6691) and
   `riva_br_screen_nr` (0.6688) were also tied with the baselines.
-- **DL-MLP for Phase 3 variants did not finish.** Only 25/320 DL-MLP cells
-  completed (CAMELYON17/DINOv2 seeds 0-5 for all four variants plus
-  PCam/DINOv2 seed 0 for `riva_br_cheap`) before the compute window was closed;
-  these partial cells are excluded from aggregates and are reported as missing
-  rather than imputed. DL-CNN was not run for Phase 3.
+- **DL-MLP for Phase 3 variants completed without superiority.** All 320
+  cells (4 variants x 8 settings x 10 seeds) completed. `riva_br_cheap` mean
+  outer worst balanced-accuracy AULC was 0.6728, mean rank 5.25/23, at or above
+  the best baseline in 2/8 settings; pooled contrast vs Entropy/Active lab
+  +0.0084 (95% CI [-0.0005, +0.0172], p=0.063, 45/80 wins), vs BADGE +0.0160
+  (p=0.00047, 51/80 wins), vs Original RIVA +0.0553 (p=1.66e-13, 68/80 wins),
+  vs RIVA-CBPI +0.0084 (p=0.0468, 46/80 wins). DL-CNN was not run for Phase 3.
 - **Certificate remained ineffective.** No pathology run certified a step
   (`all_certified_steps=0`); the simultaneous LCB certificate remains
   statistically vacuous at benchmark budgets.
@@ -102,11 +104,9 @@ Authors: Vijaya J, Annam Hema Kumar, Panduga Pruthvi Raj, Eapu Rohit
   0.5895) and to RIVA-L on CAMELYON17/PHIKON, PCam/DINOv2, PCam/PHIKON and
   PCam-expanded/DINOv2; the cheap-channel assumption fails when reference
   labels carry uniquely useful information.
-- Two stray pilot result files (`riva_br_mean`, `riva_br_nr`) exist from
-  earlier ad-hoc development runs and are not implemented in the locked code;
-  they are excluded from complete-method aggregates.
-- Frozen linear head/features only; nonlinear fine-tuned encoders and full
-  DL-MLP/DL-CNN grids for Phase 3 remain open.
+- Frozen linear head/features only; nonlinear fine-tuned encoders and the
+  DL-CNN grid for Phase 3 remain open (Phase 3 DL-MLP is complete at 320/320
+  cells).
 
 ## 7. Reproduction commands
 

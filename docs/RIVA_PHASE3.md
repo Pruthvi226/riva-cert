@@ -151,8 +151,12 @@ and mean rank 10.375/27, and is at or above the best non-RIVA baseline in
 strongest baselines is therefore not established. `riva_br_cheap` reaches a
 mean final unique-item rate of 0.9215 and reference cost share 0.0 (Original
 RIVA 0.3312 and 0.3063) with mean wall time 62.0 s (Original RIVA 120.2 s).
-DL-MLP (25/320 cells) and DL-CNN (0 cells) confirmation for Phase 3 variants
-is incomplete and excluded from these aggregates.
+DL-MLP confirmation completed all 320 cells (4 variants x 8 settings x 10
+seeds): `riva_br_cheap` mean 0.6728, mean rank 5.25/23, at or above the best
+baseline in 2/8 settings, vs Entropy/Active lab +0.0084 (95% CI [-0.0005,
++0.0172], p = 0.063, 45/80 wins), vs BADGE +0.0160 (p = 0.00047, 51/80 wins),
+vs Original RIVA +0.0553 (p = 1.66e-13, 68/80 wins), vs RIVA-CBPI +0.0084
+(p = 0.0468, 46/80 wins). DL-CNN (0 cells) was not run for Phase 3.
 
 See `docs/evidence/riva_phase3.json`, `docs/RIVA_PATHOLOGY_RESULTS.md`,
 `paper/tables/riva_br_aulc.*`, `paper/tables/riva_br_contrasts.*`,

@@ -124,9 +124,7 @@
 | PCam / DINOv2 | PCam | DINOv2 | RIVA-BR (cheap channel) | 10 | 0.7413 | 0.0196 | 0.1911 | 0.0164 | 0.7413 | 0.8239 |
 | PCam / DINOv2 | PCam | DINOv2 | RIVA-BR (direct screen) | 10 | 0.7413 | 0.0196 | 0.1911 | 0.0164 | 0.7413 | 0.8239 |
 | PCam / DINOv2 | PCam | DINOv2 | RIVA-BR (direct screen, no repeat) | 10 | 0.7413 | 0.0196 | 0.1911 | 0.0164 | 0.7413 | 0.8239 |
-| PCam / DINOv2 | PCam | DINOv2 | riva_br_mean | 1 | 0.7392 | 0.0000 | 0.1920 | 0.0000 | 0.7392 | 0.8278 |
 | PCam / DINOv2 | PCam | DINOv2 | EPIG | 10 | 0.7366 | 0.0148 | 0.1831 | 0.0084 | 0.7366 | 0.8195 |
-| PCam / DINOv2 | PCam | DINOv2 | riva_br_nr | 1 | 0.7330 | 0.0000 | 0.2051 | 0.0000 | 0.7330 | 0.8083 |
 | PCam / DINOv2 | PCam | DINOv2 | BADGE | 10 | 0.7322 | 0.0288 | 0.1945 | 0.0226 | 0.7322 | 0.8151 |
 | PCam / DINOv2 | PCam | DINOv2 | RIVA-BR | 10 | 0.7314 | 0.0382 | 0.2030 | 0.0384 | 0.7314 | 0.8173 |
 | PCam / DINOv2 | PCam | DINOv2 | RIVA-BR (shortlist) | 1 | 0.7253 | 0.0000 | 0.1998 | 0.0000 | 0.7253 | 0.8018 |
@@ -246,4 +244,4 @@
 | PCam (expanded) / DINOv2 | PCam (expanded) | DINOv2 | RIVA | 10 | 0.6874 | 0.0352 | 0.2156 | 0.0229 | 0.6874 | 0.7605 |
 | PCam (expanded) / DINOv2 | PCam (expanded) | DINOv2 | Robust EER | 10 | 0.6874 | 0.0352 | 0.2156 | 0.0229 | 0.6874 | 0.7605 |
 
-Outer evaluation AULC on the acquisition surface (32 methods, up to 10 seeds).
+Outer evaluation AULC on the acquisition surface (30 methods, up to 10 seeds).

@@ -97,14 +97,13 @@ Consistency of the regenerated Phase 3 artifacts against the measured JSONs:
 - `scripts/analyze_riva_phase3.py` was executed after its final edit and
   regenerated `docs/evidence/riva_phase3.json` and the three `riva_br_*`
   tables without error.
-- The results directory contains two incomplete pilot method ids
-  (`pcam__dinov2__seed0__riva_br_mean.*` and `pcam__dinov2__seed0__riva_br_nr.*`)
-  left from development; they are excluded from complete-method tables and
-  aggregates, but appear in the surface method inventory of
-  `docs/RIVA_PATHOLOGY_RESULTS.md` because the files were not removed.
-- DL-MLP (25/320 cells) and DL-CNN (0 cells) confirmation for Phase 3
-  variants is incomplete and excluded from all Phase 3 aggregates.
-- Test status: the full suite last ran with 41 passed before the final
-  action-diagnostics edit to `scripts/analyze_riva_phase3.py`; it was not
-  rerun after that edit because Python execution was blocked by the
-  environment approval guard.
+- The two stray development pilot files (`pcam__dinov2__seed0__riva_br_mean.*`
+  and `pcam__dinov2__seed0__riva_br_nr.*`) were removed and the summaries,
+  tables and figures regenerated from the complete grid.
+- DL-MLP confirmation for the 4 Phase 3 variants completed 320/320 cells
+  (4 variants x 8 settings x 10 seeds); `riva_br_cheap` mean 0.6728, mean rank
+  5.25/23, above best baseline in 2/8 settings, vs Entropy/Active lab +0.0084
+  (95% CI [-0.0005, +0.0172], p = 0.063, 45/80 wins). DL-CNN (0 cells) was
+  not run.
+- Test status: `.venv/bin/python -m pytest -q` -> 41 passed after the final
+  edit to `scripts/analyze_riva_phase3.py`.

@@ -262,10 +262,6 @@ acquisition & PCam / DINOv2 & RIVA-BR (direct screen) & Outer worst BAcc & -0.05
 acquisition & PCam / DINOv2 & RIVA-BR (direct screen) & Outer robust Brier & -0.0222 & 0.0149 & 0 & 10 & 0.001 & 0.2133 & 0.1911 \\
 acquisition & PCam / DINOv2 & RIVA-BR (direct screen, no repeat) & Outer worst BAcc & -0.0537 & 0.0216 & 0 & 10 & 0.000 & 0.6876 & 0.7413 \\
 acquisition & PCam / DINOv2 & RIVA-BR (direct screen, no repeat) & Outer robust Brier & -0.0222 & 0.0149 & 0 & 10 & 0.001 & 0.2133 & 0.1911 \\
-acquisition & PCam / DINOv2 & riva\_br\_mean & Outer worst BAcc & -0.0240 & 0.0000 & 0 & 1 & NA & 0.6876 & 0.7392 \\
-acquisition & PCam / DINOv2 & riva\_br\_mean & Outer robust Brier & -0.0109 & 0.0000 & 0 & 1 & NA & 0.2133 & 0.1920 \\
-acquisition & PCam / DINOv2 & riva\_br\_nr & Outer worst BAcc & -0.0179 & 0.0000 & 0 & 1 & NA & 0.6876 & 0.7330 \\
-acquisition & PCam / DINOv2 & riva\_br\_nr & Outer robust Brier & 0.0022 & 0.0000 & 1 & 1 & NA & 0.2133 & 0.2051 \\
 acquisition & PCam / DINOv2 & RIVA-BR (probit) & Outer worst BAcc & 0.0500 & 0.0000 & 1 & 1 & NA & 0.6876 & 0.6651 \\
 acquisition & PCam / DINOv2 & RIVA-BR (probit) & Outer robust Brier & 0.0536 & 0.0000 & 1 & 1 & NA & 0.2133 & 0.2566 \\
 acquisition & PCam / DINOv2 & RIVA-BR (shortlist) & Outer worst BAcc & -0.0102 & 0.0000 & 0 & 1 & NA & 0.6876 & 0.7253 \\
@@ -508,6 +504,14 @@ dl\_mlp & CAMELYON17 / PHIKON & RIVA-PI (no repeat) & Outer worst BAcc & 0.0144 
 dl\_mlp & CAMELYON17 / PHIKON & RIVA-PI (no repeat) & Outer robust Brier & -0.0388 & 0.0815 & 3 & 10 & 0.166 & 0.3512 & 0.3124 \\
 dl\_mlp & CAMELYON17 / PHIKON & RIVA-CBPI (no repeat) & Outer worst BAcc & 0.0189 & 0.0651 & 6 & 10 & 0.383 & 0.5500 & 0.5311 \\
 dl\_mlp & CAMELYON17 / PHIKON & RIVA-CBPI (no repeat) & Outer robust Brier & -0.0374 & 0.0707 & 2 & 10 & 0.129 & 0.3512 & 0.3138 \\
+dl\_mlp & CAMELYON17 / PHIKON & RIVA-BR & Outer worst BAcc & 0.0131 & 0.0680 & 4 & 10 & 0.557 & 0.5500 & 0.5369 \\
+dl\_mlp & CAMELYON17 / PHIKON & RIVA-BR & Outer robust Brier & -0.0447 & 0.0682 & 2 & 10 & 0.068 & 0.3512 & 0.3064 \\
+dl\_mlp & CAMELYON17 / PHIKON & RIVA-BR (cheap channel) & Outer worst BAcc & 0.0008 & 0.0660 & 4 & 10 & 0.972 & 0.5500 & 0.5492 \\
+dl\_mlp & CAMELYON17 / PHIKON & RIVA-BR (cheap channel) & Outer robust Brier & -0.0493 & 0.0682 & 2 & 10 & 0.048 & 0.3512 & 0.3019 \\
+dl\_mlp & CAMELYON17 / PHIKON & RIVA-BR (direct screen) & Outer worst BAcc & 0.0148 & 0.0668 & 5 & 10 & 0.500 & 0.5500 & 0.5351 \\
+dl\_mlp & CAMELYON17 / PHIKON & RIVA-BR (direct screen) & Outer robust Brier & -0.0449 & 0.0720 & 3 & 10 & 0.080 & 0.3512 & 0.3063 \\
+dl\_mlp & CAMELYON17 / PHIKON & RIVA-BR (direct screen, no repeat) & Outer worst BAcc & 0.0171 & 0.0686 & 6 & 10 & 0.450 & 0.5500 & 0.5328 \\
+dl\_mlp & CAMELYON17 / PHIKON & RIVA-BR (direct screen, no repeat) & Outer robust Brier & -0.0385 & 0.0789 & 2 & 10 & 0.157 & 0.3512 & 0.3127 \\
 dl\_mlp & CAMELYON17 / DINOv2 & Random & Outer worst BAcc & -0.0405 & 0.0471 & 3 & 10 & 0.024 & 0.6334 & 0.6739 \\
 dl\_mlp & CAMELYON17 / DINOv2 & Random & Outer robust Brier & -0.0603 & 0.0532 & 0 & 10 & 0.006 & 0.2749 & 0.2146 \\
 dl\_mlp & CAMELYON17 / DINOv2 & Domain random & Outer worst BAcc & -0.0250 & 0.0598 & 3 & 10 & 0.219 & 0.6334 & 0.6584 \\
@@ -544,6 +548,14 @@ dl\_mlp & CAMELYON17 / DINOv2 & RIVA-PI (no repeat) & Outer worst BAcc & -0.0730
 dl\_mlp & CAMELYON17 / DINOv2 & RIVA-PI (no repeat) & Outer robust Brier & -0.0875 & 0.0631 & 0 & 10 & 0.002 & 0.2749 & 0.1873 \\
 dl\_mlp & CAMELYON17 / DINOv2 & RIVA-CBPI (no repeat) & Outer worst BAcc & -0.0524 & 0.0589 & 2 & 10 & 0.020 & 0.6334 & 0.6858 \\
 dl\_mlp & CAMELYON17 / DINOv2 & RIVA-CBPI (no repeat) & Outer robust Brier & -0.0754 & 0.0677 & 2 & 10 & 0.007 & 0.2749 & 0.1995 \\
+dl\_mlp & CAMELYON17 / DINOv2 & RIVA-BR & Outer worst BAcc & -0.0800 & 0.0461 & 0 & 10 & 0.000 & 0.6334 & 0.7134 \\
+dl\_mlp & CAMELYON17 / DINOv2 & RIVA-BR & Outer robust Brier & -0.0908 & 0.0627 & 0 & 10 & 0.001 & 0.2749 & 0.1841 \\
+dl\_mlp & CAMELYON17 / DINOv2 & RIVA-BR (cheap channel) & Outer worst BAcc & -0.0825 & 0.0521 & 0 & 10 & 0.001 & 0.6334 & 0.7159 \\
+dl\_mlp & CAMELYON17 / DINOv2 & RIVA-BR (cheap channel) & Outer robust Brier & -0.0923 & 0.0626 & 0 & 10 & 0.001 & 0.2749 & 0.1826 \\
+dl\_mlp & CAMELYON17 / DINOv2 & RIVA-BR (direct screen) & Outer worst BAcc & -0.0790 & 0.0518 & 0 & 10 & 0.001 & 0.6334 & 0.7125 \\
+dl\_mlp & CAMELYON17 / DINOv2 & RIVA-BR (direct screen) & Outer robust Brier & -0.0913 & 0.0617 & 0 & 10 & 0.001 & 0.2749 & 0.1835 \\
+dl\_mlp & CAMELYON17 / DINOv2 & RIVA-BR (direct screen, no repeat) & Outer worst BAcc & -0.0684 & 0.0464 & 0 & 10 & 0.001 & 0.6334 & 0.7018 \\
+dl\_mlp & CAMELYON17 / DINOv2 & RIVA-BR (direct screen, no repeat) & Outer robust Brier & -0.0865 & 0.0597 & 0 & 10 & 0.001 & 0.2749 & 0.1884 \\
 dl\_mlp & MHIST / PHIKON & Random & Outer worst BAcc & -0.0421 & 0.0406 & 1 & 10 & 0.010 & 0.5087 & 0.5509 \\
 dl\_mlp & MHIST / PHIKON & Random & Outer robust Brier & -0.0603 & 0.0454 & 1 & 10 & 0.002 & 0.4147 & 0.3544 \\
 dl\_mlp & MHIST / PHIKON & Domain random & Outer worst BAcc & -0.0361 & 0.0389 & 1 & 10 & 0.017 & 0.5087 & 0.5448 \\
@@ -580,6 +592,14 @@ dl\_mlp & MHIST / PHIKON & RIVA-PI (no repeat) & Outer worst BAcc & -0.0410 & 0.
 dl\_mlp & MHIST / PHIKON & RIVA-PI (no repeat) & Outer robust Brier & -0.0685 & 0.0525 & 1 & 10 & 0.003 & 0.4147 & 0.3462 \\
 dl\_mlp & MHIST / PHIKON & RIVA-CBPI (no repeat) & Outer worst BAcc & -0.0369 & 0.0306 & 1 & 10 & 0.004 & 0.5087 & 0.5456 \\
 dl\_mlp & MHIST / PHIKON & RIVA-CBPI (no repeat) & Outer robust Brier & -0.0662 & 0.0321 & 0 & 10 & 0.000 & 0.4147 & 0.3485 \\
+dl\_mlp & MHIST / PHIKON & RIVA-BR & Outer worst BAcc & -0.0412 & 0.0464 & 2 & 10 & 0.020 & 0.5087 & 0.5499 \\
+dl\_mlp & MHIST / PHIKON & RIVA-BR & Outer robust Brier & -0.0536 & 0.0416 & 2 & 10 & 0.003 & 0.4147 & 0.3611 \\
+dl\_mlp & MHIST / PHIKON & RIVA-BR (cheap channel) & Outer worst BAcc & -0.0460 & 0.0538 & 3 & 10 & 0.024 & 0.5087 & 0.5547 \\
+dl\_mlp & MHIST / PHIKON & RIVA-BR (cheap channel) & Outer robust Brier & -0.0539 & 0.0513 & 2 & 10 & 0.009 & 0.4147 & 0.3608 \\
+dl\_mlp & MHIST / PHIKON & RIVA-BR (direct screen) & Outer worst BAcc & -0.0372 & 0.0576 & 3 & 10 & 0.071 & 0.5087 & 0.5460 \\
+dl\_mlp & MHIST / PHIKON & RIVA-BR (direct screen) & Outer robust Brier & -0.0452 & 0.0568 & 3 & 10 & 0.033 & 0.4147 & 0.3695 \\
+dl\_mlp & MHIST / PHIKON & RIVA-BR (direct screen, no repeat) & Outer worst BAcc & -0.0440 & 0.0565 & 3 & 10 & 0.036 & 0.5087 & 0.5527 \\
+dl\_mlp & MHIST / PHIKON & RIVA-BR (direct screen, no repeat) & Outer robust Brier & -0.0535 & 0.0543 & 2 & 10 & 0.012 & 0.4147 & 0.3612 \\
 dl\_mlp & MHIST / DINOv2 & Random & Outer worst BAcc & -0.0200 & 0.0672 & 3 & 10 & 0.372 & 0.6349 & 0.6549 \\
 dl\_mlp & MHIST / DINOv2 & Random & Outer robust Brier & -0.0254 & 0.0492 & 2 & 10 & 0.137 & 0.2962 & 0.2708 \\
 dl\_mlp & MHIST / DINOv2 & Domain random & Outer worst BAcc & -0.0199 & 0.0752 & 5 & 10 & 0.423 & 0.6349 & 0.6549 \\
@@ -616,6 +636,14 @@ dl\_mlp & MHIST / DINOv2 & RIVA-PI (no repeat) & Outer worst BAcc & -0.0292 & 0.
 dl\_mlp & MHIST / DINOv2 & RIVA-PI (no repeat) & Outer robust Brier & -0.0280 & 0.0345 & 2 & 10 & 0.031 & 0.2962 & 0.2682 \\
 dl\_mlp & MHIST / DINOv2 & RIVA-CBPI (no repeat) & Outer worst BAcc & -0.0390 & 0.0551 & 3 & 10 & 0.052 & 0.6349 & 0.6740 \\
 dl\_mlp & MHIST / DINOv2 & RIVA-CBPI (no repeat) & Outer robust Brier & -0.0277 & 0.0302 & 2 & 10 & 0.018 & 0.2962 & 0.2685 \\
+dl\_mlp & MHIST / DINOv2 & RIVA-BR & Outer worst BAcc & -0.0579 & 0.0465 & 0 & 10 & 0.003 & 0.6349 & 0.6929 \\
+dl\_mlp & MHIST / DINOv2 & RIVA-BR & Outer robust Brier & -0.0420 & 0.0347 & 2 & 10 & 0.004 & 0.2962 & 0.2542 \\
+dl\_mlp & MHIST / DINOv2 & RIVA-BR (cheap channel) & Outer worst BAcc & -0.0500 & 0.0571 & 3 & 10 & 0.022 & 0.6349 & 0.6849 \\
+dl\_mlp & MHIST / DINOv2 & RIVA-BR (cheap channel) & Outer robust Brier & -0.0372 & 0.0400 & 3 & 10 & 0.017 & 0.2962 & 0.2590 \\
+dl\_mlp & MHIST / DINOv2 & RIVA-BR (direct screen) & Outer worst BAcc & -0.0474 & 0.0600 & 3 & 10 & 0.034 & 0.6349 & 0.6823 \\
+dl\_mlp & MHIST / DINOv2 & RIVA-BR (direct screen) & Outer robust Brier & -0.0341 & 0.0411 & 2 & 10 & 0.027 & 0.2962 & 0.2620 \\
+dl\_mlp & MHIST / DINOv2 & RIVA-BR (direct screen, no repeat) & Outer worst BAcc & -0.0509 & 0.0554 & 2 & 10 & 0.017 & 0.6349 & 0.6858 \\
+dl\_mlp & MHIST / DINOv2 & RIVA-BR (direct screen, no repeat) & Outer robust Brier & -0.0349 & 0.0369 & 2 & 10 & 0.015 & 0.2962 & 0.2613 \\
 dl\_mlp & PCam / DINOv2 & Random & Outer worst BAcc & -0.0290 & 0.0277 & 1 & 10 & 0.009 & 0.6843 & 0.7133 \\
 dl\_mlp & PCam / DINOv2 & Random & Outer robust Brier & -0.0264 & 0.0253 & 1 & 10 & 0.009 & 0.2717 & 0.2453 \\
 dl\_mlp & PCam / DINOv2 & Domain random & Outer worst BAcc & -0.0337 & 0.0288 & 1 & 10 & 0.005 & 0.6843 & 0.7181 \\
@@ -652,8 +680,14 @@ dl\_mlp & PCam / DINOv2 & RIVA-PI (no repeat) & Outer worst BAcc & -0.0713 & 0.0
 dl\_mlp & PCam / DINOv2 & RIVA-PI (no repeat) & Outer robust Brier & -0.0559 & 0.0196 & 0 & 10 & 0.000 & 0.2717 & 0.2159 \\
 dl\_mlp & PCam / DINOv2 & RIVA-CBPI (no repeat) & Outer worst BAcc & -0.0696 & 0.0217 & 0 & 10 & 0.000 & 0.6843 & 0.7539 \\
 dl\_mlp & PCam / DINOv2 & RIVA-CBPI (no repeat) & Outer robust Brier & -0.0548 & 0.0212 & 0 & 10 & 0.000 & 0.2717 & 0.2169 \\
-dl\_mlp & PCam / DINOv2 & RIVA-BR (cheap channel) & Outer worst BAcc & -0.0401 & NA & 0 & 1 & NA & 0.6843 & 0.7542 \\
-dl\_mlp & PCam / DINOv2 & RIVA-BR (cheap channel) & Outer robust Brier & -0.0350 & NA & 0 & 1 & NA & 0.2717 & 0.2141 \\
+dl\_mlp & PCam / DINOv2 & RIVA-BR & Outer worst BAcc & -0.0489 & 0.0361 & 0 & 10 & 0.002 & 0.6843 & 0.7333 \\
+dl\_mlp & PCam / DINOv2 & RIVA-BR & Outer robust Brier & -0.0339 & 0.0361 & 1 & 10 & 0.016 & 0.2717 & 0.2378 \\
+dl\_mlp & PCam / DINOv2 & RIVA-BR (cheap channel) & Outer worst BAcc & -0.0593 & 0.0242 & 0 & 10 & 0.000 & 0.6843 & 0.7436 \\
+dl\_mlp & PCam / DINOv2 & RIVA-BR (cheap channel) & Outer robust Brier & -0.0470 & 0.0224 & 0 & 10 & 0.000 & 0.2717 & 0.2248 \\
+dl\_mlp & PCam / DINOv2 & RIVA-BR (direct screen) & Outer worst BAcc & -0.0593 & 0.0242 & 0 & 10 & 0.000 & 0.6843 & 0.7436 \\
+dl\_mlp & PCam / DINOv2 & RIVA-BR (direct screen) & Outer robust Brier & -0.0470 & 0.0224 & 0 & 10 & 0.000 & 0.2717 & 0.2248 \\
+dl\_mlp & PCam / DINOv2 & RIVA-BR (direct screen, no repeat) & Outer worst BAcc & -0.0593 & 0.0242 & 0 & 10 & 0.000 & 0.6843 & 0.7436 \\
+dl\_mlp & PCam / DINOv2 & RIVA-BR (direct screen, no repeat) & Outer robust Brier & -0.0470 & 0.0224 & 0 & 10 & 0.000 & 0.2717 & 0.2248 \\
 dl\_mlp & PCam / PHIKON & Random & Outer worst BAcc & -0.0217 & 0.0524 & 4 & 10 & 0.222 & 0.6535 & 0.6753 \\
 dl\_mlp & PCam / PHIKON & Random & Outer robust Brier & -0.0346 & 0.0520 & 2 & 10 & 0.065 & 0.3242 & 0.2896 \\
 dl\_mlp & PCam / PHIKON & Domain random & Outer worst BAcc & -0.0102 & 0.0392 & 5 & 10 & 0.431 & 0.6535 & 0.6638 \\
@@ -690,6 +724,14 @@ dl\_mlp & PCam / PHIKON & RIVA-PI (no repeat) & Outer worst BAcc & -0.0445 & 0.0
 dl\_mlp & PCam / PHIKON & RIVA-PI (no repeat) & Outer robust Brier & -0.0515 & 0.0610 & 1 & 10 & 0.026 & 0.3242 & 0.2726 \\
 dl\_mlp & PCam / PHIKON & RIVA-CBPI (no repeat) & Outer worst BAcc & -0.0477 & 0.0568 & 1 & 10 & 0.026 & 0.6535 & 0.7013 \\
 dl\_mlp & PCam / PHIKON & RIVA-CBPI (no repeat) & Outer robust Brier & -0.0527 & 0.0579 & 1 & 10 & 0.018 & 0.3242 & 0.2715 \\
+dl\_mlp & PCam / PHIKON & RIVA-BR & Outer worst BAcc & -0.0398 & 0.0514 & 1 & 10 & 0.037 & 0.6535 & 0.6934 \\
+dl\_mlp & PCam / PHIKON & RIVA-BR & Outer robust Brier & -0.0471 & 0.0523 & 1 & 10 & 0.019 & 0.3242 & 0.2771 \\
+dl\_mlp & PCam / PHIKON & RIVA-BR (cheap channel) & Outer worst BAcc & -0.0317 & 0.0567 & 2 & 10 & 0.110 & 0.6535 & 0.6853 \\
+dl\_mlp & PCam / PHIKON & RIVA-BR (cheap channel) & Outer robust Brier & -0.0369 & 0.0581 & 2 & 10 & 0.075 & 0.3242 & 0.2872 \\
+dl\_mlp & PCam / PHIKON & RIVA-BR (direct screen) & Outer worst BAcc & -0.0321 & 0.0563 & 2 & 10 & 0.105 & 0.6535 & 0.6856 \\
+dl\_mlp & PCam / PHIKON & RIVA-BR (direct screen) & Outer robust Brier & -0.0373 & 0.0576 & 2 & 10 & 0.071 & 0.3242 & 0.2868 \\
+dl\_mlp & PCam / PHIKON & RIVA-BR (direct screen, no repeat) & Outer worst BAcc & -0.0321 & 0.0563 & 2 & 10 & 0.105 & 0.6535 & 0.6856 \\
+dl\_mlp & PCam / PHIKON & RIVA-BR (direct screen, no repeat) & Outer robust Brier & -0.0373 & 0.0576 & 2 & 10 & 0.071 & 0.3242 & 0.2868 \\
 dl\_mlp & CIFAR-10N / DINOv2 & Random & Outer worst BAcc & -0.0493 & 0.0366 & 0 & 10 & 0.002 & 0.8841 & 0.9334 \\
 dl\_mlp & CIFAR-10N / DINOv2 & Random & Outer robust Brier & -0.0364 & 0.0320 & 0 & 10 & 0.006 & 0.0871 & 0.0507 \\
 dl\_mlp & CIFAR-10N / DINOv2 & Domain random & Outer worst BAcc & -0.0490 & 0.0345 & 0 & 10 & 0.001 & 0.8841 & 0.9331 \\
@@ -770,6 +812,14 @@ dl\_mlp & CAMELYON17 (expanded) / DINOv2 & RIVA-PI (no repeat) & Outer worst BAc
 dl\_mlp & CAMELYON17 (expanded) / DINOv2 & RIVA-PI (no repeat) & Outer robust Brier & -0.0739 & 0.0565 & 1 & 10 & 0.003 & 0.2985 & 0.2246 \\
 dl\_mlp & CAMELYON17 (expanded) / DINOv2 & RIVA-CBPI (no repeat) & Outer worst BAcc & -0.0756 & 0.0437 & 0 & 10 & 0.000 & 0.5956 & 0.6712 \\
 dl\_mlp & CAMELYON17 (expanded) / DINOv2 & RIVA-CBPI (no repeat) & Outer robust Brier & -0.0851 & 0.0430 & 0 & 10 & 0.000 & 0.2985 & 0.2134 \\
+dl\_mlp & CAMELYON17 (expanded) / DINOv2 & RIVA-BR & Outer worst BAcc & -0.1091 & 0.0337 & 0 & 10 & 0.000 & 0.5956 & 0.7047 \\
+dl\_mlp & CAMELYON17 (expanded) / DINOv2 & RIVA-BR & Outer robust Brier & -0.1031 & 0.0388 & 0 & 10 & 0.000 & 0.2985 & 0.1954 \\
+dl\_mlp & CAMELYON17 (expanded) / DINOv2 & RIVA-BR (cheap channel) & Outer worst BAcc & -0.1025 & 0.0424 & 0 & 10 & 0.000 & 0.5956 & 0.6981 \\
+dl\_mlp & CAMELYON17 (expanded) / DINOv2 & RIVA-BR (cheap channel) & Outer robust Brier & -0.0990 & 0.0469 & 0 & 10 & 0.000 & 0.2985 & 0.1994 \\
+dl\_mlp & CAMELYON17 (expanded) / DINOv2 & RIVA-BR (direct screen) & Outer worst BAcc & -0.1126 & 0.0324 & 0 & 10 & 0.000 & 0.5956 & 0.7082 \\
+dl\_mlp & CAMELYON17 (expanded) / DINOv2 & RIVA-BR (direct screen) & Outer robust Brier & -0.1052 & 0.0403 & 0 & 10 & 0.000 & 0.2985 & 0.1933 \\
+dl\_mlp & CAMELYON17 (expanded) / DINOv2 & RIVA-BR (direct screen, no repeat) & Outer worst BAcc & -0.0946 & 0.0503 & 0 & 10 & 0.000 & 0.5956 & 0.6902 \\
+dl\_mlp & CAMELYON17 (expanded) / DINOv2 & RIVA-BR (direct screen, no repeat) & Outer robust Brier & -0.0946 & 0.0461 & 0 & 10 & 0.000 & 0.2985 & 0.2039 \\
 dl\_mlp & PCam (expanded) / DINOv2 & Random & Outer worst BAcc & -0.0542 & 0.0327 & 0 & 10 & 0.001 & 0.6790 & 0.7332 \\
 dl\_mlp & PCam (expanded) / DINOv2 & Random & Outer robust Brier & -0.0507 & 0.0319 & 0 & 10 & 0.001 & 0.2798 & 0.2290 \\
 dl\_mlp & PCam (expanded) / DINOv2 & Domain random & Outer worst BAcc & -0.0632 & 0.0282 & 0 & 10 & 0.000 & 0.6790 & 0.7422 \\
@@ -806,6 +856,14 @@ dl\_mlp & PCam (expanded) / DINOv2 & RIVA-PI (no repeat) & Outer worst BAcc & -0
 dl\_mlp & PCam (expanded) / DINOv2 & RIVA-PI (no repeat) & Outer robust Brier & -0.0681 & 0.0266 & 0 & 10 & 0.000 & 0.2798 & 0.2117 \\
 dl\_mlp & PCam (expanded) / DINOv2 & RIVA-CBPI (no repeat) & Outer worst BAcc & -0.0706 & 0.0175 & 0 & 10 & 0.000 & 0.6790 & 0.7496 \\
 dl\_mlp & PCam (expanded) / DINOv2 & RIVA-CBPI (no repeat) & Outer robust Brier & -0.0594 & 0.0180 & 0 & 10 & 0.000 & 0.2798 & 0.2204 \\
+dl\_mlp & PCam (expanded) / DINOv2 & RIVA-BR & Outer worst BAcc & -0.0642 & 0.0277 & 0 & 10 & 0.000 & 0.6790 & 0.7432 \\
+dl\_mlp & PCam (expanded) / DINOv2 & RIVA-BR & Outer robust Brier & -0.0484 & 0.0271 & 1 & 10 & 0.000 & 0.2798 & 0.2314 \\
+dl\_mlp & PCam (expanded) / DINOv2 & RIVA-BR (cheap channel) & Outer worst BAcc & -0.0713 & 0.0242 & 0 & 10 & 0.000 & 0.6790 & 0.7503 \\
+dl\_mlp & PCam (expanded) / DINOv2 & RIVA-BR (cheap channel) & Outer robust Brier & -0.0571 & 0.0223 & 0 & 10 & 0.000 & 0.2798 & 0.2227 \\
+dl\_mlp & PCam (expanded) / DINOv2 & RIVA-BR (direct screen) & Outer worst BAcc & -0.0713 & 0.0242 & 0 & 10 & 0.000 & 0.6790 & 0.7503 \\
+dl\_mlp & PCam (expanded) / DINOv2 & RIVA-BR (direct screen) & Outer robust Brier & -0.0571 & 0.0223 & 0 & 10 & 0.000 & 0.2798 & 0.2227 \\
+dl\_mlp & PCam (expanded) / DINOv2 & RIVA-BR (direct screen, no repeat) & Outer worst BAcc & -0.0713 & 0.0242 & 0 & 10 & 0.000 & 0.6790 & 0.7503 \\
+dl\_mlp & PCam (expanded) / DINOv2 & RIVA-BR (direct screen, no repeat) & Outer robust Brier & -0.0571 & 0.0223 & 0 & 10 & 0.000 & 0.2798 & 0.2227 \\
 dl\_cnn & CAMELYON17 & Random & Outer worst BAcc & 0.0373 & 0.0162 & 3 & 3 & 0.058 & 0.5388 & 0.5015 \\
 dl\_cnn & CAMELYON17 & Random & Outer robust Brier & 0.0178 & 0.0025 & 3 & 3 & 0.006 & 0.2144 & 0.2322 \\
 dl\_cnn & CAMELYON17 & Entropy & Outer worst BAcc & -0.1051 & 0.0368 & 0 & 3 & 0.038 & 0.5388 & 0.6439 \\

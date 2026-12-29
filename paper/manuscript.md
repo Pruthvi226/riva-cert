@@ -190,10 +190,12 @@ dominate across institutions: it ranks 3/27 on expanded CAMELYON17/DINOv2 but
 Average wall time per run over all frozen cells: Entropy 8.6s, RIVA-CBPI
 43.6s, `riva_br_cheap` 62.0s, `riva_br_screen` 63.6s, Original RIVA 120.2s.
 Annotation cost is fixed by the benchmark budgets; cheap-channel gating turns
-reference cost share from 0.3063 (Original RIVA) to 0.0. DL-MLP for Phase 3
-variants is incomplete (25/320 cells) and not used in aggregates; DL-CNN was
-not run for Phase 3. Full MLP cells for earlier methods are in
-`paper/tables/riva_dl_mlp_aulc.*`.
+reference cost share from 0.3063 (Original RIVA) to 0.0. DL-MLP confirmation
+for Phase 3 variants completed 320/320 cells (4 variants x 8 settings x 10
+seeds): `riva_br_cheap` mean 0.6728, mean rank 5.25/23, above best baseline in
+2/8 settings, vs Entropy/Active lab +0.0084 (95% CI [-0.0005, +0.0172],
+p=0.063, 45/80 wins), vs BADGE +0.0160 (p=0.00047). DL-CNN was not run for
+Phase 3. Full MLP cells are in `paper/tables/riva_dl_mlp_aulc.*`.
 
 ## Failure analysis
 
@@ -209,10 +211,8 @@ assumption fail under encoder/domain shift.
 ## Limitations
 
 Frozen linear head on frozen features; single-reference outer split from the
-pathology manifests; no prospective clinical validation; DL-MLP/DL-CNN grids
-incomplete for Phase 3; certificate not informative at these budgets; two
-unimplemented stray pilot files remain in the results directory and are
-excluded from complete-method aggregates.
+pathology manifests; no prospective clinical validation; DL-CNN grid not run
+for Phase 3; certificate not informative at these budgets.
 
 ## Discussion
 
