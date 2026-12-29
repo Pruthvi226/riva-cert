@@ -49,10 +49,18 @@ METHOD_DISPLAY = {
     "riva_cb_nr": "RIVA-CB (no repeat)",
     "riva_pi_nr": "RIVA-PI (no repeat)",
     "riva_cbpi_nr": "RIVA-CBPI (no repeat)",
+    "riva_br": "RIVA-BR",
+    "riva_br_screen": "RIVA-BR (direct screen)",
+    "riva_br_screen_nr": "RIVA-BR (direct screen, no repeat)",
+    "riva_br_cheap": "RIVA-BR (cheap channel)",
+    "riva_br_probit": "RIVA-BR (probit)",
+    "riva_br_unbal": "RIVA-BR (unbalanced)",
+    "riva_br_short": "RIVA-BR (shortlist)",
 }
 EXCLUDED_BASELINES = {"riva", "riva_no_repeat", "riva_safe", "riva_lap", "riva_lap_eb",
                       "riva_cb", "riva_pi", "riva_cbpi", "riva_cb_nr", "riva_pi_nr",
-                      "riva_cbpi_nr"}
+                      "riva_cbpi_nr", "riva_br", "riva_br_screen", "riva_br_screen_nr",
+                      "riva_br_cheap", "riva_br_probit", "riva_br_unbal", "riva_br_short"}
 PRIMARY_METRICS = ("aulc_outer_balanced_accuracy_worst", "aulc_outer_brier_robust")
 HIGHER_IS_BETTER = {
     "aulc_outer_balanced_accuracy_worst": True,

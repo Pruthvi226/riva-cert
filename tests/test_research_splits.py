@@ -238,3 +238,55 @@ def test_riva_phase2_analysis_uses_only_complete_methods():
     assert bacc["rank"] == 1 and bacc["n_methods"] == 4
     assert abs(bacc["delta_vs_best_baseline"] - 0.05) < 1e-9
     assert result["pooled_contrasts"]["riva_lap"]["aulc_outer_balanced_accuracy_worst"]["mean"] == pytest.approx(0.1)
+
+
+def test_riva_phase3_cheap_variant_gates_reference_channel_and_analysis_tables(tmp_path):
+    import numpy as np
+    from run_riva_pathology import _choose_riva_br
+
+    x, state, w, dev, cfg = _synthetic_eer_problem()
+    perm = np.arange(len(x))
+    eligible = np.ones(len(x), dtype=bool)
+    item, channel, cost = _choose_riva_br(
+        "riva_br_cheap", cfg, x, state, w, dev, perm, eligible, remaining=12.0, lam=1.0)
+    assert channel == 0 and cost == 1.0 and 0 <= item < len(x)
+    item2, channel2, cost2 = _choose_riva_br(
+        "riva_br_screen", cfg, x, state, w, dev, perm, eligible, remaining=12.0, lam=1.0)
+    assert channel2 in (0, 1) and cost2 in (1.0, 3.0)
+
+    from analyze_riva_phase3 import TARGET, analyze, build_tables
+
+    assert TARGET == "riva_br_cheap"
+
+    def curve(bacc, brier=0.2):
+        return {"curves": [
+            {"budget": 0.0, "outer": {"balanced_accuracy_worst": bacc - 0.1, "brier_robust": brier}},
+            {"budget": 1.0, "outer": {"balanced_accuracy_worst": bacc, "brier_robust": brier}},
+        ]}
+
+    def method(values):
+        return {seed: curve(value) for seed, value in enumerate(values)}
+
+    data = {"pcam__dinov2": {
+        "riva_br_cheap": method([0.80, 0.90]),
+        "riva_br_screen": method([0.78, 0.88]),
+        "riva": method([0.60, 0.70]),
+        "entropy": method([0.75, 0.85]),
+    }, "mhist__dinov2": {
+        "riva_br_cheap": method([0.70, 0.80]),
+        "riva_br_screen": method([0.66, 0.76]),
+        "riva": method([0.60, 0.65]),
+        "entropy": method([0.72, 0.82]),
+    }}
+    result = analyze(data)
+    entry = result["settings"]["pcam__dinov2"]["metric"]["aulc_outer_balanced_accuracy_worst"]
+    assert entry["best_baseline"] == "entropy"
+    assert entry["rank"] == 1
+    assert entry["delta_vs_best_baseline"] == pytest.approx(0.05)
+    pooled = result["pooled_contrasts"]["entropy"]["aulc_outer_balanced_accuracy_worst"]
+    assert pooled["n"] == 4 and pooled["wins"] == 2
+    assert pooled["mean"] == pytest.approx((0.05 * 2 - 0.02 * 2) / 4)
+    summary_rows, contrast_rows = build_tables(result, tmp_path)
+    assert len(summary_rows) == 2 and len(contrast_rows) > 0
+    assert (tmp_path / "riva_br_aulc.csv").exists()
+    assert (tmp_path / "riva_br_contrasts.md").exists()

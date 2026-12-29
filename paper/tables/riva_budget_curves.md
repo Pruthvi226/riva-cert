@@ -75,11 +75,66 @@
 | acquisition | CAMELYON17 / PHIKON | RIVA-L + EB cert | 180 | 10 | 0.5450 | 0.1032 | 0.2371 | 0.0690 | 0.6158 | 0.2023 | 0.7368 |
 | acquisition | CAMELYON17 / PHIKON | RIVA-L + EB cert | 360 | 10 | 0.5607 | 0.0885 | 0.2145 | 0.0604 | 0.6200 | 0.1903 | 0.7591 |
 | acquisition | CAMELYON17 / PHIKON | RIVA-L + EB cert | 720 | 10 | 0.6042 | 0.0840 | 0.2053 | 0.0595 | 0.6509 | 0.1845 | 0.7679 |
+| acquisition | CAMELYON17 / PHIKON | BAIT (V-optimal) | 45 | 10 | 0.5043 | 0.0619 | 0.2566 | 0.0765 | 0.5591 | 0.2273 | 0.6744 |
+| acquisition | CAMELYON17 / PHIKON | BAIT (V-optimal) | 90 | 10 | 0.5572 | 0.1179 | 0.2348 | 0.0725 | 0.6064 | 0.2046 | 0.7669 |
+| acquisition | CAMELYON17 / PHIKON | BAIT (V-optimal) | 180 | 10 | 0.5612 | 0.0631 | 0.2108 | 0.0571 | 0.6099 | 0.1904 | 0.7773 |
+| acquisition | CAMELYON17 / PHIKON | BAIT (V-optimal) | 360 | 10 | 0.5661 | 0.0537 | 0.1878 | 0.0224 | 0.6122 | 0.1761 | 0.8281 |
+| acquisition | CAMELYON17 / PHIKON | BAIT (V-optimal) | 720 | 10 | 0.5759 | 0.0517 | 0.1859 | 0.0196 | 0.6261 | 0.1743 | 0.8229 |
+| acquisition | CAMELYON17 / PHIKON | EPIG | 45 | 10 | 0.5043 | 0.0619 | 0.2566 | 0.0765 | 0.5591 | 0.2273 | 0.6744 |
+| acquisition | CAMELYON17 / PHIKON | EPIG | 90 | 10 | 0.4945 | 0.1033 | 0.2660 | 0.0823 | 0.5464 | 0.2333 | 0.6442 |
+| acquisition | CAMELYON17 / PHIKON | EPIG | 180 | 10 | 0.5045 | 0.0633 | 0.2440 | 0.0514 | 0.5621 | 0.2153 | 0.6638 |
+| acquisition | CAMELYON17 / PHIKON | EPIG | 360 | 10 | 0.4853 | 0.0655 | 0.2473 | 0.0625 | 0.5321 | 0.2188 | 0.6894 |
+| acquisition | CAMELYON17 / PHIKON | EPIG | 720 | 10 | 0.4889 | 0.0576 | 0.2355 | 0.0409 | 0.5456 | 0.2087 | 0.7428 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-CB (balanced risk) | 45 | 10 | 0.5043 | 0.0619 | 0.2566 | 0.0765 | 0.5591 | 0.2273 | 0.6744 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-CB (balanced risk) | 90 | 10 | 0.5046 | 0.0845 | 0.2461 | 0.0685 | 0.5793 | 0.2121 | 0.7357 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-CB (balanced risk) | 180 | 10 | 0.5307 | 0.0858 | 0.2320 | 0.0637 | 0.5931 | 0.2019 | 0.7628 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-CB (balanced risk) | 360 | 10 | 0.5885 | 0.1026 | 0.2014 | 0.0430 | 0.6356 | 0.1812 | 0.8065 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-CB (balanced risk) | 720 | 10 | 0.6260 | 0.0565 | 0.1777 | 0.0166 | 0.6702 | 0.1676 | 0.8304 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-PI (posterior risk) | 45 | 10 | 0.5043 | 0.0619 | 0.2566 | 0.0765 | 0.5591 | 0.2273 | 0.6744 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-PI (posterior risk) | 90 | 10 | 0.5542 | 0.0954 | 0.2332 | 0.0857 | 0.5890 | 0.2112 | 0.7293 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-PI (posterior risk) | 180 | 10 | 0.5295 | 0.1043 | 0.2460 | 0.0842 | 0.5840 | 0.2161 | 0.7115 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-PI (posterior risk) | 360 | 10 | 0.5505 | 0.0611 | 0.2239 | 0.0549 | 0.6058 | 0.2021 | 0.7295 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-PI (posterior risk) | 720 | 10 | 0.5554 | 0.0537 | 0.2219 | 0.0449 | 0.5986 | 0.2004 | 0.7546 |
 | acquisition | CAMELYON17 / PHIKON | RIVA-CBPI (balanced posterior risk) | 45 | 10 | 0.5043 | 0.0619 | 0.2566 | 0.0765 | 0.5591 | 0.2273 | 0.6744 |
 | acquisition | CAMELYON17 / PHIKON | RIVA-CBPI (balanced posterior risk) | 90 | 10 | 0.5506 | 0.0847 | 0.2225 | 0.0530 | 0.6104 | 0.1959 | 0.7726 |
 | acquisition | CAMELYON17 / PHIKON | RIVA-CBPI (balanced posterior risk) | 180 | 10 | 0.5553 | 0.0746 | 0.2326 | 0.0510 | 0.6058 | 0.2072 | 0.7350 |
 | acquisition | CAMELYON17 / PHIKON | RIVA-CBPI (balanced posterior risk) | 360 | 10 | 0.5419 | 0.0582 | 0.2309 | 0.0532 | 0.6002 | 0.2042 | 0.7468 |
 | acquisition | CAMELYON17 / PHIKON | RIVA-CBPI (balanced posterior risk) | 720 | 10 | 0.5662 | 0.0600 | 0.2264 | 0.0522 | 0.6120 | 0.2031 | 0.7548 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-CB (no repeat) | 45 | 10 | 0.5043 | 0.0619 | 0.2566 | 0.0765 | 0.5591 | 0.2273 | 0.6744 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-CB (no repeat) | 90 | 10 | 0.5160 | 0.0674 | 0.2453 | 0.0718 | 0.5726 | 0.2138 | 0.7384 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-CB (no repeat) | 180 | 10 | 0.5476 | 0.0825 | 0.2196 | 0.0415 | 0.5914 | 0.1996 | 0.7698 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-CB (no repeat) | 360 | 10 | 0.5475 | 0.0679 | 0.2163 | 0.0384 | 0.6201 | 0.1910 | 0.7860 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-CB (no repeat) | 720 | 10 | 0.6039 | 0.0825 | 0.1951 | 0.0370 | 0.6653 | 0.1755 | 0.8049 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-PI (no repeat) | 45 | 10 | 0.5043 | 0.0619 | 0.2566 | 0.0765 | 0.5591 | 0.2273 | 0.6744 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-PI (no repeat) | 90 | 10 | 0.5383 | 0.0734 | 0.2490 | 0.0694 | 0.5861 | 0.2132 | 0.7069 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-PI (no repeat) | 180 | 10 | 0.5539 | 0.1077 | 0.2362 | 0.0609 | 0.6072 | 0.2047 | 0.7229 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-PI (no repeat) | 360 | 10 | 0.5385 | 0.0400 | 0.2156 | 0.0463 | 0.5824 | 0.1977 | 0.7644 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-PI (no repeat) | 720 | 10 | 0.5740 | 0.0593 | 0.2117 | 0.0306 | 0.6288 | 0.1897 | 0.7813 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-CBPI (no repeat) | 45 | 10 | 0.5043 | 0.0619 | 0.2566 | 0.0765 | 0.5591 | 0.2273 | 0.6744 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-CBPI (no repeat) | 90 | 10 | 0.5327 | 0.0690 | 0.2421 | 0.0480 | 0.5800 | 0.2136 | 0.7273 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-CBPI (no repeat) | 180 | 10 | 0.5594 | 0.0767 | 0.2286 | 0.0493 | 0.6048 | 0.2033 | 0.7611 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-CBPI (no repeat) | 360 | 10 | 0.5423 | 0.0525 | 0.2234 | 0.0480 | 0.5919 | 0.2019 | 0.7645 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-CBPI (no repeat) | 720 | 10 | 0.5667 | 0.0561 | 0.2125 | 0.0345 | 0.6199 | 0.1911 | 0.7866 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-BR | 45 | 10 | 0.5043 | 0.0619 | 0.2566 | 0.0765 | 0.5591 | 0.2273 | 0.6744 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-BR | 90 | 10 | 0.5556 | 0.0893 | 0.2134 | 0.0351 | 0.6314 | 0.1896 | 0.7860 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-BR | 180 | 10 | 0.5806 | 0.0906 | 0.1970 | 0.0248 | 0.6255 | 0.1826 | 0.8029 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-BR | 360 | 10 | 0.5707 | 0.0679 | 0.1907 | 0.0295 | 0.6247 | 0.1765 | 0.8216 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-BR | 720 | 10 | 0.5603 | 0.0574 | 0.2005 | 0.0213 | 0.6293 | 0.1816 | 0.8008 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-BR (cheap channel) | 45 | 10 | 0.5043 | 0.0619 | 0.2566 | 0.0765 | 0.5591 | 0.2273 | 0.6744 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-BR (cheap channel) | 90 | 10 | 0.5361 | 0.1066 | 0.2165 | 0.0521 | 0.6157 | 0.1946 | 0.7673 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-BR (cheap channel) | 180 | 10 | 0.5305 | 0.0801 | 0.2096 | 0.0347 | 0.5821 | 0.1955 | 0.7834 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-BR (cheap channel) | 360 | 10 | 0.5450 | 0.0648 | 0.1979 | 0.0191 | 0.6099 | 0.1840 | 0.8073 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-BR (cheap channel) | 720 | 10 | 0.5483 | 0.0561 | 0.2075 | 0.0266 | 0.6235 | 0.1838 | 0.8001 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-BR (direct screen) | 45 | 10 | 0.5043 | 0.0619 | 0.2566 | 0.0765 | 0.5591 | 0.2273 | 0.6744 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-BR (direct screen) | 90 | 10 | 0.5314 | 0.0959 | 0.2167 | 0.0518 | 0.6096 | 0.1950 | 0.7649 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-BR (direct screen) | 180 | 10 | 0.5539 | 0.0808 | 0.1971 | 0.0319 | 0.6007 | 0.1869 | 0.7997 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-BR (direct screen) | 360 | 10 | 0.5631 | 0.0557 | 0.1887 | 0.0245 | 0.6177 | 0.1787 | 0.8178 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-BR (direct screen) | 720 | 10 | 0.5374 | 0.0318 | 0.2061 | 0.0195 | 0.6169 | 0.1848 | 0.7960 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-BR (direct screen, no repeat) | 45 | 10 | 0.5043 | 0.0619 | 0.2566 | 0.0765 | 0.5591 | 0.2273 | 0.6744 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-BR (direct screen, no repeat) | 90 | 10 | 0.5413 | 0.0912 | 0.2086 | 0.0535 | 0.6136 | 0.1890 | 0.7811 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-BR (direct screen, no repeat) | 180 | 10 | 0.5391 | 0.0723 | 0.2052 | 0.0244 | 0.5924 | 0.1896 | 0.7962 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-BR (direct screen, no repeat) | 360 | 10 | 0.5545 | 0.0701 | 0.2019 | 0.0236 | 0.6160 | 0.1848 | 0.7980 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-BR (direct screen, no repeat) | 720 | 10 | 0.5537 | 0.0563 | 0.1965 | 0.0267 | 0.6308 | 0.1767 | 0.8045 |
 | acquisition | CAMELYON17 / DINOv2 | Random | 45 | 10 | 0.6009 | 0.0559 | 0.2096 | 0.0410 | 0.6371 | 0.1889 | 0.7762 |
 | acquisition | CAMELYON17 / DINOv2 | Random | 90 | 10 | 0.6334 | 0.0420 | 0.1907 | 0.0251 | 0.6765 | 0.1722 | 0.8065 |
 | acquisition | CAMELYON17 / DINOv2 | Random | 180 | 10 | 0.6387 | 0.0578 | 0.1923 | 0.0296 | 0.6856 | 0.1679 | 0.8375 |
@@ -155,21 +210,66 @@
 | acquisition | CAMELYON17 / DINOv2 | RIVA-L + EB cert | 180 | 10 | 0.6235 | 0.0386 | 0.1932 | 0.0206 | 0.6798 | 0.1640 | 0.8340 |
 | acquisition | CAMELYON17 / DINOv2 | RIVA-L + EB cert | 360 | 10 | 0.6458 | 0.0565 | 0.1845 | 0.0295 | 0.6939 | 0.1601 | 0.8375 |
 | acquisition | CAMELYON17 / DINOv2 | RIVA-L + EB cert | 720 | 10 | 0.6661 | 0.0354 | 0.1756 | 0.0192 | 0.7210 | 0.1474 | 0.8653 |
-| acquisition | CAMELYON17 / DINOv2 | RIVA-CB (balanced risk) | 45 | 1 | 0.5908 | 0.0000 | 0.2162 | 0.0000 | 0.6606 | 0.1810 | 0.7542 |
-| acquisition | CAMELYON17 / DINOv2 | RIVA-CB (balanced risk) | 90 | 1 | 0.5997 | 0.0000 | 0.2050 | 0.0000 | 0.6671 | 0.1707 | 0.7968 |
-| acquisition | CAMELYON17 / DINOv2 | RIVA-CB (balanced risk) | 180 | 1 | 0.6222 | 0.0000 | 0.1930 | 0.0000 | 0.6834 | 0.1575 | 0.8752 |
-| acquisition | CAMELYON17 / DINOv2 | RIVA-CB (balanced risk) | 360 | 1 | 0.6612 | 0.0000 | 0.1797 | 0.0000 | 0.6832 | 0.1596 | 0.8269 |
-| acquisition | CAMELYON17 / DINOv2 | RIVA-CB (balanced risk) | 720 | 1 | 0.6471 | 0.0000 | 0.1833 | 0.0000 | 0.6747 | 0.1602 | 0.8405 |
-| acquisition | CAMELYON17 / DINOv2 | RIVA-PI (posterior risk) | 45 | 1 | 0.5908 | 0.0000 | 0.2162 | 0.0000 | 0.6606 | 0.1810 | 0.7542 |
-| acquisition | CAMELYON17 / DINOv2 | RIVA-PI (posterior risk) | 90 | 1 | 0.5818 | 0.0000 | 0.2246 | 0.0000 | 0.6631 | 0.1797 | 0.8125 |
-| acquisition | CAMELYON17 / DINOv2 | RIVA-PI (posterior risk) | 180 | 1 | 0.5964 | 0.0000 | 0.2183 | 0.0000 | 0.6666 | 0.1711 | 0.8544 |
-| acquisition | CAMELYON17 / DINOv2 | RIVA-PI (posterior risk) | 360 | 1 | 0.6701 | 0.0000 | 0.1815 | 0.0000 | 0.7219 | 0.1471 | 0.9067 |
-| acquisition | CAMELYON17 / DINOv2 | RIVA-PI (posterior risk) | 720 | 1 | 0.7543 | 0.0000 | 0.1337 | 0.0000 | 0.7772 | 0.1193 | 0.9200 |
+| acquisition | CAMELYON17 / DINOv2 | BAIT (V-optimal) | 45 | 10 | 0.6009 | 0.0559 | 0.2096 | 0.0410 | 0.6371 | 0.1889 | 0.7762 |
+| acquisition | CAMELYON17 / DINOv2 | BAIT (V-optimal) | 90 | 10 | 0.6325 | 0.0585 | 0.1939 | 0.0333 | 0.6718 | 0.1727 | 0.8235 |
+| acquisition | CAMELYON17 / DINOv2 | BAIT (V-optimal) | 180 | 10 | 0.6635 | 0.0615 | 0.1763 | 0.0340 | 0.6993 | 0.1568 | 0.8693 |
+| acquisition | CAMELYON17 / DINOv2 | BAIT (V-optimal) | 360 | 10 | 0.7065 | 0.0448 | 0.1580 | 0.0278 | 0.7346 | 0.1398 | 0.9031 |
+| acquisition | CAMELYON17 / DINOv2 | BAIT (V-optimal) | 720 | 10 | 0.7460 | 0.0145 | 0.1378 | 0.0088 | 0.7629 | 0.1260 | 0.9128 |
+| acquisition | CAMELYON17 / DINOv2 | EPIG | 45 | 10 | 0.6009 | 0.0559 | 0.2096 | 0.0410 | 0.6371 | 0.1889 | 0.7762 |
+| acquisition | CAMELYON17 / DINOv2 | EPIG | 90 | 10 | 0.6043 | 0.0592 | 0.2133 | 0.0239 | 0.6389 | 0.1993 | 0.7419 |
+| acquisition | CAMELYON17 / DINOv2 | EPIG | 180 | 10 | 0.6005 | 0.0709 | 0.2214 | 0.0289 | 0.6246 | 0.2054 | 0.7136 |
+| acquisition | CAMELYON17 / DINOv2 | EPIG | 360 | 10 | 0.6314 | 0.0666 | 0.1930 | 0.0263 | 0.6666 | 0.1784 | 0.7787 |
+| acquisition | CAMELYON17 / DINOv2 | EPIG | 720 | 10 | 0.6784 | 0.0431 | 0.1726 | 0.0184 | 0.6959 | 0.1635 | 0.8134 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-CB (balanced risk) | 45 | 10 | 0.6009 | 0.0559 | 0.2096 | 0.0410 | 0.6371 | 0.1889 | 0.7762 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-CB (balanced risk) | 90 | 10 | 0.6243 | 0.0396 | 0.1957 | 0.0227 | 0.6674 | 0.1727 | 0.8123 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-CB (balanced risk) | 180 | 10 | 0.6243 | 0.0496 | 0.1943 | 0.0261 | 0.6856 | 0.1625 | 0.8412 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-CB (balanced risk) | 360 | 10 | 0.6322 | 0.0476 | 0.1904 | 0.0251 | 0.6797 | 0.1642 | 0.8401 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-CB (balanced risk) | 720 | 10 | 0.6497 | 0.0458 | 0.1846 | 0.0232 | 0.6928 | 0.1580 | 0.8643 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-PI (posterior risk) | 45 | 10 | 0.6009 | 0.0559 | 0.2096 | 0.0410 | 0.6371 | 0.1889 | 0.7762 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-PI (posterior risk) | 90 | 10 | 0.6057 | 0.0482 | 0.2103 | 0.0264 | 0.6508 | 0.1811 | 0.8177 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-PI (posterior risk) | 180 | 10 | 0.6390 | 0.0679 | 0.1911 | 0.0351 | 0.6884 | 0.1621 | 0.8702 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-PI (posterior risk) | 360 | 10 | 0.6993 | 0.0533 | 0.1603 | 0.0300 | 0.7253 | 0.1430 | 0.8946 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-PI (posterior risk) | 720 | 10 | 0.7365 | 0.0351 | 0.1405 | 0.0171 | 0.7555 | 0.1295 | 0.9068 |
 | acquisition | CAMELYON17 / DINOv2 | RIVA-CBPI (balanced posterior risk) | 45 | 10 | 0.6009 | 0.0559 | 0.2096 | 0.0410 | 0.6371 | 0.1889 | 0.7762 |
 | acquisition | CAMELYON17 / DINOv2 | RIVA-CBPI (balanced posterior risk) | 90 | 10 | 0.6109 | 0.0501 | 0.2033 | 0.0240 | 0.6557 | 0.1763 | 0.8263 |
 | acquisition | CAMELYON17 / DINOv2 | RIVA-CBPI (balanced posterior risk) | 180 | 10 | 0.6391 | 0.0746 | 0.1873 | 0.0413 | 0.6679 | 0.1655 | 0.8671 |
 | acquisition | CAMELYON17 / DINOv2 | RIVA-CBPI (balanced posterior risk) | 360 | 10 | 0.6801 | 0.0596 | 0.1685 | 0.0310 | 0.7060 | 0.1514 | 0.8936 |
 | acquisition | CAMELYON17 / DINOv2 | RIVA-CBPI (balanced posterior risk) | 720 | 10 | 0.7390 | 0.0431 | 0.1357 | 0.0184 | 0.7511 | 0.1294 | 0.9117 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-CB (no repeat) | 45 | 10 | 0.6009 | 0.0559 | 0.2096 | 0.0410 | 0.6371 | 0.1889 | 0.7762 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-CB (no repeat) | 90 | 10 | 0.6182 | 0.0272 | 0.2016 | 0.0258 | 0.6628 | 0.1764 | 0.8055 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-CB (no repeat) | 180 | 10 | 0.6304 | 0.0372 | 0.1968 | 0.0246 | 0.6810 | 0.1665 | 0.8358 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-CB (no repeat) | 360 | 10 | 0.6644 | 0.0332 | 0.1781 | 0.0186 | 0.7138 | 0.1502 | 0.8656 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-CB (no repeat) | 720 | 10 | 0.6968 | 0.0567 | 0.1616 | 0.0334 | 0.7393 | 0.1384 | 0.8857 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-PI (no repeat) | 45 | 10 | 0.6009 | 0.0559 | 0.2096 | 0.0410 | 0.6371 | 0.1889 | 0.7762 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-PI (no repeat) | 90 | 10 | 0.6129 | 0.0431 | 0.2052 | 0.0342 | 0.6559 | 0.1786 | 0.8227 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-PI (no repeat) | 180 | 10 | 0.6620 | 0.0545 | 0.1787 | 0.0305 | 0.7017 | 0.1565 | 0.8617 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-PI (no repeat) | 360 | 10 | 0.7238 | 0.0352 | 0.1458 | 0.0170 | 0.7537 | 0.1298 | 0.8997 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-PI (no repeat) | 720 | 10 | 0.7592 | 0.0229 | 0.1291 | 0.0106 | 0.7754 | 0.1198 | 0.9141 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-CBPI (no repeat) | 45 | 10 | 0.6009 | 0.0559 | 0.2096 | 0.0410 | 0.6371 | 0.1889 | 0.7762 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-CBPI (no repeat) | 90 | 10 | 0.5991 | 0.0481 | 0.2095 | 0.0334 | 0.6513 | 0.1797 | 0.8240 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-CBPI (no repeat) | 180 | 10 | 0.6350 | 0.0473 | 0.1939 | 0.0317 | 0.6916 | 0.1621 | 0.8635 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-CBPI (no repeat) | 360 | 10 | 0.7005 | 0.0461 | 0.1585 | 0.0280 | 0.7368 | 0.1380 | 0.9011 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-CBPI (no repeat) | 720 | 10 | 0.7418 | 0.0269 | 0.1392 | 0.0145 | 0.7629 | 0.1266 | 0.9121 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-BR | 45 | 10 | 0.6009 | 0.0559 | 0.2096 | 0.0410 | 0.6371 | 0.1889 | 0.7762 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-BR | 90 | 10 | 0.6970 | 0.0379 | 0.1612 | 0.0234 | 0.7339 | 0.1408 | 0.8744 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-BR | 180 | 10 | 0.7042 | 0.0348 | 0.1579 | 0.0210 | 0.7477 | 0.1318 | 0.8929 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-BR | 360 | 10 | 0.7049 | 0.0470 | 0.1591 | 0.0279 | 0.7521 | 0.1317 | 0.9031 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-BR | 720 | 10 | 0.7258 | 0.0252 | 0.1480 | 0.0141 | 0.7640 | 0.1254 | 0.9155 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-BR (cheap channel) | 45 | 10 | 0.6009 | 0.0559 | 0.2096 | 0.0410 | 0.6371 | 0.1889 | 0.7762 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-BR (cheap channel) | 90 | 10 | 0.6766 | 0.0376 | 0.1698 | 0.0229 | 0.7231 | 0.1471 | 0.8716 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-BR (cheap channel) | 180 | 10 | 0.6951 | 0.0357 | 0.1626 | 0.0218 | 0.7451 | 0.1356 | 0.8878 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-BR (cheap channel) | 360 | 10 | 0.7175 | 0.0262 | 0.1525 | 0.0131 | 0.7587 | 0.1282 | 0.9000 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-BR (cheap channel) | 720 | 10 | 0.7295 | 0.0274 | 0.1462 | 0.0153 | 0.7698 | 0.1226 | 0.9123 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-BR (direct screen) | 45 | 10 | 0.6009 | 0.0559 | 0.2096 | 0.0410 | 0.6371 | 0.1889 | 0.7762 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-BR (direct screen) | 90 | 10 | 0.6766 | 0.0376 | 0.1698 | 0.0229 | 0.7231 | 0.1471 | 0.8716 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-BR (direct screen) | 180 | 10 | 0.6902 | 0.0328 | 0.1650 | 0.0193 | 0.7436 | 0.1360 | 0.8885 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-BR (direct screen) | 360 | 10 | 0.7037 | 0.0218 | 0.1581 | 0.0120 | 0.7509 | 0.1314 | 0.9012 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-BR (direct screen) | 720 | 10 | 0.7215 | 0.0296 | 0.1528 | 0.0164 | 0.7569 | 0.1294 | 0.9081 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-BR (direct screen, no repeat) | 45 | 10 | 0.6009 | 0.0559 | 0.2096 | 0.0410 | 0.6371 | 0.1889 | 0.7762 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-BR (direct screen, no repeat) | 90 | 10 | 0.6810 | 0.0480 | 0.1670 | 0.0297 | 0.7305 | 0.1430 | 0.8790 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-BR (direct screen, no repeat) | 180 | 10 | 0.6905 | 0.0400 | 0.1666 | 0.0229 | 0.7424 | 0.1362 | 0.8947 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-BR (direct screen, no repeat) | 360 | 10 | 0.7036 | 0.0277 | 0.1594 | 0.0179 | 0.7514 | 0.1322 | 0.9010 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-BR (direct screen, no repeat) | 720 | 10 | 0.7257 | 0.0289 | 0.1495 | 0.0168 | 0.7609 | 0.1273 | 0.9109 |
 | acquisition | MHIST / PHIKON | Random | 15 | 10 | 0.4805 | 0.0381 | 0.2988 | 0.0496 | 0.4805 | 0.2988 | 0.4769 |
 | acquisition | MHIST / PHIKON | Random | 40 | 10 | 0.5138 | 0.0379 | 0.2812 | 0.0357 | 0.5138 | 0.2812 | 0.5225 |
 | acquisition | MHIST / PHIKON | Random | 80 | 10 | 0.5257 | 0.0327 | 0.2626 | 0.0268 | 0.5257 | 0.2626 | 0.5725 |
@@ -245,11 +345,66 @@
 | acquisition | MHIST / PHIKON | RIVA-L + EB cert | 80 | 10 | 0.4897 | 0.0390 | 0.2735 | 0.0353 | 0.4897 | 0.2735 | 0.4961 |
 | acquisition | MHIST / PHIKON | RIVA-L + EB cert | 160 | 10 | 0.5110 | 0.0349 | 0.2717 | 0.0258 | 0.5110 | 0.2717 | 0.5182 |
 | acquisition | MHIST / PHIKON | RIVA-L + EB cert | 320 | 10 | 0.5345 | 0.0443 | 0.2613 | 0.0261 | 0.5345 | 0.2613 | 0.5573 |
+| acquisition | MHIST / PHIKON | BAIT (V-optimal) | 15 | 10 | 0.4805 | 0.0381 | 0.2988 | 0.0496 | 0.4805 | 0.2988 | 0.4769 |
+| acquisition | MHIST / PHIKON | BAIT (V-optimal) | 40 | 10 | 0.5208 | 0.0199 | 0.2741 | 0.0323 | 0.5208 | 0.2741 | 0.5689 |
+| acquisition | MHIST / PHIKON | BAIT (V-optimal) | 80 | 10 | 0.5163 | 0.0123 | 0.2864 | 0.0251 | 0.5163 | 0.2864 | 0.5701 |
+| acquisition | MHIST / PHIKON | BAIT (V-optimal) | 160 | 10 | 0.5186 | 0.0132 | 0.2776 | 0.0194 | 0.5186 | 0.2776 | 0.5978 |
+| acquisition | MHIST / PHIKON | BAIT (V-optimal) | 320 | 10 | 0.5195 | 0.0123 | 0.2657 | 0.0145 | 0.5195 | 0.2657 | 0.6342 |
+| acquisition | MHIST / PHIKON | EPIG | 15 | 10 | 0.4805 | 0.0381 | 0.2988 | 0.0496 | 0.4805 | 0.2988 | 0.4769 |
+| acquisition | MHIST / PHIKON | EPIG | 40 | 10 | 0.5188 | 0.0399 | 0.2555 | 0.0304 | 0.5188 | 0.2555 | 0.5857 |
+| acquisition | MHIST / PHIKON | EPIG | 80 | 10 | 0.5460 | 0.0489 | 0.2627 | 0.0283 | 0.5460 | 0.2627 | 0.5721 |
+| acquisition | MHIST / PHIKON | EPIG | 160 | 10 | 0.5368 | 0.0408 | 0.2609 | 0.0277 | 0.5368 | 0.2609 | 0.5823 |
+| acquisition | MHIST / PHIKON | EPIG | 320 | 10 | 0.5453 | 0.0383 | 0.2586 | 0.0292 | 0.5453 | 0.2586 | 0.6033 |
+| acquisition | MHIST / PHIKON | RIVA-CB (balanced risk) | 15 | 10 | 0.4805 | 0.0381 | 0.2988 | 0.0496 | 0.4805 | 0.2988 | 0.4769 |
+| acquisition | MHIST / PHIKON | RIVA-CB (balanced risk) | 40 | 10 | 0.5229 | 0.0490 | 0.2630 | 0.0258 | 0.5229 | 0.2630 | 0.5244 |
+| acquisition | MHIST / PHIKON | RIVA-CB (balanced risk) | 80 | 10 | 0.5238 | 0.0556 | 0.2657 | 0.0392 | 0.5238 | 0.2657 | 0.5238 |
+| acquisition | MHIST / PHIKON | RIVA-CB (balanced risk) | 160 | 10 | 0.5017 | 0.0618 | 0.2895 | 0.0436 | 0.5017 | 0.2895 | 0.4903 |
+| acquisition | MHIST / PHIKON | RIVA-CB (balanced risk) | 320 | 10 | 0.5138 | 0.0370 | 0.2721 | 0.0298 | 0.5138 | 0.2721 | 0.5334 |
+| acquisition | MHIST / PHIKON | RIVA-PI (posterior risk) | 15 | 10 | 0.4805 | 0.0381 | 0.2988 | 0.0496 | 0.4805 | 0.2988 | 0.4769 |
+| acquisition | MHIST / PHIKON | RIVA-PI (posterior risk) | 40 | 10 | 0.5138 | 0.0460 | 0.2771 | 0.0381 | 0.5138 | 0.2771 | 0.5336 |
+| acquisition | MHIST / PHIKON | RIVA-PI (posterior risk) | 80 | 10 | 0.5143 | 0.0317 | 0.2840 | 0.0357 | 0.5143 | 0.2840 | 0.5511 |
+| acquisition | MHIST / PHIKON | RIVA-PI (posterior risk) | 160 | 10 | 0.5164 | 0.0333 | 0.2805 | 0.0377 | 0.5164 | 0.2805 | 0.5473 |
+| acquisition | MHIST / PHIKON | RIVA-PI (posterior risk) | 320 | 10 | 0.5178 | 0.0258 | 0.2712 | 0.0303 | 0.5178 | 0.2712 | 0.5618 |
 | acquisition | MHIST / PHIKON | RIVA-CBPI (balanced posterior risk) | 15 | 10 | 0.4805 | 0.0381 | 0.2988 | 0.0496 | 0.4805 | 0.2988 | 0.4769 |
 | acquisition | MHIST / PHIKON | RIVA-CBPI (balanced posterior risk) | 40 | 10 | 0.4923 | 0.0334 | 0.3002 | 0.0368 | 0.4923 | 0.3002 | 0.5088 |
 | acquisition | MHIST / PHIKON | RIVA-CBPI (balanced posterior risk) | 80 | 10 | 0.4955 | 0.0291 | 0.2939 | 0.0376 | 0.4955 | 0.2939 | 0.5214 |
 | acquisition | MHIST / PHIKON | RIVA-CBPI (balanced posterior risk) | 160 | 10 | 0.5109 | 0.0160 | 0.2836 | 0.0322 | 0.5109 | 0.2836 | 0.5462 |
 | acquisition | MHIST / PHIKON | RIVA-CBPI (balanced posterior risk) | 320 | 10 | 0.5206 | 0.0171 | 0.2712 | 0.0285 | 0.5206 | 0.2712 | 0.5891 |
+| acquisition | MHIST / PHIKON | RIVA-CB (no repeat) | 15 | 10 | 0.4805 | 0.0381 | 0.2988 | 0.0496 | 0.4805 | 0.2988 | 0.4769 |
+| acquisition | MHIST / PHIKON | RIVA-CB (no repeat) | 40 | 10 | 0.5068 | 0.0319 | 0.2751 | 0.0209 | 0.5068 | 0.2751 | 0.5130 |
+| acquisition | MHIST / PHIKON | RIVA-CB (no repeat) | 80 | 10 | 0.5120 | 0.0467 | 0.2852 | 0.0262 | 0.5120 | 0.2852 | 0.5471 |
+| acquisition | MHIST / PHIKON | RIVA-CB (no repeat) | 160 | 10 | 0.5100 | 0.0225 | 0.2680 | 0.0227 | 0.5100 | 0.2680 | 0.5516 |
+| acquisition | MHIST / PHIKON | RIVA-CB (no repeat) | 320 | 10 | 0.5210 | 0.0126 | 0.2540 | 0.0165 | 0.5210 | 0.2540 | 0.6076 |
+| acquisition | MHIST / PHIKON | RIVA-PI (no repeat) | 15 | 10 | 0.4805 | 0.0381 | 0.2988 | 0.0496 | 0.4805 | 0.2988 | 0.4769 |
+| acquisition | MHIST / PHIKON | RIVA-PI (no repeat) | 40 | 10 | 0.5092 | 0.0331 | 0.2902 | 0.0319 | 0.5092 | 0.2902 | 0.5317 |
+| acquisition | MHIST / PHIKON | RIVA-PI (no repeat) | 80 | 10 | 0.5051 | 0.0203 | 0.3072 | 0.0330 | 0.5051 | 0.3072 | 0.5424 |
+| acquisition | MHIST / PHIKON | RIVA-PI (no repeat) | 160 | 10 | 0.5148 | 0.0252 | 0.2745 | 0.0345 | 0.5148 | 0.2745 | 0.5848 |
+| acquisition | MHIST / PHIKON | RIVA-PI (no repeat) | 320 | 10 | 0.5300 | 0.0254 | 0.2619 | 0.0308 | 0.5300 | 0.2619 | 0.6058 |
+| acquisition | MHIST / PHIKON | RIVA-CBPI (no repeat) | 15 | 10 | 0.4805 | 0.0381 | 0.2988 | 0.0496 | 0.4805 | 0.2988 | 0.4769 |
+| acquisition | MHIST / PHIKON | RIVA-CBPI (no repeat) | 40 | 10 | 0.4870 | 0.0360 | 0.2983 | 0.0336 | 0.4870 | 0.2983 | 0.5041 |
+| acquisition | MHIST / PHIKON | RIVA-CBPI (no repeat) | 80 | 10 | 0.5147 | 0.0302 | 0.2744 | 0.0228 | 0.5147 | 0.2744 | 0.5399 |
+| acquisition | MHIST / PHIKON | RIVA-CBPI (no repeat) | 160 | 10 | 0.5201 | 0.0229 | 0.2775 | 0.0166 | 0.5201 | 0.2775 | 0.5816 |
+| acquisition | MHIST / PHIKON | RIVA-CBPI (no repeat) | 320 | 10 | 0.5290 | 0.0204 | 0.2571 | 0.0201 | 0.5290 | 0.2571 | 0.6144 |
+| acquisition | MHIST / PHIKON | RIVA-BR | 15 | 10 | 0.4805 | 0.0381 | 0.2988 | 0.0496 | 0.4805 | 0.2988 | 0.4769 |
+| acquisition | MHIST / PHIKON | RIVA-BR | 40 | 10 | 0.5077 | 0.0276 | 0.2890 | 0.0292 | 0.5077 | 0.2890 | 0.5263 |
+| acquisition | MHIST / PHIKON | RIVA-BR | 80 | 10 | 0.5182 | 0.0477 | 0.2827 | 0.0306 | 0.5182 | 0.2827 | 0.5388 |
+| acquisition | MHIST / PHIKON | RIVA-BR | 160 | 10 | 0.5393 | 0.0289 | 0.2642 | 0.0215 | 0.5393 | 0.2642 | 0.5718 |
+| acquisition | MHIST / PHIKON | RIVA-BR | 320 | 10 | 0.5411 | 0.0252 | 0.2493 | 0.0156 | 0.5411 | 0.2493 | 0.6057 |
+| acquisition | MHIST / PHIKON | RIVA-BR (cheap channel) | 15 | 10 | 0.4805 | 0.0381 | 0.2988 | 0.0496 | 0.4805 | 0.2988 | 0.4769 |
+| acquisition | MHIST / PHIKON | RIVA-BR (cheap channel) | 40 | 10 | 0.5156 | 0.0580 | 0.2875 | 0.0416 | 0.5156 | 0.2875 | 0.5201 |
+| acquisition | MHIST / PHIKON | RIVA-BR (cheap channel) | 80 | 10 | 0.5251 | 0.0632 | 0.2754 | 0.0506 | 0.5251 | 0.2754 | 0.5454 |
+| acquisition | MHIST / PHIKON | RIVA-BR (cheap channel) | 160 | 10 | 0.5295 | 0.0586 | 0.2587 | 0.0338 | 0.5295 | 0.2587 | 0.5654 |
+| acquisition | MHIST / PHIKON | RIVA-BR (cheap channel) | 320 | 10 | 0.5400 | 0.0251 | 0.2452 | 0.0201 | 0.5400 | 0.2452 | 0.5954 |
+| acquisition | MHIST / PHIKON | RIVA-BR (direct screen) | 15 | 10 | 0.4805 | 0.0381 | 0.2988 | 0.0496 | 0.4805 | 0.2988 | 0.4769 |
+| acquisition | MHIST / PHIKON | RIVA-BR (direct screen) | 40 | 10 | 0.5191 | 0.0619 | 0.2833 | 0.0459 | 0.5191 | 0.2833 | 0.5307 |
+| acquisition | MHIST / PHIKON | RIVA-BR (direct screen) | 80 | 10 | 0.5250 | 0.0582 | 0.2796 | 0.0399 | 0.5250 | 0.2796 | 0.5351 |
+| acquisition | MHIST / PHIKON | RIVA-BR (direct screen) | 160 | 10 | 0.5249 | 0.0417 | 0.2670 | 0.0326 | 0.5249 | 0.2670 | 0.5522 |
+| acquisition | MHIST / PHIKON | RIVA-BR (direct screen) | 320 | 10 | 0.5424 | 0.0216 | 0.2493 | 0.0194 | 0.5424 | 0.2493 | 0.5978 |
+| acquisition | MHIST / PHIKON | RIVA-BR (direct screen, no repeat) | 15 | 10 | 0.4805 | 0.0381 | 0.2988 | 0.0496 | 0.4805 | 0.2988 | 0.4769 |
+| acquisition | MHIST / PHIKON | RIVA-BR (direct screen, no repeat) | 40 | 10 | 0.5262 | 0.0553 | 0.2842 | 0.0409 | 0.5262 | 0.2842 | 0.5445 |
+| acquisition | MHIST / PHIKON | RIVA-BR (direct screen, no repeat) | 80 | 10 | 0.5310 | 0.0391 | 0.2768 | 0.0463 | 0.5310 | 0.2768 | 0.5639 |
+| acquisition | MHIST / PHIKON | RIVA-BR (direct screen, no repeat) | 160 | 10 | 0.5376 | 0.0351 | 0.2643 | 0.0288 | 0.5376 | 0.2643 | 0.5691 |
+| acquisition | MHIST / PHIKON | RIVA-BR (direct screen, no repeat) | 320 | 10 | 0.5452 | 0.0270 | 0.2475 | 0.0202 | 0.5452 | 0.2475 | 0.5913 |
 | acquisition | MHIST / DINOv2 | Random | 15 | 10 | 0.5960 | 0.0600 | 0.2373 | 0.0432 | 0.5960 | 0.2373 | 0.6676 |
 | acquisition | MHIST / DINOv2 | Random | 40 | 10 | 0.6234 | 0.0549 | 0.2266 | 0.0370 | 0.6234 | 0.2266 | 0.7070 |
 | acquisition | MHIST / DINOv2 | Random | 80 | 10 | 0.6448 | 0.0629 | 0.2183 | 0.0339 | 0.6448 | 0.2183 | 0.7324 |
@@ -325,11 +480,66 @@
 | acquisition | MHIST / DINOv2 | RIVA-L + EB cert | 80 | 10 | 0.6313 | 0.0552 | 0.2162 | 0.0336 | 0.6313 | 0.2162 | 0.7113 |
 | acquisition | MHIST / DINOv2 | RIVA-L + EB cert | 160 | 10 | 0.6400 | 0.0552 | 0.2073 | 0.0229 | 0.6400 | 0.2073 | 0.7421 |
 | acquisition | MHIST / DINOv2 | RIVA-L + EB cert | 320 | 10 | 0.6851 | 0.0351 | 0.1961 | 0.0194 | 0.6851 | 0.1961 | 0.7716 |
+| acquisition | MHIST / DINOv2 | BAIT (V-optimal) | 15 | 10 | 0.5960 | 0.0600 | 0.2373 | 0.0432 | 0.5960 | 0.2373 | 0.6676 |
+| acquisition | MHIST / DINOv2 | BAIT (V-optimal) | 40 | 10 | 0.6370 | 0.0725 | 0.2236 | 0.0409 | 0.6370 | 0.2236 | 0.7334 |
+| acquisition | MHIST / DINOv2 | BAIT (V-optimal) | 80 | 10 | 0.6502 | 0.0629 | 0.2205 | 0.0348 | 0.6502 | 0.2205 | 0.7584 |
+| acquisition | MHIST / DINOv2 | BAIT (V-optimal) | 160 | 10 | 0.6678 | 0.0479 | 0.2130 | 0.0213 | 0.6678 | 0.2130 | 0.7947 |
+| acquisition | MHIST / DINOv2 | BAIT (V-optimal) | 320 | 10 | 0.6761 | 0.0403 | 0.2038 | 0.0169 | 0.6761 | 0.2038 | 0.8174 |
+| acquisition | MHIST / DINOv2 | EPIG | 15 | 10 | 0.5960 | 0.0600 | 0.2373 | 0.0432 | 0.5960 | 0.2373 | 0.6676 |
+| acquisition | MHIST / DINOv2 | EPIG | 40 | 10 | 0.6039 | 0.0462 | 0.2559 | 0.0399 | 0.6039 | 0.2559 | 0.6487 |
+| acquisition | MHIST / DINOv2 | EPIG | 80 | 10 | 0.6236 | 0.0408 | 0.2588 | 0.0362 | 0.6236 | 0.2588 | 0.6696 |
+| acquisition | MHIST / DINOv2 | EPIG | 160 | 10 | 0.6227 | 0.0502 | 0.2698 | 0.0398 | 0.6227 | 0.2698 | 0.6792 |
+| acquisition | MHIST / DINOv2 | EPIG | 320 | 10 | 0.6566 | 0.0279 | 0.2600 | 0.0263 | 0.6566 | 0.2600 | 0.7132 |
+| acquisition | MHIST / DINOv2 | RIVA-CB (balanced risk) | 15 | 10 | 0.5960 | 0.0600 | 0.2373 | 0.0432 | 0.5960 | 0.2373 | 0.6676 |
+| acquisition | MHIST / DINOv2 | RIVA-CB (balanced risk) | 40 | 10 | 0.6433 | 0.0514 | 0.2231 | 0.0410 | 0.6433 | 0.2231 | 0.7088 |
+| acquisition | MHIST / DINOv2 | RIVA-CB (balanced risk) | 80 | 10 | 0.6495 | 0.0610 | 0.2216 | 0.0438 | 0.6495 | 0.2216 | 0.7159 |
+| acquisition | MHIST / DINOv2 | RIVA-CB (balanced risk) | 160 | 10 | 0.6670 | 0.0618 | 0.2125 | 0.0326 | 0.6670 | 0.2125 | 0.7392 |
+| acquisition | MHIST / DINOv2 | RIVA-CB (balanced risk) | 320 | 10 | 0.6769 | 0.0379 | 0.2077 | 0.0219 | 0.6769 | 0.2077 | 0.7568 |
+| acquisition | MHIST / DINOv2 | RIVA-PI (posterior risk) | 15 | 10 | 0.5960 | 0.0600 | 0.2373 | 0.0432 | 0.5960 | 0.2373 | 0.6676 |
+| acquisition | MHIST / DINOv2 | RIVA-PI (posterior risk) | 40 | 10 | 0.6381 | 0.0558 | 0.2186 | 0.0351 | 0.6381 | 0.2186 | 0.7128 |
+| acquisition | MHIST / DINOv2 | RIVA-PI (posterior risk) | 80 | 10 | 0.6418 | 0.0590 | 0.2259 | 0.0326 | 0.6418 | 0.2259 | 0.7184 |
+| acquisition | MHIST / DINOv2 | RIVA-PI (posterior risk) | 160 | 10 | 0.6894 | 0.0458 | 0.2114 | 0.0287 | 0.6894 | 0.2114 | 0.7683 |
+| acquisition | MHIST / DINOv2 | RIVA-PI (posterior risk) | 320 | 10 | 0.6902 | 0.0481 | 0.1985 | 0.0264 | 0.6902 | 0.1985 | 0.8005 |
 | acquisition | MHIST / DINOv2 | RIVA-CBPI (balanced posterior risk) | 15 | 10 | 0.5960 | 0.0600 | 0.2373 | 0.0432 | 0.5960 | 0.2373 | 0.6676 |
 | acquisition | MHIST / DINOv2 | RIVA-CBPI (balanced posterior risk) | 40 | 10 | 0.6425 | 0.0672 | 0.2295 | 0.0422 | 0.6425 | 0.2295 | 0.7061 |
 | acquisition | MHIST / DINOv2 | RIVA-CBPI (balanced posterior risk) | 80 | 10 | 0.6553 | 0.0603 | 0.2355 | 0.0424 | 0.6553 | 0.2355 | 0.7216 |
 | acquisition | MHIST / DINOv2 | RIVA-CBPI (balanced posterior risk) | 160 | 10 | 0.6831 | 0.0462 | 0.2153 | 0.0244 | 0.6831 | 0.2153 | 0.7619 |
 | acquisition | MHIST / DINOv2 | RIVA-CBPI (balanced posterior risk) | 320 | 10 | 0.6998 | 0.0340 | 0.1952 | 0.0148 | 0.6998 | 0.1952 | 0.8097 |
+| acquisition | MHIST / DINOv2 | RIVA-CB (no repeat) | 15 | 10 | 0.5960 | 0.0600 | 0.2373 | 0.0432 | 0.5960 | 0.2373 | 0.6676 |
+| acquisition | MHIST / DINOv2 | RIVA-CB (no repeat) | 40 | 10 | 0.6453 | 0.0699 | 0.2275 | 0.0389 | 0.6453 | 0.2275 | 0.7068 |
+| acquisition | MHIST / DINOv2 | RIVA-CB (no repeat) | 80 | 10 | 0.6480 | 0.0564 | 0.2268 | 0.0287 | 0.6480 | 0.2268 | 0.7117 |
+| acquisition | MHIST / DINOv2 | RIVA-CB (no repeat) | 160 | 10 | 0.6647 | 0.0431 | 0.2137 | 0.0171 | 0.6647 | 0.2137 | 0.7475 |
+| acquisition | MHIST / DINOv2 | RIVA-CB (no repeat) | 320 | 10 | 0.6767 | 0.0416 | 0.2073 | 0.0233 | 0.6767 | 0.2073 | 0.7643 |
+| acquisition | MHIST / DINOv2 | RIVA-PI (no repeat) | 15 | 10 | 0.5960 | 0.0600 | 0.2373 | 0.0432 | 0.5960 | 0.2373 | 0.6676 |
+| acquisition | MHIST / DINOv2 | RIVA-PI (no repeat) | 40 | 10 | 0.6472 | 0.0610 | 0.2140 | 0.0373 | 0.6472 | 0.2140 | 0.7260 |
+| acquisition | MHIST / DINOv2 | RIVA-PI (no repeat) | 80 | 10 | 0.6516 | 0.0560 | 0.2198 | 0.0317 | 0.6516 | 0.2198 | 0.7326 |
+| acquisition | MHIST / DINOv2 | RIVA-PI (no repeat) | 160 | 10 | 0.6672 | 0.0504 | 0.2204 | 0.0291 | 0.6672 | 0.2204 | 0.7591 |
+| acquisition | MHIST / DINOv2 | RIVA-PI (no repeat) | 320 | 10 | 0.6915 | 0.0219 | 0.1976 | 0.0125 | 0.6915 | 0.1976 | 0.8041 |
+| acquisition | MHIST / DINOv2 | RIVA-CBPI (no repeat) | 15 | 10 | 0.5960 | 0.0600 | 0.2373 | 0.0432 | 0.5960 | 0.2373 | 0.6676 |
+| acquisition | MHIST / DINOv2 | RIVA-CBPI (no repeat) | 40 | 10 | 0.6366 | 0.0570 | 0.2321 | 0.0385 | 0.6366 | 0.2321 | 0.7036 |
+| acquisition | MHIST / DINOv2 | RIVA-CBPI (no repeat) | 80 | 10 | 0.6595 | 0.0593 | 0.2339 | 0.0375 | 0.6595 | 0.2339 | 0.7239 |
+| acquisition | MHIST / DINOv2 | RIVA-CBPI (no repeat) | 160 | 10 | 0.6905 | 0.0452 | 0.2112 | 0.0263 | 0.6905 | 0.2112 | 0.7702 |
+| acquisition | MHIST / DINOv2 | RIVA-CBPI (no repeat) | 320 | 10 | 0.7007 | 0.0325 | 0.1937 | 0.0161 | 0.7007 | 0.1937 | 0.8151 |
+| acquisition | MHIST / DINOv2 | RIVA-BR | 15 | 10 | 0.5960 | 0.0600 | 0.2373 | 0.0432 | 0.5960 | 0.2373 | 0.6676 |
+| acquisition | MHIST / DINOv2 | RIVA-BR | 40 | 10 | 0.6851 | 0.0417 | 0.2232 | 0.0399 | 0.6851 | 0.2232 | 0.7495 |
+| acquisition | MHIST / DINOv2 | RIVA-BR | 80 | 10 | 0.6906 | 0.0415 | 0.2126 | 0.0317 | 0.6906 | 0.2126 | 0.7667 |
+| acquisition | MHIST / DINOv2 | RIVA-BR | 160 | 10 | 0.6952 | 0.0256 | 0.2000 | 0.0154 | 0.6952 | 0.2000 | 0.7876 |
+| acquisition | MHIST / DINOv2 | RIVA-BR | 320 | 10 | 0.7094 | 0.0167 | 0.1870 | 0.0087 | 0.7094 | 0.1870 | 0.8097 |
+| acquisition | MHIST / DINOv2 | RIVA-BR (cheap channel) | 15 | 10 | 0.5960 | 0.0600 | 0.2373 | 0.0432 | 0.5960 | 0.2373 | 0.6676 |
+| acquisition | MHIST / DINOv2 | RIVA-BR (cheap channel) | 40 | 10 | 0.6667 | 0.0398 | 0.2318 | 0.0429 | 0.6667 | 0.2318 | 0.7430 |
+| acquisition | MHIST / DINOv2 | RIVA-BR (cheap channel) | 80 | 10 | 0.6880 | 0.0454 | 0.2141 | 0.0420 | 0.6880 | 0.2141 | 0.7689 |
+| acquisition | MHIST / DINOv2 | RIVA-BR (cheap channel) | 160 | 10 | 0.6974 | 0.0262 | 0.1990 | 0.0239 | 0.6974 | 0.1990 | 0.7905 |
+| acquisition | MHIST / DINOv2 | RIVA-BR (cheap channel) | 320 | 10 | 0.7032 | 0.0257 | 0.1841 | 0.0114 | 0.7032 | 0.1841 | 0.8109 |
+| acquisition | MHIST / DINOv2 | RIVA-BR (direct screen) | 15 | 10 | 0.5960 | 0.0600 | 0.2373 | 0.0432 | 0.5960 | 0.2373 | 0.6676 |
+| acquisition | MHIST / DINOv2 | RIVA-BR (direct screen) | 40 | 10 | 0.6607 | 0.0420 | 0.2361 | 0.0481 | 0.6607 | 0.2361 | 0.7359 |
+| acquisition | MHIST / DINOv2 | RIVA-BR (direct screen) | 80 | 10 | 0.6824 | 0.0368 | 0.2205 | 0.0329 | 0.6824 | 0.2205 | 0.7567 |
+| acquisition | MHIST / DINOv2 | RIVA-BR (direct screen) | 160 | 10 | 0.6893 | 0.0290 | 0.2063 | 0.0212 | 0.6893 | 0.2063 | 0.7851 |
+| acquisition | MHIST / DINOv2 | RIVA-BR (direct screen) | 320 | 10 | 0.6982 | 0.0266 | 0.1909 | 0.0141 | 0.6982 | 0.1909 | 0.8035 |
+| acquisition | MHIST / DINOv2 | RIVA-BR (direct screen, no repeat) | 15 | 10 | 0.5960 | 0.0600 | 0.2373 | 0.0432 | 0.5960 | 0.2373 | 0.6676 |
+| acquisition | MHIST / DINOv2 | RIVA-BR (direct screen, no repeat) | 40 | 10 | 0.6607 | 0.0420 | 0.2361 | 0.0481 | 0.6607 | 0.2361 | 0.7359 |
+| acquisition | MHIST / DINOv2 | RIVA-BR (direct screen, no repeat) | 80 | 10 | 0.6826 | 0.0368 | 0.2202 | 0.0328 | 0.6826 | 0.2202 | 0.7578 |
+| acquisition | MHIST / DINOv2 | RIVA-BR (direct screen, no repeat) | 160 | 10 | 0.6963 | 0.0266 | 0.2059 | 0.0214 | 0.6963 | 0.2059 | 0.7879 |
+| acquisition | MHIST / DINOv2 | RIVA-BR (direct screen, no repeat) | 320 | 10 | 0.7067 | 0.0244 | 0.1869 | 0.0118 | 0.7067 | 0.1869 | 0.8072 |
 | acquisition | PCam / DINOv2 | Random | 15 | 10 | 0.6443 | 0.0485 | 0.2394 | 0.0410 | 0.6443 | 0.2394 | 0.7296 |
 | acquisition | PCam / DINOv2 | Random | 40 | 10 | 0.6867 | 0.0411 | 0.2128 | 0.0265 | 0.6867 | 0.2128 | 0.7627 |
 | acquisition | PCam / DINOv2 | Random | 80 | 10 | 0.6980 | 0.0507 | 0.2087 | 0.0339 | 0.6980 | 0.2087 | 0.7718 |
@@ -405,31 +615,91 @@
 | acquisition | PCam / DINOv2 | RIVA-L + EB cert | 80 | 10 | 0.7322 | 0.0256 | 0.1895 | 0.0139 | 0.7322 | 0.1895 | 0.8107 |
 | acquisition | PCam / DINOv2 | RIVA-L + EB cert | 160 | 10 | 0.7498 | 0.0180 | 0.1797 | 0.0094 | 0.7498 | 0.1797 | 0.8285 |
 | acquisition | PCam / DINOv2 | RIVA-L + EB cert | 320 | 10 | 0.7659 | 0.0210 | 0.1690 | 0.0132 | 0.7659 | 0.1690 | 0.8460 |
-| acquisition | PCam / DINOv2 | BAIT (V-optimal) | 15 | 1 | 0.6518 | 0.0000 | 0.2494 | 0.0000 | 0.6518 | 0.2494 | 0.7066 |
-| acquisition | PCam / DINOv2 | BAIT (V-optimal) | 40 | 1 | 0.6522 | 0.0000 | 0.2484 | 0.0000 | 0.6522 | 0.2484 | 0.7308 |
-| acquisition | PCam / DINOv2 | BAIT (V-optimal) | 80 | 1 | 0.6915 | 0.0000 | 0.2234 | 0.0000 | 0.6915 | 0.2234 | 0.7607 |
-| acquisition | PCam / DINOv2 | BAIT (V-optimal) | 160 | 1 | 0.7208 | 0.0000 | 0.2086 | 0.0000 | 0.7208 | 0.2086 | 0.7988 |
-| acquisition | PCam / DINOv2 | BAIT (V-optimal) | 320 | 1 | 0.7672 | 0.0000 | 0.1726 | 0.0000 | 0.7672 | 0.1726 | 0.8417 |
-| acquisition | PCam / DINOv2 | EPIG | 15 | 1 | 0.6518 | 0.0000 | 0.2494 | 0.0000 | 0.6518 | 0.2494 | 0.7066 |
-| acquisition | PCam / DINOv2 | EPIG | 40 | 1 | 0.6785 | 0.0000 | 0.2152 | 0.0000 | 0.6785 | 0.2152 | 0.7431 |
-| acquisition | PCam / DINOv2 | EPIG | 80 | 1 | 0.6504 | 0.0000 | 0.2382 | 0.0000 | 0.6504 | 0.2382 | 0.7166 |
-| acquisition | PCam / DINOv2 | EPIG | 160 | 1 | 0.7039 | 0.0000 | 0.1972 | 0.0000 | 0.7039 | 0.1972 | 0.7979 |
-| acquisition | PCam / DINOv2 | EPIG | 320 | 1 | 0.7502 | 0.0000 | 0.1639 | 0.0000 | 0.7502 | 0.1639 | 0.8500 |
-| acquisition | PCam / DINOv2 | RIVA-CB (balanced risk) | 15 | 1 | 0.6518 | 0.0000 | 0.2494 | 0.0000 | 0.6518 | 0.2494 | 0.7066 |
-| acquisition | PCam / DINOv2 | RIVA-CB (balanced risk) | 40 | 1 | 0.7166 | 0.0000 | 0.1967 | 0.0000 | 0.7166 | 0.1967 | 0.7898 |
-| acquisition | PCam / DINOv2 | RIVA-CB (balanced risk) | 80 | 1 | 0.7625 | 0.0000 | 0.1701 | 0.0000 | 0.7625 | 0.1701 | 0.8400 |
-| acquisition | PCam / DINOv2 | RIVA-CB (balanced risk) | 160 | 1 | 0.7764 | 0.0000 | 0.1575 | 0.0000 | 0.7764 | 0.1575 | 0.8642 |
-| acquisition | PCam / DINOv2 | RIVA-CB (balanced risk) | 320 | 1 | 0.7622 | 0.0000 | 0.1703 | 0.0000 | 0.7622 | 0.1703 | 0.8563 |
-| acquisition | PCam / DINOv2 | RIVA-PI (posterior risk) | 15 | 1 | 0.6518 | 0.0000 | 0.2494 | 0.0000 | 0.6518 | 0.2494 | 0.7066 |
-| acquisition | PCam / DINOv2 | RIVA-PI (posterior risk) | 40 | 1 | 0.6742 | 0.0000 | 0.2421 | 0.0000 | 0.6742 | 0.2421 | 0.7524 |
-| acquisition | PCam / DINOv2 | RIVA-PI (posterior risk) | 80 | 1 | 0.7200 | 0.0000 | 0.2040 | 0.0000 | 0.7200 | 0.2040 | 0.8121 |
-| acquisition | PCam / DINOv2 | RIVA-PI (posterior risk) | 160 | 1 | 0.7683 | 0.0000 | 0.1771 | 0.0000 | 0.7683 | 0.1771 | 0.8468 |
-| acquisition | PCam / DINOv2 | RIVA-PI (posterior risk) | 320 | 1 | 0.7855 | 0.0000 | 0.1695 | 0.0000 | 0.7855 | 0.1695 | 0.8575 |
+| acquisition | PCam / DINOv2 | BAIT (V-optimal) | 15 | 10 | 0.6443 | 0.0485 | 0.2394 | 0.0410 | 0.6443 | 0.2394 | 0.7296 |
+| acquisition | PCam / DINOv2 | BAIT (V-optimal) | 40 | 10 | 0.7165 | 0.0436 | 0.2020 | 0.0286 | 0.7165 | 0.2020 | 0.7928 |
+| acquisition | PCam / DINOv2 | BAIT (V-optimal) | 80 | 10 | 0.7359 | 0.0241 | 0.1919 | 0.0181 | 0.7359 | 0.1919 | 0.8153 |
+| acquisition | PCam / DINOv2 | BAIT (V-optimal) | 160 | 10 | 0.7623 | 0.0160 | 0.1785 | 0.0126 | 0.7623 | 0.1785 | 0.8412 |
+| acquisition | PCam / DINOv2 | BAIT (V-optimal) | 320 | 10 | 0.7709 | 0.0082 | 0.1710 | 0.0053 | 0.7709 | 0.1710 | 0.8522 |
+| acquisition | PCam / DINOv2 | EPIG | 15 | 10 | 0.6443 | 0.0485 | 0.2394 | 0.0410 | 0.6443 | 0.2394 | 0.7296 |
+| acquisition | PCam / DINOv2 | EPIG | 40 | 10 | 0.7050 | 0.0237 | 0.2012 | 0.0149 | 0.7050 | 0.2012 | 0.7853 |
+| acquisition | PCam / DINOv2 | EPIG | 80 | 10 | 0.7218 | 0.0334 | 0.1953 | 0.0222 | 0.7218 | 0.1953 | 0.7965 |
+| acquisition | PCam / DINOv2 | EPIG | 160 | 10 | 0.7449 | 0.0181 | 0.1781 | 0.0122 | 0.7449 | 0.1781 | 0.8293 |
+| acquisition | PCam / DINOv2 | EPIG | 320 | 10 | 0.7628 | 0.0090 | 0.1653 | 0.0052 | 0.7628 | 0.1653 | 0.8498 |
+| acquisition | PCam / DINOv2 | RIVA-CB (balanced risk) | 15 | 10 | 0.6443 | 0.0485 | 0.2394 | 0.0410 | 0.6443 | 0.2394 | 0.7296 |
+| acquisition | PCam / DINOv2 | RIVA-CB (balanced risk) | 40 | 10 | 0.7088 | 0.0325 | 0.1992 | 0.0221 | 0.7088 | 0.1992 | 0.7840 |
+| acquisition | PCam / DINOv2 | RIVA-CB (balanced risk) | 80 | 10 | 0.7343 | 0.0289 | 0.1860 | 0.0191 | 0.7343 | 0.1860 | 0.8134 |
+| acquisition | PCam / DINOv2 | RIVA-CB (balanced risk) | 160 | 10 | 0.7531 | 0.0204 | 0.1771 | 0.0134 | 0.7531 | 0.1771 | 0.8329 |
+| acquisition | PCam / DINOv2 | RIVA-CB (balanced risk) | 320 | 10 | 0.7589 | 0.0187 | 0.1717 | 0.0133 | 0.7589 | 0.1717 | 0.8463 |
+| acquisition | PCam / DINOv2 | RIVA-PI (posterior risk) | 15 | 10 | 0.6443 | 0.0485 | 0.2394 | 0.0410 | 0.6443 | 0.2394 | 0.7296 |
+| acquisition | PCam / DINOv2 | RIVA-PI (posterior risk) | 40 | 10 | 0.6945 | 0.0420 | 0.2179 | 0.0297 | 0.6945 | 0.2179 | 0.7754 |
+| acquisition | PCam / DINOv2 | RIVA-PI (posterior risk) | 80 | 10 | 0.7387 | 0.0213 | 0.1913 | 0.0166 | 0.7387 | 0.1913 | 0.8205 |
+| acquisition | PCam / DINOv2 | RIVA-PI (posterior risk) | 160 | 10 | 0.7698 | 0.0141 | 0.1721 | 0.0099 | 0.7698 | 0.1721 | 0.8511 |
+| acquisition | PCam / DINOv2 | RIVA-PI (posterior risk) | 320 | 10 | 0.7847 | 0.0084 | 0.1637 | 0.0070 | 0.7847 | 0.1637 | 0.8647 |
 | acquisition | PCam / DINOv2 | RIVA-CBPI (balanced posterior risk) | 15 | 10 | 0.6443 | 0.0485 | 0.2394 | 0.0410 | 0.6443 | 0.2394 | 0.7296 |
 | acquisition | PCam / DINOv2 | RIVA-CBPI (balanced posterior risk) | 40 | 10 | 0.7074 | 0.0336 | 0.2084 | 0.0256 | 0.7074 | 0.2084 | 0.7926 |
 | acquisition | PCam / DINOv2 | RIVA-CBPI (balanced posterior risk) | 80 | 10 | 0.7394 | 0.0221 | 0.1908 | 0.0162 | 0.7394 | 0.1908 | 0.8194 |
 | acquisition | PCam / DINOv2 | RIVA-CBPI (balanced posterior risk) | 160 | 10 | 0.7656 | 0.0147 | 0.1776 | 0.0120 | 0.7656 | 0.1776 | 0.8458 |
 | acquisition | PCam / DINOv2 | RIVA-CBPI (balanced posterior risk) | 320 | 10 | 0.7793 | 0.0111 | 0.1667 | 0.0092 | 0.7793 | 0.1667 | 0.8625 |
+| acquisition | PCam / DINOv2 | RIVA-CB (no repeat) | 15 | 10 | 0.6443 | 0.0485 | 0.2394 | 0.0410 | 0.6443 | 0.2394 | 0.7296 |
+| acquisition | PCam / DINOv2 | RIVA-CB (no repeat) | 40 | 10 | 0.7088 | 0.0325 | 0.1992 | 0.0221 | 0.7088 | 0.1992 | 0.7840 |
+| acquisition | PCam / DINOv2 | RIVA-CB (no repeat) | 80 | 10 | 0.7343 | 0.0289 | 0.1860 | 0.0191 | 0.7343 | 0.1860 | 0.8134 |
+| acquisition | PCam / DINOv2 | RIVA-CB (no repeat) | 160 | 10 | 0.7531 | 0.0204 | 0.1771 | 0.0134 | 0.7531 | 0.1771 | 0.8329 |
+| acquisition | PCam / DINOv2 | RIVA-CB (no repeat) | 320 | 10 | 0.7589 | 0.0187 | 0.1717 | 0.0133 | 0.7589 | 0.1717 | 0.8463 |
+| acquisition | PCam / DINOv2 | RIVA-PI (no repeat) | 15 | 10 | 0.6443 | 0.0485 | 0.2394 | 0.0410 | 0.6443 | 0.2394 | 0.7296 |
+| acquisition | PCam / DINOv2 | RIVA-PI (no repeat) | 40 | 10 | 0.6945 | 0.0420 | 0.2179 | 0.0297 | 0.6945 | 0.2179 | 0.7754 |
+| acquisition | PCam / DINOv2 | RIVA-PI (no repeat) | 80 | 10 | 0.7387 | 0.0213 | 0.1913 | 0.0166 | 0.7387 | 0.1913 | 0.8205 |
+| acquisition | PCam / DINOv2 | RIVA-PI (no repeat) | 160 | 10 | 0.7698 | 0.0141 | 0.1721 | 0.0099 | 0.7698 | 0.1721 | 0.8511 |
+| acquisition | PCam / DINOv2 | RIVA-PI (no repeat) | 320 | 10 | 0.7847 | 0.0084 | 0.1637 | 0.0070 | 0.7847 | 0.1637 | 0.8647 |
+| acquisition | PCam / DINOv2 | RIVA-CBPI (no repeat) | 15 | 10 | 0.6443 | 0.0485 | 0.2394 | 0.0410 | 0.6443 | 0.2394 | 0.7296 |
+| acquisition | PCam / DINOv2 | RIVA-CBPI (no repeat) | 40 | 10 | 0.7074 | 0.0336 | 0.2084 | 0.0256 | 0.7074 | 0.2084 | 0.7926 |
+| acquisition | PCam / DINOv2 | RIVA-CBPI (no repeat) | 80 | 10 | 0.7394 | 0.0221 | 0.1908 | 0.0162 | 0.7394 | 0.1908 | 0.8194 |
+| acquisition | PCam / DINOv2 | RIVA-CBPI (no repeat) | 160 | 10 | 0.7656 | 0.0147 | 0.1776 | 0.0120 | 0.7656 | 0.1776 | 0.8458 |
+| acquisition | PCam / DINOv2 | RIVA-CBPI (no repeat) | 320 | 10 | 0.7793 | 0.0111 | 0.1667 | 0.0092 | 0.7793 | 0.1667 | 0.8625 |
+| acquisition | PCam / DINOv2 | RIVA-BR | 15 | 10 | 0.6443 | 0.0485 | 0.2394 | 0.0410 | 0.6443 | 0.2394 | 0.7296 |
+| acquisition | PCam / DINOv2 | RIVA-BR | 40 | 10 | 0.7103 | 0.0438 | 0.2125 | 0.0395 | 0.7103 | 0.2125 | 0.7935 |
+| acquisition | PCam / DINOv2 | RIVA-BR | 80 | 10 | 0.7151 | 0.0436 | 0.2130 | 0.0405 | 0.7151 | 0.2130 | 0.8059 |
+| acquisition | PCam / DINOv2 | RIVA-BR | 160 | 10 | 0.7375 | 0.0407 | 0.2013 | 0.0421 | 0.7375 | 0.2013 | 0.8218 |
+| acquisition | PCam / DINOv2 | RIVA-BR | 320 | 10 | 0.7567 | 0.0356 | 0.1885 | 0.0370 | 0.7567 | 0.1885 | 0.8424 |
+| acquisition | PCam / DINOv2 | RIVA-BR (cheap channel) | 15 | 10 | 0.6443 | 0.0485 | 0.2394 | 0.0410 | 0.6443 | 0.2394 | 0.7296 |
+| acquisition | PCam / DINOv2 | RIVA-BR (cheap channel) | 40 | 10 | 0.7031 | 0.0542 | 0.2156 | 0.0488 | 0.7031 | 0.2156 | 0.7819 |
+| acquisition | PCam / DINOv2 | RIVA-BR (cheap channel) | 80 | 10 | 0.7238 | 0.0446 | 0.2053 | 0.0421 | 0.7238 | 0.2053 | 0.8071 |
+| acquisition | PCam / DINOv2 | RIVA-BR (cheap channel) | 160 | 10 | 0.7526 | 0.0150 | 0.1828 | 0.0116 | 0.7526 | 0.1828 | 0.8364 |
+| acquisition | PCam / DINOv2 | RIVA-BR (cheap channel) | 320 | 10 | 0.7680 | 0.0140 | 0.1752 | 0.0102 | 0.7680 | 0.1752 | 0.8497 |
+| acquisition | PCam / DINOv2 | RIVA-BR (direct screen) | 15 | 10 | 0.6443 | 0.0485 | 0.2394 | 0.0410 | 0.6443 | 0.2394 | 0.7296 |
+| acquisition | PCam / DINOv2 | RIVA-BR (direct screen) | 40 | 10 | 0.7031 | 0.0542 | 0.2156 | 0.0488 | 0.7031 | 0.2156 | 0.7819 |
+| acquisition | PCam / DINOv2 | RIVA-BR (direct screen) | 80 | 10 | 0.7238 | 0.0446 | 0.2053 | 0.0421 | 0.7238 | 0.2053 | 0.8071 |
+| acquisition | PCam / DINOv2 | RIVA-BR (direct screen) | 160 | 10 | 0.7526 | 0.0150 | 0.1828 | 0.0116 | 0.7526 | 0.1828 | 0.8364 |
+| acquisition | PCam / DINOv2 | RIVA-BR (direct screen) | 320 | 10 | 0.7680 | 0.0140 | 0.1752 | 0.0102 | 0.7680 | 0.1752 | 0.8497 |
+| acquisition | PCam / DINOv2 | RIVA-BR (direct screen, no repeat) | 15 | 10 | 0.6443 | 0.0485 | 0.2394 | 0.0410 | 0.6443 | 0.2394 | 0.7296 |
+| acquisition | PCam / DINOv2 | RIVA-BR (direct screen, no repeat) | 40 | 10 | 0.7031 | 0.0542 | 0.2156 | 0.0488 | 0.7031 | 0.2156 | 0.7819 |
+| acquisition | PCam / DINOv2 | RIVA-BR (direct screen, no repeat) | 80 | 10 | 0.7238 | 0.0446 | 0.2053 | 0.0421 | 0.7238 | 0.2053 | 0.8071 |
+| acquisition | PCam / DINOv2 | RIVA-BR (direct screen, no repeat) | 160 | 10 | 0.7526 | 0.0150 | 0.1828 | 0.0116 | 0.7526 | 0.1828 | 0.8364 |
+| acquisition | PCam / DINOv2 | RIVA-BR (direct screen, no repeat) | 320 | 10 | 0.7680 | 0.0140 | 0.1752 | 0.0102 | 0.7680 | 0.1752 | 0.8497 |
+| acquisition | PCam / DINOv2 | riva_br_mean | 15 | 1 | 0.6518 | 0.0000 | 0.2494 | 0.0000 | 0.6518 | 0.2494 | 0.7066 |
+| acquisition | PCam / DINOv2 | riva_br_mean | 40 | 1 | 0.7348 | 0.0000 | 0.1881 | 0.0000 | 0.7348 | 0.1881 | 0.8045 |
+| acquisition | PCam / DINOv2 | riva_br_mean | 80 | 1 | 0.7262 | 0.0000 | 0.1982 | 0.0000 | 0.7262 | 0.1982 | 0.8216 |
+| acquisition | PCam / DINOv2 | riva_br_mean | 160 | 1 | 0.7504 | 0.0000 | 0.1870 | 0.0000 | 0.7504 | 0.1870 | 0.8462 |
+| acquisition | PCam / DINOv2 | riva_br_mean | 320 | 1 | 0.7474 | 0.0000 | 0.1877 | 0.0000 | 0.7474 | 0.1877 | 0.8330 |
+| acquisition | PCam / DINOv2 | riva_br_nr | 15 | 1 | 0.6518 | 0.0000 | 0.2494 | 0.0000 | 0.6518 | 0.2494 | 0.7066 |
+| acquisition | PCam / DINOv2 | riva_br_nr | 40 | 1 | 0.7350 | 0.0000 | 0.1947 | 0.0000 | 0.7350 | 0.1947 | 0.7981 |
+| acquisition | PCam / DINOv2 | riva_br_nr | 80 | 1 | 0.7107 | 0.0000 | 0.2195 | 0.0000 | 0.7107 | 0.2195 | 0.7862 |
+| acquisition | PCam / DINOv2 | riva_br_nr | 160 | 1 | 0.7354 | 0.0000 | 0.2086 | 0.0000 | 0.7354 | 0.2086 | 0.8104 |
+| acquisition | PCam / DINOv2 | riva_br_nr | 320 | 1 | 0.7581 | 0.0000 | 0.1864 | 0.0000 | 0.7581 | 0.1864 | 0.8415 |
+| acquisition | PCam / DINOv2 | RIVA-BR (probit) | 15 | 1 | 0.6518 | 0.0000 | 0.2494 | 0.0000 | 0.6518 | 0.2494 | 0.7066 |
+| acquisition | PCam / DINOv2 | RIVA-BR (probit) | 40 | 1 | 0.6073 | 0.0000 | 0.2810 | 0.0000 | 0.6073 | 0.2810 | 0.6703 |
+| acquisition | PCam / DINOv2 | RIVA-BR (probit) | 80 | 1 | 0.6432 | 0.0000 | 0.2657 | 0.0000 | 0.6432 | 0.2657 | 0.7166 |
+| acquisition | PCam / DINOv2 | RIVA-BR (probit) | 160 | 1 | 0.6810 | 0.0000 | 0.2532 | 0.0000 | 0.6810 | 0.2532 | 0.7381 |
+| acquisition | PCam / DINOv2 | RIVA-BR (probit) | 320 | 1 | 0.6833 | 0.0000 | 0.2460 | 0.0000 | 0.6833 | 0.2460 | 0.7477 |
+| acquisition | PCam / DINOv2 | RIVA-BR (shortlist) | 15 | 1 | 0.6518 | 0.0000 | 0.2494 | 0.0000 | 0.6518 | 0.2494 | 0.7066 |
+| acquisition | PCam / DINOv2 | RIVA-BR (shortlist) | 40 | 1 | 0.6334 | 0.0000 | 0.2628 | 0.0000 | 0.6334 | 0.2628 | 0.6802 |
+| acquisition | PCam / DINOv2 | RIVA-BR (shortlist) | 80 | 1 | 0.7007 | 0.0000 | 0.2195 | 0.0000 | 0.7007 | 0.2195 | 0.7776 |
+| acquisition | PCam / DINOv2 | RIVA-BR (shortlist) | 160 | 1 | 0.7404 | 0.0000 | 0.1906 | 0.0000 | 0.7404 | 0.1906 | 0.8212 |
+| acquisition | PCam / DINOv2 | RIVA-BR (shortlist) | 320 | 1 | 0.7699 | 0.0000 | 0.1656 | 0.0000 | 0.7699 | 0.1656 | 0.8551 |
+| acquisition | PCam / DINOv2 | RIVA-BR (unbalanced) | 15 | 1 | 0.6518 | 0.0000 | 0.2494 | 0.0000 | 0.6518 | 0.2494 | 0.7066 |
+| acquisition | PCam / DINOv2 | RIVA-BR (unbalanced) | 40 | 1 | 0.6926 | 0.0000 | 0.2062 | 0.0000 | 0.6926 | 0.2062 | 0.7772 |
+| acquisition | PCam / DINOv2 | RIVA-BR (unbalanced) | 80 | 1 | 0.6847 | 0.0000 | 0.2332 | 0.0000 | 0.6847 | 0.2332 | 0.7618 |
+| acquisition | PCam / DINOv2 | RIVA-BR (unbalanced) | 160 | 1 | 0.7305 | 0.0000 | 0.2067 | 0.0000 | 0.7305 | 0.2067 | 0.8153 |
+| acquisition | PCam / DINOv2 | RIVA-BR (unbalanced) | 320 | 1 | 0.7265 | 0.0000 | 0.2102 | 0.0000 | 0.7265 | 0.2102 | 0.8225 |
 | acquisition | PCam / PHIKON | Random | 15 | 10 | 0.6446 | 0.0720 | 0.2522 | 0.0513 | 0.6446 | 0.2522 | 0.7076 |
 | acquisition | PCam / PHIKON | Random | 40 | 10 | 0.6782 | 0.0528 | 0.2153 | 0.0217 | 0.6782 | 0.2153 | 0.7495 |
 | acquisition | PCam / PHIKON | Random | 80 | 10 | 0.6822 | 0.0353 | 0.2157 | 0.0226 | 0.6822 | 0.2157 | 0.7537 |
@@ -505,11 +775,66 @@
 | acquisition | PCam / PHIKON | RIVA-L + EB cert | 80 | 10 | 0.7024 | 0.0434 | 0.2086 | 0.0236 | 0.7024 | 0.2086 | 0.7713 |
 | acquisition | PCam / PHIKON | RIVA-L + EB cert | 160 | 10 | 0.7024 | 0.0379 | 0.2075 | 0.0232 | 0.7024 | 0.2075 | 0.7758 |
 | acquisition | PCam / PHIKON | RIVA-L + EB cert | 320 | 10 | 0.6907 | 0.0405 | 0.2110 | 0.0283 | 0.6907 | 0.2110 | 0.7653 |
+| acquisition | PCam / PHIKON | BAIT (V-optimal) | 15 | 10 | 0.6446 | 0.0720 | 0.2522 | 0.0513 | 0.6446 | 0.2522 | 0.7076 |
+| acquisition | PCam / PHIKON | BAIT (V-optimal) | 40 | 10 | 0.6916 | 0.0459 | 0.2150 | 0.0210 | 0.6916 | 0.2150 | 0.7632 |
+| acquisition | PCam / PHIKON | BAIT (V-optimal) | 80 | 10 | 0.7033 | 0.0241 | 0.2048 | 0.0107 | 0.7033 | 0.2048 | 0.7761 |
+| acquisition | PCam / PHIKON | BAIT (V-optimal) | 160 | 10 | 0.7136 | 0.0168 | 0.1958 | 0.0100 | 0.7136 | 0.1958 | 0.7837 |
+| acquisition | PCam / PHIKON | BAIT (V-optimal) | 320 | 10 | 0.7184 | 0.0149 | 0.1926 | 0.0074 | 0.7184 | 0.1926 | 0.7879 |
+| acquisition | PCam / PHIKON | EPIG | 15 | 10 | 0.6446 | 0.0720 | 0.2522 | 0.0513 | 0.6446 | 0.2522 | 0.7076 |
+| acquisition | PCam / PHIKON | EPIG | 40 | 10 | 0.6742 | 0.0517 | 0.2220 | 0.0303 | 0.6742 | 0.2220 | 0.7445 |
+| acquisition | PCam / PHIKON | EPIG | 80 | 10 | 0.6787 | 0.0369 | 0.2109 | 0.0163 | 0.6787 | 0.2109 | 0.7564 |
+| acquisition | PCam / PHIKON | EPIG | 160 | 10 | 0.7007 | 0.0118 | 0.2015 | 0.0064 | 0.7007 | 0.2015 | 0.7735 |
+| acquisition | PCam / PHIKON | EPIG | 320 | 10 | 0.7150 | 0.0141 | 0.1965 | 0.0083 | 0.7150 | 0.1965 | 0.7804 |
+| acquisition | PCam / PHIKON | RIVA-CB (balanced risk) | 15 | 10 | 0.6446 | 0.0720 | 0.2522 | 0.0513 | 0.6446 | 0.2522 | 0.7076 |
+| acquisition | PCam / PHIKON | RIVA-CB (balanced risk) | 40 | 10 | 0.6770 | 0.0527 | 0.2224 | 0.0296 | 0.6770 | 0.2224 | 0.7526 |
+| acquisition | PCam / PHIKON | RIVA-CB (balanced risk) | 80 | 10 | 0.6986 | 0.0552 | 0.2113 | 0.0309 | 0.6986 | 0.2113 | 0.7707 |
+| acquisition | PCam / PHIKON | RIVA-CB (balanced risk) | 160 | 10 | 0.6983 | 0.0358 | 0.2081 | 0.0218 | 0.6983 | 0.2081 | 0.7744 |
+| acquisition | PCam / PHIKON | RIVA-CB (balanced risk) | 320 | 10 | 0.7124 | 0.0309 | 0.1976 | 0.0138 | 0.7124 | 0.1976 | 0.7859 |
+| acquisition | PCam / PHIKON | RIVA-PI (posterior risk) | 15 | 10 | 0.6446 | 0.0720 | 0.2522 | 0.0513 | 0.6446 | 0.2522 | 0.7076 |
+| acquisition | PCam / PHIKON | RIVA-PI (posterior risk) | 40 | 10 | 0.6823 | 0.0489 | 0.2240 | 0.0276 | 0.6823 | 0.2240 | 0.7567 |
+| acquisition | PCam / PHIKON | RIVA-PI (posterior risk) | 80 | 10 | 0.7020 | 0.0311 | 0.2134 | 0.0222 | 0.7020 | 0.2134 | 0.7767 |
+| acquisition | PCam / PHIKON | RIVA-PI (posterior risk) | 160 | 10 | 0.7113 | 0.0173 | 0.2045 | 0.0144 | 0.7113 | 0.2045 | 0.7841 |
+| acquisition | PCam / PHIKON | RIVA-PI (posterior risk) | 320 | 10 | 0.7227 | 0.0095 | 0.1959 | 0.0033 | 0.7227 | 0.1959 | 0.7872 |
 | acquisition | PCam / PHIKON | RIVA-CBPI (balanced posterior risk) | 15 | 10 | 0.6446 | 0.0720 | 0.2522 | 0.0513 | 0.6446 | 0.2522 | 0.7076 |
 | acquisition | PCam / PHIKON | RIVA-CBPI (balanced posterior risk) | 40 | 10 | 0.6982 | 0.0411 | 0.2173 | 0.0261 | 0.6982 | 0.2173 | 0.7672 |
 | acquisition | PCam / PHIKON | RIVA-CBPI (balanced posterior risk) | 80 | 10 | 0.7120 | 0.0286 | 0.2100 | 0.0159 | 0.7120 | 0.2100 | 0.7803 |
 | acquisition | PCam / PHIKON | RIVA-CBPI (balanced posterior risk) | 160 | 10 | 0.7189 | 0.0223 | 0.2059 | 0.0160 | 0.7189 | 0.2059 | 0.7818 |
 | acquisition | PCam / PHIKON | RIVA-CBPI (balanced posterior risk) | 320 | 10 | 0.7200 | 0.0076 | 0.2016 | 0.0083 | 0.7200 | 0.2016 | 0.7862 |
+| acquisition | PCam / PHIKON | RIVA-CB (no repeat) | 15 | 10 | 0.6446 | 0.0720 | 0.2522 | 0.0513 | 0.6446 | 0.2522 | 0.7076 |
+| acquisition | PCam / PHIKON | RIVA-CB (no repeat) | 40 | 10 | 0.6770 | 0.0527 | 0.2224 | 0.0296 | 0.6770 | 0.2224 | 0.7526 |
+| acquisition | PCam / PHIKON | RIVA-CB (no repeat) | 80 | 10 | 0.6986 | 0.0552 | 0.2113 | 0.0309 | 0.6986 | 0.2113 | 0.7707 |
+| acquisition | PCam / PHIKON | RIVA-CB (no repeat) | 160 | 10 | 0.6983 | 0.0358 | 0.2081 | 0.0218 | 0.6983 | 0.2081 | 0.7744 |
+| acquisition | PCam / PHIKON | RIVA-CB (no repeat) | 320 | 10 | 0.7124 | 0.0309 | 0.1976 | 0.0138 | 0.7124 | 0.1976 | 0.7859 |
+| acquisition | PCam / PHIKON | RIVA-PI (no repeat) | 15 | 10 | 0.6446 | 0.0720 | 0.2522 | 0.0513 | 0.6446 | 0.2522 | 0.7076 |
+| acquisition | PCam / PHIKON | RIVA-PI (no repeat) | 40 | 10 | 0.6823 | 0.0489 | 0.2240 | 0.0276 | 0.6823 | 0.2240 | 0.7567 |
+| acquisition | PCam / PHIKON | RIVA-PI (no repeat) | 80 | 10 | 0.7020 | 0.0311 | 0.2134 | 0.0222 | 0.7020 | 0.2134 | 0.7767 |
+| acquisition | PCam / PHIKON | RIVA-PI (no repeat) | 160 | 10 | 0.7113 | 0.0173 | 0.2045 | 0.0144 | 0.7113 | 0.2045 | 0.7841 |
+| acquisition | PCam / PHIKON | RIVA-PI (no repeat) | 320 | 10 | 0.7227 | 0.0095 | 0.1959 | 0.0033 | 0.7227 | 0.1959 | 0.7872 |
+| acquisition | PCam / PHIKON | RIVA-CBPI (no repeat) | 15 | 10 | 0.6446 | 0.0720 | 0.2522 | 0.0513 | 0.6446 | 0.2522 | 0.7076 |
+| acquisition | PCam / PHIKON | RIVA-CBPI (no repeat) | 40 | 10 | 0.6982 | 0.0411 | 0.2173 | 0.0261 | 0.6982 | 0.2173 | 0.7672 |
+| acquisition | PCam / PHIKON | RIVA-CBPI (no repeat) | 80 | 10 | 0.7120 | 0.0286 | 0.2100 | 0.0159 | 0.7120 | 0.2100 | 0.7803 |
+| acquisition | PCam / PHIKON | RIVA-CBPI (no repeat) | 160 | 10 | 0.7189 | 0.0223 | 0.2059 | 0.0160 | 0.7189 | 0.2059 | 0.7818 |
+| acquisition | PCam / PHIKON | RIVA-CBPI (no repeat) | 320 | 10 | 0.7200 | 0.0076 | 0.2016 | 0.0083 | 0.7200 | 0.2016 | 0.7862 |
+| acquisition | PCam / PHIKON | RIVA-BR | 15 | 10 | 0.6446 | 0.0720 | 0.2522 | 0.0513 | 0.6446 | 0.2522 | 0.7076 |
+| acquisition | PCam / PHIKON | RIVA-BR | 40 | 10 | 0.6673 | 0.0586 | 0.2430 | 0.0530 | 0.6673 | 0.2430 | 0.7272 |
+| acquisition | PCam / PHIKON | RIVA-BR | 80 | 10 | 0.6836 | 0.0366 | 0.2312 | 0.0355 | 0.6836 | 0.2312 | 0.7409 |
+| acquisition | PCam / PHIKON | RIVA-BR | 160 | 10 | 0.7096 | 0.0269 | 0.2073 | 0.0212 | 0.7096 | 0.2073 | 0.7797 |
+| acquisition | PCam / PHIKON | RIVA-BR | 320 | 10 | 0.7123 | 0.0203 | 0.2018 | 0.0151 | 0.7123 | 0.2018 | 0.7816 |
+| acquisition | PCam / PHIKON | RIVA-BR (cheap channel) | 15 | 10 | 0.6446 | 0.0720 | 0.2522 | 0.0513 | 0.6446 | 0.2522 | 0.7076 |
+| acquisition | PCam / PHIKON | RIVA-BR (cheap channel) | 40 | 10 | 0.6516 | 0.0392 | 0.2601 | 0.0412 | 0.6516 | 0.2601 | 0.7228 |
+| acquisition | PCam / PHIKON | RIVA-BR (cheap channel) | 80 | 10 | 0.6836 | 0.0337 | 0.2301 | 0.0256 | 0.6836 | 0.2301 | 0.7580 |
+| acquisition | PCam / PHIKON | RIVA-BR (cheap channel) | 160 | 10 | 0.6983 | 0.0325 | 0.2172 | 0.0264 | 0.6983 | 0.2172 | 0.7663 |
+| acquisition | PCam / PHIKON | RIVA-BR (cheap channel) | 320 | 10 | 0.6944 | 0.0283 | 0.2141 | 0.0203 | 0.6944 | 0.2141 | 0.7631 |
+| acquisition | PCam / PHIKON | RIVA-BR (direct screen) | 15 | 10 | 0.6446 | 0.0720 | 0.2522 | 0.0513 | 0.6446 | 0.2522 | 0.7076 |
+| acquisition | PCam / PHIKON | RIVA-BR (direct screen) | 40 | 10 | 0.6516 | 0.0392 | 0.2601 | 0.0412 | 0.6516 | 0.2601 | 0.7228 |
+| acquisition | PCam / PHIKON | RIVA-BR (direct screen) | 80 | 10 | 0.6836 | 0.0337 | 0.2301 | 0.0256 | 0.6836 | 0.2301 | 0.7580 |
+| acquisition | PCam / PHIKON | RIVA-BR (direct screen) | 160 | 10 | 0.6983 | 0.0325 | 0.2172 | 0.0264 | 0.6983 | 0.2172 | 0.7663 |
+| acquisition | PCam / PHIKON | RIVA-BR (direct screen) | 320 | 10 | 0.6945 | 0.0280 | 0.2143 | 0.0213 | 0.6945 | 0.2143 | 0.7631 |
+| acquisition | PCam / PHIKON | RIVA-BR (direct screen, no repeat) | 15 | 10 | 0.6446 | 0.0720 | 0.2522 | 0.0513 | 0.6446 | 0.2522 | 0.7076 |
+| acquisition | PCam / PHIKON | RIVA-BR (direct screen, no repeat) | 40 | 10 | 0.6516 | 0.0392 | 0.2601 | 0.0412 | 0.6516 | 0.2601 | 0.7228 |
+| acquisition | PCam / PHIKON | RIVA-BR (direct screen, no repeat) | 80 | 10 | 0.6836 | 0.0337 | 0.2301 | 0.0256 | 0.6836 | 0.2301 | 0.7580 |
+| acquisition | PCam / PHIKON | RIVA-BR (direct screen, no repeat) | 160 | 10 | 0.6983 | 0.0325 | 0.2172 | 0.0264 | 0.6983 | 0.2172 | 0.7663 |
+| acquisition | PCam / PHIKON | RIVA-BR (direct screen, no repeat) | 320 | 10 | 0.6945 | 0.0280 | 0.2143 | 0.0213 | 0.6945 | 0.2143 | 0.7631 |
 | acquisition | CIFAR-10N / DINOv2 | Random | 15 | 10 | 0.8548 | 0.0962 | 0.1088 | 0.0429 | 0.8548 | 0.1088 | 0.9587 |
 | acquisition | CIFAR-10N / DINOv2 | Random | 40 | 10 | 0.9310 | 0.0276 | 0.0562 | 0.0122 | 0.9310 | 0.0562 | 0.9852 |
 | acquisition | CIFAR-10N / DINOv2 | Random | 80 | 10 | 0.9465 | 0.0142 | 0.0436 | 0.0082 | 0.9465 | 0.0436 | 0.9904 |
@@ -705,11 +1030,66 @@
 | acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-L + EB cert | 180 | 10 | 0.6250 | 0.0499 | 0.2013 | 0.0267 | 0.6706 | 0.1753 | 0.8149 |
 | acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-L + EB cert | 360 | 10 | 0.6434 | 0.0394 | 0.1920 | 0.0215 | 0.6952 | 0.1640 | 0.8393 |
 | acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-L + EB cert | 720 | 10 | 0.6345 | 0.0245 | 0.2025 | 0.0132 | 0.6915 | 0.1659 | 0.8524 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | BAIT (V-optimal) | 45 | 10 | 0.5714 | 0.0909 | 0.2430 | 0.0528 | 0.6015 | 0.2136 | 0.7195 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | BAIT (V-optimal) | 90 | 10 | 0.6066 | 0.0521 | 0.2226 | 0.0374 | 0.6562 | 0.1860 | 0.8095 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | BAIT (V-optimal) | 180 | 10 | 0.6445 | 0.0320 | 0.1990 | 0.0186 | 0.6900 | 0.1677 | 0.8647 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | BAIT (V-optimal) | 360 | 10 | 0.6781 | 0.0287 | 0.1811 | 0.0151 | 0.7220 | 0.1525 | 0.8922 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | BAIT (V-optimal) | 720 | 10 | 0.7081 | 0.0257 | 0.1658 | 0.0158 | 0.7477 | 0.1388 | 0.9091 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | EPIG | 45 | 10 | 0.5714 | 0.0909 | 0.2430 | 0.0528 | 0.6015 | 0.2136 | 0.7195 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | EPIG | 90 | 10 | 0.5702 | 0.0674 | 0.2366 | 0.0437 | 0.6048 | 0.2105 | 0.7067 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | EPIG | 180 | 10 | 0.6001 | 0.0838 | 0.2123 | 0.0386 | 0.6406 | 0.1908 | 0.7347 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | EPIG | 360 | 10 | 0.6314 | 0.0731 | 0.1999 | 0.0308 | 0.6708 | 0.1796 | 0.7770 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | EPIG | 720 | 10 | 0.6127 | 0.0535 | 0.2079 | 0.0335 | 0.6539 | 0.1841 | 0.7726 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-CB (balanced risk) | 45 | 10 | 0.5714 | 0.0909 | 0.2430 | 0.0528 | 0.6015 | 0.2136 | 0.7195 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-CB (balanced risk) | 90 | 10 | 0.6012 | 0.0686 | 0.2134 | 0.0261 | 0.6477 | 0.1833 | 0.8116 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-CB (balanced risk) | 180 | 10 | 0.6117 | 0.0541 | 0.2040 | 0.0268 | 0.6663 | 0.1750 | 0.8271 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-CB (balanced risk) | 360 | 10 | 0.6167 | 0.0678 | 0.2047 | 0.0321 | 0.6751 | 0.1723 | 0.8325 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-CB (balanced risk) | 720 | 10 | 0.6167 | 0.0310 | 0.2102 | 0.0167 | 0.6693 | 0.1732 | 0.8443 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-PI (posterior risk) | 45 | 10 | 0.5714 | 0.0909 | 0.2430 | 0.0528 | 0.6015 | 0.2136 | 0.7195 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-PI (posterior risk) | 90 | 10 | 0.6153 | 0.0671 | 0.2097 | 0.0340 | 0.6455 | 0.1857 | 0.8309 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-PI (posterior risk) | 180 | 10 | 0.6629 | 0.0381 | 0.1849 | 0.0206 | 0.7092 | 0.1544 | 0.8814 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-PI (posterior risk) | 360 | 10 | 0.6929 | 0.0415 | 0.1664 | 0.0232 | 0.7194 | 0.1474 | 0.8942 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-PI (posterior risk) | 720 | 10 | 0.7184 | 0.0359 | 0.1537 | 0.0184 | 0.7354 | 0.1400 | 0.9091 |
 | acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-CBPI (balanced posterior risk) | 45 | 10 | 0.5714 | 0.0909 | 0.2430 | 0.0528 | 0.6015 | 0.2136 | 0.7195 |
 | acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-CBPI (balanced posterior risk) | 90 | 10 | 0.6103 | 0.0583 | 0.2056 | 0.0307 | 0.6488 | 0.1777 | 0.8360 |
 | acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-CBPI (balanced posterior risk) | 180 | 10 | 0.6502 | 0.0450 | 0.1910 | 0.0277 | 0.6923 | 0.1603 | 0.8795 |
 | acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-CBPI (balanced posterior risk) | 360 | 10 | 0.6769 | 0.0491 | 0.1757 | 0.0275 | 0.7147 | 0.1515 | 0.8955 |
 | acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-CBPI (balanced posterior risk) | 720 | 10 | 0.7112 | 0.0313 | 0.1591 | 0.0186 | 0.7331 | 0.1431 | 0.9025 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-CB (no repeat) | 45 | 10 | 0.5714 | 0.0909 | 0.2430 | 0.0528 | 0.6015 | 0.2136 | 0.7195 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-CB (no repeat) | 90 | 10 | 0.6198 | 0.0699 | 0.2106 | 0.0359 | 0.6516 | 0.1867 | 0.7862 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-CB (no repeat) | 180 | 10 | 0.6329 | 0.0541 | 0.1993 | 0.0334 | 0.6786 | 0.1700 | 0.8269 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-CB (no repeat) | 360 | 10 | 0.6407 | 0.0528 | 0.1956 | 0.0303 | 0.6946 | 0.1637 | 0.8547 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-CB (no repeat) | 720 | 10 | 0.6774 | 0.0440 | 0.1749 | 0.0294 | 0.7171 | 0.1495 | 0.8842 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-PI (no repeat) | 45 | 10 | 0.5714 | 0.0909 | 0.2430 | 0.0528 | 0.6015 | 0.2136 | 0.7195 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-PI (no repeat) | 90 | 10 | 0.6124 | 0.0494 | 0.2048 | 0.0282 | 0.6430 | 0.1848 | 0.8109 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-PI (no repeat) | 180 | 10 | 0.6113 | 0.0484 | 0.2116 | 0.0265 | 0.6469 | 0.1866 | 0.8395 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-PI (no repeat) | 360 | 10 | 0.6598 | 0.0502 | 0.1872 | 0.0301 | 0.6873 | 0.1646 | 0.8829 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-PI (no repeat) | 720 | 10 | 0.6997 | 0.0407 | 0.1648 | 0.0248 | 0.7203 | 0.1487 | 0.8960 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-CBPI (no repeat) | 45 | 10 | 0.5714 | 0.0909 | 0.2430 | 0.0528 | 0.6015 | 0.2136 | 0.7195 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-CBPI (no repeat) | 90 | 10 | 0.6048 | 0.0828 | 0.2158 | 0.0471 | 0.6311 | 0.1944 | 0.7985 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-CBPI (no repeat) | 180 | 10 | 0.6235 | 0.0502 | 0.1986 | 0.0271 | 0.6577 | 0.1748 | 0.8630 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-CBPI (no repeat) | 360 | 10 | 0.6822 | 0.0356 | 0.1736 | 0.0220 | 0.7126 | 0.1508 | 0.8946 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-CBPI (no repeat) | 720 | 10 | 0.7209 | 0.0317 | 0.1541 | 0.0181 | 0.7483 | 0.1352 | 0.9075 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-BR | 45 | 10 | 0.5714 | 0.0909 | 0.2430 | 0.0528 | 0.6015 | 0.2136 | 0.7195 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-BR | 90 | 10 | 0.6624 | 0.0614 | 0.1889 | 0.0347 | 0.7109 | 0.1583 | 0.8401 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-BR | 180 | 10 | 0.6942 | 0.0239 | 0.1699 | 0.0118 | 0.7457 | 0.1367 | 0.8887 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-BR | 360 | 10 | 0.7194 | 0.0300 | 0.1581 | 0.0176 | 0.7698 | 0.1256 | 0.9037 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-BR | 720 | 10 | 0.7321 | 0.0242 | 0.1502 | 0.0133 | 0.7770 | 0.1218 | 0.9152 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-BR (cheap channel) | 45 | 10 | 0.5714 | 0.0909 | 0.2430 | 0.0528 | 0.6015 | 0.2136 | 0.7195 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-BR (cheap channel) | 90 | 10 | 0.6772 | 0.0420 | 0.1807 | 0.0197 | 0.7358 | 0.1472 | 0.8600 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-BR (cheap channel) | 180 | 10 | 0.6950 | 0.0365 | 0.1722 | 0.0192 | 0.7496 | 0.1373 | 0.8868 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-BR (cheap channel) | 360 | 10 | 0.7141 | 0.0349 | 0.1618 | 0.0208 | 0.7677 | 0.1276 | 0.9074 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-BR (cheap channel) | 720 | 10 | 0.7324 | 0.0302 | 0.1516 | 0.0182 | 0.7763 | 0.1231 | 0.9147 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-BR (direct screen) | 45 | 10 | 0.5714 | 0.0909 | 0.2430 | 0.0528 | 0.6015 | 0.2136 | 0.7195 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-BR (direct screen) | 90 | 10 | 0.6772 | 0.0420 | 0.1807 | 0.0197 | 0.7358 | 0.1472 | 0.8600 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-BR (direct screen) | 180 | 10 | 0.7008 | 0.0351 | 0.1696 | 0.0184 | 0.7554 | 0.1354 | 0.8850 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-BR (direct screen) | 360 | 10 | 0.7261 | 0.0282 | 0.1556 | 0.0166 | 0.7761 | 0.1241 | 0.9078 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-BR (direct screen) | 720 | 10 | 0.7369 | 0.0226 | 0.1489 | 0.0134 | 0.7766 | 0.1227 | 0.9118 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-BR (direct screen, no repeat) | 45 | 10 | 0.5714 | 0.0909 | 0.2430 | 0.0528 | 0.6015 | 0.2136 | 0.7195 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-BR (direct screen, no repeat) | 90 | 10 | 0.6759 | 0.0486 | 0.1849 | 0.0183 | 0.7339 | 0.1486 | 0.8610 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-BR (direct screen, no repeat) | 180 | 10 | 0.6865 | 0.0480 | 0.1787 | 0.0254 | 0.7494 | 0.1398 | 0.8833 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-BR (direct screen, no repeat) | 360 | 10 | 0.7087 | 0.0436 | 0.1650 | 0.0246 | 0.7628 | 0.1305 | 0.8987 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-BR (direct screen, no repeat) | 720 | 10 | 0.7144 | 0.0294 | 0.1603 | 0.0172 | 0.7663 | 0.1277 | 0.9124 |
 | acquisition | PCam (expanded) / DINOv2 | Random | 15 | 10 | 0.6469 | 0.0683 | 0.2380 | 0.0453 | 0.6469 | 0.2380 | 0.7174 |
 | acquisition | PCam (expanded) / DINOv2 | Random | 40 | 10 | 0.7050 | 0.0266 | 0.2050 | 0.0240 | 0.7050 | 0.2050 | 0.7834 |
 | acquisition | PCam (expanded) / DINOv2 | Random | 80 | 10 | 0.7183 | 0.0273 | 0.1990 | 0.0211 | 0.7183 | 0.1990 | 0.7948 |
@@ -785,11 +1165,66 @@
 | acquisition | PCam (expanded) / DINOv2 | RIVA-L + EB cert | 80 | 10 | 0.7185 | 0.0236 | 0.1990 | 0.0159 | 0.7185 | 0.1990 | 0.7941 |
 | acquisition | PCam (expanded) / DINOv2 | RIVA-L + EB cert | 160 | 10 | 0.7393 | 0.0302 | 0.1883 | 0.0183 | 0.7393 | 0.1883 | 0.8196 |
 | acquisition | PCam (expanded) / DINOv2 | RIVA-L + EB cert | 320 | 10 | 0.7672 | 0.0162 | 0.1698 | 0.0119 | 0.7672 | 0.1698 | 0.8485 |
+| acquisition | PCam (expanded) / DINOv2 | BAIT (V-optimal) | 15 | 10 | 0.6469 | 0.0683 | 0.2380 | 0.0453 | 0.6469 | 0.2380 | 0.7174 |
+| acquisition | PCam (expanded) / DINOv2 | BAIT (V-optimal) | 40 | 10 | 0.7227 | 0.0343 | 0.1958 | 0.0220 | 0.7227 | 0.1958 | 0.8057 |
+| acquisition | PCam (expanded) / DINOv2 | BAIT (V-optimal) | 80 | 10 | 0.7513 | 0.0300 | 0.1822 | 0.0202 | 0.7513 | 0.1822 | 0.8328 |
+| acquisition | PCam (expanded) / DINOv2 | BAIT (V-optimal) | 160 | 10 | 0.7650 | 0.0212 | 0.1775 | 0.0160 | 0.7650 | 0.1775 | 0.8474 |
+| acquisition | PCam (expanded) / DINOv2 | BAIT (V-optimal) | 320 | 10 | 0.7810 | 0.0137 | 0.1668 | 0.0122 | 0.7810 | 0.1668 | 0.8628 |
+| acquisition | PCam (expanded) / DINOv2 | EPIG | 15 | 10 | 0.6469 | 0.0683 | 0.2380 | 0.0453 | 0.6469 | 0.2380 | 0.7174 |
+| acquisition | PCam (expanded) / DINOv2 | EPIG | 40 | 10 | 0.7008 | 0.0266 | 0.2061 | 0.0149 | 0.7008 | 0.2061 | 0.7783 |
+| acquisition | PCam (expanded) / DINOv2 | EPIG | 80 | 10 | 0.7333 | 0.0232 | 0.1885 | 0.0181 | 0.7333 | 0.1885 | 0.8110 |
+| acquisition | PCam (expanded) / DINOv2 | EPIG | 160 | 10 | 0.7607 | 0.0172 | 0.1697 | 0.0132 | 0.7607 | 0.1697 | 0.8410 |
+| acquisition | PCam (expanded) / DINOv2 | EPIG | 320 | 10 | 0.7687 | 0.0159 | 0.1651 | 0.0128 | 0.7687 | 0.1651 | 0.8513 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-CB (balanced risk) | 15 | 10 | 0.6469 | 0.0683 | 0.2380 | 0.0453 | 0.6469 | 0.2380 | 0.7174 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-CB (balanced risk) | 40 | 10 | 0.7011 | 0.0265 | 0.2038 | 0.0134 | 0.7011 | 0.2038 | 0.7784 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-CB (balanced risk) | 80 | 10 | 0.7345 | 0.0221 | 0.1878 | 0.0167 | 0.7345 | 0.1878 | 0.8087 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-CB (balanced risk) | 160 | 10 | 0.7657 | 0.0200 | 0.1688 | 0.0149 | 0.7657 | 0.1688 | 0.8437 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-CB (balanced risk) | 320 | 10 | 0.7837 | 0.0191 | 0.1577 | 0.0134 | 0.7837 | 0.1577 | 0.8623 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-PI (posterior risk) | 15 | 10 | 0.6469 | 0.0683 | 0.2380 | 0.0453 | 0.6469 | 0.2380 | 0.7174 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-PI (posterior risk) | 40 | 10 | 0.7127 | 0.0389 | 0.2034 | 0.0259 | 0.7127 | 0.2034 | 0.7849 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-PI (posterior risk) | 80 | 10 | 0.7494 | 0.0204 | 0.1824 | 0.0146 | 0.7494 | 0.1824 | 0.8242 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-PI (posterior risk) | 160 | 10 | 0.7704 | 0.0098 | 0.1735 | 0.0081 | 0.7704 | 0.1735 | 0.8468 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-PI (posterior risk) | 320 | 10 | 0.7814 | 0.0101 | 0.1682 | 0.0091 | 0.7814 | 0.1682 | 0.8611 |
 | acquisition | PCam (expanded) / DINOv2 | RIVA-CBPI (balanced posterior risk) | 15 | 10 | 0.6469 | 0.0683 | 0.2380 | 0.0453 | 0.6469 | 0.2380 | 0.7174 |
 | acquisition | PCam (expanded) / DINOv2 | RIVA-CBPI (balanced posterior risk) | 40 | 10 | 0.7073 | 0.0399 | 0.2054 | 0.0280 | 0.7073 | 0.2054 | 0.7858 |
 | acquisition | PCam (expanded) / DINOv2 | RIVA-CBPI (balanced posterior risk) | 80 | 10 | 0.7296 | 0.0351 | 0.1953 | 0.0227 | 0.7296 | 0.1953 | 0.8073 |
 | acquisition | PCam (expanded) / DINOv2 | RIVA-CBPI (balanced posterior risk) | 160 | 10 | 0.7612 | 0.0216 | 0.1798 | 0.0168 | 0.7612 | 0.1798 | 0.8393 |
 | acquisition | PCam (expanded) / DINOv2 | RIVA-CBPI (balanced posterior risk) | 320 | 10 | 0.7766 | 0.0126 | 0.1706 | 0.0123 | 0.7766 | 0.1706 | 0.8584 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-CB (no repeat) | 15 | 10 | 0.6469 | 0.0683 | 0.2380 | 0.0453 | 0.6469 | 0.2380 | 0.7174 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-CB (no repeat) | 40 | 10 | 0.7011 | 0.0265 | 0.2038 | 0.0134 | 0.7011 | 0.2038 | 0.7784 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-CB (no repeat) | 80 | 10 | 0.7345 | 0.0221 | 0.1878 | 0.0167 | 0.7345 | 0.1878 | 0.8087 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-CB (no repeat) | 160 | 10 | 0.7657 | 0.0200 | 0.1688 | 0.0149 | 0.7657 | 0.1688 | 0.8437 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-CB (no repeat) | 320 | 10 | 0.7837 | 0.0191 | 0.1577 | 0.0134 | 0.7837 | 0.1577 | 0.8623 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-PI (no repeat) | 15 | 10 | 0.6469 | 0.0683 | 0.2380 | 0.0453 | 0.6469 | 0.2380 | 0.7174 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-PI (no repeat) | 40 | 10 | 0.7127 | 0.0389 | 0.2034 | 0.0259 | 0.7127 | 0.2034 | 0.7849 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-PI (no repeat) | 80 | 10 | 0.7494 | 0.0204 | 0.1824 | 0.0146 | 0.7494 | 0.1824 | 0.8242 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-PI (no repeat) | 160 | 10 | 0.7704 | 0.0098 | 0.1735 | 0.0081 | 0.7704 | 0.1735 | 0.8468 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-PI (no repeat) | 320 | 10 | 0.7814 | 0.0101 | 0.1682 | 0.0091 | 0.7814 | 0.1682 | 0.8611 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-CBPI (no repeat) | 15 | 10 | 0.6469 | 0.0683 | 0.2380 | 0.0453 | 0.6469 | 0.2380 | 0.7174 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-CBPI (no repeat) | 40 | 10 | 0.7073 | 0.0399 | 0.2054 | 0.0280 | 0.7073 | 0.2054 | 0.7858 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-CBPI (no repeat) | 80 | 10 | 0.7296 | 0.0351 | 0.1953 | 0.0227 | 0.7296 | 0.1953 | 0.8073 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-CBPI (no repeat) | 160 | 10 | 0.7612 | 0.0216 | 0.1798 | 0.0168 | 0.7612 | 0.1798 | 0.8393 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-CBPI (no repeat) | 320 | 10 | 0.7766 | 0.0126 | 0.1706 | 0.0123 | 0.7766 | 0.1706 | 0.8584 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-BR | 15 | 10 | 0.6469 | 0.0683 | 0.2380 | 0.0453 | 0.6469 | 0.2380 | 0.7174 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-BR | 40 | 10 | 0.7126 | 0.0524 | 0.2082 | 0.0383 | 0.7126 | 0.2082 | 0.7909 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-BR | 80 | 10 | 0.7420 | 0.0288 | 0.1941 | 0.0241 | 0.7420 | 0.1941 | 0.8208 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-BR | 160 | 10 | 0.7481 | 0.0244 | 0.1958 | 0.0218 | 0.7481 | 0.1958 | 0.8326 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-BR | 320 | 10 | 0.7576 | 0.0215 | 0.1919 | 0.0201 | 0.7576 | 0.1919 | 0.8437 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-BR (cheap channel) | 15 | 10 | 0.6469 | 0.0683 | 0.2380 | 0.0453 | 0.6469 | 0.2380 | 0.7174 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-BR (cheap channel) | 40 | 10 | 0.7155 | 0.0281 | 0.2051 | 0.0198 | 0.7155 | 0.2051 | 0.7934 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-BR (cheap channel) | 80 | 10 | 0.7459 | 0.0199 | 0.1874 | 0.0165 | 0.7459 | 0.1874 | 0.8253 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-BR (cheap channel) | 160 | 10 | 0.7625 | 0.0219 | 0.1822 | 0.0184 | 0.7625 | 0.1822 | 0.8412 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-BR (cheap channel) | 320 | 10 | 0.7693 | 0.0196 | 0.1798 | 0.0178 | 0.7693 | 0.1798 | 0.8530 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-BR (direct screen) | 15 | 10 | 0.6469 | 0.0683 | 0.2380 | 0.0453 | 0.6469 | 0.2380 | 0.7174 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-BR (direct screen) | 40 | 10 | 0.7155 | 0.0281 | 0.2051 | 0.0198 | 0.7155 | 0.2051 | 0.7934 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-BR (direct screen) | 80 | 10 | 0.7459 | 0.0199 | 0.1874 | 0.0165 | 0.7459 | 0.1874 | 0.8253 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-BR (direct screen) | 160 | 10 | 0.7625 | 0.0219 | 0.1822 | 0.0184 | 0.7625 | 0.1822 | 0.8412 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-BR (direct screen) | 320 | 10 | 0.7693 | 0.0196 | 0.1798 | 0.0178 | 0.7693 | 0.1798 | 0.8530 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-BR (direct screen, no repeat) | 15 | 10 | 0.6469 | 0.0683 | 0.2380 | 0.0453 | 0.6469 | 0.2380 | 0.7174 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-BR (direct screen, no repeat) | 40 | 10 | 0.7155 | 0.0281 | 0.2051 | 0.0198 | 0.7155 | 0.2051 | 0.7934 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-BR (direct screen, no repeat) | 80 | 10 | 0.7459 | 0.0199 | 0.1874 | 0.0165 | 0.7459 | 0.1874 | 0.8253 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-BR (direct screen, no repeat) | 160 | 10 | 0.7625 | 0.0219 | 0.1822 | 0.0184 | 0.7625 | 0.1822 | 0.8412 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-BR (direct screen, no repeat) | 320 | 10 | 0.7693 | 0.0196 | 0.1798 | 0.0178 | 0.7693 | 0.1798 | 0.8530 |
 | dl_mlp | CAMELYON17 / PHIKON | Random | 45 | 10 | 0.5227 | 0.0810 | 0.3672 | 0.0758 | 0.6094 | 0.3122 | 0.6804 |
 | dl_mlp | CAMELYON17 / PHIKON | Random | 90 | 10 | 0.5567 | 0.1094 | 0.3390 | 0.0965 | 0.6147 | 0.2981 | 0.6930 |
 | dl_mlp | CAMELYON17 / PHIKON | Random | 180 | 10 | 0.5383 | 0.1321 | 0.3528 | 0.1189 | 0.6026 | 0.2993 | 0.6915 |
@@ -865,6 +1300,26 @@
 | dl_mlp | CAMELYON17 / PHIKON | RIVA-L + EB cert | 180 | 10 | 0.5114 | 0.1122 | 0.3624 | 0.1005 | 0.5988 | 0.3021 | 0.6619 |
 | dl_mlp | CAMELYON17 / PHIKON | RIVA-L + EB cert | 360 | 10 | 0.5236 | 0.1048 | 0.3513 | 0.0871 | 0.5889 | 0.3023 | 0.6705 |
 | dl_mlp | CAMELYON17 / PHIKON | RIVA-L + EB cert | 720 | 10 | 0.5007 | 0.1002 | 0.3642 | 0.0943 | 0.5827 | 0.3033 | 0.6834 |
+| dl_mlp | CAMELYON17 / PHIKON | RIVA-CBPI (balanced posterior risk) | 45 | 10 | 0.5227 | 0.0810 | 0.3672 | 0.0758 | 0.6094 | 0.3122 | 0.6804 |
+| dl_mlp | CAMELYON17 / PHIKON | RIVA-CBPI (balanced posterior risk) | 90 | 10 | 0.5660 | 0.1157 | 0.3242 | 0.0755 | 0.6326 | 0.2753 | 0.7171 |
+| dl_mlp | CAMELYON17 / PHIKON | RIVA-CBPI (balanced posterior risk) | 180 | 10 | 0.5474 | 0.1151 | 0.3142 | 0.0681 | 0.6058 | 0.2788 | 0.7082 |
+| dl_mlp | CAMELYON17 / PHIKON | RIVA-CBPI (balanced posterior risk) | 360 | 10 | 0.5092 | 0.0590 | 0.3258 | 0.0500 | 0.5838 | 0.2806 | 0.7007 |
+| dl_mlp | CAMELYON17 / PHIKON | RIVA-CBPI (balanced posterior risk) | 720 | 10 | 0.5213 | 0.0590 | 0.3150 | 0.0395 | 0.5774 | 0.2825 | 0.7003 |
+| dl_mlp | CAMELYON17 / PHIKON | RIVA-CB (no repeat) | 45 | 10 | 0.5227 | 0.0810 | 0.3672 | 0.0758 | 0.6094 | 0.3122 | 0.6804 |
+| dl_mlp | CAMELYON17 / PHIKON | RIVA-CB (no repeat) | 90 | 10 | 0.5460 | 0.0877 | 0.3531 | 0.0782 | 0.5995 | 0.3023 | 0.6854 |
+| dl_mlp | CAMELYON17 / PHIKON | RIVA-CB (no repeat) | 180 | 10 | 0.5108 | 0.1035 | 0.3576 | 0.0948 | 0.5630 | 0.3124 | 0.6468 |
+| dl_mlp | CAMELYON17 / PHIKON | RIVA-CB (no repeat) | 360 | 10 | 0.5410 | 0.0591 | 0.3052 | 0.0478 | 0.5914 | 0.2733 | 0.6902 |
+| dl_mlp | CAMELYON17 / PHIKON | RIVA-CB (no repeat) | 720 | 10 | 0.5458 | 0.0673 | 0.2941 | 0.0451 | 0.6047 | 0.2616 | 0.7039 |
+| dl_mlp | CAMELYON17 / PHIKON | RIVA-PI (no repeat) | 45 | 10 | 0.5227 | 0.0810 | 0.3672 | 0.0758 | 0.6094 | 0.3122 | 0.6804 |
+| dl_mlp | CAMELYON17 / PHIKON | RIVA-PI (no repeat) | 90 | 10 | 0.5305 | 0.1061 | 0.3439 | 0.0832 | 0.5819 | 0.3121 | 0.6576 |
+| dl_mlp | CAMELYON17 / PHIKON | RIVA-PI (no repeat) | 180 | 10 | 0.5348 | 0.0724 | 0.3143 | 0.0541 | 0.5940 | 0.2858 | 0.6549 |
+| dl_mlp | CAMELYON17 / PHIKON | RIVA-PI (no repeat) | 360 | 10 | 0.5429 | 0.0547 | 0.2984 | 0.0358 | 0.5830 | 0.2766 | 0.6847 |
+| dl_mlp | CAMELYON17 / PHIKON | RIVA-PI (no repeat) | 720 | 10 | 0.5283 | 0.0591 | 0.3130 | 0.0374 | 0.5760 | 0.2839 | 0.6987 |
+| dl_mlp | CAMELYON17 / PHIKON | RIVA-CBPI (no repeat) | 45 | 10 | 0.5227 | 0.0810 | 0.3672 | 0.0758 | 0.6094 | 0.3122 | 0.6804 |
+| dl_mlp | CAMELYON17 / PHIKON | RIVA-CBPI (no repeat) | 90 | 10 | 0.5201 | 0.0776 | 0.3387 | 0.0419 | 0.5951 | 0.2893 | 0.6767 |
+| dl_mlp | CAMELYON17 / PHIKON | RIVA-CBPI (no repeat) | 180 | 10 | 0.5254 | 0.0813 | 0.3310 | 0.0619 | 0.5946 | 0.2899 | 0.6677 |
+| dl_mlp | CAMELYON17 / PHIKON | RIVA-CBPI (no repeat) | 360 | 10 | 0.5371 | 0.0543 | 0.3020 | 0.0356 | 0.5801 | 0.2782 | 0.7018 |
+| dl_mlp | CAMELYON17 / PHIKON | RIVA-CBPI (no repeat) | 720 | 10 | 0.5315 | 0.0457 | 0.3027 | 0.0362 | 0.5800 | 0.2745 | 0.7107 |
 | dl_mlp | CAMELYON17 / DINOv2 | Random | 45 | 10 | 0.6206 | 0.0707 | 0.2577 | 0.0727 | 0.6557 | 0.2343 | 0.7547 |
 | dl_mlp | CAMELYON17 / DINOv2 | Random | 90 | 10 | 0.6539 | 0.0448 | 0.2357 | 0.0559 | 0.6820 | 0.2164 | 0.7871 |
 | dl_mlp | CAMELYON17 / DINOv2 | Random | 180 | 10 | 0.6410 | 0.0486 | 0.2393 | 0.0360 | 0.6871 | 0.2074 | 0.8095 |
@@ -940,6 +1395,26 @@
 | dl_mlp | CAMELYON17 / DINOv2 | RIVA-L + EB cert | 180 | 10 | 0.6287 | 0.0472 | 0.2646 | 0.0495 | 0.6750 | 0.2284 | 0.7746 |
 | dl_mlp | CAMELYON17 / DINOv2 | RIVA-L + EB cert | 360 | 10 | 0.6291 | 0.0593 | 0.2808 | 0.0655 | 0.6786 | 0.2371 | 0.7742 |
 | dl_mlp | CAMELYON17 / DINOv2 | RIVA-L + EB cert | 720 | 10 | 0.6874 | 0.0319 | 0.2164 | 0.0300 | 0.7330 | 0.1833 | 0.8375 |
+| dl_mlp | CAMELYON17 / DINOv2 | RIVA-CBPI (balanced posterior risk) | 45 | 10 | 0.6206 | 0.0707 | 0.2577 | 0.0727 | 0.6557 | 0.2343 | 0.7547 |
+| dl_mlp | CAMELYON17 / DINOv2 | RIVA-CBPI (balanced posterior risk) | 90 | 10 | 0.6262 | 0.0429 | 0.2462 | 0.0267 | 0.6745 | 0.2116 | 0.8138 |
+| dl_mlp | CAMELYON17 / DINOv2 | RIVA-CBPI (balanced posterior risk) | 180 | 10 | 0.6633 | 0.0590 | 0.2130 | 0.0407 | 0.7034 | 0.1813 | 0.8546 |
+| dl_mlp | CAMELYON17 / DINOv2 | RIVA-CBPI (balanced posterior risk) | 360 | 10 | 0.6987 | 0.0588 | 0.1874 | 0.0372 | 0.7316 | 0.1633 | 0.8872 |
+| dl_mlp | CAMELYON17 / DINOv2 | RIVA-CBPI (balanced posterior risk) | 720 | 10 | 0.7644 | 0.0333 | 0.1472 | 0.0177 | 0.7830 | 0.1325 | 0.9127 |
+| dl_mlp | CAMELYON17 / DINOv2 | RIVA-CB (no repeat) | 45 | 10 | 0.6206 | 0.0707 | 0.2577 | 0.0727 | 0.6557 | 0.2343 | 0.7547 |
+| dl_mlp | CAMELYON17 / DINOv2 | RIVA-CB (no repeat) | 90 | 10 | 0.6345 | 0.0421 | 0.2455 | 0.0434 | 0.6724 | 0.2176 | 0.7765 |
+| dl_mlp | CAMELYON17 / DINOv2 | RIVA-CB (no repeat) | 180 | 10 | 0.6473 | 0.0373 | 0.2351 | 0.0375 | 0.6946 | 0.2016 | 0.7998 |
+| dl_mlp | CAMELYON17 / DINOv2 | RIVA-CB (no repeat) | 360 | 10 | 0.6805 | 0.0522 | 0.2088 | 0.0292 | 0.7225 | 0.1788 | 0.8319 |
+| dl_mlp | CAMELYON17 / DINOv2 | RIVA-CB (no repeat) | 720 | 10 | 0.6909 | 0.0536 | 0.1971 | 0.0331 | 0.7268 | 0.1736 | 0.8432 |
+| dl_mlp | CAMELYON17 / DINOv2 | RIVA-PI (no repeat) | 45 | 10 | 0.6206 | 0.0707 | 0.2577 | 0.0727 | 0.6557 | 0.2343 | 0.7547 |
+| dl_mlp | CAMELYON17 / DINOv2 | RIVA-PI (no repeat) | 90 | 10 | 0.6333 | 0.0512 | 0.2466 | 0.0598 | 0.6744 | 0.2138 | 0.8098 |
+| dl_mlp | CAMELYON17 / DINOv2 | RIVA-PI (no repeat) | 180 | 10 | 0.6730 | 0.0425 | 0.2095 | 0.0296 | 0.7139 | 0.1807 | 0.8553 |
+| dl_mlp | CAMELYON17 / DINOv2 | RIVA-PI (no repeat) | 360 | 10 | 0.7212 | 0.0465 | 0.1752 | 0.0287 | 0.7541 | 0.1531 | 0.8782 |
+| dl_mlp | CAMELYON17 / DINOv2 | RIVA-PI (no repeat) | 720 | 10 | 0.7477 | 0.0321 | 0.1579 | 0.0194 | 0.7704 | 0.1420 | 0.8959 |
+| dl_mlp | CAMELYON17 / DINOv2 | RIVA-CBPI (no repeat) | 45 | 10 | 0.6206 | 0.0707 | 0.2577 | 0.0727 | 0.6557 | 0.2343 | 0.7547 |
+| dl_mlp | CAMELYON17 / DINOv2 | RIVA-CBPI (no repeat) | 90 | 10 | 0.6227 | 0.0499 | 0.2451 | 0.0427 | 0.6650 | 0.2154 | 0.7993 |
+| dl_mlp | CAMELYON17 / DINOv2 | RIVA-CBPI (no repeat) | 180 | 10 | 0.6543 | 0.0503 | 0.2202 | 0.0311 | 0.7066 | 0.1856 | 0.8410 |
+| dl_mlp | CAMELYON17 / DINOv2 | RIVA-CBPI (no repeat) | 360 | 10 | 0.6984 | 0.0399 | 0.1909 | 0.0251 | 0.7350 | 0.1653 | 0.8725 |
+| dl_mlp | CAMELYON17 / DINOv2 | RIVA-CBPI (no repeat) | 720 | 10 | 0.7223 | 0.0247 | 0.1726 | 0.0152 | 0.7541 | 0.1511 | 0.8989 |
 | dl_mlp | MHIST / PHIKON | Random | 15 | 10 | 0.4885 | 0.0336 | 0.4263 | 0.0512 | 0.4885 | 0.4263 | 0.4904 |
 | dl_mlp | MHIST / PHIKON | Random | 40 | 10 | 0.5140 | 0.0345 | 0.3959 | 0.0329 | 0.5140 | 0.3959 | 0.5325 |
 | dl_mlp | MHIST / PHIKON | Random | 80 | 10 | 0.5453 | 0.0312 | 0.3634 | 0.0388 | 0.5453 | 0.3634 | 0.5698 |
@@ -1015,6 +1490,26 @@
 | dl_mlp | MHIST / PHIKON | RIVA-L + EB cert | 80 | 10 | 0.4942 | 0.0441 | 0.4259 | 0.0549 | 0.4942 | 0.4259 | 0.5025 |
 | dl_mlp | MHIST / PHIKON | RIVA-L + EB cert | 160 | 10 | 0.5230 | 0.0502 | 0.3938 | 0.0497 | 0.5230 | 0.3938 | 0.5517 |
 | dl_mlp | MHIST / PHIKON | RIVA-L + EB cert | 320 | 10 | 0.5290 | 0.0479 | 0.3785 | 0.0314 | 0.5290 | 0.3785 | 0.5523 |
+| dl_mlp | MHIST / PHIKON | RIVA-CBPI (balanced posterior risk) | 15 | 10 | 0.4885 | 0.0336 | 0.4263 | 0.0512 | 0.4885 | 0.4263 | 0.4904 |
+| dl_mlp | MHIST / PHIKON | RIVA-CBPI (balanced posterior risk) | 40 | 10 | 0.5168 | 0.0420 | 0.3885 | 0.0321 | 0.5168 | 0.3885 | 0.5330 |
+| dl_mlp | MHIST / PHIKON | RIVA-CBPI (balanced posterior risk) | 80 | 10 | 0.5182 | 0.0378 | 0.3809 | 0.0420 | 0.5182 | 0.3809 | 0.5326 |
+| dl_mlp | MHIST / PHIKON | RIVA-CBPI (balanced posterior risk) | 160 | 10 | 0.5330 | 0.0302 | 0.3510 | 0.0247 | 0.5330 | 0.3510 | 0.5639 |
+| dl_mlp | MHIST / PHIKON | RIVA-CBPI (balanced posterior risk) | 320 | 10 | 0.5454 | 0.0396 | 0.3290 | 0.0287 | 0.5454 | 0.3290 | 0.5993 |
+| dl_mlp | MHIST / PHIKON | RIVA-CB (no repeat) | 15 | 10 | 0.4885 | 0.0336 | 0.4263 | 0.0512 | 0.4885 | 0.4263 | 0.4904 |
+| dl_mlp | MHIST / PHIKON | RIVA-CB (no repeat) | 40 | 10 | 0.5040 | 0.0329 | 0.4226 | 0.0508 | 0.5040 | 0.4226 | 0.5111 |
+| dl_mlp | MHIST / PHIKON | RIVA-CB (no repeat) | 80 | 10 | 0.5347 | 0.0373 | 0.3829 | 0.0262 | 0.5347 | 0.3829 | 0.5457 |
+| dl_mlp | MHIST / PHIKON | RIVA-CB (no repeat) | 160 | 10 | 0.5400 | 0.0178 | 0.3649 | 0.0211 | 0.5400 | 0.3649 | 0.5555 |
+| dl_mlp | MHIST / PHIKON | RIVA-CB (no repeat) | 320 | 10 | 0.5672 | 0.0268 | 0.3218 | 0.0260 | 0.5672 | 0.3218 | 0.6125 |
+| dl_mlp | MHIST / PHIKON | RIVA-PI (no repeat) | 15 | 10 | 0.4885 | 0.0336 | 0.4263 | 0.0512 | 0.4885 | 0.4263 | 0.4904 |
+| dl_mlp | MHIST / PHIKON | RIVA-PI (no repeat) | 40 | 10 | 0.5175 | 0.0448 | 0.3933 | 0.0361 | 0.5175 | 0.3933 | 0.5308 |
+| dl_mlp | MHIST / PHIKON | RIVA-PI (no repeat) | 80 | 10 | 0.5306 | 0.0397 | 0.3660 | 0.0385 | 0.5306 | 0.3660 | 0.5531 |
+| dl_mlp | MHIST / PHIKON | RIVA-PI (no repeat) | 160 | 10 | 0.5609 | 0.0367 | 0.3339 | 0.0301 | 0.5609 | 0.3339 | 0.6142 |
+| dl_mlp | MHIST / PHIKON | RIVA-PI (no repeat) | 320 | 10 | 0.5700 | 0.0331 | 0.3180 | 0.0288 | 0.5700 | 0.3180 | 0.6263 |
+| dl_mlp | MHIST / PHIKON | RIVA-CBPI (no repeat) | 15 | 10 | 0.4885 | 0.0336 | 0.4263 | 0.0512 | 0.4885 | 0.4263 | 0.4904 |
+| dl_mlp | MHIST / PHIKON | RIVA-CBPI (no repeat) | 40 | 10 | 0.5190 | 0.0417 | 0.3835 | 0.0502 | 0.5190 | 0.3835 | 0.5495 |
+| dl_mlp | MHIST / PHIKON | RIVA-CBPI (no repeat) | 80 | 10 | 0.5294 | 0.0274 | 0.3642 | 0.0275 | 0.5294 | 0.3642 | 0.5608 |
+| dl_mlp | MHIST / PHIKON | RIVA-CBPI (no repeat) | 160 | 10 | 0.5527 | 0.0353 | 0.3422 | 0.0319 | 0.5527 | 0.3422 | 0.5821 |
+| dl_mlp | MHIST / PHIKON | RIVA-CBPI (no repeat) | 320 | 10 | 0.5669 | 0.0272 | 0.3197 | 0.0156 | 0.5669 | 0.3197 | 0.6132 |
 | dl_mlp | MHIST / DINOv2 | Random | 15 | 10 | 0.6000 | 0.0656 | 0.3208 | 0.0754 | 0.6000 | 0.3208 | 0.6561 |
 | dl_mlp | MHIST / DINOv2 | Random | 40 | 10 | 0.6282 | 0.0531 | 0.2992 | 0.0518 | 0.6282 | 0.2992 | 0.6927 |
 | dl_mlp | MHIST / DINOv2 | Random | 80 | 10 | 0.6355 | 0.0518 | 0.2906 | 0.0381 | 0.6355 | 0.2906 | 0.7069 |
@@ -1090,6 +1585,26 @@
 | dl_mlp | MHIST / DINOv2 | RIVA-L + EB cert | 80 | 10 | 0.6357 | 0.0632 | 0.2939 | 0.0578 | 0.6357 | 0.2939 | 0.6962 |
 | dl_mlp | MHIST / DINOv2 | RIVA-L + EB cert | 160 | 10 | 0.6556 | 0.0513 | 0.2678 | 0.0338 | 0.6556 | 0.2678 | 0.7296 |
 | dl_mlp | MHIST / DINOv2 | RIVA-L + EB cert | 320 | 10 | 0.6702 | 0.0327 | 0.2567 | 0.0260 | 0.6702 | 0.2567 | 0.7477 |
+| dl_mlp | MHIST / DINOv2 | RIVA-CBPI (balanced posterior risk) | 15 | 10 | 0.6000 | 0.0656 | 0.3208 | 0.0754 | 0.6000 | 0.3208 | 0.6561 |
+| dl_mlp | MHIST / DINOv2 | RIVA-CBPI (balanced posterior risk) | 40 | 10 | 0.6308 | 0.0733 | 0.3114 | 0.0642 | 0.6308 | 0.3114 | 0.6845 |
+| dl_mlp | MHIST / DINOv2 | RIVA-CBPI (balanced posterior risk) | 80 | 10 | 0.6508 | 0.0631 | 0.3027 | 0.0609 | 0.6508 | 0.3027 | 0.7137 |
+| dl_mlp | MHIST / DINOv2 | RIVA-CBPI (balanced posterior risk) | 160 | 10 | 0.6813 | 0.0422 | 0.2648 | 0.0341 | 0.6813 | 0.2648 | 0.7535 |
+| dl_mlp | MHIST / DINOv2 | RIVA-CBPI (balanced posterior risk) | 320 | 10 | 0.7028 | 0.0352 | 0.2321 | 0.0190 | 0.7028 | 0.2321 | 0.8028 |
+| dl_mlp | MHIST / DINOv2 | RIVA-CB (no repeat) | 15 | 10 | 0.6000 | 0.0656 | 0.3208 | 0.0754 | 0.6000 | 0.3208 | 0.6561 |
+| dl_mlp | MHIST / DINOv2 | RIVA-CB (no repeat) | 40 | 10 | 0.6323 | 0.0724 | 0.3120 | 0.0594 | 0.6323 | 0.3120 | 0.6795 |
+| dl_mlp | MHIST / DINOv2 | RIVA-CB (no repeat) | 80 | 10 | 0.6372 | 0.0608 | 0.3036 | 0.0489 | 0.6372 | 0.3036 | 0.6883 |
+| dl_mlp | MHIST / DINOv2 | RIVA-CB (no repeat) | 160 | 10 | 0.6592 | 0.0397 | 0.2772 | 0.0267 | 0.6592 | 0.2772 | 0.7303 |
+| dl_mlp | MHIST / DINOv2 | RIVA-CB (no repeat) | 320 | 10 | 0.6763 | 0.0364 | 0.2536 | 0.0287 | 0.6763 | 0.2536 | 0.7523 |
+| dl_mlp | MHIST / DINOv2 | RIVA-PI (no repeat) | 15 | 10 | 0.6000 | 0.0656 | 0.3208 | 0.0754 | 0.6000 | 0.3208 | 0.6561 |
+| dl_mlp | MHIST / DINOv2 | RIVA-PI (no repeat) | 40 | 10 | 0.6461 | 0.0620 | 0.2871 | 0.0596 | 0.6461 | 0.2871 | 0.7098 |
+| dl_mlp | MHIST / DINOv2 | RIVA-PI (no repeat) | 80 | 10 | 0.6509 | 0.0561 | 0.2838 | 0.0444 | 0.6509 | 0.2838 | 0.7163 |
+| dl_mlp | MHIST / DINOv2 | RIVA-PI (no repeat) | 160 | 10 | 0.6638 | 0.0474 | 0.2724 | 0.0329 | 0.6638 | 0.2724 | 0.7490 |
+| dl_mlp | MHIST / DINOv2 | RIVA-PI (no repeat) | 320 | 10 | 0.6920 | 0.0220 | 0.2343 | 0.0142 | 0.6920 | 0.2343 | 0.7981 |
+| dl_mlp | MHIST / DINOv2 | RIVA-CBPI (no repeat) | 15 | 10 | 0.6000 | 0.0656 | 0.3208 | 0.0754 | 0.6000 | 0.3208 | 0.6561 |
+| dl_mlp | MHIST / DINOv2 | RIVA-CBPI (no repeat) | 40 | 10 | 0.6252 | 0.0627 | 0.3141 | 0.0605 | 0.6252 | 0.3141 | 0.6808 |
+| dl_mlp | MHIST / DINOv2 | RIVA-CBPI (no repeat) | 80 | 10 | 0.6532 | 0.0579 | 0.3037 | 0.0526 | 0.6532 | 0.3037 | 0.7143 |
+| dl_mlp | MHIST / DINOv2 | RIVA-CBPI (no repeat) | 160 | 10 | 0.6836 | 0.0429 | 0.2617 | 0.0322 | 0.6836 | 0.2617 | 0.7571 |
+| dl_mlp | MHIST / DINOv2 | RIVA-CBPI (no repeat) | 320 | 10 | 0.7064 | 0.0276 | 0.2256 | 0.0172 | 0.7064 | 0.2256 | 0.8087 |
 | dl_mlp | PCam / DINOv2 | Random | 15 | 10 | 0.6554 | 0.0416 | 0.2944 | 0.0443 | 0.6554 | 0.2944 | 0.7310 |
 | dl_mlp | PCam / DINOv2 | Random | 40 | 10 | 0.6858 | 0.0436 | 0.2693 | 0.0386 | 0.6858 | 0.2693 | 0.7577 |
 | dl_mlp | PCam / DINOv2 | Random | 80 | 10 | 0.6904 | 0.0514 | 0.2706 | 0.0477 | 0.6904 | 0.2706 | 0.7577 |
@@ -1165,6 +1680,31 @@
 | dl_mlp | PCam / DINOv2 | RIVA-L + EB cert | 80 | 10 | 0.7280 | 0.0274 | 0.2358 | 0.0223 | 0.7280 | 0.2358 | 0.8043 |
 | dl_mlp | PCam / DINOv2 | RIVA-L + EB cert | 160 | 10 | 0.7468 | 0.0222 | 0.2174 | 0.0190 | 0.7468 | 0.2174 | 0.8249 |
 | dl_mlp | PCam / DINOv2 | RIVA-L + EB cert | 320 | 10 | 0.7585 | 0.0202 | 0.2064 | 0.0162 | 0.7585 | 0.2064 | 0.8410 |
+| dl_mlp | PCam / DINOv2 | RIVA-CBPI (balanced posterior risk) | 15 | 10 | 0.6554 | 0.0416 | 0.2944 | 0.0443 | 0.6554 | 0.2944 | 0.7310 |
+| dl_mlp | PCam / DINOv2 | RIVA-CBPI (balanced posterior risk) | 40 | 10 | 0.7046 | 0.0330 | 0.2629 | 0.0325 | 0.7046 | 0.2629 | 0.7863 |
+| dl_mlp | PCam / DINOv2 | RIVA-CBPI (balanced posterior risk) | 80 | 10 | 0.7376 | 0.0237 | 0.2321 | 0.0227 | 0.7376 | 0.2321 | 0.8207 |
+| dl_mlp | PCam / DINOv2 | RIVA-CBPI (balanced posterior risk) | 160 | 10 | 0.7657 | 0.0190 | 0.2072 | 0.0179 | 0.7657 | 0.2072 | 0.8486 |
+| dl_mlp | PCam / DINOv2 | RIVA-CBPI (balanced posterior risk) | 320 | 10 | 0.7838 | 0.0121 | 0.1893 | 0.0132 | 0.7838 | 0.1893 | 0.8671 |
+| dl_mlp | PCam / DINOv2 | RIVA-CB (no repeat) | 15 | 10 | 0.6554 | 0.0416 | 0.2944 | 0.0443 | 0.6554 | 0.2944 | 0.7310 |
+| dl_mlp | PCam / DINOv2 | RIVA-CB (no repeat) | 40 | 10 | 0.7044 | 0.0424 | 0.2524 | 0.0388 | 0.7044 | 0.2524 | 0.7764 |
+| dl_mlp | PCam / DINOv2 | RIVA-CB (no repeat) | 80 | 10 | 0.7267 | 0.0343 | 0.2359 | 0.0319 | 0.7267 | 0.2359 | 0.8060 |
+| dl_mlp | PCam / DINOv2 | RIVA-CB (no repeat) | 160 | 10 | 0.7505 | 0.0211 | 0.2145 | 0.0162 | 0.7505 | 0.2145 | 0.8276 |
+| dl_mlp | PCam / DINOv2 | RIVA-CB (no repeat) | 320 | 10 | 0.7592 | 0.0162 | 0.2038 | 0.0143 | 0.7592 | 0.2038 | 0.8451 |
+| dl_mlp | PCam / DINOv2 | RIVA-PI (no repeat) | 15 | 10 | 0.6554 | 0.0416 | 0.2944 | 0.0443 | 0.6554 | 0.2944 | 0.7310 |
+| dl_mlp | PCam / DINOv2 | RIVA-PI (no repeat) | 40 | 10 | 0.6893 | 0.0446 | 0.2773 | 0.0427 | 0.6893 | 0.2773 | 0.7679 |
+| dl_mlp | PCam / DINOv2 | RIVA-PI (no repeat) | 80 | 10 | 0.7343 | 0.0234 | 0.2366 | 0.0231 | 0.7343 | 0.2366 | 0.8153 |
+| dl_mlp | PCam / DINOv2 | RIVA-PI (no repeat) | 160 | 10 | 0.7721 | 0.0126 | 0.2024 | 0.0112 | 0.7721 | 0.2024 | 0.8528 |
+| dl_mlp | PCam / DINOv2 | RIVA-PI (no repeat) | 320 | 10 | 0.7897 | 0.0124 | 0.1833 | 0.0099 | 0.7897 | 0.1833 | 0.8708 |
+| dl_mlp | PCam / DINOv2 | RIVA-CBPI (no repeat) | 15 | 10 | 0.6554 | 0.0416 | 0.2944 | 0.0443 | 0.6554 | 0.2944 | 0.7310 |
+| dl_mlp | PCam / DINOv2 | RIVA-CBPI (no repeat) | 40 | 10 | 0.7046 | 0.0330 | 0.2629 | 0.0325 | 0.7046 | 0.2629 | 0.7863 |
+| dl_mlp | PCam / DINOv2 | RIVA-CBPI (no repeat) | 80 | 10 | 0.7376 | 0.0237 | 0.2321 | 0.0227 | 0.7376 | 0.2321 | 0.8207 |
+| dl_mlp | PCam / DINOv2 | RIVA-CBPI (no repeat) | 160 | 10 | 0.7657 | 0.0190 | 0.2072 | 0.0179 | 0.7657 | 0.2072 | 0.8486 |
+| dl_mlp | PCam / DINOv2 | RIVA-CBPI (no repeat) | 320 | 10 | 0.7839 | 0.0121 | 0.1893 | 0.0133 | 0.7839 | 0.1893 | 0.8671 |
+| dl_mlp | PCam / DINOv2 | RIVA-BR (cheap channel) | 15 | 1 | 0.6537 | 0.0000 | 0.3064 | 0.0000 | 0.6537 | 0.3064 | 0.7115 |
+| dl_mlp | PCam / DINOv2 | RIVA-BR (cheap channel) | 40 | 1 | 0.7431 | 0.0000 | 0.2186 | 0.0000 | 0.7431 | 0.2186 | 0.8218 |
+| dl_mlp | PCam / DINOv2 | RIVA-BR (cheap channel) | 80 | 1 | 0.7484 | 0.0000 | 0.2188 | 0.0000 | 0.7484 | 0.2188 | 0.8189 |
+| dl_mlp | PCam / DINOv2 | RIVA-BR (cheap channel) | 160 | 1 | 0.7499 | 0.0000 | 0.2181 | 0.0000 | 0.7499 | 0.2181 | 0.8293 |
+| dl_mlp | PCam / DINOv2 | RIVA-BR (cheap channel) | 320 | 1 | 0.7853 | 0.0000 | 0.1884 | 0.0000 | 0.7853 | 0.1884 | 0.8676 |
 | dl_mlp | PCam / PHIKON | Random | 15 | 10 | 0.6297 | 0.0905 | 0.3441 | 0.0897 | 0.6297 | 0.3441 | 0.6713 |
 | dl_mlp | PCam / PHIKON | Random | 40 | 10 | 0.6749 | 0.0553 | 0.2912 | 0.0477 | 0.6749 | 0.2912 | 0.7339 |
 | dl_mlp | PCam / PHIKON | Random | 80 | 10 | 0.6519 | 0.0257 | 0.3108 | 0.0210 | 0.6519 | 0.3108 | 0.7130 |
@@ -1240,6 +1780,26 @@
 | dl_mlp | PCam / PHIKON | RIVA-L + EB cert | 80 | 10 | 0.6734 | 0.0694 | 0.3059 | 0.0678 | 0.6734 | 0.3059 | 0.7283 |
 | dl_mlp | PCam / PHIKON | RIVA-L + EB cert | 160 | 10 | 0.6615 | 0.0502 | 0.3129 | 0.0474 | 0.6615 | 0.3129 | 0.7284 |
 | dl_mlp | PCam / PHIKON | RIVA-L + EB cert | 320 | 10 | 0.6865 | 0.0348 | 0.2849 | 0.0377 | 0.6865 | 0.2849 | 0.7550 |
+| dl_mlp | PCam / PHIKON | RIVA-CBPI (balanced posterior risk) | 15 | 10 | 0.6297 | 0.0905 | 0.3441 | 0.0897 | 0.6297 | 0.3441 | 0.6713 |
+| dl_mlp | PCam / PHIKON | RIVA-CBPI (balanced posterior risk) | 40 | 10 | 0.6750 | 0.0502 | 0.2981 | 0.0420 | 0.6750 | 0.2981 | 0.7413 |
+| dl_mlp | PCam / PHIKON | RIVA-CBPI (balanced posterior risk) | 80 | 10 | 0.7022 | 0.0319 | 0.2726 | 0.0269 | 0.7022 | 0.2726 | 0.7627 |
+| dl_mlp | PCam / PHIKON | RIVA-CBPI (balanced posterior risk) | 160 | 10 | 0.7107 | 0.0259 | 0.2632 | 0.0263 | 0.7107 | 0.2632 | 0.7659 |
+| dl_mlp | PCam / PHIKON | RIVA-CBPI (balanced posterior risk) | 320 | 10 | 0.7084 | 0.0126 | 0.2608 | 0.0153 | 0.7084 | 0.2608 | 0.7736 |
+| dl_mlp | PCam / PHIKON | RIVA-CB (no repeat) | 15 | 10 | 0.6297 | 0.0905 | 0.3441 | 0.0897 | 0.6297 | 0.3441 | 0.6713 |
+| dl_mlp | PCam / PHIKON | RIVA-CB (no repeat) | 40 | 10 | 0.6603 | 0.0655 | 0.3147 | 0.0622 | 0.6603 | 0.3147 | 0.7118 |
+| dl_mlp | PCam / PHIKON | RIVA-CB (no repeat) | 80 | 10 | 0.6680 | 0.0559 | 0.3095 | 0.0547 | 0.6680 | 0.3095 | 0.7236 |
+| dl_mlp | PCam / PHIKON | RIVA-CB (no repeat) | 160 | 10 | 0.6590 | 0.0438 | 0.3156 | 0.0419 | 0.6590 | 0.3156 | 0.7220 |
+| dl_mlp | PCam / PHIKON | RIVA-CB (no repeat) | 320 | 10 | 0.6862 | 0.0362 | 0.2849 | 0.0351 | 0.6862 | 0.2849 | 0.7487 |
+| dl_mlp | PCam / PHIKON | RIVA-PI (no repeat) | 15 | 10 | 0.6297 | 0.0905 | 0.3441 | 0.0897 | 0.6297 | 0.3441 | 0.6713 |
+| dl_mlp | PCam / PHIKON | RIVA-PI (no repeat) | 40 | 10 | 0.6700 | 0.0476 | 0.3016 | 0.0437 | 0.6700 | 0.3016 | 0.7353 |
+| dl_mlp | PCam / PHIKON | RIVA-PI (no repeat) | 80 | 10 | 0.6990 | 0.0317 | 0.2742 | 0.0285 | 0.6990 | 0.2742 | 0.7635 |
+| dl_mlp | PCam / PHIKON | RIVA-PI (no repeat) | 160 | 10 | 0.7054 | 0.0197 | 0.2666 | 0.0222 | 0.7054 | 0.2666 | 0.7755 |
+| dl_mlp | PCam / PHIKON | RIVA-PI (no repeat) | 320 | 10 | 0.7082 | 0.0123 | 0.2576 | 0.0133 | 0.7082 | 0.2576 | 0.7718 |
+| dl_mlp | PCam / PHIKON | RIVA-CBPI (no repeat) | 15 | 10 | 0.6297 | 0.0905 | 0.3441 | 0.0897 | 0.6297 | 0.3441 | 0.6713 |
+| dl_mlp | PCam / PHIKON | RIVA-CBPI (no repeat) | 40 | 10 | 0.6750 | 0.0502 | 0.2981 | 0.0420 | 0.6750 | 0.2981 | 0.7413 |
+| dl_mlp | PCam / PHIKON | RIVA-CBPI (no repeat) | 80 | 10 | 0.7022 | 0.0319 | 0.2726 | 0.0269 | 0.7022 | 0.2726 | 0.7627 |
+| dl_mlp | PCam / PHIKON | RIVA-CBPI (no repeat) | 160 | 10 | 0.7107 | 0.0259 | 0.2632 | 0.0263 | 0.7107 | 0.2632 | 0.7659 |
+| dl_mlp | PCam / PHIKON | RIVA-CBPI (no repeat) | 320 | 10 | 0.7084 | 0.0126 | 0.2608 | 0.0153 | 0.7084 | 0.2608 | 0.7736 |
 | dl_mlp | CIFAR-10N / DINOv2 | Random | 15 | 10 | 0.8435 | 0.0718 | 0.1197 | 0.0560 | 0.8435 | 0.1197 | 0.9419 |
 | dl_mlp | CIFAR-10N / DINOv2 | Random | 40 | 10 | 0.9172 | 0.0272 | 0.0610 | 0.0175 | 0.9172 | 0.0610 | 0.9766 |
 | dl_mlp | CIFAR-10N / DINOv2 | Random | 80 | 10 | 0.9320 | 0.0190 | 0.0526 | 0.0141 | 0.9320 | 0.0526 | 0.9836 |
@@ -1435,6 +1995,26 @@
 | dl_mlp | CAMELYON17 (expanded) / DINOv2 | RIVA-L + EB cert | 180 | 10 | 0.6299 | 0.0390 | 0.2753 | 0.0551 | 0.6694 | 0.2477 | 0.7556 |
 | dl_mlp | CAMELYON17 (expanded) / DINOv2 | RIVA-L + EB cert | 360 | 10 | 0.6366 | 0.0300 | 0.2693 | 0.0518 | 0.6834 | 0.2400 | 0.7793 |
 | dl_mlp | CAMELYON17 (expanded) / DINOv2 | RIVA-L + EB cert | 720 | 10 | 0.6426 | 0.0311 | 0.2400 | 0.0213 | 0.7069 | 0.2014 | 0.8263 |
+| dl_mlp | CAMELYON17 (expanded) / DINOv2 | RIVA-CBPI (balanced posterior risk) | 45 | 10 | 0.5663 | 0.1003 | 0.3051 | 0.0796 | 0.6083 | 0.2665 | 0.6976 |
+| dl_mlp | CAMELYON17 (expanded) / DINOv2 | RIVA-CBPI (balanced posterior risk) | 90 | 10 | 0.6236 | 0.0729 | 0.2526 | 0.0539 | 0.6646 | 0.2146 | 0.7975 |
+| dl_mlp | CAMELYON17 (expanded) / DINOv2 | RIVA-CBPI (balanced posterior risk) | 180 | 10 | 0.6642 | 0.0481 | 0.2204 | 0.0319 | 0.7122 | 0.1803 | 0.8774 |
+| dl_mlp | CAMELYON17 (expanded) / DINOv2 | RIVA-CBPI (balanced posterior risk) | 360 | 10 | 0.6861 | 0.0560 | 0.2019 | 0.0354 | 0.7268 | 0.1709 | 0.8854 |
+| dl_mlp | CAMELYON17 (expanded) / DINOv2 | RIVA-CBPI (balanced posterior risk) | 720 | 10 | 0.7281 | 0.0296 | 0.1741 | 0.0198 | 0.7541 | 0.1505 | 0.9078 |
+| dl_mlp | CAMELYON17 (expanded) / DINOv2 | RIVA-CB (no repeat) | 45 | 10 | 0.5663 | 0.1003 | 0.3051 | 0.0796 | 0.6083 | 0.2665 | 0.6976 |
+| dl_mlp | CAMELYON17 (expanded) / DINOv2 | RIVA-CB (no repeat) | 90 | 10 | 0.6035 | 0.0663 | 0.2778 | 0.0536 | 0.6360 | 0.2527 | 0.7317 |
+| dl_mlp | CAMELYON17 (expanded) / DINOv2 | RIVA-CB (no repeat) | 180 | 10 | 0.6082 | 0.0515 | 0.2609 | 0.0361 | 0.6488 | 0.2334 | 0.7541 |
+| dl_mlp | CAMELYON17 (expanded) / DINOv2 | RIVA-CB (no repeat) | 360 | 10 | 0.6534 | 0.0506 | 0.2258 | 0.0314 | 0.6935 | 0.1977 | 0.8184 |
+| dl_mlp | CAMELYON17 (expanded) / DINOv2 | RIVA-CB (no repeat) | 720 | 10 | 0.6833 | 0.0467 | 0.2031 | 0.0331 | 0.7111 | 0.1811 | 0.8415 |
+| dl_mlp | CAMELYON17 (expanded) / DINOv2 | RIVA-PI (no repeat) | 45 | 10 | 0.5663 | 0.1003 | 0.3051 | 0.0796 | 0.6083 | 0.2665 | 0.6976 |
+| dl_mlp | CAMELYON17 (expanded) / DINOv2 | RIVA-PI (no repeat) | 90 | 10 | 0.6131 | 0.0537 | 0.2625 | 0.0371 | 0.6370 | 0.2395 | 0.7598 |
+| dl_mlp | CAMELYON17 (expanded) / DINOv2 | RIVA-PI (no repeat) | 180 | 10 | 0.6117 | 0.0632 | 0.2505 | 0.0394 | 0.6467 | 0.2237 | 0.7911 |
+| dl_mlp | CAMELYON17 (expanded) / DINOv2 | RIVA-PI (no repeat) | 360 | 10 | 0.6615 | 0.0599 | 0.2198 | 0.0392 | 0.6997 | 0.1870 | 0.8467 |
+| dl_mlp | CAMELYON17 (expanded) / DINOv2 | RIVA-PI (no repeat) | 720 | 10 | 0.7015 | 0.0441 | 0.1879 | 0.0299 | 0.7209 | 0.1697 | 0.8790 |
+| dl_mlp | CAMELYON17 (expanded) / DINOv2 | RIVA-CBPI (no repeat) | 45 | 10 | 0.5663 | 0.1003 | 0.3051 | 0.0796 | 0.6083 | 0.2665 | 0.6976 |
+| dl_mlp | CAMELYON17 (expanded) / DINOv2 | RIVA-CBPI (no repeat) | 90 | 10 | 0.5978 | 0.0811 | 0.2721 | 0.0623 | 0.6242 | 0.2473 | 0.7515 |
+| dl_mlp | CAMELYON17 (expanded) / DINOv2 | RIVA-CBPI (no repeat) | 180 | 10 | 0.6295 | 0.0535 | 0.2388 | 0.0374 | 0.6618 | 0.2099 | 0.8133 |
+| dl_mlp | CAMELYON17 (expanded) / DINOv2 | RIVA-CBPI (no repeat) | 360 | 10 | 0.6898 | 0.0282 | 0.1990 | 0.0185 | 0.7162 | 0.1757 | 0.8514 |
+| dl_mlp | CAMELYON17 (expanded) / DINOv2 | RIVA-CBPI (no repeat) | 720 | 10 | 0.7153 | 0.0239 | 0.1824 | 0.0147 | 0.7426 | 0.1585 | 0.8802 |
 | dl_mlp | PCam (expanded) / DINOv2 | Random | 15 | 10 | 0.6517 | 0.0653 | 0.2990 | 0.0611 | 0.6517 | 0.2990 | 0.7169 |
 | dl_mlp | PCam (expanded) / DINOv2 | Random | 40 | 10 | 0.7005 | 0.0308 | 0.2606 | 0.0302 | 0.7005 | 0.2606 | 0.7753 |
 | dl_mlp | PCam (expanded) / DINOv2 | Random | 80 | 10 | 0.7134 | 0.0303 | 0.2492 | 0.0304 | 0.7134 | 0.2492 | 0.7881 |
@@ -1510,6 +2090,26 @@
 | dl_mlp | PCam (expanded) / DINOv2 | RIVA-L + EB cert | 80 | 10 | 0.7091 | 0.0314 | 0.2526 | 0.0262 | 0.7091 | 0.2526 | 0.7874 |
 | dl_mlp | PCam (expanded) / DINOv2 | RIVA-L + EB cert | 160 | 10 | 0.7390 | 0.0262 | 0.2268 | 0.0209 | 0.7390 | 0.2268 | 0.8195 |
 | dl_mlp | PCam (expanded) / DINOv2 | RIVA-L + EB cert | 320 | 10 | 0.7623 | 0.0186 | 0.2064 | 0.0160 | 0.7623 | 0.2064 | 0.8438 |
+| dl_mlp | PCam (expanded) / DINOv2 | RIVA-CBPI (balanced posterior risk) | 15 | 10 | 0.6517 | 0.0653 | 0.2990 | 0.0611 | 0.6517 | 0.2990 | 0.7169 |
+| dl_mlp | PCam (expanded) / DINOv2 | RIVA-CBPI (balanced posterior risk) | 40 | 10 | 0.7028 | 0.0408 | 0.2593 | 0.0380 | 0.7028 | 0.2593 | 0.7807 |
+| dl_mlp | PCam (expanded) / DINOv2 | RIVA-CBPI (balanced posterior risk) | 80 | 10 | 0.7284 | 0.0369 | 0.2412 | 0.0344 | 0.7284 | 0.2412 | 0.8072 |
+| dl_mlp | PCam (expanded) / DINOv2 | RIVA-CBPI (balanced posterior risk) | 160 | 10 | 0.7615 | 0.0247 | 0.2103 | 0.0235 | 0.7615 | 0.2103 | 0.8408 |
+| dl_mlp | PCam (expanded) / DINOv2 | RIVA-CBPI (balanced posterior risk) | 320 | 10 | 0.7818 | 0.0165 | 0.1916 | 0.0154 | 0.7818 | 0.1916 | 0.8647 |
+| dl_mlp | PCam (expanded) / DINOv2 | RIVA-CB (no repeat) | 15 | 10 | 0.6517 | 0.0653 | 0.2990 | 0.0611 | 0.6517 | 0.2990 | 0.7169 |
+| dl_mlp | PCam (expanded) / DINOv2 | RIVA-CB (no repeat) | 40 | 10 | 0.6990 | 0.0302 | 0.2596 | 0.0247 | 0.6990 | 0.2596 | 0.7668 |
+| dl_mlp | PCam (expanded) / DINOv2 | RIVA-CB (no repeat) | 80 | 10 | 0.7224 | 0.0281 | 0.2380 | 0.0236 | 0.7224 | 0.2380 | 0.7995 |
+| dl_mlp | PCam (expanded) / DINOv2 | RIVA-CB (no repeat) | 160 | 10 | 0.7564 | 0.0221 | 0.2078 | 0.0197 | 0.7564 | 0.2078 | 0.8372 |
+| dl_mlp | PCam (expanded) / DINOv2 | RIVA-CB (no repeat) | 320 | 10 | 0.7775 | 0.0281 | 0.1915 | 0.0246 | 0.7775 | 0.1915 | 0.8589 |
+| dl_mlp | PCam (expanded) / DINOv2 | RIVA-PI (no repeat) | 15 | 10 | 0.6517 | 0.0653 | 0.2990 | 0.0611 | 0.6517 | 0.2990 | 0.7169 |
+| dl_mlp | PCam (expanded) / DINOv2 | RIVA-PI (no repeat) | 40 | 10 | 0.7036 | 0.0420 | 0.2591 | 0.0392 | 0.7036 | 0.2591 | 0.7772 |
+| dl_mlp | PCam (expanded) / DINOv2 | RIVA-PI (no repeat) | 80 | 10 | 0.7468 | 0.0229 | 0.2222 | 0.0224 | 0.7468 | 0.2222 | 0.8248 |
+| dl_mlp | PCam (expanded) / DINOv2 | RIVA-PI (no repeat) | 160 | 10 | 0.7703 | 0.0144 | 0.2015 | 0.0127 | 0.7703 | 0.2015 | 0.8503 |
+| dl_mlp | PCam (expanded) / DINOv2 | RIVA-PI (no repeat) | 320 | 10 | 0.7883 | 0.0121 | 0.1862 | 0.0124 | 0.7883 | 0.1862 | 0.8687 |
+| dl_mlp | PCam (expanded) / DINOv2 | RIVA-CBPI (no repeat) | 15 | 10 | 0.6517 | 0.0653 | 0.2990 | 0.0611 | 0.6517 | 0.2990 | 0.7169 |
+| dl_mlp | PCam (expanded) / DINOv2 | RIVA-CBPI (no repeat) | 40 | 10 | 0.7028 | 0.0408 | 0.2593 | 0.0380 | 0.7028 | 0.2593 | 0.7807 |
+| dl_mlp | PCam (expanded) / DINOv2 | RIVA-CBPI (no repeat) | 80 | 10 | 0.7284 | 0.0369 | 0.2412 | 0.0344 | 0.7284 | 0.2412 | 0.8072 |
+| dl_mlp | PCam (expanded) / DINOv2 | RIVA-CBPI (no repeat) | 160 | 10 | 0.7615 | 0.0247 | 0.2103 | 0.0235 | 0.7615 | 0.2103 | 0.8408 |
+| dl_mlp | PCam (expanded) / DINOv2 | RIVA-CBPI (no repeat) | 320 | 10 | 0.7818 | 0.0165 | 0.1916 | 0.0154 | 0.7818 | 0.1916 | 0.8647 |
 | dl_cnn | CAMELYON17 | Random | 45 | 3 | 0.4988 | 0.0030 | 0.2416 | 0.0156 | 0.5038 | 0.2293 | 0.4841 |
 | dl_cnn | CAMELYON17 | Random | 90 | 3 | 0.4992 | 0.0039 | 0.2432 | 0.0126 | 0.5039 | 0.2276 | 0.4924 |
 | dl_cnn | CAMELYON17 | Random | 180 | 3 | 0.5022 | 0.0046 | 0.2362 | 0.0170 | 0.5042 | 0.2214 | 0.5549 |

@@ -117,4 +117,15 @@
 | Counterfactual diagnosis of strongest baselines | Verified | `scripts/analyze_riva_counterfactual.py` regenerated `docs/evidence/riva_counterfactual.json` with 10 mechanism settings, 40 counterfactual states, 180 candidate rows. [Phase 2 report](RIVA_PHASE2.md) |
 | Isolated variants preserving Original RIVA and RIVA-L | Verified | `riva_cb`, `riva_pi`, `riva_cbpi`, `riva_cb_nr`, `riva_pi_nr`, `riva_cbpi_nr`, `bait`, `epig` added to driver/config; original code paths untouched. |
 | Primary variant sweep and paired evidence | Verified | 80/80 `riva_cbpi` acquisition cells complete across 8 pathology settings x 10 seeds; `paper/tables/riva_cbpi_aulc.*` (8 rows) and `paper/tables/riva_cbpi_contrasts.*` (270 rows); `docs/evidence/riva_phase2.json`. |
-| Remaining comparators, ablations and DL-MLP heads | In progress | Job `riva-p2-remaining` running BAIT/EPIG/`riva_cb`/`riva_pi`, `*_nr` ablations, and CBPI-family DL-MLP; re-summarize when complete. |
+| Remaining comparators, ablations and DL-MLP heads | Verified | BAIT/EPIG, `riva_cb`/`riva_pi`, `*_nr` ablations and CBPI-family DL-MLP finished; 23 complete pathology methods at 80/80 cells each. [Reconciliation report](evidence/reconciliation_report.md) |
+
+## RIVA Phase 3 · balanced-risk Bayes acquisition · 29 December 2026 UTC
+
+| Requirement | Status | Evidence |
+|---|---|---|
+| Isolated extension preserving Original RIVA and all earlier methods | Verified | New `riva_br`, `riva_br_screen`, `riva_br_screen_nr`, `riva_br_cheap` method ids in `scripts/run_riva_pathology.py`; earlier result files and code paths untouched. [Phase 3 report](RIVA_PHASE3.md) |
+| Confirmatory acquisition sweep | Verified | 320 cells complete: 4 variants x 8 pathology settings x 10 seeds; frozen primary `riva_br_cheap`. [Table](../paper/tables/riva_br_aulc.csv) |
+| Improvement over Original RIVA and RIVA-L | Verified | +0.0439 over Original RIVA (p = 1.69e-08, 60/80 wins) and +0.0234 over RIVA-L (p = 9.97e-05, 54/80 wins); tied with RIVA-CBPI (+0.0073, p = 0.112). [Contrasts](../paper/tables/riva_br_contrasts.csv) |
+| Predictive superiority over strongest baselines | Unsupported | Mean AULC 0.6691, mean rank 10.375/27, 2/8 settings at or above the best baseline; vs Entropy/Active lab -0.0006 (p = 0.90), vs BADGE +0.0038 (p = 0.46). [Evidence](evidence/riva_phase3.json) |
+| Action and runtime diagnostics | Verified | `paper/tables/riva_br_action_diagnostics.*`; `riva_br_cheap` unique rate 0.9215 and reference share 0.0 vs Original RIVA 0.3312 and 0.3063. |
+| DL-MLP and DL-CNN confirmation | Incomplete | 25/320 DL-MLP cells and 0 DL-CNN cells for Phase 3 variants; partial cells excluded from aggregates. [Final report](reports/RIVA_PATHOLOGY_FINAL_RESEARCH_REPORT.md) |

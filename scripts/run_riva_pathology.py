@@ -23,6 +23,7 @@ from pathlib import Path
 import numpy as np
 
 from scipy.optimize import minimize
+from scipy.special import ndtr
 
 from riva_cert.models.noisy_reference import fit_noisy, objective
 
@@ -1074,6 +1075,261 @@ def _posterior_branch_risk_approx(ctx, delta_b, q_cand, lev_cand, gain, balanced
     return np.array(out)
 
 
+# ---------------------------------------------------------------------------
+# Phase 3 extension: RIVA-BR (balanced-risk Bayes acquisition).
+# Endpoint-aligned posterior-predictive balanced 0-1 risk with two-stage
+# full-pool Laplace screening and exact top-k branch re-ranking.
+# Isolated from Original RIVA and all earlier RIVA variants.
+# ---------------------------------------------------------------------------
+
+BR_SCREEN_TOP = 8
+BR_EXACT_TOP = 2
+BR_DIRECT_SCREEN_TOP = 32
+BR_DIRECT_EXACT_TOP = 4
+BR_SOFTMAX_BETA = 25.0
+
+
+def _brier_g1g2(mu, sd, y):
+    z = mu[:, None] + sd[:, None] * _GH_NODES[None, :]
+    s = _sigmoid(-z)
+    q = s * (1.0 - s)
+    diff = s - y[:, None]
+    g1 = -2.0 * diff * q
+    g2 = 2.0 * q * (q - diff * (2.0 * s - 1.0))
+    return g1 @ _GH_WEIGHTS, g2 @ _GH_WEIGHTS
+
+
+def _probit_g1g2(mu, sd, y):
+    sy = np.where(y == 1, 1.0, -1.0)
+    a = sy * mu / sd
+    phi = np.exp(-0.5 * a * a) / np.sqrt(2.0 * np.pi)
+    return phi * sy / sd, -a * phi / (sd * sd)
+
+
+def _probit_risk_vector(dev_groups, delta, var, balanced=True):
+    r = []
+    for g in dev_groups:
+        mu = g["x"] @ delta
+        sd = np.sqrt(np.maximum(var, 1e-18))
+        sy = np.where(g["y"] == 1, 1.0, -1.0)
+        err = ndtr(sy * mu / sd)
+        if balanced:
+            r.append(float(np.sum(_balanced_weights(g["y"]) * err)))
+        else:
+            r.append(float(np.mean(err)))
+    return np.array(r)
+
+
+def _posterior_risk_vector_probit(dev_groups, delta, eig, balanced=True):
+    _, evecs, clipped = eig
+    var = []
+    for g in dev_groups:
+        proj = g["x"] @ evecs
+        var.append(np.sum((proj ** 2) / clipped[None, :], axis=1))
+    out = []
+    for g, v in zip(dev_groups, var):
+        mu = g["x"] @ delta
+        sd = np.sqrt(np.maximum(v, 1e-18))
+        sy = np.where(g["y"] == 1, 1.0, -1.0)
+        err = ndtr(sy * mu / sd)
+        if balanced:
+            out.append(float(np.sum(_balanced_weights(g["y"]) * err)))
+        else:
+            out.append(float(np.mean(err)))
+    return np.array(out)
+
+
+def _posterior_branch_risk_probit(ctx, delta_b, q_cand, lev_cand, gain, balanced=True):
+    denom = 1.0 + gain * lev_cand
+    out = []
+    for g in ctx:
+        a = g["proj"] @ q_cand
+        var = np.maximum(g["v0"] - gain * (a * a) / denom, 0.0)
+        sd = np.sqrt(np.maximum(var, 1e-18))
+        mu = g["x"] @ delta_b
+        sy = np.where(g["y"] == 1, 1.0, -1.0)
+        err = ndtr(sy * mu / sd)
+        if balanced:
+            out.append(float(np.sum(g["wc"] * err)))
+        else:
+            out.append(float(np.mean(err)))
+    return np.array(out)
+
+
+def _choose_riva_br(method, cfg, x_pool, state, w, dev_groups, perm_pool,
+                    eligible_mask, remaining, lam):
+    variant = method[len("riva_br"):]
+    no_repeat = variant in ("_nr", "_screen_nr")
+    probit = variant in ("_probit",)
+    unbal = variant in ("_unbal",)
+    shortlist_mode = variant in ("_short",)
+    direct_screen = variant in ("_screen", "_screen_nr", "_cheap")
+    cheap_only = variant in ("_cheap",)
+    balanced = not unbal
+
+    x_ev = x_pool[state.has]
+    delta_hat, h_delta = _laplace_precision(x_ev, state.lik[state.has], w, PENALTY)
+    eig = _delta_eigen(h_delta, HESSIAN_DAMPING)
+    _, evecs, clipped = eig
+    inv = 1.0 / clipped
+    sigma = (evecs * inv[None, :]) @ evecs.T
+
+    post_ctx = _posterior_ctx(dev_groups, eig, balanced=balanced)
+    if probit:
+        r0_vec = _posterior_risk_vector_probit(dev_groups, delta_hat, eig, balanced=balanced)
+    else:
+        r0_vec = _posterior_risk_vector(dev_groups, delta_hat, evecs, clipped, balanced=balanced)
+    r0 = _rho(r0_vec, lam)
+
+    zt = BR_SOFTMAX_BETA * (r0_vec - np.max(r0_vec))
+    ew = np.exp(zt)
+    gw = ew / ew.sum()
+    d = x_pool.shape[1]
+    u = np.zeros(d)
+    hmat = np.zeros((d, d))
+    for gctx, wg in zip(post_ctx, gw):
+        mu = gctx["x"] @ delta_hat
+        var = gctx["v0"]
+        sd = np.sqrt(np.maximum(var, 1e-18))
+        if probit:
+            g1, g2 = _probit_g1g2(mu, sd, gctx["y"])
+        else:
+            g1, g2 = _brier_g1g2(mu, sd, gctx["y"])
+        wc = gctx["wc"] if balanced else np.full(len(gctx["y"]), 1.0 / len(gctx["y"]))
+        u += wg * (gctx["x"].T @ (wc * g1))
+        hmat += wg * ((gctx["x"] * (wc * g2)[:, None]).T @ gctx["x"])
+
+    xw = x_pool @ w
+    q_old = _softmax2(xw + _safe_log(state.lik))
+    V = x_pool @ sigma
+    lev = np.sum(V * x_pool, axis=1)
+    lin = V @ u
+    zm = V @ hmat
+    quad = np.sum(zm * V, axis=1)
+
+    sl = None
+    if shortlist_mode:
+        sl = set(_build_shortlist(cfg, q_old, state, perm_pool, eligible_mask))
+
+    cand_idx, cand_ch, cand_cost, cand_red = [], [], [], []
+    chans = ((0, state.ch["cheap"]),) if cheap_only else ((0, state.ch["cheap"]), (1, state.ch["reference"]))
+    for channel, trans in chans:
+        cost = float(state.ch["cost_cheap"] if channel == 0 else state.ch["cost_reference"])
+        if cost > remaining + 1e-12:
+            continue
+        if channel == 0:
+            ok = (state.n_cheap < state.ch["max_cheap"]) & eligible_mask
+        else:
+            ok = (~state.ref_done) & eligible_mask
+        if no_repeat:
+            ok = ok & ~state.has
+        idx = np.flatnonzero(ok)
+        if sl is not None:
+            idx = np.array([i for i in idx if int(i) in sl], dtype=int)
+        if len(idx) == 0:
+            continue
+        probs = q_old @ trans
+        e_alpha = np.zeros(len(idx))
+        e_alpha2 = np.zeros(len(idx))
+        e_c = np.zeros(len(idx))
+        for obs in range(2):
+            if probs[idx, obs].max() <= 0:
+                continue
+            upd = state.lik[idx] * trans[:, obs][None, :]
+            mx = upd.max(axis=1, keepdims=True)
+            valid = mx[:, 0] > 0
+            upd = upd / np.where(mx > 0, mx, 1.0)
+            with np.errstate(invalid="ignore"):
+                qn = _softmax2(xw[idx] + _safe_log(upd))
+            gain = np.where(valid, np.maximum(
+                0.0, q_old[idx, 0] * q_old[idx, 1] - qn[:, 0] * qn[:, 1]), 0.0)
+            denom = 1.0 + gain * lev[idx]
+            alpha = np.where(valid, (q_old[idx, 0] - qn[:, 0]) / denom, 0.0)
+            cterm = gain / denom
+            p_o = np.where(valid, probs[idx, obs], 0.0)
+            e_alpha += p_o * alpha
+            e_alpha2 += p_o * alpha * alpha
+            e_c += p_o * cterm
+        d_rho = -e_alpha * lin[idx] + 0.5 * (e_alpha2 - e_c) * quad[idx]
+        red = -d_rho
+        cand_idx.append(idx)
+        cand_ch.append(np.full(len(idx), channel, dtype=int))
+        cand_cost.append(np.full(len(idx), cost))
+        cand_red.append(red)
+    if not cand_idx:
+        raise RuntimeError("no affordable action for RIVA-BR")
+    idx_all = np.concatenate(cand_idx)
+    ch_all = np.concatenate(cand_ch)
+    cost_all = np.concatenate(cand_cost)
+    red_all = np.concatenate(cand_red)
+    flag = (red_all > 0).astype(float)
+    val = np.where(red_all > 0, red_all / cost_all, red_all)
+    screen_top = BR_DIRECT_SCREEN_TOP if direct_screen else BR_SCREEN_TOP
+    order = np.lexsort((ch_all, idx_all, cost_all, -val, -flag))[:screen_top]
+
+    prelim = []
+    for k in order:
+        item = int(idx_all[k])
+        channel = int(ch_all[k])
+        cost = float(cost_all[k])
+        branches = _laplace_branch_approx(
+            x_pool, state, w, item, channel, delta_hat, h_delta, eig)
+        if not branches or max(g for _, _, g in branches) <= 0.0:
+            continue
+        proj_c = evecs.T @ x_pool[item]
+        q_cand = proj_c * inv
+        lev_cand = float(np.sum((proj_c ** 2) * inv))
+        risks = []
+        for p_b, w_b, g_b in branches:
+            delta_b = w_b[:, 0] - w_b[:, 1]
+            if probit:
+                rv = _posterior_branch_risk_probit(
+                    post_ctx, delta_b, q_cand, lev_cand, g_b, balanced=balanced)
+            else:
+                rv = _posterior_branch_risk_approx(
+                    post_ctx, delta_b, q_cand, lev_cand, g_b, balanced=balanced)
+            risks.append((p_b, rv))
+        point = float(r0 - sum(p_b * _rho(rv, lam) for p_b, rv in risks))
+        prelim.append((item, channel, cost, point))
+    if not prelim:
+        raise RuntimeError("no informative affordable action for RIVA-BR")
+    prelim.sort(key=lambda a: (tuple(-v for v in _selection_rank(a[3], a[2], True)),
+                               a[0], a[1]))
+    ev_map = {int(j): state.lik[j].copy() for j in np.flatnonzero(state.has)}
+    exact_top = BR_DIRECT_EXACT_TOP if direct_screen else BR_EXACT_TOP
+    exact = []
+    for item, channel, cost, _ in prelim[:exact_top]:
+        trans = state.ch["cheap"] if channel == 0 else state.ch["reference"]
+        branches = _exact_branch_posteriors(
+            x_pool, ev_map, item, w, trans, PENALTY, need_eig=True)
+        risks = []
+        for p_b, w_b, delta_b, eig_b in branches:
+            if probit:
+                rv = _posterior_risk_vector_probit(dev_groups, delta_b, eig_b, balanced=balanced)
+            else:
+                rv = _posterior_risk_vector(dev_groups, delta_b, eig_b[1], eig_b[2],
+                                            balanced=balanced)
+            risks.append((p_b, rv))
+        point = float(r0 - sum(p_b * _rho(rv, lam) for p_b, rv in risks))
+        exact.append((item, channel, cost, point))
+    if not exact:
+        raise RuntimeError("no exact branch for RIVA-BR")
+    best = max(exact, key=lambda e: (tuple(_selection_rank(e[3], e[2], True)), -e[0], -e[1]))
+    return best[0], best[1], best[2]
+
+
+def _posterior_branch_risk_probit_proj(cache, delta_b, q_cand, lev_cand, gain):
+    denom = 1.0 + gain * lev_cand
+    out = []
+    for g, proj, var0, mu0, sd0, sy, wc in cache:
+        a = proj @ q_cand
+        var = np.maximum(var0 - gain * (a * a) / denom, 0.0)
+        sd = np.sqrt(np.maximum(var, 1e-18))
+        mu = g["x"] @ delta_b
+        out.append(float(np.sum(wc * ndtr(sy * mu / sd))))
+    return np.array(out)
+
+
 def _exact_branch_posteriors(x_pool, ev_map, item, w, trans, penalty, need_eig=False):
     channel = np.asarray(trans, dtype=float)
     prev = np.asarray(ev_map.get(item, np.ones(channel.shape[0])), dtype=float)
@@ -1148,6 +1404,9 @@ def _fit_current(x_pool, state, start):
 
 def _choose_eer(method, cfg, x_pool, state, w, dev_groups, perm_pool, eligible_mask, remaining,
                 r0, lam, eps, cert_stats, name=None):
+    if method.startswith("riva_br"):
+        return _choose_riva_br(method, cfg, x_pool, state, w, dev_groups, perm_pool,
+                               eligible_mask, remaining, lam)
     x_ev = x_pool[state.has]
     h = _hessian(x_ev, state.lik[state.has], w, PENALTY)
     h_inv, _, neg_frac = _spectral_inverse(h, HESSIAN_DAMPING)
@@ -1605,7 +1864,10 @@ def _run_method(cfg, name, encoder, seed, method, base, res_dir):
         if method in ("eer_avg", "robust_eer", "riva", "riva_no_repeat",
                       "riva_safe", "riva_lap", "riva_lap_eb",
                       "riva_cb", "riva_pi", "riva_cbpi",
-                      "riva_cb_nr", "riva_pi_nr", "riva_cbpi_nr"):
+                      "riva_cb_nr", "riva_pi_nr", "riva_cbpi_nr",
+                      "riva_br", "riva_br_nr", "riva_br_probit",
+                      "riva_br_unbal", "riva_br_short",
+                      "riva_br_screen", "riva_br_screen_nr", "riva_br_cheap"):
             eligible = ((state.n_cheap < channel["max_cheap"]) | (~state.ref_done))
             r0 = _risk_vector(w, dev_groups)
             item, chn, cost = _choose_eer(

@@ -97,6 +97,34 @@ acquisition,CAMELYON17 / PHIKON,RIVA-L + EB cert,Outer mean Brier,0.0132,0.0356,
 acquisition,CAMELYON17 / PHIKON,RIVA-L + EB cert,Outer AUROC,0.0358,0.1259,6,10,0.392,0.7849,0.7491
 acquisition,CAMELYON17 / PHIKON,RIVA-L + EB cert,Dev robust Brier,-0.0102,0.0294,5,10,0.303,0.3493,0.3391
 acquisition,CAMELYON17 / PHIKON,RIVA-L + EB cert,Dev worst BAcc,-0.0192,0.0526,3,10,0.277,0.4968,0.5160
+acquisition,CAMELYON17 / PHIKON,BAIT (V-optimal),Outer worst BAcc,0.0247,0.0674,7,10,0.276,0.5895,0.5648
+acquisition,CAMELYON17 / PHIKON,BAIT (V-optimal),Outer mean BAcc,0.0266,0.0564,6,10,0.171,0.6396,0.6131
+acquisition,CAMELYON17 / PHIKON,BAIT (V-optimal),Outer robust Brier,-0.0032,0.0258,5,10,0.705,0.2021,0.1989
+acquisition,CAMELYON17 / PHIKON,BAIT (V-optimal),Outer mean Brier,0.0012,0.0186,4,10,0.848,0.1819,0.1830
+acquisition,CAMELYON17 / PHIKON,BAIT (V-optimal),Outer AUROC,-0.0204,0.0455,4,10,0.190,0.7849,0.8053
+acquisition,CAMELYON17 / PHIKON,BAIT (V-optimal),Dev robust Brier,0.0293,0.0506,7,10,0.100,0.3493,0.3786
+acquisition,CAMELYON17 / PHIKON,BAIT (V-optimal),Dev worst BAcc,0.0043,0.0614,5,10,0.830,0.4968,0.4925
+acquisition,CAMELYON17 / PHIKON,EPIG,Outer worst BAcc,0.0979,0.0513,10,10,0.000,0.5895,0.4917
+acquisition,CAMELYON17 / PHIKON,EPIG,Outer mean BAcc,0.0956,0.0502,10,10,0.000,0.6396,0.5440
+acquisition,CAMELYON17 / PHIKON,EPIG,Outer robust Brier,0.0436,0.0404,9,10,0.008,0.2021,0.2457
+acquisition,CAMELYON17 / PHIKON,EPIG,Outer mean Brier,0.0352,0.0299,9,10,0.005,0.1819,0.2171
+acquisition,CAMELYON17 / PHIKON,EPIG,Outer AUROC,0.0914,0.0863,9,10,0.009,0.7849,0.6935
+acquisition,CAMELYON17 / PHIKON,EPIG,Dev robust Brier,-0.0131,0.0427,4,10,0.358,0.3493,0.3362
+acquisition,CAMELYON17 / PHIKON,EPIG,Dev worst BAcc,0.0054,0.0602,4,10,0.785,0.4968,0.4914
+acquisition,CAMELYON17 / PHIKON,RIVA-CB (balanced risk),Outer worst BAcc,0.0138,0.0406,6,10,0.310,0.5895,0.5757
+acquisition,CAMELYON17 / PHIKON,RIVA-CB (balanced risk),Outer mean BAcc,0.0115,0.0480,4,10,0.469,0.6396,0.6282
+acquisition,CAMELYON17 / PHIKON,RIVA-CB (balanced risk),Outer robust Brier,0.0054,0.0145,6,10,0.268,0.2021,0.2075
+acquisition,CAMELYON17 / PHIKON,RIVA-CB (balanced risk),Outer mean Brier,0.0045,0.0137,5,10,0.332,0.1819,0.1863
+acquisition,CAMELYON17 / PHIKON,RIVA-CB (balanced risk),Outer AUROC,-0.0078,0.0413,4,10,0.567,0.7849,0.7926
+acquisition,CAMELYON17 / PHIKON,RIVA-CB (balanced risk),Dev robust Brier,0.0081,0.0318,5,10,0.442,0.3493,0.3573
+acquisition,CAMELYON17 / PHIKON,RIVA-CB (balanced risk),Dev worst BAcc,-0.0139,0.0591,3,10,0.475,0.4968,0.5107
+acquisition,CAMELYON17 / PHIKON,RIVA-PI (posterior risk),Outer worst BAcc,0.0431,0.0851,8,10,0.144,0.5895,0.5464
+acquisition,CAMELYON17 / PHIKON,RIVA-PI (posterior risk),Outer mean BAcc,0.0433,0.0735,8,10,0.095,0.6396,0.5963
+acquisition,CAMELYON17 / PHIKON,RIVA-PI (posterior risk),Outer robust Brier,0.0277,0.0499,7,10,0.112,0.2021,0.2298
+acquisition,CAMELYON17 / PHIKON,RIVA-PI (posterior risk),Outer mean Brier,0.0243,0.0358,7,10,0.061,0.1819,0.2062
+acquisition,CAMELYON17 / PHIKON,RIVA-PI (posterior risk),Outer AUROC,0.0542,0.1263,6,10,0.208,0.7849,0.7307
+acquisition,CAMELYON17 / PHIKON,RIVA-PI (posterior risk),Dev robust Brier,0.0131,0.0449,5,10,0.380,0.3493,0.3624
+acquisition,CAMELYON17 / PHIKON,RIVA-PI (posterior risk),Dev worst BAcc,-0.0052,0.0513,3,10,0.754,0.4968,0.5020
 acquisition,CAMELYON17 / PHIKON,RIVA-CBPI (balanced posterior risk),Outer worst BAcc,0.0389,0.0725,7,10,0.124,0.5895,0.5507
 acquisition,CAMELYON17 / PHIKON,RIVA-CBPI (balanced posterior risk),Outer mean BAcc,0.0355,0.0569,8,10,0.080,0.6396,0.6041
 acquisition,CAMELYON17 / PHIKON,RIVA-CBPI (balanced posterior risk),Outer robust Brier,0.0280,0.0420,8,10,0.064,0.2021,0.2301
@@ -104,6 +132,55 @@ acquisition,CAMELYON17 / PHIKON,RIVA-CBPI (balanced posterior risk),Outer mean B
 acquisition,CAMELYON17 / PHIKON,RIVA-CBPI (balanced posterior risk),Outer AUROC,0.0382,0.1045,7,10,0.278,0.7849,0.7467
 acquisition,CAMELYON17 / PHIKON,RIVA-CBPI (balanced posterior risk),Dev robust Brier,0.0174,0.0370,6,10,0.170,0.3493,0.3667
 acquisition,CAMELYON17 / PHIKON,RIVA-CBPI (balanced posterior risk),Dev worst BAcc,-0.0100,0.0575,3,10,0.597,0.4968,0.5068
+acquisition,CAMELYON17 / PHIKON,RIVA-CB (no repeat),Outer worst BAcc,0.0315,0.0802,6,10,0.245,0.5895,0.5580
+acquisition,CAMELYON17 / PHIKON,RIVA-CB (no repeat),Outer mean BAcc,0.0200,0.0753,6,10,0.422,0.6396,0.6196
+acquisition,CAMELYON17 / PHIKON,RIVA-CB (no repeat),Outer robust Brier,0.0135,0.0325,6,10,0.221,0.2021,0.2156
+acquisition,CAMELYON17 / PHIKON,RIVA-CB (no repeat),Outer mean Brier,0.0102,0.0286,6,10,0.289,0.1819,0.1921
+acquisition,CAMELYON17 / PHIKON,RIVA-CB (no repeat),Outer AUROC,0.0055,0.0757,4,10,0.822,0.7849,0.7793
+acquisition,CAMELYON17 / PHIKON,RIVA-CB (no repeat),Dev robust Brier,0.0199,0.0539,5,10,0.274,0.3493,0.3691
+acquisition,CAMELYON17 / PHIKON,RIVA-CB (no repeat),Dev worst BAcc,-0.0073,0.0627,4,10,0.720,0.4968,0.5041
+acquisition,CAMELYON17 / PHIKON,RIVA-PI (no repeat),Outer worst BAcc,0.0396,0.0689,7,10,0.102,0.5895,0.5499
+acquisition,CAMELYON17 / PHIKON,RIVA-PI (no repeat),Outer mean BAcc,0.0403,0.0615,8,10,0.068,0.6396,0.5993
+acquisition,CAMELYON17 / PHIKON,RIVA-PI (no repeat),Outer robust Brier,0.0213,0.0420,8,10,0.143,0.2021,0.2234
+acquisition,CAMELYON17 / PHIKON,RIVA-PI (no repeat),Outer mean Brier,0.0176,0.0320,8,10,0.116,0.1819,0.1995
+acquisition,CAMELYON17 / PHIKON,RIVA-PI (no repeat),Outer AUROC,0.0330,0.0993,6,10,0.320,0.7849,0.7518
+acquisition,CAMELYON17 / PHIKON,RIVA-PI (no repeat),Dev robust Brier,0.0120,0.0526,7,10,0.490,0.3493,0.3612
+acquisition,CAMELYON17 / PHIKON,RIVA-PI (no repeat),Dev worst BAcc,-0.0064,0.0569,4,10,0.729,0.4968,0.5032
+acquisition,CAMELYON17 / PHIKON,RIVA-CBPI (no repeat),Outer worst BAcc,0.0395,0.0775,7,10,0.141,0.5895,0.5500
+acquisition,CAMELYON17 / PHIKON,RIVA-CBPI (no repeat),Outer mean BAcc,0.0400,0.0705,6,10,0.106,0.6396,0.5996
+acquisition,CAMELYON17 / PHIKON,RIVA-CBPI (no repeat),Outer robust Brier,0.0224,0.0409,7,10,0.117,0.2021,0.2245
+acquisition,CAMELYON17 / PHIKON,RIVA-CBPI (no repeat),Outer mean Brier,0.0194,0.0294,7,10,0.066,0.1819,0.2013
+acquisition,CAMELYON17 / PHIKON,RIVA-CBPI (no repeat),Outer AUROC,0.0219,0.0759,6,10,0.385,0.7849,0.7630
+acquisition,CAMELYON17 / PHIKON,RIVA-CBPI (no repeat),Dev robust Brier,0.0167,0.0415,7,10,0.234,0.3493,0.3660
+acquisition,CAMELYON17 / PHIKON,RIVA-CBPI (no repeat),Dev worst BAcc,-0.0082,0.0534,4,10,0.638,0.4968,0.5050
+acquisition,CAMELYON17 / PHIKON,RIVA-BR,Outer worst BAcc,0.0233,0.0918,7,10,0.442,0.5895,0.5662
+acquisition,CAMELYON17 / PHIKON,RIVA-BR,Outer mean BAcc,0.0151,0.0878,5,10,0.600,0.6396,0.6246
+acquisition,CAMELYON17 / PHIKON,RIVA-BR,Outer robust Brier,-0.0031,0.0422,4,10,0.824,0.2021,0.1990
+acquisition,CAMELYON17 / PHIKON,RIVA-BR,Outer mean Brier,0.0002,0.0343,4,10,0.985,0.1819,0.1821
+acquisition,CAMELYON17 / PHIKON,RIVA-BR,Outer AUROC,-0.0189,0.0679,4,10,0.401,0.7849,0.8038
+acquisition,CAMELYON17 / PHIKON,RIVA-BR,Dev robust Brier,0.0223,0.0575,6,10,0.251,0.3493,0.3716
+acquisition,CAMELYON17 / PHIKON,RIVA-BR,Dev worst BAcc,0.0018,0.0615,4,10,0.930,0.4968,0.4950
+acquisition,CAMELYON17 / PHIKON,RIVA-BR (cheap channel),Outer worst BAcc,0.0488,0.0527,8,10,0.017,0.5895,0.5407
+acquisition,CAMELYON17 / PHIKON,RIVA-BR (cheap channel),Outer mean BAcc,0.0327,0.0555,8,10,0.095,0.6396,0.6069
+acquisition,CAMELYON17 / PHIKON,RIVA-BR (cheap channel),Outer robust Brier,0.0045,0.0255,8,10,0.587,0.2021,0.2066
+acquisition,CAMELYON17 / PHIKON,RIVA-BR (cheap channel),Outer mean Brier,0.0068,0.0222,7,10,0.356,0.1819,0.1887
+acquisition,CAMELYON17 / PHIKON,RIVA-BR (cheap channel),Outer AUROC,-0.0073,0.0458,4,10,0.627,0.7849,0.7922
+acquisition,CAMELYON17 / PHIKON,RIVA-BR (cheap channel),Dev robust Brier,0.0188,0.0548,6,10,0.305,0.3493,0.3681
+acquisition,CAMELYON17 / PHIKON,RIVA-BR (cheap channel),Dev worst BAcc,0.0014,0.0630,5,10,0.947,0.4968,0.4954
+acquisition,CAMELYON17 / PHIKON,RIVA-BR (direct screen),Outer worst BAcc,0.0402,0.0625,7,10,0.072,0.5895,0.5493
+acquisition,CAMELYON17 / PHIKON,RIVA-BR (direct screen),Outer mean BAcc,0.0283,0.0734,6,10,0.254,0.6396,0.6113
+acquisition,CAMELYON17 / PHIKON,RIVA-BR (direct screen),Outer robust Brier,-0.0020,0.0280,5,10,0.828,0.2021,0.2001
+acquisition,CAMELYON17 / PHIKON,RIVA-BR (direct screen),Outer mean Brier,0.0033,0.0264,5,10,0.700,0.1819,0.1852
+acquisition,CAMELYON17 / PHIKON,RIVA-BR (direct screen),Outer AUROC,-0.0134,0.0474,3,10,0.394,0.7849,0.7983
+acquisition,CAMELYON17 / PHIKON,RIVA-BR (direct screen),Dev robust Brier,0.0229,0.0552,6,10,0.222,0.3493,0.3722
+acquisition,CAMELYON17 / PHIKON,RIVA-BR (direct screen),Dev worst BAcc,-0.0034,0.0617,4,10,0.863,0.4968,0.5002
+acquisition,CAMELYON17 / PHIKON,"RIVA-BR (direct screen, no repeat)",Outer worst BAcc,0.0413,0.0560,6,10,0.044,0.5895,0.5482
+acquisition,CAMELYON17 / PHIKON,"RIVA-BR (direct screen, no repeat)",Outer mean BAcc,0.0266,0.0575,6,10,0.178,0.6396,0.6131
+acquisition,CAMELYON17 / PHIKON,"RIVA-BR (direct screen, no repeat)",Outer robust Brier,0.0016,0.0264,7,10,0.856,0.2021,0.2036
+acquisition,CAMELYON17 / PHIKON,"RIVA-BR (direct screen, no repeat)",Outer mean Brier,0.0035,0.0218,7,10,0.619,0.1819,0.1854
+acquisition,CAMELYON17 / PHIKON,"RIVA-BR (direct screen, no repeat)",Outer AUROC,-0.0087,0.0448,4,10,0.557,0.7849,0.7935
+acquisition,CAMELYON17 / PHIKON,"RIVA-BR (direct screen, no repeat)",Dev robust Brier,0.0229,0.0484,7,10,0.169,0.3493,0.3721
+acquisition,CAMELYON17 / PHIKON,"RIVA-BR (direct screen, no repeat)",Dev worst BAcc,0.0029,0.0606,4,10,0.883,0.4968,0.4939
 acquisition,CAMELYON17 / DINOv2,Random,Outer worst BAcc,-0.0238,0.0425,3,10,0.110,0.6371,0.6610
 acquisition,CAMELYON17 / DINOv2,Random,Outer mean BAcc,-0.0267,0.0404,3,10,0.066,0.6770,0.7037
 acquisition,CAMELYON17 / DINOv2,Random,Outer robust Brier,-0.0108,0.0209,4,10,0.137,0.1907,0.1800
@@ -202,20 +279,34 @@ acquisition,CAMELYON17 / DINOv2,RIVA-L + EB cert,Outer mean Brier,-0.0067,0.0172
 acquisition,CAMELYON17 / DINOv2,RIVA-L + EB cert,Outer AUROC,-0.0132,0.0192,2,10,0.058,0.8261,0.8392
 acquisition,CAMELYON17 / DINOv2,RIVA-L + EB cert,Dev robust Brier,-0.0290,0.0232,1,10,0.003,0.2106,0.1816
 acquisition,CAMELYON17 / DINOv2,RIVA-L + EB cert,Dev worst BAcc,-0.0451,0.0387,1,10,0.005,0.6842,0.7294
-acquisition,CAMELYON17 / DINOv2,RIVA-CB (balanced risk),Outer worst BAcc,0.0305,0.0000,1,1,NA,0.6371,0.6412
-acquisition,CAMELYON17 / DINOv2,RIVA-CB (balanced risk),Outer mean BAcc,0.0259,0.0000,1,1,NA,0.6770,0.6786
-acquisition,CAMELYON17 / DINOv2,RIVA-CB (balanced risk),Outer robust Brier,0.0088,0.0000,1,1,NA,0.1907,0.1871
-acquisition,CAMELYON17 / DINOv2,RIVA-CB (balanced risk),Outer mean Brier,0.0037,0.0000,1,1,NA,0.1667,0.1612
-acquisition,CAMELYON17 / DINOv2,RIVA-CB (balanced risk),Outer AUROC,-0.0242,0.0000,0,1,NA,0.8261,0.8348
-acquisition,CAMELYON17 / DINOv2,RIVA-CB (balanced risk),Dev robust Brier,-0.0187,0.0000,0,1,NA,0.2106,0.1921
-acquisition,CAMELYON17 / DINOv2,RIVA-CB (balanced risk),Dev worst BAcc,0.0016,0.0000,1,1,NA,0.6842,0.7167
-acquisition,CAMELYON17 / DINOv2,RIVA-PI (posterior risk),Outer worst BAcc,0.0053,0.0000,1,1,NA,0.6371,0.6663
-acquisition,CAMELYON17 / DINOv2,RIVA-PI (posterior risk),Outer mean BAcc,-0.0131,0.0000,0,1,NA,0.6770,0.7176
-acquisition,CAMELYON17 / DINOv2,RIVA-PI (posterior risk),Outer robust Brier,0.0033,0.0000,1,1,NA,0.1907,0.1816
-acquisition,CAMELYON17 / DINOv2,RIVA-PI (posterior risk),Outer mean Brier,-0.0086,0.0000,0,1,NA,0.1667,0.1489
-acquisition,CAMELYON17 / DINOv2,RIVA-PI (posterior risk),Outer AUROC,-0.0747,0.0000,0,1,NA,0.8261,0.8853
-acquisition,CAMELYON17 / DINOv2,RIVA-PI (posterior risk),Dev robust Brier,0.0038,0.0000,1,1,NA,0.2106,0.2146
-acquisition,CAMELYON17 / DINOv2,RIVA-PI (posterior risk),Dev worst BAcc,-0.0092,0.0000,0,1,NA,0.6842,0.7275
+acquisition,CAMELYON17 / DINOv2,BAIT (V-optimal),Outer worst BAcc,-0.0604,0.0544,2,10,0.007,0.6371,0.6975
+acquisition,CAMELYON17 / DINOv2,BAIT (V-optimal),Outer mean BAcc,-0.0485,0.0401,1,10,0.004,0.6770,0.7255
+acquisition,CAMELYON17 / DINOv2,BAIT (V-optimal),Outer robust Brier,-0.0291,0.0267,2,10,0.007,0.1907,0.1616
+acquisition,CAMELYON17 / DINOv2,BAIT (V-optimal),Outer mean Brier,-0.0223,0.0189,2,10,0.005,0.1667,0.1444
+acquisition,CAMELYON17 / DINOv2,BAIT (V-optimal),Outer AUROC,-0.0607,0.0327,1,10,0.000,0.8261,0.8868
+acquisition,CAMELYON17 / DINOv2,BAIT (V-optimal),Dev robust Brier,0.0412,0.0218,10,10,0.000,0.2106,0.2518
+acquisition,CAMELYON17 / DINOv2,BAIT (V-optimal),Dev worst BAcc,0.0046,0.0474,7,10,0.765,0.6842,0.6796
+acquisition,CAMELYON17 / DINOv2,EPIG,Outer worst BAcc,0.0031,0.0566,7,10,0.865,0.6371,0.6340
+acquisition,CAMELYON17 / DINOv2,EPIG,Outer mean BAcc,0.0148,0.0601,7,10,0.456,0.6770,0.6623
+acquisition,CAMELYON17 / DINOv2,EPIG,Outer robust Brier,0.0051,0.0278,7,10,0.578,0.1907,0.1958
+acquisition,CAMELYON17 / DINOv2,EPIG,Outer mean Brier,0.0156,0.0244,8,10,0.074,0.1667,0.1823
+acquisition,CAMELYON17 / DINOv2,EPIG,Outer AUROC,0.0549,0.0425,10,10,0.003,0.8261,0.7712
+acquisition,CAMELYON17 / DINOv2,EPIG,Dev robust Brier,0.0474,0.0350,10,10,0.002,0.2106,0.2580
+acquisition,CAMELYON17 / DINOv2,EPIG,Dev worst BAcc,0.0619,0.0586,9,10,0.009,0.6842,0.6223
+acquisition,CAMELYON17 / DINOv2,RIVA-CB (balanced risk),Outer worst BAcc,0.0037,0.0275,6,10,0.681,0.6371,0.6335
+acquisition,CAMELYON17 / DINOv2,RIVA-CB (balanced risk),Outer mean BAcc,-0.0047,0.0275,5,10,0.603,0.6770,0.6817
+acquisition,CAMELYON17 / DINOv2,RIVA-CB (balanced risk),Outer robust Brier,0.0000,0.0179,6,10,0.994,0.1907,0.1908
+acquisition,CAMELYON17 / DINOv2,RIVA-CB (balanced risk),Outer mean Brier,-0.0028,0.0140,5,10,0.545,0.1667,0.1639
+acquisition,CAMELYON17 / DINOv2,RIVA-CB (balanced risk),Outer AUROC,-0.0158,0.0211,1,10,0.042,0.8261,0.8419
+acquisition,CAMELYON17 / DINOv2,RIVA-CB (balanced risk),Dev robust Brier,-0.0113,0.0273,3,10,0.222,0.2106,0.1992
+acquisition,CAMELYON17 / DINOv2,RIVA-CB (balanced risk),Dev worst BAcc,-0.0340,0.0470,3,10,0.048,0.6842,0.7182
+acquisition,CAMELYON17 / DINOv2,RIVA-PI (posterior risk),Outer worst BAcc,-0.0474,0.0570,2,10,0.028,0.6371,0.6845
+acquisition,CAMELYON17 / DINOv2,RIVA-PI (posterior risk),Outer mean BAcc,-0.0385,0.0436,1,10,0.021,0.6770,0.7156
+acquisition,CAMELYON17 / DINOv2,RIVA-PI (posterior risk),Outer robust Brier,-0.0229,0.0302,3,10,0.040,0.1907,0.1678
+acquisition,CAMELYON17 / DINOv2,RIVA-PI (posterior risk),Outer mean Brier,-0.0181,0.0223,2,10,0.030,0.1667,0.1486
+acquisition,CAMELYON17 / DINOv2,RIVA-PI (posterior risk),Outer AUROC,-0.0553,0.0303,1,10,0.000,0.8261,0.8813
+acquisition,CAMELYON17 / DINOv2,RIVA-PI (posterior risk),Dev robust Brier,0.0215,0.0311,7,10,0.057,0.2106,0.2321
+acquisition,CAMELYON17 / DINOv2,RIVA-PI (posterior risk),Dev worst BAcc,-0.0141,0.0493,5,10,0.388,0.6842,0.6984
 acquisition,CAMELYON17 / DINOv2,RIVA-CBPI (balanced posterior risk),Outer worst BAcc,-0.0409,0.0605,2,10,0.061,0.6371,0.6780
 acquisition,CAMELYON17 / DINOv2,RIVA-CBPI (balanced posterior risk),Outer mean BAcc,-0.0260,0.0546,2,10,0.166,0.6770,0.7031
 acquisition,CAMELYON17 / DINOv2,RIVA-CBPI (balanced posterior risk),Outer robust Brier,-0.0224,0.0312,1,10,0.050,0.1907,0.1684
@@ -223,6 +314,55 @@ acquisition,CAMELYON17 / DINOv2,RIVA-CBPI (balanced posterior risk),Outer mean B
 acquisition,CAMELYON17 / DINOv2,RIVA-CBPI (balanced posterior risk),Outer AUROC,-0.0564,0.0402,1,10,0.002,0.8261,0.8825
 acquisition,CAMELYON17 / DINOv2,RIVA-CBPI (balanced posterior risk),Dev robust Brier,0.0385,0.0390,9,10,0.012,0.2106,0.2491
 acquisition,CAMELYON17 / DINOv2,RIVA-CBPI (balanced posterior risk),Dev worst BAcc,0.0081,0.0600,7,10,0.680,0.6842,0.6762
+acquisition,CAMELYON17 / DINOv2,RIVA-CB (no repeat),Outer worst BAcc,-0.0224,0.0536,5,10,0.220,0.6371,0.6595
+acquisition,CAMELYON17 / DINOv2,RIVA-CB (no repeat),Outer mean BAcc,-0.0293,0.0548,4,10,0.125,0.6770,0.7064
+acquisition,CAMELYON17 / DINOv2,RIVA-CB (no repeat),Outer robust Brier,-0.0099,0.0297,4,10,0.319,0.1907,0.1808
+acquisition,CAMELYON17 / DINOv2,RIVA-CB (no repeat),Outer mean Brier,-0.0125,0.0280,5,10,0.192,0.1667,0.1542
+acquisition,CAMELYON17 / DINOv2,RIVA-CB (no repeat),Outer AUROC,-0.0299,0.0496,2,10,0.089,0.8261,0.8560
+acquisition,CAMELYON17 / DINOv2,RIVA-CB (no repeat),Dev robust Brier,0.0015,0.0427,5,10,0.916,0.2106,0.2120
+acquisition,CAMELYON17 / DINOv2,RIVA-CB (no repeat),Dev worst BAcc,-0.0317,0.0716,3,10,0.195,0.6842,0.7160
+acquisition,CAMELYON17 / DINOv2,RIVA-PI (no repeat),Outer worst BAcc,-0.0686,0.0642,2,10,0.008,0.6371,0.7057
+acquisition,CAMELYON17 / DINOv2,RIVA-PI (no repeat),Outer mean BAcc,-0.0584,0.0618,1,10,0.015,0.6770,0.7355
+acquisition,CAMELYON17 / DINOv2,RIVA-PI (no repeat),Outer robust Brier,-0.0347,0.0322,2,10,0.008,0.1907,0.1560
+acquisition,CAMELYON17 / DINOv2,RIVA-PI (no repeat),Outer mean Brier,-0.0274,0.0305,1,10,0.019,0.1667,0.1393
+acquisition,CAMELYON17 / DINOv2,RIVA-PI (no repeat),Outer AUROC,-0.0580,0.0492,1,10,0.005,0.8261,0.8841
+acquisition,CAMELYON17 / DINOv2,RIVA-PI (no repeat),Dev robust Brier,0.0324,0.0163,10,10,0.000,0.2106,0.2429
+acquisition,CAMELYON17 / DINOv2,RIVA-PI (no repeat),Dev worst BAcc,-0.0029,0.0447,5,10,0.844,0.6842,0.6871
+acquisition,CAMELYON17 / DINOv2,RIVA-CBPI (no repeat),Outer worst BAcc,-0.0478,0.0618,1,10,0.037,0.6371,0.6850
+acquisition,CAMELYON17 / DINOv2,RIVA-CBPI (no repeat),Outer mean BAcc,-0.0458,0.0541,1,10,0.025,0.6770,0.7228
+acquisition,CAMELYON17 / DINOv2,RIVA-CBPI (no repeat),Outer robust Brier,-0.0235,0.0356,3,10,0.067,0.1907,0.1672
+acquisition,CAMELYON17 / DINOv2,RIVA-CBPI (no repeat),Outer mean Brier,-0.0210,0.0292,2,10,0.049,0.1667,0.1457
+acquisition,CAMELYON17 / DINOv2,RIVA-CBPI (no repeat),Outer AUROC,-0.0585,0.0525,1,10,0.006,0.8261,0.8846
+acquisition,CAMELYON17 / DINOv2,RIVA-CBPI (no repeat),Dev robust Brier,0.0427,0.0252,10,10,0.000,0.2106,0.2533
+acquisition,CAMELYON17 / DINOv2,RIVA-CBPI (no repeat),Dev worst BAcc,0.0058,0.0539,7,10,0.743,0.6842,0.6785
+acquisition,CAMELYON17 / DINOv2,RIVA-BR,Outer worst BAcc,-0.0689,0.0492,0,10,0.002,0.6371,0.7061
+acquisition,CAMELYON17 / DINOv2,RIVA-BR,Outer mean BAcc,-0.0717,0.0398,0,10,0.000,0.6770,0.7487
+acquisition,CAMELYON17 / DINOv2,RIVA-BR,Outer robust Brier,-0.0329,0.0278,0,10,0.005,0.1907,0.1578
+acquisition,CAMELYON17 / DINOv2,RIVA-BR,Outer mean Brier,-0.0338,0.0203,0,10,0.001,0.1667,0.1329
+acquisition,CAMELYON17 / DINOv2,RIVA-BR,Outer AUROC,-0.0712,0.0346,0,10,0.000,0.8261,0.8973
+acquisition,CAMELYON17 / DINOv2,RIVA-BR,Dev robust Brier,-0.0267,0.0368,2,10,0.047,0.2106,0.1838
+acquisition,CAMELYON17 / DINOv2,RIVA-BR,Dev worst BAcc,-0.0737,0.0686,1,10,0.008,0.6842,0.7580
+acquisition,CAMELYON17 / DINOv2,RIVA-BR (cheap channel),Outer worst BAcc,-0.0711,0.0530,1,10,0.002,0.6371,0.7082
+acquisition,CAMELYON17 / DINOv2,RIVA-BR (cheap channel),Outer mean BAcc,-0.0743,0.0416,0,10,0.000,0.6770,0.7513
+acquisition,CAMELYON17 / DINOv2,RIVA-BR (cheap channel),Outer robust Brier,-0.0343,0.0271,1,10,0.003,0.1907,0.1565
+acquisition,CAMELYON17 / DINOv2,RIVA-BR (cheap channel),Outer mean Brier,-0.0346,0.0206,1,10,0.000,0.1667,0.1321
+acquisition,CAMELYON17 / DINOv2,RIVA-BR (cheap channel),Outer AUROC,-0.0678,0.0341,0,10,0.000,0.8261,0.8939
+acquisition,CAMELYON17 / DINOv2,RIVA-BR (cheap channel),Dev robust Brier,-0.0349,0.0293,1,10,0.004,0.2106,0.1756
+acquisition,CAMELYON17 / DINOv2,RIVA-BR (cheap channel),Dev worst BAcc,-0.0859,0.0619,0,10,0.002,0.6842,0.7701
+acquisition,CAMELYON17 / DINOv2,RIVA-BR (direct screen),Outer worst BAcc,-0.0624,0.0574,1,10,0.007,0.6371,0.6996
+acquisition,CAMELYON17 / DINOv2,RIVA-BR (direct screen),Outer mean BAcc,-0.0674,0.0462,0,10,0.001,0.6770,0.7445
+acquisition,CAMELYON17 / DINOv2,RIVA-BR (direct screen),Outer robust Brier,-0.0298,0.0285,1,10,0.009,0.1907,0.1610
+acquisition,CAMELYON17 / DINOv2,RIVA-BR (direct screen),Outer mean Brier,-0.0314,0.0221,1,10,0.002,0.1667,0.1353
+acquisition,CAMELYON17 / DINOv2,RIVA-BR (direct screen),Outer AUROC,-0.0673,0.0362,1,10,0.000,0.8261,0.8934
+acquisition,CAMELYON17 / DINOv2,RIVA-BR (direct screen),Dev robust Brier,-0.0288,0.0326,1,10,0.021,0.2106,0.1818
+acquisition,CAMELYON17 / DINOv2,RIVA-BR (direct screen),Dev worst BAcc,-0.0786,0.0628,0,10,0.003,0.6842,0.7628
+acquisition,CAMELYON17 / DINOv2,"RIVA-BR (direct screen, no repeat)",Outer worst BAcc,-0.0641,0.0553,1,10,0.005,0.6371,0.7012
+acquisition,CAMELYON17 / DINOv2,"RIVA-BR (direct screen, no repeat)",Outer mean BAcc,-0.0692,0.0498,0,10,0.002,0.6770,0.7462
+acquisition,CAMELYON17 / DINOv2,"RIVA-BR (direct screen, no repeat)",Outer robust Brier,-0.0301,0.0296,1,10,0.011,0.1907,0.1606
+acquisition,CAMELYON17 / DINOv2,"RIVA-BR (direct screen, no repeat)",Outer mean Brier,-0.0320,0.0245,1,10,0.003,0.1667,0.1346
+acquisition,CAMELYON17 / DINOv2,"RIVA-BR (direct screen, no repeat)",Outer AUROC,-0.0700,0.0397,1,10,0.000,0.8261,0.8960
+acquisition,CAMELYON17 / DINOv2,"RIVA-BR (direct screen, no repeat)",Dev robust Brier,-0.0193,0.0242,2,10,0.033,0.2106,0.1913
+acquisition,CAMELYON17 / DINOv2,"RIVA-BR (direct screen, no repeat)",Dev worst BAcc,-0.0641,0.0537,0,10,0.004,0.6842,0.7483
 acquisition,MHIST / PHIKON,Random,Outer worst BAcc,-0.0325,0.0489,3,10,0.065,0.5027,0.5352
 acquisition,MHIST / PHIKON,Random,Outer mean BAcc,-0.0325,0.0489,3,10,0.065,0.5027,0.5352
 acquisition,MHIST / PHIKON,Random,Outer robust Brier,-0.0260,0.0295,3,10,0.021,0.2748,0.2488
@@ -321,6 +461,34 @@ acquisition,MHIST / PHIKON,RIVA-L + EB cert,Outer mean Brier,-0.0049,0.0092,3,10
 acquisition,MHIST / PHIKON,RIVA-L + EB cert,Outer AUROC,-0.0128,0.0207,4,10,0.082,0.5085,0.5213
 acquisition,MHIST / PHIKON,RIVA-L + EB cert,Dev robust Brier,-0.0081,0.0140,3,10,0.099,0.2514,0.2433
 acquisition,MHIST / PHIKON,RIVA-L + EB cert,Dev worst BAcc,-0.0084,0.0106,2,10,0.033,0.4965,0.5049
+acquisition,MHIST / PHIKON,BAIT (V-optimal),Outer worst BAcc,-0.0144,0.0283,4,10,0.141,0.5027,0.5171
+acquisition,MHIST / PHIKON,BAIT (V-optimal),Outer mean BAcc,-0.0144,0.0283,4,10,0.141,0.5027,0.5171
+acquisition,MHIST / PHIKON,BAIT (V-optimal),Outer robust Brier,0.0019,0.0304,6,10,0.848,0.2748,0.2767
+acquisition,MHIST / PHIKON,BAIT (V-optimal),Outer mean Brier,0.0019,0.0304,6,10,0.848,0.2748,0.2767
+acquisition,MHIST / PHIKON,BAIT (V-optimal),Outer AUROC,-0.0854,0.0620,0,10,0.002,0.5085,0.5938
+acquisition,MHIST / PHIKON,BAIT (V-optimal),Dev robust Brier,-0.0191,0.0258,3,10,0.044,0.2514,0.2323
+acquisition,MHIST / PHIKON,BAIT (V-optimal),Dev worst BAcc,-0.0135,0.0176,1,10,0.038,0.4965,0.5100
+acquisition,MHIST / PHIKON,EPIG,Outer worst BAcc,-0.0340,0.0340,1,10,0.012,0.5027,0.5366
+acquisition,MHIST / PHIKON,EPIG,Outer mean BAcc,-0.0340,0.0340,1,10,0.012,0.5027,0.5366
+acquisition,MHIST / PHIKON,EPIG,Outer robust Brier,-0.0132,0.0220,3,10,0.091,0.2748,0.2617
+acquisition,MHIST / PHIKON,EPIG,Outer mean Brier,-0.0132,0.0220,3,10,0.091,0.2748,0.2617
+acquisition,MHIST / PHIKON,EPIG,Outer AUROC,-0.0734,0.0621,1,10,0.005,0.5085,0.5818
+acquisition,MHIST / PHIKON,EPIG,Dev robust Brier,-0.0200,0.0275,2,10,0.047,0.2514,0.2314
+acquisition,MHIST / PHIKON,EPIG,Dev worst BAcc,-0.0252,0.0171,0,10,0.001,0.4965,0.5218
+acquisition,MHIST / PHIKON,RIVA-CB (balanced risk),Outer worst BAcc,-0.0080,0.0330,6,10,0.464,0.5027,0.5106
+acquisition,MHIST / PHIKON,RIVA-CB (balanced risk),Outer mean BAcc,-0.0080,0.0330,6,10,0.464,0.5027,0.5106
+acquisition,MHIST / PHIKON,RIVA-CB (balanced risk),Outer robust Brier,0.0030,0.0266,6,10,0.730,0.2748,0.2778
+acquisition,MHIST / PHIKON,RIVA-CB (balanced risk),Outer mean Brier,0.0030,0.0266,6,10,0.730,0.2748,0.2778
+acquisition,MHIST / PHIKON,RIVA-CB (balanced risk),Outer AUROC,-0.0028,0.0440,4,10,0.847,0.5085,0.5113
+acquisition,MHIST / PHIKON,RIVA-CB (balanced risk),Dev robust Brier,0.0019,0.0290,6,10,0.843,0.2514,0.2533
+acquisition,MHIST / PHIKON,RIVA-CB (balanced risk),Dev worst BAcc,-0.0127,0.0274,4,10,0.177,0.4965,0.5092
+acquisition,MHIST / PHIKON,RIVA-PI (posterior risk),Outer worst BAcc,-0.0119,0.0378,4,10,0.344,0.5027,0.5146
+acquisition,MHIST / PHIKON,RIVA-PI (posterior risk),Outer mean BAcc,-0.0119,0.0378,4,10,0.344,0.5027,0.5146
+acquisition,MHIST / PHIKON,RIVA-PI (posterior risk),Outer robust Brier,0.0043,0.0270,6,10,0.625,0.2748,0.2792
+acquisition,MHIST / PHIKON,RIVA-PI (posterior risk),Outer mean Brier,0.0043,0.0270,6,10,0.625,0.2748,0.2792
+acquisition,MHIST / PHIKON,RIVA-PI (posterior risk),Outer AUROC,-0.0390,0.0679,3,10,0.102,0.5085,0.5475
+acquisition,MHIST / PHIKON,RIVA-PI (posterior risk),Dev robust Brier,-0.0103,0.0330,4,10,0.348,0.2514,0.2411
+acquisition,MHIST / PHIKON,RIVA-PI (posterior risk),Dev worst BAcc,-0.0135,0.0258,4,10,0.133,0.4965,0.5100
 acquisition,MHIST / PHIKON,RIVA-CBPI (balanced posterior risk),Outer worst BAcc,-0.0045,0.0275,4,10,0.614,0.5027,0.5072
 acquisition,MHIST / PHIKON,RIVA-CBPI (balanced posterior risk),Outer mean BAcc,-0.0045,0.0275,4,10,0.614,0.5027,0.5072
 acquisition,MHIST / PHIKON,RIVA-CBPI (balanced posterior risk),Outer robust Brier,0.0100,0.0237,5,10,0.218,0.2748,0.2848
@@ -328,6 +496,55 @@ acquisition,MHIST / PHIKON,RIVA-CBPI (balanced posterior risk),Outer mean Brier,
 acquisition,MHIST / PHIKON,RIVA-CBPI (balanced posterior risk),Outer AUROC,-0.0372,0.0701,4,10,0.127,0.5085,0.5457
 acquisition,MHIST / PHIKON,RIVA-CBPI (balanced posterior risk),Dev robust Brier,-0.0090,0.0221,3,10,0.228,0.2514,0.2424
 acquisition,MHIST / PHIKON,RIVA-CBPI (balanced posterior risk),Dev worst BAcc,-0.0120,0.0139,1,10,0.023,0.4965,0.5085
+acquisition,MHIST / PHIKON,RIVA-CB (no repeat),Outer worst BAcc,-0.0091,0.0415,5,10,0.506,0.5027,0.5118
+acquisition,MHIST / PHIKON,RIVA-CB (no repeat),Outer mean BAcc,-0.0091,0.0415,5,10,0.506,0.5027,0.5118
+acquisition,MHIST / PHIKON,RIVA-CB (no repeat),Outer robust Brier,-0.0051,0.0282,5,10,0.580,0.2748,0.2697
+acquisition,MHIST / PHIKON,RIVA-CB (no repeat),Outer mean Brier,-0.0051,0.0282,5,10,0.580,0.2748,0.2697
+acquisition,MHIST / PHIKON,RIVA-CB (no repeat),Outer AUROC,-0.0497,0.0768,2,10,0.071,0.5085,0.5582
+acquisition,MHIST / PHIKON,RIVA-CB (no repeat),Dev robust Brier,-0.0067,0.0216,5,10,0.351,0.2514,0.2447
+acquisition,MHIST / PHIKON,RIVA-CB (no repeat),Dev worst BAcc,-0.0120,0.0274,3,10,0.200,0.4965,0.5085
+acquisition,MHIST / PHIKON,RIVA-PI (no repeat),Outer worst BAcc,-0.0122,0.0368,4,10,0.321,0.5027,0.5149
+acquisition,MHIST / PHIKON,RIVA-PI (no repeat),Outer mean BAcc,-0.0122,0.0368,4,10,0.321,0.5027,0.5149
+acquisition,MHIST / PHIKON,RIVA-PI (no repeat),Outer robust Brier,0.0055,0.0323,7,10,0.606,0.2748,0.2803
+acquisition,MHIST / PHIKON,RIVA-PI (no repeat),Outer mean Brier,0.0055,0.0323,7,10,0.606,0.2748,0.2803
+acquisition,MHIST / PHIKON,RIVA-PI (no repeat),Outer AUROC,-0.0634,0.0756,1,10,0.026,0.5085,0.5719
+acquisition,MHIST / PHIKON,RIVA-PI (no repeat),Dev robust Brier,-0.0091,0.0351,4,10,0.433,0.2514,0.2423
+acquisition,MHIST / PHIKON,RIVA-PI (no repeat),Dev worst BAcc,-0.0130,0.0291,3,10,0.191,0.4965,0.5095
+acquisition,MHIST / PHIKON,RIVA-CBPI (no repeat),Outer worst BAcc,-0.0136,0.0275,4,10,0.153,0.5027,0.5162
+acquisition,MHIST / PHIKON,RIVA-CBPI (no repeat),Outer mean BAcc,-0.0136,0.0275,4,10,0.153,0.5027,0.5162
+acquisition,MHIST / PHIKON,RIVA-CBPI (no repeat),Outer robust Brier,-0.0002,0.0191,7,10,0.971,0.2748,0.2746
+acquisition,MHIST / PHIKON,RIVA-CBPI (no repeat),Outer mean Brier,-0.0002,0.0191,7,10,0.971,0.2748,0.2746
+acquisition,MHIST / PHIKON,RIVA-CBPI (no repeat),Outer AUROC,-0.0609,0.0448,0,10,0.002,0.5085,0.5694
+acquisition,MHIST / PHIKON,RIVA-CBPI (no repeat),Dev robust Brier,-0.0139,0.0250,2,10,0.113,0.2514,0.2375
+acquisition,MHIST / PHIKON,RIVA-CBPI (no repeat),Dev worst BAcc,-0.0131,0.0231,4,10,0.105,0.4965,0.5097
+acquisition,MHIST / PHIKON,RIVA-BR,Outer worst BAcc,-0.0272,0.0316,2,10,0.023,0.5027,0.5299
+acquisition,MHIST / PHIKON,RIVA-BR,Outer mean BAcc,-0.0272,0.0316,2,10,0.023,0.5027,0.5299
+acquisition,MHIST / PHIKON,RIVA-BR,Outer robust Brier,-0.0068,0.0284,5,10,0.466,0.2748,0.2680
+acquisition,MHIST / PHIKON,RIVA-BR,Outer mean Brier,-0.0068,0.0284,5,10,0.466,0.2748,0.2680
+acquisition,MHIST / PHIKON,RIVA-BR,Outer AUROC,-0.0570,0.0648,2,10,0.021,0.5085,0.5655
+acquisition,MHIST / PHIKON,RIVA-BR,Dev robust Brier,-0.0178,0.0285,3,10,0.080,0.2514,0.2336
+acquisition,MHIST / PHIKON,RIVA-BR,Dev worst BAcc,-0.0300,0.0285,2,10,0.009,0.4965,0.5265
+acquisition,MHIST / PHIKON,RIVA-BR (cheap channel),Outer worst BAcc,-0.0252,0.0477,3,10,0.129,0.5027,0.5279
+acquisition,MHIST / PHIKON,RIVA-BR (cheap channel),Outer mean BAcc,-0.0252,0.0477,3,10,0.129,0.5027,0.5279
+acquisition,MHIST / PHIKON,RIVA-BR (cheap channel),Outer robust Brier,-0.0117,0.0377,3,10,0.353,0.2748,0.2631
+acquisition,MHIST / PHIKON,RIVA-BR (cheap channel),Outer mean Brier,-0.0117,0.0377,3,10,0.353,0.2748,0.2631
+acquisition,MHIST / PHIKON,RIVA-BR (cheap channel),Outer AUROC,-0.0524,0.0784,3,10,0.064,0.5085,0.5609
+acquisition,MHIST / PHIKON,RIVA-BR (cheap channel),Dev robust Brier,-0.0206,0.0351,3,10,0.097,0.2514,0.2309
+acquisition,MHIST / PHIKON,RIVA-BR (cheap channel),Dev worst BAcc,-0.0325,0.0420,1,10,0.037,0.4965,0.5290
+acquisition,MHIST / PHIKON,RIVA-BR (direct screen),Outer worst BAcc,-0.0244,0.0367,4,10,0.064,0.5027,0.5271
+acquisition,MHIST / PHIKON,RIVA-BR (direct screen),Outer mean BAcc,-0.0244,0.0367,4,10,0.064,0.5027,0.5271
+acquisition,MHIST / PHIKON,RIVA-BR (direct screen),Outer robust Brier,-0.0070,0.0327,4,10,0.519,0.2748,0.2679
+acquisition,MHIST / PHIKON,RIVA-BR (direct screen),Outer mean Brier,-0.0070,0.0327,4,10,0.519,0.2748,0.2679
+acquisition,MHIST / PHIKON,RIVA-BR (direct screen),Outer AUROC,-0.0469,0.0769,3,10,0.086,0.5085,0.5554
+acquisition,MHIST / PHIKON,RIVA-BR (direct screen),Dev robust Brier,-0.0161,0.0276,3,10,0.098,0.2514,0.2353
+acquisition,MHIST / PHIKON,RIVA-BR (direct screen),Dev worst BAcc,-0.0321,0.0384,1,10,0.027,0.4965,0.5286
+acquisition,MHIST / PHIKON,"RIVA-BR (direct screen, no repeat)",Outer worst BAcc,-0.0321,0.0364,3,10,0.021,0.5027,0.5347
+acquisition,MHIST / PHIKON,"RIVA-BR (direct screen, no repeat)",Outer mean BAcc,-0.0321,0.0364,3,10,0.021,0.5027,0.5347
+acquisition,MHIST / PHIKON,"RIVA-BR (direct screen, no repeat)",Outer robust Brier,-0.0090,0.0356,5,10,0.445,0.2748,0.2659
+acquisition,MHIST / PHIKON,"RIVA-BR (direct screen, no repeat)",Outer mean Brier,-0.0090,0.0356,5,10,0.445,0.2748,0.2659
+acquisition,MHIST / PHIKON,"RIVA-BR (direct screen, no repeat)",Outer AUROC,-0.0590,0.0704,3,10,0.026,0.5085,0.5675
+acquisition,MHIST / PHIKON,"RIVA-BR (direct screen, no repeat)",Dev robust Brier,-0.0215,0.0343,2,10,0.079,0.2514,0.2299
+acquisition,MHIST / PHIKON,"RIVA-BR (direct screen, no repeat)",Dev worst BAcc,-0.0348,0.0264,1,10,0.002,0.4965,0.5313
 acquisition,MHIST / DINOv2,Random,Outer worst BAcc,-0.0313,0.0567,1,10,0.115,0.6239,0.6552
 acquisition,MHIST / DINOv2,Random,Outer mean BAcc,-0.0313,0.0567,1,10,0.115,0.6239,0.6552
 acquisition,MHIST / DINOv2,Random,Outer robust Brier,-0.0128,0.0337,2,10,0.262,0.2243,0.2115
@@ -426,6 +643,34 @@ acquisition,MHIST / DINOv2,RIVA-L + EB cert,Outer mean Brier,-0.0158,0.0210,3,10
 acquisition,MHIST / DINOv2,RIVA-L + EB cert,Outer AUROC,-0.0323,0.0471,3,10,0.058,0.7051,0.7374
 acquisition,MHIST / DINOv2,RIVA-L + EB cert,Dev robust Brier,-0.0199,0.0229,1,10,0.022,0.2037,0.1838
 acquisition,MHIST / DINOv2,RIVA-L + EB cert,Dev worst BAcc,-0.0283,0.0479,1,10,0.095,0.6359,0.6642
+acquisition,MHIST / DINOv2,BAIT (V-optimal),Outer worst BAcc,-0.0364,0.0638,4,10,0.104,0.6239,0.6603
+acquisition,MHIST / DINOv2,BAIT (V-optimal),Outer mean BAcc,-0.0364,0.0638,4,10,0.104,0.6239,0.6603
+acquisition,MHIST / DINOv2,BAIT (V-optimal),Outer robust Brier,-0.0101,0.0302,4,10,0.317,0.2243,0.2142
+acquisition,MHIST / DINOv2,BAIT (V-optimal),Outer mean Brier,-0.0101,0.0302,4,10,0.317,0.2243,0.2142
+acquisition,MHIST / DINOv2,BAIT (V-optimal),Outer AUROC,-0.0766,0.0666,1,10,0.005,0.7051,0.7818
+acquisition,MHIST / DINOv2,BAIT (V-optimal),Dev robust Brier,-0.0271,0.0245,2,10,0.007,0.2037,0.1766
+acquisition,MHIST / DINOv2,BAIT (V-optimal),Dev worst BAcc,-0.0432,0.0718,3,10,0.090,0.6359,0.6791
+acquisition,MHIST / DINOv2,EPIG,Outer worst BAcc,-0.0048,0.0534,4,10,0.782,0.6239,0.6287
+acquisition,MHIST / DINOv2,EPIG,Outer mean BAcc,-0.0048,0.0534,4,10,0.782,0.6239,0.6287
+acquisition,MHIST / DINOv2,EPIG,Outer robust Brier,0.0380,0.0259,9,10,0.001,0.2243,0.2623
+acquisition,MHIST / DINOv2,EPIG,Outer mean Brier,0.0380,0.0259,9,10,0.001,0.2243,0.2623
+acquisition,MHIST / DINOv2,EPIG,Outer AUROC,0.0226,0.0727,5,10,0.351,0.7051,0.6825
+acquisition,MHIST / DINOv2,EPIG,Dev robust Brier,0.0519,0.0297,10,10,0.000,0.2037,0.2556
+acquisition,MHIST / DINOv2,EPIG,Dev worst BAcc,-0.0135,0.0629,4,10,0.514,0.6359,0.6494
+acquisition,MHIST / DINOv2,RIVA-CB (balanced risk),Outer worst BAcc,-0.0368,0.0571,2,10,0.072,0.6239,0.6607
+acquisition,MHIST / DINOv2,RIVA-CB (balanced risk),Outer mean BAcc,-0.0368,0.0571,2,10,0.072,0.6239,0.6607
+acquisition,MHIST / DINOv2,RIVA-CB (balanced risk),Outer robust Brier,-0.0091,0.0279,3,10,0.330,0.2243,0.2152
+acquisition,MHIST / DINOv2,RIVA-CB (balanced risk),Outer mean Brier,-0.0091,0.0279,3,10,0.330,0.2243,0.2152
+acquisition,MHIST / DINOv2,RIVA-CB (balanced risk),Outer AUROC,-0.0279,0.0662,3,10,0.215,0.7051,0.7330
+acquisition,MHIST / DINOv2,RIVA-CB (balanced risk),Dev robust Brier,-0.0072,0.0218,2,10,0.321,0.2037,0.1965
+acquisition,MHIST / DINOv2,RIVA-CB (balanced risk),Dev worst BAcc,-0.0504,0.0543,1,10,0.017,0.6359,0.6863
+acquisition,MHIST / DINOv2,RIVA-PI (posterior risk),Outer worst BAcc,-0.0471,0.0584,4,10,0.031,0.6239,0.6709
+acquisition,MHIST / DINOv2,RIVA-PI (posterior risk),Outer mean BAcc,-0.0471,0.0584,4,10,0.031,0.6239,0.6709
+acquisition,MHIST / DINOv2,RIVA-PI (posterior risk),Outer robust Brier,-0.0116,0.0240,4,10,0.161,0.2243,0.2127
+acquisition,MHIST / DINOv2,RIVA-PI (posterior risk),Outer mean Brier,-0.0116,0.0240,4,10,0.161,0.2243,0.2127
+acquisition,MHIST / DINOv2,RIVA-PI (posterior risk),Outer AUROC,-0.0518,0.0528,1,10,0.013,0.7051,0.7569
+acquisition,MHIST / DINOv2,RIVA-PI (posterior risk),Dev robust Brier,-0.0179,0.0281,3,10,0.075,0.2037,0.1858
+acquisition,MHIST / DINOv2,RIVA-PI (posterior risk),Dev worst BAcc,-0.0535,0.0640,2,10,0.027,0.6359,0.6894
 acquisition,MHIST / DINOv2,RIVA-CBPI (balanced posterior risk),Outer worst BAcc,-0.0502,0.0515,3,10,0.013,0.6239,0.6741
 acquisition,MHIST / DINOv2,RIVA-CBPI (balanced posterior risk),Outer mean BAcc,-0.0502,0.0515,3,10,0.013,0.6239,0.6741
 acquisition,MHIST / DINOv2,RIVA-CBPI (balanced posterior risk),Outer robust Brier,-0.0079,0.0142,2,10,0.114,0.2243,0.2164
@@ -433,6 +678,55 @@ acquisition,MHIST / DINOv2,RIVA-CBPI (balanced posterior risk),Outer mean Brier,
 acquisition,MHIST / DINOv2,RIVA-CBPI (balanced posterior risk),Outer AUROC,-0.0515,0.0490,1,10,0.009,0.7051,0.7567
 acquisition,MHIST / DINOv2,RIVA-CBPI (balanced posterior risk),Dev robust Brier,-0.0080,0.0186,6,10,0.206,0.2037,0.1957
 acquisition,MHIST / DINOv2,RIVA-CBPI (balanced posterior risk),Dev worst BAcc,-0.0544,0.0710,4,10,0.039,0.6359,0.6903
+acquisition,MHIST / DINOv2,RIVA-CB (no repeat),Outer worst BAcc,-0.0358,0.0445,3,10,0.032,0.6239,0.6597
+acquisition,MHIST / DINOv2,RIVA-CB (no repeat),Outer mean BAcc,-0.0358,0.0445,3,10,0.032,0.6239,0.6597
+acquisition,MHIST / DINOv2,RIVA-CB (no repeat),Outer robust Brier,-0.0073,0.0242,4,10,0.368,0.2243,0.2171
+acquisition,MHIST / DINOv2,RIVA-CB (no repeat),Outer mean Brier,-0.0073,0.0242,4,10,0.368,0.2243,0.2171
+acquisition,MHIST / DINOv2,RIVA-CB (no repeat),Outer AUROC,-0.0321,0.0589,4,10,0.119,0.7051,0.7372
+acquisition,MHIST / DINOv2,RIVA-CB (no repeat),Dev robust Brier,-0.0093,0.0226,4,10,0.224,0.2037,0.1944
+acquisition,MHIST / DINOv2,RIVA-CB (no repeat),Dev worst BAcc,-0.0429,0.0454,2,10,0.015,0.6359,0.6788
+acquisition,MHIST / DINOv2,RIVA-PI (no repeat),Outer worst BAcc,-0.0416,0.0529,3,10,0.035,0.6239,0.6654
+acquisition,MHIST / DINOv2,RIVA-PI (no repeat),Outer mean BAcc,-0.0416,0.0529,3,10,0.035,0.6239,0.6654
+acquisition,MHIST / DINOv2,RIVA-PI (no repeat),Outer robust Brier,-0.0100,0.0245,4,10,0.227,0.2243,0.2143
+acquisition,MHIST / DINOv2,RIVA-PI (no repeat),Outer mean Brier,-0.0100,0.0245,4,10,0.227,0.2243,0.2143
+acquisition,MHIST / DINOv2,RIVA-PI (no repeat),Outer AUROC,-0.0533,0.0552,1,10,0.014,0.7051,0.7584
+acquisition,MHIST / DINOv2,RIVA-PI (no repeat),Dev robust Brier,-0.0183,0.0258,3,10,0.051,0.2037,0.1854
+acquisition,MHIST / DINOv2,RIVA-PI (no repeat),Dev worst BAcc,-0.0482,0.0551,3,10,0.022,0.6359,0.6841
+acquisition,MHIST / DINOv2,RIVA-CBPI (no repeat),Outer worst BAcc,-0.0536,0.0597,3,10,0.019,0.6239,0.6775
+acquisition,MHIST / DINOv2,RIVA-CBPI (no repeat),Outer mean BAcc,-0.0536,0.0597,3,10,0.019,0.6239,0.6775
+acquisition,MHIST / DINOv2,RIVA-CBPI (no repeat),Outer robust Brier,-0.0099,0.0203,4,10,0.156,0.2243,0.2144
+acquisition,MHIST / DINOv2,RIVA-CBPI (no repeat),Outer mean Brier,-0.0099,0.0203,4,10,0.156,0.2243,0.2144
+acquisition,MHIST / DINOv2,RIVA-CBPI (no repeat),Outer AUROC,-0.0564,0.0593,1,10,0.015,0.7051,0.7616
+acquisition,MHIST / DINOv2,RIVA-CBPI (no repeat),Dev robust Brier,-0.0108,0.0215,4,10,0.147,0.2037,0.1929
+acquisition,MHIST / DINOv2,RIVA-CBPI (no repeat),Dev worst BAcc,-0.0581,0.0720,4,10,0.031,0.6359,0.6940
+acquisition,MHIST / DINOv2,RIVA-BR,Outer worst BAcc,-0.0690,0.0484,2,10,0.001,0.6239,0.6929
+acquisition,MHIST / DINOv2,RIVA-BR,Outer mean BAcc,-0.0690,0.0484,2,10,0.001,0.6239,0.6929
+acquisition,MHIST / DINOv2,RIVA-BR,Outer robust Brier,-0.0213,0.0228,2,10,0.016,0.2243,0.2030
+acquisition,MHIST / DINOv2,RIVA-BR,Outer mean Brier,-0.0213,0.0228,2,10,0.016,0.2243,0.2030
+acquisition,MHIST / DINOv2,RIVA-BR,Outer AUROC,-0.0752,0.0590,0,10,0.003,0.7051,0.7803
+acquisition,MHIST / DINOv2,RIVA-BR,Dev robust Brier,-0.0291,0.0241,1,10,0.004,0.2037,0.1746
+acquisition,MHIST / DINOv2,RIVA-BR,Dev worst BAcc,-0.0928,0.0555,0,10,0.001,0.6359,0.7287
+acquisition,MHIST / DINOv2,RIVA-BR (cheap channel),Outer worst BAcc,-0.0658,0.0537,2,10,0.004,0.6239,0.6897
+acquisition,MHIST / DINOv2,RIVA-BR (cheap channel),Outer mean BAcc,-0.0658,0.0537,2,10,0.004,0.6239,0.6897
+acquisition,MHIST / DINOv2,RIVA-BR (cheap channel),Outer robust Brier,-0.0212,0.0259,2,10,0.030,0.2243,0.2031
+acquisition,MHIST / DINOv2,RIVA-BR (cheap channel),Outer mean Brier,-0.0212,0.0259,2,10,0.030,0.2243,0.2031
+acquisition,MHIST / DINOv2,RIVA-BR (cheap channel),Outer AUROC,-0.0764,0.0652,2,10,0.005,0.7051,0.7815
+acquisition,MHIST / DINOv2,RIVA-BR (cheap channel),Dev robust Brier,-0.0337,0.0250,1,10,0.002,0.2037,0.1700
+acquisition,MHIST / DINOv2,RIVA-BR (cheap channel),Dev worst BAcc,-0.0875,0.0712,2,10,0.004,0.6359,0.7235
+acquisition,MHIST / DINOv2,RIVA-BR (direct screen),Outer worst BAcc,-0.0595,0.0575,1,10,0.010,0.6239,0.6834
+acquisition,MHIST / DINOv2,RIVA-BR (direct screen),Outer mean BAcc,-0.0595,0.0575,1,10,0.010,0.6239,0.6834
+acquisition,MHIST / DINOv2,RIVA-BR (direct screen),Outer robust Brier,-0.0148,0.0277,4,10,0.124,0.2243,0.2095
+acquisition,MHIST / DINOv2,RIVA-BR (direct screen),Outer mean Brier,-0.0148,0.0277,4,10,0.124,0.2243,0.2095
+acquisition,MHIST / DINOv2,RIVA-BR (direct screen),Outer AUROC,-0.0691,0.0652,1,10,0.008,0.7051,0.7743
+acquisition,MHIST / DINOv2,RIVA-BR (direct screen),Dev robust Brier,-0.0278,0.0230,1,10,0.004,0.2037,0.1759
+acquisition,MHIST / DINOv2,RIVA-BR (direct screen),Dev worst BAcc,-0.0850,0.0568,1,10,0.001,0.6359,0.7209
+acquisition,MHIST / DINOv2,"RIVA-BR (direct screen, no repeat)",Outer worst BAcc,-0.0645,0.0577,2,10,0.006,0.6239,0.6884
+acquisition,MHIST / DINOv2,"RIVA-BR (direct screen, no repeat)",Outer mean BAcc,-0.0645,0.0577,2,10,0.006,0.6239,0.6884
+acquisition,MHIST / DINOv2,"RIVA-BR (direct screen, no repeat)",Outer robust Brier,-0.0161,0.0258,3,10,0.080,0.2243,0.2082
+acquisition,MHIST / DINOv2,"RIVA-BR (direct screen, no repeat)",Outer mean Brier,-0.0161,0.0258,3,10,0.080,0.2243,0.2082
+acquisition,MHIST / DINOv2,"RIVA-BR (direct screen, no repeat)",Outer AUROC,-0.0714,0.0647,2,10,0.007,0.7051,0.7766
+acquisition,MHIST / DINOv2,"RIVA-BR (direct screen, no repeat)",Dev robust Brier,-0.0252,0.0214,0,10,0.005,0.2037,0.1785
+acquisition,MHIST / DINOv2,"RIVA-BR (direct screen, no repeat)",Dev worst BAcc,-0.0812,0.0584,1,10,0.002,0.6359,0.7171
 acquisition,PCam / DINOv2,Random,Outer worst BAcc,-0.0307,0.0221,1,10,0.002,0.6876,0.7183
 acquisition,PCam / DINOv2,Random,Outer mean BAcc,-0.0307,0.0221,1,10,0.002,0.6876,0.7183
 acquisition,PCam / DINOv2,Random,Outer robust Brier,-0.0171,0.0160,1,10,0.008,0.2133,0.1961
@@ -531,34 +825,34 @@ acquisition,PCam / DINOv2,RIVA-L + EB cert,Outer mean Brier,-0.0298,0.0163,0,10,
 acquisition,PCam / DINOv2,RIVA-L + EB cert,Outer AUROC,-0.0544,0.0190,0,10,0.000,0.7669,0.8213
 acquisition,PCam / DINOv2,RIVA-L + EB cert,Dev robust Brier,-0.0215,0.0174,0,10,0.004,0.2073,0.1858
 acquisition,PCam / DINOv2,RIVA-L + EB cert,Dev worst BAcc,-0.0409,0.0253,0,10,0.001,0.6970,0.7379
-acquisition,PCam / DINOv2,BAIT (V-optimal),Outer worst BAcc,-0.0019,0.0000,0,1,NA,0.6876,0.7171
-acquisition,PCam / DINOv2,BAIT (V-optimal),Outer mean BAcc,-0.0019,0.0000,0,1,NA,0.6876,0.7171
-acquisition,PCam / DINOv2,BAIT (V-optimal),Outer robust Brier,0.0050,0.0000,1,1,NA,0.2133,0.2080
-acquisition,PCam / DINOv2,BAIT (V-optimal),Outer mean Brier,0.0050,0.0000,1,1,NA,0.2133,0.2080
-acquisition,PCam / DINOv2,BAIT (V-optimal),Outer AUROC,-0.0083,0.0000,0,1,NA,0.7669,0.7915
-acquisition,PCam / DINOv2,BAIT (V-optimal),Dev robust Brier,0.0140,0.0000,1,1,NA,0.2073,0.1990
-acquisition,PCam / DINOv2,BAIT (V-optimal),Dev worst BAcc,-0.0086,0.0000,0,1,NA,0.6970,0.7335
-acquisition,PCam / DINOv2,EPIG,Outer worst BAcc,0.0145,0.0000,1,1,NA,0.6876,0.7007
-acquisition,PCam / DINOv2,EPIG,Outer mean BAcc,0.0145,0.0000,1,1,NA,0.6876,0.7007
-acquisition,PCam / DINOv2,EPIG,Outer robust Brier,-0.0024,0.0000,0,1,NA,0.2133,0.2006
-acquisition,PCam / DINOv2,EPIG,Outer mean Brier,-0.0024,0.0000,0,1,NA,0.2133,0.2006
-acquisition,PCam / DINOv2,EPIG,Outer AUROC,-0.0028,0.0000,0,1,NA,0.7669,0.7860
-acquisition,PCam / DINOv2,EPIG,Dev robust Brier,0.0100,0.0000,1,1,NA,0.2073,0.1950
-acquisition,PCam / DINOv2,EPIG,Dev worst BAcc,0.0100,0.0000,1,1,NA,0.6970,0.7149
-acquisition,PCam / DINOv2,RIVA-CB (balanced risk),Outer worst BAcc,-0.0433,0.0000,0,1,NA,0.6876,0.7585
-acquisition,PCam / DINOv2,RIVA-CB (balanced risk),Outer mean BAcc,-0.0433,0.0000,0,1,NA,0.6876,0.7585
-acquisition,PCam / DINOv2,RIVA-CB (balanced risk),Outer robust Brier,-0.0317,0.0000,0,1,NA,0.2133,0.1713
-acquisition,PCam / DINOv2,RIVA-CB (balanced risk),Outer mean Brier,-0.0317,0.0000,0,1,NA,0.2133,0.1713
-acquisition,PCam / DINOv2,RIVA-CB (balanced risk),Outer AUROC,-0.0597,0.0000,0,1,NA,0.7669,0.8430
-acquisition,PCam / DINOv2,RIVA-CB (balanced risk),Dev robust Brier,-0.0186,0.0000,0,1,NA,0.2073,0.1664
-acquisition,PCam / DINOv2,RIVA-CB (balanced risk),Dev worst BAcc,-0.0402,0.0000,0,1,NA,0.6970,0.7652
-acquisition,PCam / DINOv2,RIVA-PI (posterior risk),Outer worst BAcc,-0.0334,0.0000,0,1,NA,0.6876,0.7485
-acquisition,PCam / DINOv2,RIVA-PI (posterior risk),Outer mean BAcc,-0.0334,0.0000,0,1,NA,0.6876,0.7485
-acquisition,PCam / DINOv2,RIVA-PI (posterior risk),Outer robust Brier,-0.0127,0.0000,0,1,NA,0.2133,0.1903
-acquisition,PCam / DINOv2,RIVA-PI (posterior risk),Outer mean Brier,-0.0127,0.0000,0,1,NA,0.2133,0.1903
-acquisition,PCam / DINOv2,RIVA-PI (posterior risk),Outer AUROC,-0.0437,0.0000,0,1,NA,0.7669,0.8270
-acquisition,PCam / DINOv2,RIVA-PI (posterior risk),Dev robust Brier,0.0066,0.0000,1,1,NA,0.2073,0.1916
-acquisition,PCam / DINOv2,RIVA-PI (posterior risk),Dev worst BAcc,-0.0156,0.0000,0,1,NA,0.6970,0.7405
+acquisition,PCam / DINOv2,BAIT (V-optimal),Outer worst BAcc,-0.0620,0.0358,0,10,0.000,0.6876,0.7497
+acquisition,PCam / DINOv2,BAIT (V-optimal),Outer mean BAcc,-0.0620,0.0358,0,10,0.000,0.6876,0.7497
+acquisition,PCam / DINOv2,BAIT (V-optimal),Outer robust Brier,-0.0291,0.0231,1,10,0.003,0.2133,0.1842
+acquisition,PCam / DINOv2,BAIT (V-optimal),Outer mean Brier,-0.0291,0.0231,1,10,0.003,0.2133,0.1842
+acquisition,PCam / DINOv2,BAIT (V-optimal),Outer AUROC,-0.0623,0.0347,0,10,0.000,0.7669,0.8292
+acquisition,PCam / DINOv2,BAIT (V-optimal),Dev robust Brier,-0.0286,0.0254,1,10,0.006,0.2073,0.1787
+acquisition,PCam / DINOv2,BAIT (V-optimal),Dev worst BAcc,-0.0596,0.0343,0,10,0.000,0.6970,0.7566
+acquisition,PCam / DINOv2,EPIG,Outer worst BAcc,-0.0490,0.0372,1,10,0.002,0.6876,0.7366
+acquisition,PCam / DINOv2,EPIG,Outer mean BAcc,-0.0490,0.0372,1,10,0.002,0.6876,0.7366
+acquisition,PCam / DINOv2,EPIG,Outer robust Brier,-0.0301,0.0240,1,10,0.003,0.2133,0.1831
+acquisition,PCam / DINOv2,EPIG,Outer mean Brier,-0.0301,0.0240,1,10,0.003,0.2133,0.1831
+acquisition,PCam / DINOv2,EPIG,Outer AUROC,-0.0525,0.0349,0,10,0.001,0.7669,0.8195
+acquisition,PCam / DINOv2,EPIG,Dev robust Brier,-0.0264,0.0254,1,10,0.009,0.2073,0.1809
+acquisition,PCam / DINOv2,EPIG,Dev worst BAcc,-0.0454,0.0350,1,10,0.003,0.6970,0.7423
+acquisition,PCam / DINOv2,RIVA-CB (balanced risk),Outer worst BAcc,-0.0542,0.0270,0,10,0.000,0.6876,0.7418
+acquisition,PCam / DINOv2,RIVA-CB (balanced risk),Outer mean BAcc,-0.0542,0.0270,0,10,0.000,0.6876,0.7418
+acquisition,PCam / DINOv2,RIVA-CB (balanced risk),Outer robust Brier,-0.0309,0.0193,0,10,0.001,0.2133,0.1824
+acquisition,PCam / DINOv2,RIVA-CB (balanced risk),Outer mean Brier,-0.0309,0.0193,0,10,0.001,0.2133,0.1824
+acquisition,PCam / DINOv2,RIVA-CB (balanced risk),Outer AUROC,-0.0562,0.0223,0,10,0.000,0.7669,0.8231
+acquisition,PCam / DINOv2,RIVA-CB (balanced risk),Dev robust Brier,-0.0272,0.0205,0,10,0.002,0.2073,0.1801
+acquisition,PCam / DINOv2,RIVA-CB (balanced risk),Dev worst BAcc,-0.0462,0.0303,0,10,0.001,0.6970,0.7432
+acquisition,PCam / DINOv2,RIVA-PI (posterior risk),Outer worst BAcc,-0.0668,0.0278,0,10,0.000,0.6876,0.7544
+acquisition,PCam / DINOv2,RIVA-PI (posterior risk),Outer mean BAcc,-0.0668,0.0278,0,10,0.000,0.6876,0.7544
+acquisition,PCam / DINOv2,RIVA-PI (posterior risk),Outer robust Brier,-0.0319,0.0180,0,10,0.000,0.2133,0.1813
+acquisition,PCam / DINOv2,RIVA-PI (posterior risk),Outer mean Brier,-0.0319,0.0180,0,10,0.000,0.2133,0.1813
+acquisition,PCam / DINOv2,RIVA-PI (posterior risk),Outer AUROC,-0.0687,0.0245,0,10,0.000,0.7669,0.8356
+acquisition,PCam / DINOv2,RIVA-PI (posterior risk),Dev robust Brier,-0.0210,0.0208,1,10,0.011,0.2073,0.1863
+acquisition,PCam / DINOv2,RIVA-PI (posterior risk),Dev worst BAcc,-0.0503,0.0291,0,10,0.000,0.6970,0.7472
 acquisition,PCam / DINOv2,RIVA-CBPI (balanced posterior risk),Outer worst BAcc,-0.0652,0.0233,0,10,0.000,0.6876,0.7528
 acquisition,PCam / DINOv2,RIVA-CBPI (balanced posterior risk),Outer mean BAcc,-0.0652,0.0233,0,10,0.000,0.6876,0.7528
 acquisition,PCam / DINOv2,RIVA-CBPI (balanced posterior risk),Outer robust Brier,-0.0301,0.0180,1,10,0.000,0.2133,0.1832
@@ -566,6 +860,90 @@ acquisition,PCam / DINOv2,RIVA-CBPI (balanced posterior risk),Outer mean Brier,-
 acquisition,PCam / DINOv2,RIVA-CBPI (balanced posterior risk),Outer AUROC,-0.0676,0.0248,0,10,0.000,0.7669,0.8346
 acquisition,PCam / DINOv2,RIVA-CBPI (balanced posterior risk),Dev robust Brier,-0.0213,0.0210,2,10,0.011,0.2073,0.1860
 acquisition,PCam / DINOv2,RIVA-CBPI (balanced posterior risk),Dev worst BAcc,-0.0489,0.0287,0,10,0.000,0.6970,0.7459
+acquisition,PCam / DINOv2,RIVA-CB (no repeat),Outer worst BAcc,-0.0542,0.0270,0,10,0.000,0.6876,0.7418
+acquisition,PCam / DINOv2,RIVA-CB (no repeat),Outer mean BAcc,-0.0542,0.0270,0,10,0.000,0.6876,0.7418
+acquisition,PCam / DINOv2,RIVA-CB (no repeat),Outer robust Brier,-0.0309,0.0193,0,10,0.001,0.2133,0.1824
+acquisition,PCam / DINOv2,RIVA-CB (no repeat),Outer mean Brier,-0.0309,0.0193,0,10,0.001,0.2133,0.1824
+acquisition,PCam / DINOv2,RIVA-CB (no repeat),Outer AUROC,-0.0562,0.0223,0,10,0.000,0.7669,0.8231
+acquisition,PCam / DINOv2,RIVA-CB (no repeat),Dev robust Brier,-0.0272,0.0205,0,10,0.002,0.2073,0.1801
+acquisition,PCam / DINOv2,RIVA-CB (no repeat),Dev worst BAcc,-0.0462,0.0303,0,10,0.001,0.6970,0.7432
+acquisition,PCam / DINOv2,RIVA-PI (no repeat),Outer worst BAcc,-0.0668,0.0278,0,10,0.000,0.6876,0.7544
+acquisition,PCam / DINOv2,RIVA-PI (no repeat),Outer mean BAcc,-0.0668,0.0278,0,10,0.000,0.6876,0.7544
+acquisition,PCam / DINOv2,RIVA-PI (no repeat),Outer robust Brier,-0.0319,0.0180,0,10,0.000,0.2133,0.1813
+acquisition,PCam / DINOv2,RIVA-PI (no repeat),Outer mean Brier,-0.0319,0.0180,0,10,0.000,0.2133,0.1813
+acquisition,PCam / DINOv2,RIVA-PI (no repeat),Outer AUROC,-0.0687,0.0245,0,10,0.000,0.7669,0.8356
+acquisition,PCam / DINOv2,RIVA-PI (no repeat),Dev robust Brier,-0.0210,0.0208,1,10,0.011,0.2073,0.1863
+acquisition,PCam / DINOv2,RIVA-PI (no repeat),Dev worst BAcc,-0.0503,0.0291,0,10,0.000,0.6970,0.7472
+acquisition,PCam / DINOv2,RIVA-CBPI (no repeat),Outer worst BAcc,-0.0652,0.0233,0,10,0.000,0.6876,0.7528
+acquisition,PCam / DINOv2,RIVA-CBPI (no repeat),Outer mean BAcc,-0.0652,0.0233,0,10,0.000,0.6876,0.7528
+acquisition,PCam / DINOv2,RIVA-CBPI (no repeat),Outer robust Brier,-0.0301,0.0180,1,10,0.000,0.2133,0.1832
+acquisition,PCam / DINOv2,RIVA-CBPI (no repeat),Outer mean Brier,-0.0301,0.0180,1,10,0.000,0.2133,0.1832
+acquisition,PCam / DINOv2,RIVA-CBPI (no repeat),Outer AUROC,-0.0676,0.0248,0,10,0.000,0.7669,0.8346
+acquisition,PCam / DINOv2,RIVA-CBPI (no repeat),Dev robust Brier,-0.0213,0.0210,2,10,0.011,0.2073,0.1860
+acquisition,PCam / DINOv2,RIVA-CBPI (no repeat),Dev worst BAcc,-0.0489,0.0287,0,10,0.000,0.6970,0.7459
+acquisition,PCam / DINOv2,RIVA-BR,Outer worst BAcc,-0.0438,0.0286,0,10,0.001,0.6876,0.7314
+acquisition,PCam / DINOv2,RIVA-BR,Outer mean BAcc,-0.0438,0.0286,0,10,0.001,0.6876,0.7314
+acquisition,PCam / DINOv2,RIVA-BR,Outer robust Brier,-0.0103,0.0280,3,10,0.276,0.2133,0.2030
+acquisition,PCam / DINOv2,RIVA-BR,Outer mean Brier,-0.0103,0.0280,3,10,0.276,0.2133,0.2030
+acquisition,PCam / DINOv2,RIVA-BR,Outer AUROC,-0.0503,0.0330,0,10,0.001,0.7669,0.8173
+acquisition,PCam / DINOv2,RIVA-BR,Dev robust Brier,-0.0038,0.0248,4,10,0.639,0.2073,0.2035
+acquisition,PCam / DINOv2,RIVA-BR,Dev worst BAcc,-0.0345,0.0310,1,10,0.006,0.6970,0.7315
+acquisition,PCam / DINOv2,RIVA-BR (cheap channel),Outer worst BAcc,-0.0537,0.0216,0,10,0.000,0.6876,0.7413
+acquisition,PCam / DINOv2,RIVA-BR (cheap channel),Outer mean BAcc,-0.0537,0.0216,0,10,0.000,0.6876,0.7413
+acquisition,PCam / DINOv2,RIVA-BR (cheap channel),Outer robust Brier,-0.0222,0.0149,0,10,0.001,0.2133,0.1911
+acquisition,PCam / DINOv2,RIVA-BR (cheap channel),Outer mean Brier,-0.0222,0.0149,0,10,0.001,0.2133,0.1911
+acquisition,PCam / DINOv2,RIVA-BR (cheap channel),Outer AUROC,-0.0570,0.0253,0,10,0.000,0.7669,0.8239
+acquisition,PCam / DINOv2,RIVA-BR (cheap channel),Dev robust Brier,-0.0161,0.0159,2,10,0.011,0.2073,0.1912
+acquisition,PCam / DINOv2,RIVA-BR (cheap channel),Dev worst BAcc,-0.0446,0.0238,0,10,0.000,0.6970,0.7416
+acquisition,PCam / DINOv2,RIVA-BR (direct screen),Outer worst BAcc,-0.0537,0.0216,0,10,0.000,0.6876,0.7413
+acquisition,PCam / DINOv2,RIVA-BR (direct screen),Outer mean BAcc,-0.0537,0.0216,0,10,0.000,0.6876,0.7413
+acquisition,PCam / DINOv2,RIVA-BR (direct screen),Outer robust Brier,-0.0222,0.0149,0,10,0.001,0.2133,0.1911
+acquisition,PCam / DINOv2,RIVA-BR (direct screen),Outer mean Brier,-0.0222,0.0149,0,10,0.001,0.2133,0.1911
+acquisition,PCam / DINOv2,RIVA-BR (direct screen),Outer AUROC,-0.0570,0.0253,0,10,0.000,0.7669,0.8239
+acquisition,PCam / DINOv2,RIVA-BR (direct screen),Dev robust Brier,-0.0161,0.0159,2,10,0.011,0.2073,0.1912
+acquisition,PCam / DINOv2,RIVA-BR (direct screen),Dev worst BAcc,-0.0446,0.0238,0,10,0.000,0.6970,0.7416
+acquisition,PCam / DINOv2,"RIVA-BR (direct screen, no repeat)",Outer worst BAcc,-0.0537,0.0216,0,10,0.000,0.6876,0.7413
+acquisition,PCam / DINOv2,"RIVA-BR (direct screen, no repeat)",Outer mean BAcc,-0.0537,0.0216,0,10,0.000,0.6876,0.7413
+acquisition,PCam / DINOv2,"RIVA-BR (direct screen, no repeat)",Outer robust Brier,-0.0222,0.0149,0,10,0.001,0.2133,0.1911
+acquisition,PCam / DINOv2,"RIVA-BR (direct screen, no repeat)",Outer mean Brier,-0.0222,0.0149,0,10,0.001,0.2133,0.1911
+acquisition,PCam / DINOv2,"RIVA-BR (direct screen, no repeat)",Outer AUROC,-0.0570,0.0253,0,10,0.000,0.7669,0.8239
+acquisition,PCam / DINOv2,"RIVA-BR (direct screen, no repeat)",Dev robust Brier,-0.0161,0.0159,2,10,0.011,0.2073,0.1912
+acquisition,PCam / DINOv2,"RIVA-BR (direct screen, no repeat)",Dev worst BAcc,-0.0446,0.0238,0,10,0.000,0.6970,0.7416
+acquisition,PCam / DINOv2,riva_br_mean,Outer worst BAcc,-0.0240,0.0000,0,1,NA,0.6876,0.7392
+acquisition,PCam / DINOv2,riva_br_mean,Outer mean BAcc,-0.0240,0.0000,0,1,NA,0.6876,0.7392
+acquisition,PCam / DINOv2,riva_br_mean,Outer robust Brier,-0.0109,0.0000,0,1,NA,0.2133,0.1920
+acquisition,PCam / DINOv2,riva_br_mean,Outer mean Brier,-0.0109,0.0000,0,1,NA,0.2133,0.1920
+acquisition,PCam / DINOv2,riva_br_mean,Outer AUROC,-0.0445,0.0000,0,1,NA,0.7669,0.8278
+acquisition,PCam / DINOv2,riva_br_mean,Dev robust Brier,0.0007,0.0000,1,1,NA,0.2073,0.1857
+acquisition,PCam / DINOv2,riva_br_mean,Dev worst BAcc,-0.0171,0.0000,0,1,NA,0.6970,0.7420
+acquisition,PCam / DINOv2,riva_br_nr,Outer worst BAcc,-0.0179,0.0000,0,1,NA,0.6876,0.7330
+acquisition,PCam / DINOv2,riva_br_nr,Outer mean BAcc,-0.0179,0.0000,0,1,NA,0.6876,0.7330
+acquisition,PCam / DINOv2,riva_br_nr,Outer robust Brier,0.0022,0.0000,1,1,NA,0.2133,0.2051
+acquisition,PCam / DINOv2,riva_br_nr,Outer mean Brier,0.0022,0.0000,1,1,NA,0.2133,0.2051
+acquisition,PCam / DINOv2,riva_br_nr,Outer AUROC,-0.0250,0.0000,0,1,NA,0.7669,0.8083
+acquisition,PCam / DINOv2,riva_br_nr,Dev robust Brier,0.0206,0.0000,1,1,NA,0.2073,0.2056
+acquisition,PCam / DINOv2,riva_br_nr,Dev worst BAcc,-0.0071,0.0000,0,1,NA,0.6970,0.7320
+acquisition,PCam / DINOv2,RIVA-BR (probit),Outer worst BAcc,0.0500,0.0000,1,1,NA,0.6876,0.6651
+acquisition,PCam / DINOv2,RIVA-BR (probit),Outer mean BAcc,0.0500,0.0000,1,1,NA,0.6876,0.6651
+acquisition,PCam / DINOv2,RIVA-BR (probit),Outer robust Brier,0.0536,0.0000,1,1,NA,0.2133,0.2566
+acquisition,PCam / DINOv2,RIVA-BR (probit),Outer mean Brier,0.0536,0.0000,1,1,NA,0.2133,0.2566
+acquisition,PCam / DINOv2,RIVA-BR (probit),Outer AUROC,0.0554,0.0000,1,1,NA,0.7669,0.7279
+acquisition,PCam / DINOv2,RIVA-BR (probit),Dev robust Brier,0.0761,0.0000,1,1,NA,0.2073,0.2611
+acquisition,PCam / DINOv2,RIVA-BR (probit),Dev worst BAcc,0.0729,0.0000,1,1,NA,0.6970,0.6520
+acquisition,PCam / DINOv2,RIVA-BR (shortlist),Outer worst BAcc,-0.0102,0.0000,0,1,NA,0.6876,0.7253
+acquisition,PCam / DINOv2,RIVA-BR (shortlist),Outer mean BAcc,-0.0102,0.0000,0,1,NA,0.6876,0.7253
+acquisition,PCam / DINOv2,RIVA-BR (shortlist),Outer robust Brier,-0.0031,0.0000,0,1,NA,0.2133,0.1998
+acquisition,PCam / DINOv2,RIVA-BR (shortlist),Outer mean Brier,-0.0031,0.0000,0,1,NA,0.2133,0.1998
+acquisition,PCam / DINOv2,RIVA-BR (shortlist),Outer AUROC,-0.0186,0.0000,0,1,NA,0.7669,0.8018
+acquisition,PCam / DINOv2,RIVA-BR (shortlist),Dev robust Brier,-0.0069,0.0000,0,1,NA,0.2073,0.1781
+acquisition,PCam / DINOv2,RIVA-BR (shortlist),Dev worst BAcc,-0.0271,0.0000,0,1,NA,0.6970,0.7520
+acquisition,PCam / DINOv2,RIVA-BR (unbalanced),Outer worst BAcc,0.0020,0.0000,1,1,NA,0.6876,0.7132
+acquisition,PCam / DINOv2,RIVA-BR (unbalanced),Outer mean BAcc,0.0020,0.0000,1,1,NA,0.6876,0.7132
+acquisition,PCam / DINOv2,RIVA-BR (unbalanced),Outer robust Brier,0.0116,0.0000,1,1,NA,0.2133,0.2145
+acquisition,PCam / DINOv2,RIVA-BR (unbalanced),Outer mean Brier,0.0116,0.0000,1,1,NA,0.2133,0.2145
+acquisition,PCam / DINOv2,RIVA-BR (unbalanced),Outer AUROC,-0.0149,0.0000,0,1,NA,0.7669,0.7982
+acquisition,PCam / DINOv2,RIVA-BR (unbalanced),Dev robust Brier,0.0303,0.0000,1,1,NA,0.2073,0.2153
+acquisition,PCam / DINOv2,RIVA-BR (unbalanced),Dev worst BAcc,0.0098,0.0000,1,1,NA,0.6970,0.7151
 acquisition,PCam / PHIKON,Random,Outer worst BAcc,-0.0215,0.0489,4,10,0.197,0.6727,0.6942
 acquisition,PCam / PHIKON,Random,Outer mean BAcc,-0.0215,0.0489,4,10,0.197,0.6727,0.6942
 acquisition,PCam / PHIKON,Random,Outer robust Brier,-0.0207,0.0324,2,10,0.075,0.2296,0.2089
@@ -664,6 +1042,34 @@ acquisition,PCam / PHIKON,RIVA-L + EB cert,Outer mean Brier,-0.0183,0.0257,3,10,
 acquisition,PCam / PHIKON,RIVA-L + EB cert,Outer AUROC,-0.0251,0.0425,4,10,0.095,0.7431,0.7682
 acquisition,PCam / PHIKON,RIVA-L + EB cert,Dev robust Brier,-0.0196,0.0243,3,10,0.031,0.2036,0.1840
 acquisition,PCam / PHIKON,RIVA-L + EB cert,Dev worst BAcc,-0.0357,0.0458,2,10,0.036,0.7083,0.7440
+acquisition,PCam / PHIKON,BAIT (V-optimal),Outer worst BAcc,-0.0350,0.0507,3,10,0.057,0.6727,0.7077
+acquisition,PCam / PHIKON,BAIT (V-optimal),Outer mean BAcc,-0.0350,0.0507,3,10,0.057,0.6727,0.7077
+acquisition,PCam / PHIKON,BAIT (V-optimal),Outer robust Brier,-0.0285,0.0355,1,10,0.032,0.2296,0.2011
+acquisition,PCam / PHIKON,BAIT (V-optimal),Outer mean Brier,-0.0285,0.0355,1,10,0.032,0.2296,0.2011
+acquisition,PCam / PHIKON,BAIT (V-optimal),Outer AUROC,-0.0349,0.0553,3,10,0.077,0.7431,0.7780
+acquisition,PCam / PHIKON,BAIT (V-optimal),Dev robust Brier,-0.0249,0.0259,1,10,0.014,0.2036,0.1787
+acquisition,PCam / PHIKON,BAIT (V-optimal),Dev worst BAcc,-0.0454,0.0500,2,10,0.018,0.7083,0.7537
+acquisition,PCam / PHIKON,EPIG,Outer worst BAcc,-0.0224,0.0503,5,10,0.194,0.6727,0.6950
+acquisition,PCam / PHIKON,EPIG,Outer mean BAcc,-0.0224,0.0503,5,10,0.194,0.6727,0.6950
+acquisition,PCam / PHIKON,EPIG,Outer robust Brier,-0.0233,0.0331,1,10,0.053,0.2296,0.2063
+acquisition,PCam / PHIKON,EPIG,Outer mean Brier,-0.0233,0.0331,1,10,0.053,0.2296,0.2063
+acquisition,PCam / PHIKON,EPIG,Outer AUROC,-0.0231,0.0562,5,10,0.227,0.7431,0.7662
+acquisition,PCam / PHIKON,EPIG,Dev robust Brier,-0.0216,0.0276,2,10,0.035,0.2036,0.1820
+acquisition,PCam / PHIKON,EPIG,Dev worst BAcc,-0.0340,0.0528,4,10,0.073,0.7083,0.7422
+acquisition,PCam / PHIKON,RIVA-CB (balanced risk),Outer worst BAcc,-0.0249,0.0282,2,10,0.021,0.6727,0.6976
+acquisition,PCam / PHIKON,RIVA-CB (balanced risk),Outer mean BAcc,-0.0249,0.0282,2,10,0.021,0.6727,0.6976
+acquisition,PCam / PHIKON,RIVA-CB (balanced risk),Outer robust Brier,-0.0203,0.0231,2,10,0.021,0.2296,0.2093
+acquisition,PCam / PHIKON,RIVA-CB (balanced risk),Outer mean Brier,-0.0203,0.0231,2,10,0.021,0.2296,0.2093
+acquisition,PCam / PHIKON,RIVA-CB (balanced risk),Outer AUROC,-0.0285,0.0404,2,10,0.052,0.7431,0.7716
+acquisition,PCam / PHIKON,RIVA-CB (balanced risk),Dev robust Brier,-0.0212,0.0225,2,10,0.015,0.2036,0.1823
+acquisition,PCam / PHIKON,RIVA-CB (balanced risk),Dev worst BAcc,-0.0356,0.0430,2,10,0.028,0.7083,0.7439
+acquisition,PCam / PHIKON,RIVA-PI (posterior risk),Outer worst BAcc,-0.0340,0.0508,2,10,0.064,0.6727,0.7066
+acquisition,PCam / PHIKON,RIVA-PI (posterior risk),Outer mean BAcc,-0.0340,0.0508,2,10,0.064,0.6727,0.7066
+acquisition,PCam / PHIKON,RIVA-PI (posterior risk),Outer robust Brier,-0.0215,0.0360,4,10,0.091,0.2296,0.2080
+acquisition,PCam / PHIKON,RIVA-PI (posterior risk),Outer mean Brier,-0.0215,0.0360,4,10,0.091,0.2296,0.2080
+acquisition,PCam / PHIKON,RIVA-PI (posterior risk),Outer AUROC,-0.0343,0.0553,3,10,0.082,0.7431,0.7774
+acquisition,PCam / PHIKON,RIVA-PI (posterior risk),Dev robust Brier,-0.0181,0.0298,4,10,0.087,0.2036,0.1855
+acquisition,PCam / PHIKON,RIVA-PI (posterior risk),Dev worst BAcc,-0.0406,0.0498,1,10,0.030,0.7083,0.7489
 acquisition,PCam / PHIKON,RIVA-CBPI (balanced posterior risk),Outer worst BAcc,-0.0399,0.0562,2,10,0.051,0.6727,0.7126
 acquisition,PCam / PHIKON,RIVA-CBPI (balanced posterior risk),Outer mean BAcc,-0.0399,0.0562,2,10,0.051,0.6727,0.7126
 acquisition,PCam / PHIKON,RIVA-CBPI (balanced posterior risk),Outer robust Brier,-0.0208,0.0369,3,10,0.108,0.2296,0.2087
@@ -671,6 +1077,55 @@ acquisition,PCam / PHIKON,RIVA-CBPI (balanced posterior risk),Outer mean Brier,-
 acquisition,PCam / PHIKON,RIVA-CBPI (balanced posterior risk),Outer AUROC,-0.0350,0.0594,3,10,0.095,0.7431,0.7781
 acquisition,PCam / PHIKON,RIVA-CBPI (balanced posterior risk),Dev robust Brier,-0.0128,0.0267,4,10,0.163,0.2036,0.1907
 acquisition,PCam / PHIKON,RIVA-CBPI (balanced posterior risk),Dev worst BAcc,-0.0404,0.0516,3,10,0.035,0.7083,0.7487
+acquisition,PCam / PHIKON,RIVA-CB (no repeat),Outer worst BAcc,-0.0249,0.0282,2,10,0.021,0.6727,0.6976
+acquisition,PCam / PHIKON,RIVA-CB (no repeat),Outer mean BAcc,-0.0249,0.0282,2,10,0.021,0.6727,0.6976
+acquisition,PCam / PHIKON,RIVA-CB (no repeat),Outer robust Brier,-0.0203,0.0231,2,10,0.021,0.2296,0.2093
+acquisition,PCam / PHIKON,RIVA-CB (no repeat),Outer mean Brier,-0.0203,0.0231,2,10,0.021,0.2296,0.2093
+acquisition,PCam / PHIKON,RIVA-CB (no repeat),Outer AUROC,-0.0285,0.0404,2,10,0.052,0.7431,0.7716
+acquisition,PCam / PHIKON,RIVA-CB (no repeat),Dev robust Brier,-0.0212,0.0225,2,10,0.015,0.2036,0.1823
+acquisition,PCam / PHIKON,RIVA-CB (no repeat),Dev worst BAcc,-0.0356,0.0430,2,10,0.028,0.7083,0.7439
+acquisition,PCam / PHIKON,RIVA-PI (no repeat),Outer worst BAcc,-0.0340,0.0508,2,10,0.064,0.6727,0.7066
+acquisition,PCam / PHIKON,RIVA-PI (no repeat),Outer mean BAcc,-0.0340,0.0508,2,10,0.064,0.6727,0.7066
+acquisition,PCam / PHIKON,RIVA-PI (no repeat),Outer robust Brier,-0.0215,0.0360,4,10,0.091,0.2296,0.2080
+acquisition,PCam / PHIKON,RIVA-PI (no repeat),Outer mean Brier,-0.0215,0.0360,4,10,0.091,0.2296,0.2080
+acquisition,PCam / PHIKON,RIVA-PI (no repeat),Outer AUROC,-0.0343,0.0553,3,10,0.082,0.7431,0.7774
+acquisition,PCam / PHIKON,RIVA-PI (no repeat),Dev robust Brier,-0.0181,0.0298,4,10,0.087,0.2036,0.1855
+acquisition,PCam / PHIKON,RIVA-PI (no repeat),Dev worst BAcc,-0.0406,0.0498,1,10,0.030,0.7083,0.7489
+acquisition,PCam / PHIKON,RIVA-CBPI (no repeat),Outer worst BAcc,-0.0399,0.0562,2,10,0.051,0.6727,0.7126
+acquisition,PCam / PHIKON,RIVA-CBPI (no repeat),Outer mean BAcc,-0.0399,0.0562,2,10,0.051,0.6727,0.7126
+acquisition,PCam / PHIKON,RIVA-CBPI (no repeat),Outer robust Brier,-0.0208,0.0369,3,10,0.108,0.2296,0.2087
+acquisition,PCam / PHIKON,RIVA-CBPI (no repeat),Outer mean Brier,-0.0208,0.0369,3,10,0.108,0.2296,0.2087
+acquisition,PCam / PHIKON,RIVA-CBPI (no repeat),Outer AUROC,-0.0350,0.0594,3,10,0.095,0.7431,0.7781
+acquisition,PCam / PHIKON,RIVA-CBPI (no repeat),Dev robust Brier,-0.0128,0.0267,4,10,0.163,0.2036,0.1907
+acquisition,PCam / PHIKON,RIVA-CBPI (no repeat),Dev worst BAcc,-0.0404,0.0516,3,10,0.035,0.7083,0.7487
+acquisition,PCam / PHIKON,RIVA-BR,Outer worst BAcc,-0.0253,0.0456,5,10,0.113,0.6727,0.6980
+acquisition,PCam / PHIKON,RIVA-BR,Outer mean BAcc,-0.0253,0.0456,5,10,0.113,0.6727,0.6980
+acquisition,PCam / PHIKON,RIVA-BR,Outer robust Brier,-0.0134,0.0289,2,10,0.178,0.2296,0.2162
+acquisition,PCam / PHIKON,RIVA-BR,Outer mean Brier,-0.0134,0.0289,2,10,0.178,0.2296,0.2162
+acquisition,PCam / PHIKON,RIVA-BR,Outer AUROC,-0.0209,0.0400,4,10,0.132,0.7431,0.7640
+acquisition,PCam / PHIKON,RIVA-BR,Dev robust Brier,-0.0065,0.0230,5,10,0.396,0.2036,0.1971
+acquisition,PCam / PHIKON,RIVA-BR,Dev worst BAcc,-0.0262,0.0466,4,10,0.110,0.7083,0.7344
+acquisition,PCam / PHIKON,RIVA-BR (cheap channel),Outer worst BAcc,-0.0145,0.0551,5,10,0.426,0.6727,0.6872
+acquisition,PCam / PHIKON,RIVA-BR (cheap channel),Outer mean BAcc,-0.0145,0.0551,5,10,0.426,0.6727,0.6872
+acquisition,PCam / PHIKON,RIVA-BR (cheap channel),Outer robust Brier,-0.0046,0.0391,5,10,0.716,0.2296,0.2249
+acquisition,PCam / PHIKON,RIVA-BR (cheap channel),Outer mean Brier,-0.0046,0.0391,5,10,0.716,0.2296,0.2249
+acquisition,PCam / PHIKON,RIVA-BR (cheap channel),Outer AUROC,-0.0137,0.0629,4,10,0.509,0.7431,0.7568
+acquisition,PCam / PHIKON,RIVA-BR (cheap channel),Dev robust Brier,-0.0033,0.0333,5,10,0.762,0.2036,0.2003
+acquisition,PCam / PHIKON,RIVA-BR (cheap channel),Dev worst BAcc,-0.0206,0.0532,4,10,0.252,0.7083,0.7289
+acquisition,PCam / PHIKON,RIVA-BR (direct screen),Outer worst BAcc,-0.0145,0.0551,5,10,0.425,0.6727,0.6872
+acquisition,PCam / PHIKON,RIVA-BR (direct screen),Outer mean BAcc,-0.0145,0.0551,5,10,0.425,0.6727,0.6872
+acquisition,PCam / PHIKON,RIVA-BR (direct screen),Outer robust Brier,-0.0046,0.0392,5,10,0.719,0.2296,0.2250
+acquisition,PCam / PHIKON,RIVA-BR (direct screen),Outer mean Brier,-0.0046,0.0392,5,10,0.719,0.2296,0.2250
+acquisition,PCam / PHIKON,RIVA-BR (direct screen),Outer AUROC,-0.0137,0.0631,4,10,0.510,0.7431,0.7568
+acquisition,PCam / PHIKON,RIVA-BR (direct screen),Dev robust Brier,-0.0029,0.0337,5,10,0.790,0.2036,0.2007
+acquisition,PCam / PHIKON,RIVA-BR (direct screen),Dev worst BAcc,-0.0203,0.0533,4,10,0.259,0.7083,0.7286
+acquisition,PCam / PHIKON,"RIVA-BR (direct screen, no repeat)",Outer worst BAcc,-0.0145,0.0551,5,10,0.425,0.6727,0.6872
+acquisition,PCam / PHIKON,"RIVA-BR (direct screen, no repeat)",Outer mean BAcc,-0.0145,0.0551,5,10,0.425,0.6727,0.6872
+acquisition,PCam / PHIKON,"RIVA-BR (direct screen, no repeat)",Outer robust Brier,-0.0046,0.0392,5,10,0.719,0.2296,0.2250
+acquisition,PCam / PHIKON,"RIVA-BR (direct screen, no repeat)",Outer mean Brier,-0.0046,0.0392,5,10,0.719,0.2296,0.2250
+acquisition,PCam / PHIKON,"RIVA-BR (direct screen, no repeat)",Outer AUROC,-0.0137,0.0631,4,10,0.510,0.7431,0.7568
+acquisition,PCam / PHIKON,"RIVA-BR (direct screen, no repeat)",Dev robust Brier,-0.0029,0.0337,5,10,0.790,0.2036,0.2007
+acquisition,PCam / PHIKON,"RIVA-BR (direct screen, no repeat)",Dev worst BAcc,-0.0203,0.0533,4,10,0.259,0.7083,0.7286
 acquisition,CIFAR-10N / DINOv2,Random,Outer worst BAcc,-0.0367,0.0353,0,10,0.009,0.9095,0.9461
 acquisition,CIFAR-10N / DINOv2,Random,Outer mean BAcc,-0.0367,0.0353,0,10,0.009,0.9095,0.9461
 acquisition,CIFAR-10N / DINOv2,Random,Outer robust Brier,-0.0277,0.0133,0,10,0.000,0.0694,0.0417
@@ -923,6 +1378,34 @@ acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-L + EB cert,Outer mean Brier,-0.
 acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-L + EB cert,Outer AUROC,-0.0252,0.0272,1,10,0.017,0.8061,0.8313
 acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-L + EB cert,Dev robust Brier,-0.0316,0.0363,2,10,0.022,0.2240,0.1924
 acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-L + EB cert,Dev worst BAcc,-0.0524,0.0472,2,10,0.007,0.6754,0.7278
+acquisition,CAMELYON17 (expanded) / DINOv2,BAIT (V-optimal),Outer worst BAcc,-0.0679,0.0575,2,10,0.005,0.6008,0.6687
+acquisition,CAMELYON17 (expanded) / DINOv2,BAIT (V-optimal),Outer mean BAcc,-0.0574,0.0454,1,10,0.003,0.6545,0.7119
+acquisition,CAMELYON17 (expanded) / DINOv2,BAIT (V-optimal),Outer robust Brier,-0.0310,0.0283,1,10,0.007,0.2178,0.1868
+acquisition,CAMELYON17 (expanded) / DINOv2,BAIT (V-optimal),Outer mean Brier,-0.0266,0.0187,1,10,0.002,0.1838,0.1572
+acquisition,CAMELYON17 (expanded) / DINOv2,BAIT (V-optimal),Outer AUROC,-0.0711,0.0241,0,10,0.000,0.8061,0.8772
+acquisition,CAMELYON17 (expanded) / DINOv2,BAIT (V-optimal),Dev robust Brier,0.0319,0.0431,8,10,0.044,0.2240,0.2559
+acquisition,CAMELYON17 (expanded) / DINOv2,BAIT (V-optimal),Dev worst BAcc,-0.0104,0.0509,3,10,0.533,0.6754,0.6858
+acquisition,CAMELYON17 (expanded) / DINOv2,EPIG,Outer worst BAcc,-0.0113,0.0711,4,10,0.627,0.6008,0.6121
+acquisition,CAMELYON17 (expanded) / DINOv2,EPIG,Outer mean BAcc,0.0031,0.0570,4,10,0.865,0.6545,0.6514
+acquisition,CAMELYON17 (expanded) / DINOv2,EPIG,Outer robust Brier,-0.0081,0.0350,3,10,0.480,0.2178,0.2096
+acquisition,CAMELYON17 (expanded) / DINOv2,EPIG,Outer mean Brier,0.0034,0.0263,3,10,0.691,0.1838,0.1872
+acquisition,CAMELYON17 (expanded) / DINOv2,EPIG,Outer AUROC,0.0476,0.0644,7,10,0.044,0.8061,0.7584
+acquisition,CAMELYON17 (expanded) / DINOv2,EPIG,Dev robust Brier,0.0370,0.0794,5,10,0.175,0.2240,0.2610
+acquisition,CAMELYON17 (expanded) / DINOv2,EPIG,Dev worst BAcc,0.0340,0.0944,5,10,0.285,0.6754,0.6415
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-CB (balanced risk),Outer worst BAcc,-0.0119,0.0432,4,10,0.406,0.6008,0.6127
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-CB (balanced risk),Outer mean BAcc,-0.0121,0.0319,3,10,0.262,0.6545,0.6666
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-CB (balanced risk),Outer robust Brier,-0.0096,0.0229,3,10,0.217,0.2178,0.2081
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-CB (balanced risk),Outer mean Brier,-0.0083,0.0150,2,10,0.115,0.1838,0.1756
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-CB (balanced risk),Outer AUROC,-0.0226,0.0290,1,10,0.036,0.8061,0.8287
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-CB (balanced risk),Dev robust Brier,-0.0206,0.0318,2,10,0.071,0.2240,0.2034
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-CB (balanced risk),Dev worst BAcc,-0.0423,0.0474,2,10,0.020,0.6754,0.7177
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-PI (posterior risk),Outer worst BAcc,-0.0812,0.0519,0,10,0.001,0.6008,0.6819
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-PI (posterior risk),Outer mean BAcc,-0.0558,0.0425,1,10,0.002,0.6545,0.7103
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-PI (posterior risk),Outer robust Brier,-0.0442,0.0273,0,10,0.001,0.2178,0.1736
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-PI (posterior risk),Outer mean Brier,-0.0310,0.0191,0,10,0.001,0.1838,0.1529
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-PI (posterior risk),Outer AUROC,-0.0774,0.0320,0,10,0.000,0.8061,0.8835
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-PI (posterior risk),Dev robust Brier,0.0300,0.0731,7,10,0.227,0.2240,0.2540
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-PI (posterior risk),Dev worst BAcc,-0.0056,0.0938,5,10,0.853,0.6754,0.6811
 acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-CBPI (balanced posterior risk),Outer worst BAcc,-0.0698,0.0407,0,10,0.000,0.6008,0.6705
 acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-CBPI (balanced posterior risk),Outer mean BAcc,-0.0503,0.0374,0,10,0.002,0.6545,0.7048
 acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-CBPI (balanced posterior risk),Outer robust Brier,-0.0382,0.0236,0,10,0.001,0.2178,0.1796
@@ -930,6 +1413,55 @@ acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-CBPI (balanced posterior risk),O
 acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-CBPI (balanced posterior risk),Outer AUROC,-0.0762,0.0344,0,10,0.000,0.8061,0.8823
 acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-CBPI (balanced posterior risk),Dev robust Brier,0.0214,0.0571,7,10,0.267,0.2240,0.2454
 acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-CBPI (balanced posterior risk),Dev worst BAcc,-0.0146,0.0728,4,10,0.542,0.6754,0.6900
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-CB (no repeat),Outer worst BAcc,-0.0438,0.0532,2,10,0.029,0.6008,0.6445
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-CB (no repeat),Outer mean BAcc,-0.0355,0.0442,2,10,0.032,0.6545,0.6900
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-CB (no repeat),Outer robust Brier,-0.0239,0.0295,2,10,0.031,0.2178,0.1939
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-CB (no repeat),Outer mean Brier,-0.0187,0.0185,1,10,0.011,0.1838,0.1652
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-CB (no repeat),Outer AUROC,-0.0396,0.0429,1,10,0.017,0.8061,0.8457
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-CB (no repeat),Dev robust Brier,-0.0037,0.0658,5,10,0.862,0.2240,0.2203
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-CB (no repeat),Dev worst BAcc,-0.0321,0.0870,4,10,0.273,0.6754,0.7075
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-PI (no repeat),Outer worst BAcc,-0.0523,0.0488,1,10,0.008,0.6008,0.6531
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-PI (no repeat),Outer mean BAcc,-0.0262,0.0452,1,10,0.099,0.6545,0.6807
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-PI (no repeat),Outer robust Brier,-0.0280,0.0274,1,10,0.010,0.2178,0.1897
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-PI (no repeat),Outer mean Brier,-0.0154,0.0227,1,10,0.060,0.1838,0.1684
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-PI (no repeat),Outer AUROC,-0.0590,0.0304,0,10,0.000,0.8061,0.8651
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-PI (no repeat),Dev robust Brier,0.0396,0.0587,6,10,0.062,0.2240,0.2636
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-PI (no repeat),Dev worst BAcc,0.0131,0.0732,4,10,0.585,0.6754,0.6623
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-CBPI (no repeat),Outer worst BAcc,-0.0686,0.0412,1,10,0.001,0.6008,0.6693
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-CBPI (no repeat),Outer mean BAcc,-0.0448,0.0328,0,10,0.002,0.6545,0.6993
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-CBPI (no repeat),Outer robust Brier,-0.0378,0.0193,0,10,0.000,0.2178,0.1799
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-CBPI (no repeat),Outer mean Brier,-0.0259,0.0135,0,10,0.000,0.1838,0.1579
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-CBPI (no repeat),Outer AUROC,-0.0702,0.0280,0,10,0.000,0.8061,0.8763
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-CBPI (no repeat),Dev robust Brier,0.0164,0.0518,5,10,0.344,0.2240,0.2404
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-CBPI (no repeat),Dev worst BAcc,-0.0145,0.0674,5,10,0.513,0.6754,0.6899
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-BR,Outer worst BAcc,-0.1064,0.0420,0,10,0.000,0.6008,0.7071
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-BR,Outer mean BAcc,-0.1009,0.0286,0,10,0.000,0.6545,0.7554
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-BR,Outer robust Brier,-0.0535,0.0216,0,10,0.000,0.2178,0.1643
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-BR,Outer mean Brier,-0.0508,0.0133,0,10,0.000,0.1838,0.1330
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-BR,Outer AUROC,-0.0852,0.0305,0,10,0.000,0.8061,0.8913
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-BR,Dev robust Brier,-0.0297,0.0358,2,10,0.028,0.2240,0.1943
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-BR,Dev worst BAcc,-0.0742,0.0464,0,10,0.001,0.6754,0.7497
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-BR (cheap channel),Outer worst BAcc,-0.1060,0.0486,1,10,0.000,0.6008,0.7067
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-BR (cheap channel),Outer mean BAcc,-0.1031,0.0298,0,10,0.000,0.6545,0.7576
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-BR (cheap channel),Outer robust Brier,-0.0520,0.0269,1,10,0.000,0.2178,0.1657
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-BR (cheap channel),Outer mean Brier,-0.0507,0.0153,0,10,0.000,0.1838,0.1332
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-BR (cheap channel),Outer AUROC,-0.0881,0.0295,0,10,0.000,0.8061,0.8942
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-BR (cheap channel),Dev robust Brier,-0.0402,0.0362,1,10,0.007,0.2240,0.1838
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-BR (cheap channel),Dev worst BAcc,-0.0889,0.0506,0,10,0.000,0.6754,0.7643
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-BR (direct screen),Outer worst BAcc,-0.1131,0.0380,0,10,0.000,0.6008,0.7139
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-BR (direct screen),Outer mean BAcc,-0.1077,0.0239,0,10,0.000,0.6545,0.7622
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-BR (direct screen),Outer robust Brier,-0.0557,0.0209,0,10,0.000,0.2178,0.1620
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-BR (direct screen),Outer mean Brier,-0.0525,0.0110,0,10,0.000,0.1838,0.1313
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-BR (direct screen),Outer AUROC,-0.0872,0.0286,0,10,0.000,0.8061,0.8932
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-BR (direct screen),Dev robust Brier,-0.0442,0.0383,1,10,0.005,0.2240,0.1798
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-BR (direct screen),Dev worst BAcc,-0.0933,0.0536,0,10,0.000,0.6754,0.7688
+acquisition,CAMELYON17 (expanded) / DINOv2,"RIVA-BR (direct screen, no repeat)",Outer worst BAcc,-0.0971,0.0486,0,10,0.000,0.6008,0.6979
+acquisition,CAMELYON17 (expanded) / DINOv2,"RIVA-BR (direct screen, no repeat)",Outer mean BAcc,-0.0983,0.0260,0,10,0.000,0.6545,0.7528
+acquisition,CAMELYON17 (expanded) / DINOv2,"RIVA-BR (direct screen, no repeat)",Outer robust Brier,-0.0467,0.0275,0,10,0.000,0.2178,0.1711
+acquisition,CAMELYON17 (expanded) / DINOv2,"RIVA-BR (direct screen, no repeat)",Outer mean Brier,-0.0476,0.0124,0,10,0.000,0.1838,0.1362
+acquisition,CAMELYON17 (expanded) / DINOv2,"RIVA-BR (direct screen, no repeat)",Outer AUROC,-0.0835,0.0324,0,10,0.000,0.8061,0.8895
+acquisition,CAMELYON17 (expanded) / DINOv2,"RIVA-BR (direct screen, no repeat)",Dev robust Brier,-0.0505,0.0338,1,10,0.001,0.2240,0.1735
+acquisition,CAMELYON17 (expanded) / DINOv2,"RIVA-BR (direct screen, no repeat)",Dev worst BAcc,-0.0994,0.0462,0,10,0.000,0.6754,0.7748
 acquisition,PCam (expanded) / DINOv2,Random,Outer worst BAcc,-0.0500,0.0335,0,10,0.001,0.6874,0.7375
 acquisition,PCam (expanded) / DINOv2,Random,Outer mean BAcc,-0.0500,0.0335,0,10,0.001,0.6874,0.7375
 acquisition,PCam (expanded) / DINOv2,Random,Outer robust Brier,-0.0295,0.0227,0,10,0.003,0.2156,0.1861
@@ -1028,6 +1560,34 @@ acquisition,PCam (expanded) / DINOv2,RIVA-L + EB cert,Outer mean Brier,-0.0262,0
 acquisition,PCam (expanded) / DINOv2,RIVA-L + EB cert,Outer AUROC,-0.0527,0.0260,0,10,0.000,0.7605,0.8132
 acquisition,PCam (expanded) / DINOv2,RIVA-L + EB cert,Dev robust Brier,-0.0253,0.0160,0,10,0.001,0.2130,0.1877
 acquisition,PCam (expanded) / DINOv2,RIVA-L + EB cert,Dev worst BAcc,-0.0470,0.0205,0,10,0.000,0.6877,0.7346
+acquisition,PCam (expanded) / DINOv2,BAIT (V-optimal),Outer worst BAcc,-0.0697,0.0379,0,10,0.000,0.6874,0.7571
+acquisition,PCam (expanded) / DINOv2,BAIT (V-optimal),Outer mean BAcc,-0.0697,0.0379,0,10,0.000,0.6874,0.7571
+acquisition,PCam (expanded) / DINOv2,BAIT (V-optimal),Outer robust Brier,-0.0356,0.0268,1,10,0.002,0.2156,0.1801
+acquisition,PCam (expanded) / DINOv2,BAIT (V-optimal),Outer mean Brier,-0.0356,0.0268,1,10,0.002,0.2156,0.1801
+acquisition,PCam (expanded) / DINOv2,BAIT (V-optimal),Outer AUROC,-0.0783,0.0395,0,10,0.000,0.7605,0.8388
+acquisition,PCam (expanded) / DINOv2,BAIT (V-optimal),Dev robust Brier,-0.0238,0.0195,1,10,0.004,0.2130,0.1891
+acquisition,PCam (expanded) / DINOv2,BAIT (V-optimal),Dev worst BAcc,-0.0578,0.0294,0,10,0.000,0.6877,0.7455
+acquisition,PCam (expanded) / DINOv2,EPIG,Outer worst BAcc,-0.0589,0.0357,0,10,0.001,0.6874,0.7464
+acquisition,PCam (expanded) / DINOv2,EPIG,Outer mean BAcc,-0.0589,0.0357,0,10,0.001,0.6874,0.7464
+acquisition,PCam (expanded) / DINOv2,EPIG,Outer robust Brier,-0.0368,0.0227,0,10,0.001,0.2156,0.1788
+acquisition,PCam (expanded) / DINOv2,EPIG,Outer mean Brier,-0.0368,0.0227,0,10,0.001,0.2156,0.1788
+acquisition,PCam (expanded) / DINOv2,EPIG,Outer AUROC,-0.0655,0.0387,0,10,0.000,0.7605,0.8261
+acquisition,PCam (expanded) / DINOv2,EPIG,Dev robust Brier,-0.0306,0.0177,0,10,0.000,0.2130,0.1823
+acquisition,PCam (expanded) / DINOv2,EPIG,Dev worst BAcc,-0.0526,0.0295,0,10,0.000,0.6877,0.7402
+acquisition,PCam (expanded) / DINOv2,RIVA-CB (balanced risk),Outer worst BAcc,-0.0651,0.0254,0,10,0.000,0.6874,0.7525
+acquisition,PCam (expanded) / DINOv2,RIVA-CB (balanced risk),Outer mean BAcc,-0.0651,0.0254,0,10,0.000,0.6874,0.7525
+acquisition,PCam (expanded) / DINOv2,RIVA-CB (balanced risk),Outer robust Brier,-0.0394,0.0171,0,10,0.000,0.2156,0.1762
+acquisition,PCam (expanded) / DINOv2,RIVA-CB (balanced risk),Outer mean Brier,-0.0394,0.0171,0,10,0.000,0.2156,0.1762
+acquisition,PCam (expanded) / DINOv2,RIVA-CB (balanced risk),Outer AUROC,-0.0690,0.0317,0,10,0.000,0.7605,0.8295
+acquisition,PCam (expanded) / DINOv2,RIVA-CB (balanced risk),Dev robust Brier,-0.0284,0.0193,1,10,0.001,0.2130,0.1845
+acquisition,PCam (expanded) / DINOv2,RIVA-CB (balanced risk),Dev worst BAcc,-0.0494,0.0273,0,10,0.000,0.6877,0.7370
+acquisition,PCam (expanded) / DINOv2,RIVA-PI (posterior risk),Outer worst BAcc,-0.0705,0.0286,0,10,0.000,0.6874,0.7580
+acquisition,PCam (expanded) / DINOv2,RIVA-PI (posterior risk),Outer mean BAcc,-0.0705,0.0286,0,10,0.000,0.6874,0.7580
+acquisition,PCam (expanded) / DINOv2,RIVA-PI (posterior risk),Outer robust Brier,-0.0359,0.0200,0,10,0.000,0.2156,0.1797
+acquisition,PCam (expanded) / DINOv2,RIVA-PI (posterior risk),Outer mean Brier,-0.0359,0.0200,0,10,0.000,0.2156,0.1797
+acquisition,PCam (expanded) / DINOv2,RIVA-PI (posterior risk),Outer AUROC,-0.0737,0.0351,0,10,0.000,0.7605,0.8342
+acquisition,PCam (expanded) / DINOv2,RIVA-PI (posterior risk),Dev robust Brier,-0.0265,0.0196,0,10,0.002,0.2130,0.1865
+acquisition,PCam (expanded) / DINOv2,RIVA-PI (posterior risk),Dev worst BAcc,-0.0570,0.0286,0,10,0.000,0.6877,0.7446
 acquisition,PCam (expanded) / DINOv2,RIVA-CBPI (balanced posterior risk),Outer worst BAcc,-0.0611,0.0208,0,10,0.000,0.6874,0.7486
 acquisition,PCam (expanded) / DINOv2,RIVA-CBPI (balanced posterior risk),Outer mean BAcc,-0.0611,0.0208,0,10,0.000,0.6874,0.7486
 acquisition,PCam (expanded) / DINOv2,RIVA-CBPI (balanced posterior risk),Outer robust Brier,-0.0301,0.0161,0,10,0.000,0.2156,0.1856
@@ -1035,6 +1595,55 @@ acquisition,PCam (expanded) / DINOv2,RIVA-CBPI (balanced posterior risk),Outer m
 acquisition,PCam (expanded) / DINOv2,RIVA-CBPI (balanced posterior risk),Outer AUROC,-0.0668,0.0288,0,10,0.000,0.7605,0.8273
 acquisition,PCam (expanded) / DINOv2,RIVA-CBPI (balanced posterior risk),Dev robust Brier,-0.0235,0.0203,1,10,0.005,0.2130,0.1895
 acquisition,PCam (expanded) / DINOv2,RIVA-CBPI (balanced posterior risk),Dev worst BAcc,-0.0548,0.0268,0,10,0.000,0.6877,0.7425
+acquisition,PCam (expanded) / DINOv2,RIVA-CB (no repeat),Outer worst BAcc,-0.0651,0.0254,0,10,0.000,0.6874,0.7525
+acquisition,PCam (expanded) / DINOv2,RIVA-CB (no repeat),Outer mean BAcc,-0.0651,0.0254,0,10,0.000,0.6874,0.7525
+acquisition,PCam (expanded) / DINOv2,RIVA-CB (no repeat),Outer robust Brier,-0.0394,0.0171,0,10,0.000,0.2156,0.1762
+acquisition,PCam (expanded) / DINOv2,RIVA-CB (no repeat),Outer mean Brier,-0.0394,0.0171,0,10,0.000,0.2156,0.1762
+acquisition,PCam (expanded) / DINOv2,RIVA-CB (no repeat),Outer AUROC,-0.0690,0.0317,0,10,0.000,0.7605,0.8295
+acquisition,PCam (expanded) / DINOv2,RIVA-CB (no repeat),Dev robust Brier,-0.0284,0.0193,1,10,0.001,0.2130,0.1845
+acquisition,PCam (expanded) / DINOv2,RIVA-CB (no repeat),Dev worst BAcc,-0.0494,0.0273,0,10,0.000,0.6877,0.7370
+acquisition,PCam (expanded) / DINOv2,RIVA-PI (no repeat),Outer worst BAcc,-0.0705,0.0286,0,10,0.000,0.6874,0.7580
+acquisition,PCam (expanded) / DINOv2,RIVA-PI (no repeat),Outer mean BAcc,-0.0705,0.0286,0,10,0.000,0.6874,0.7580
+acquisition,PCam (expanded) / DINOv2,RIVA-PI (no repeat),Outer robust Brier,-0.0359,0.0200,0,10,0.000,0.2156,0.1797
+acquisition,PCam (expanded) / DINOv2,RIVA-PI (no repeat),Outer mean Brier,-0.0359,0.0200,0,10,0.000,0.2156,0.1797
+acquisition,PCam (expanded) / DINOv2,RIVA-PI (no repeat),Outer AUROC,-0.0737,0.0351,0,10,0.000,0.7605,0.8342
+acquisition,PCam (expanded) / DINOv2,RIVA-PI (no repeat),Dev robust Brier,-0.0265,0.0196,0,10,0.002,0.2130,0.1865
+acquisition,PCam (expanded) / DINOv2,RIVA-PI (no repeat),Dev worst BAcc,-0.0570,0.0286,0,10,0.000,0.6877,0.7446
+acquisition,PCam (expanded) / DINOv2,RIVA-CBPI (no repeat),Outer worst BAcc,-0.0611,0.0208,0,10,0.000,0.6874,0.7486
+acquisition,PCam (expanded) / DINOv2,RIVA-CBPI (no repeat),Outer mean BAcc,-0.0611,0.0208,0,10,0.000,0.6874,0.7486
+acquisition,PCam (expanded) / DINOv2,RIVA-CBPI (no repeat),Outer robust Brier,-0.0301,0.0161,0,10,0.000,0.2156,0.1856
+acquisition,PCam (expanded) / DINOv2,RIVA-CBPI (no repeat),Outer mean Brier,-0.0301,0.0161,0,10,0.000,0.2156,0.1856
+acquisition,PCam (expanded) / DINOv2,RIVA-CBPI (no repeat),Outer AUROC,-0.0668,0.0288,0,10,0.000,0.7605,0.8273
+acquisition,PCam (expanded) / DINOv2,RIVA-CBPI (no repeat),Dev robust Brier,-0.0235,0.0203,1,10,0.005,0.2130,0.1895
+acquisition,PCam (expanded) / DINOv2,RIVA-CBPI (no repeat),Dev worst BAcc,-0.0548,0.0268,0,10,0.000,0.6877,0.7425
+acquisition,PCam (expanded) / DINOv2,RIVA-BR,Outer worst BAcc,-0.0540,0.0301,1,10,0.000,0.6874,0.7414
+acquisition,PCam (expanded) / DINOv2,RIVA-BR,Outer mean BAcc,-0.0540,0.0301,1,10,0.000,0.6874,0.7414
+acquisition,PCam (expanded) / DINOv2,RIVA-BR,Outer robust Brier,-0.0181,0.0225,2,10,0.032,0.2156,0.1975
+acquisition,PCam (expanded) / DINOv2,RIVA-BR,Outer mean Brier,-0.0181,0.0225,2,10,0.032,0.2156,0.1975
+acquisition,PCam (expanded) / DINOv2,RIVA-BR,Outer AUROC,-0.0635,0.0316,0,10,0.000,0.7605,0.8240
+acquisition,PCam (expanded) / DINOv2,RIVA-BR,Dev robust Brier,-0.0109,0.0219,2,10,0.149,0.2130,0.2021
+acquisition,PCam (expanded) / DINOv2,RIVA-BR,Dev worst BAcc,-0.0496,0.0306,0,10,0.001,0.6877,0.7372
+acquisition,PCam (expanded) / DINOv2,RIVA-BR (cheap channel),Outer worst BAcc,-0.0638,0.0248,0,10,0.000,0.6874,0.7513
+acquisition,PCam (expanded) / DINOv2,RIVA-BR (cheap channel),Outer mean BAcc,-0.0638,0.0248,0,10,0.000,0.6874,0.7513
+acquisition,PCam (expanded) / DINOv2,RIVA-BR (cheap channel),Outer robust Brier,-0.0283,0.0149,0,10,0.000,0.2156,0.1873
+acquisition,PCam (expanded) / DINOv2,RIVA-BR (cheap channel),Outer mean Brier,-0.0283,0.0149,0,10,0.000,0.2156,0.1873
+acquisition,PCam (expanded) / DINOv2,RIVA-BR (cheap channel),Outer AUROC,-0.0705,0.0275,0,10,0.000,0.7605,0.8310
+acquisition,PCam (expanded) / DINOv2,RIVA-BR (cheap channel),Dev robust Brier,-0.0204,0.0154,0,10,0.002,0.2130,0.1926
+acquisition,PCam (expanded) / DINOv2,RIVA-BR (cheap channel),Dev worst BAcc,-0.0555,0.0300,0,10,0.000,0.6877,0.7431
+acquisition,PCam (expanded) / DINOv2,RIVA-BR (direct screen),Outer worst BAcc,-0.0638,0.0248,0,10,0.000,0.6874,0.7513
+acquisition,PCam (expanded) / DINOv2,RIVA-BR (direct screen),Outer mean BAcc,-0.0638,0.0248,0,10,0.000,0.6874,0.7513
+acquisition,PCam (expanded) / DINOv2,RIVA-BR (direct screen),Outer robust Brier,-0.0283,0.0149,0,10,0.000,0.2156,0.1873
+acquisition,PCam (expanded) / DINOv2,RIVA-BR (direct screen),Outer mean Brier,-0.0283,0.0149,0,10,0.000,0.2156,0.1873
+acquisition,PCam (expanded) / DINOv2,RIVA-BR (direct screen),Outer AUROC,-0.0705,0.0275,0,10,0.000,0.7605,0.8310
+acquisition,PCam (expanded) / DINOv2,RIVA-BR (direct screen),Dev robust Brier,-0.0204,0.0154,0,10,0.002,0.2130,0.1926
+acquisition,PCam (expanded) / DINOv2,RIVA-BR (direct screen),Dev worst BAcc,-0.0555,0.0300,0,10,0.000,0.6877,0.7431
+acquisition,PCam (expanded) / DINOv2,"RIVA-BR (direct screen, no repeat)",Outer worst BAcc,-0.0638,0.0248,0,10,0.000,0.6874,0.7513
+acquisition,PCam (expanded) / DINOv2,"RIVA-BR (direct screen, no repeat)",Outer mean BAcc,-0.0638,0.0248,0,10,0.000,0.6874,0.7513
+acquisition,PCam (expanded) / DINOv2,"RIVA-BR (direct screen, no repeat)",Outer robust Brier,-0.0283,0.0149,0,10,0.000,0.2156,0.1873
+acquisition,PCam (expanded) / DINOv2,"RIVA-BR (direct screen, no repeat)",Outer mean Brier,-0.0283,0.0149,0,10,0.000,0.2156,0.1873
+acquisition,PCam (expanded) / DINOv2,"RIVA-BR (direct screen, no repeat)",Outer AUROC,-0.0705,0.0275,0,10,0.000,0.7605,0.8310
+acquisition,PCam (expanded) / DINOv2,"RIVA-BR (direct screen, no repeat)",Dev robust Brier,-0.0204,0.0154,0,10,0.002,0.2130,0.1926
+acquisition,PCam (expanded) / DINOv2,"RIVA-BR (direct screen, no repeat)",Dev worst BAcc,-0.0555,0.0300,0,10,0.000,0.6877,0.7431
 dl_mlp,CAMELYON17 / PHIKON,Random,Outer worst BAcc,0.0195,0.0466,6,10,0.219,0.5500,0.5305
 dl_mlp,CAMELYON17 / PHIKON,Random,Outer mean BAcc,0.0168,0.0566,5,10,0.372,0.6106,0.5938
 dl_mlp,CAMELYON17 / PHIKON,Random,Outer robust Brier,-0.0117,0.0643,3,10,0.578,0.3512,0.3394
@@ -1133,6 +1742,34 @@ dl_mlp,CAMELYON17 / PHIKON,RIVA-L + EB cert,Outer mean Brier,0.0041,0.0628,5,10,
 dl_mlp,CAMELYON17 / PHIKON,RIVA-L + EB cert,Outer AUROC,0.0170,0.0925,5,10,0.574,0.6892,0.6722
 dl_mlp,CAMELYON17 / PHIKON,RIVA-L + EB cert,Dev robust Brier,-0.0390,0.0465,2,10,0.026,0.4894,0.4504
 dl_mlp,CAMELYON17 / PHIKON,RIVA-L + EB cert,Dev worst BAcc,-0.0289,0.0374,1,10,0.037,0.4770,0.5059
+dl_mlp,CAMELYON17 / PHIKON,RIVA-CBPI (balanced posterior risk),Outer worst BAcc,0.0238,0.0663,6,10,0.286,0.5500,0.5262
+dl_mlp,CAMELYON17 / PHIKON,RIVA-CBPI (balanced posterior risk),Outer mean BAcc,0.0184,0.0525,7,10,0.296,0.6106,0.5922
+dl_mlp,CAMELYON17 / PHIKON,RIVA-CBPI (balanced posterior risk),Outer robust Brier,-0.0294,0.0721,3,10,0.230,0.3512,0.3218
+dl_mlp,CAMELYON17 / PHIKON,RIVA-CBPI (balanced posterior risk),Outer mean Brier,-0.0181,0.0543,3,10,0.319,0.2994,0.2812
+dl_mlp,CAMELYON17 / PHIKON,RIVA-CBPI (balanced posterior risk),Outer AUROC,-0.0138,0.0701,3,10,0.549,0.6892,0.7030
+dl_mlp,CAMELYON17 / PHIKON,RIVA-CBPI (balanced posterior risk),Dev robust Brier,-0.0287,0.0559,3,10,0.139,0.4894,0.4608
+dl_mlp,CAMELYON17 / PHIKON,RIVA-CBPI (balanced posterior risk),Dev worst BAcc,-0.0336,0.0479,1,10,0.054,0.4770,0.5106
+dl_mlp,CAMELYON17 / PHIKON,RIVA-CB (no repeat),Outer worst BAcc,0.0138,0.0838,5,10,0.614,0.5500,0.5361
+dl_mlp,CAMELYON17 / PHIKON,RIVA-CB (no repeat),Outer mean BAcc,0.0200,0.0620,7,10,0.335,0.6106,0.5907
+dl_mlp,CAMELYON17 / PHIKON,RIVA-CB (no repeat),Outer robust Brier,-0.0316,0.0911,3,10,0.301,0.3512,0.3196
+dl_mlp,CAMELYON17 / PHIKON,RIVA-CB (no repeat),Outer mean Brier,-0.0172,0.0588,4,10,0.379,0.2994,0.2822
+dl_mlp,CAMELYON17 / PHIKON,RIVA-CB (no repeat),Outer AUROC,0.0048,0.0980,4,10,0.879,0.6892,0.6844
+dl_mlp,CAMELYON17 / PHIKON,RIVA-CB (no repeat),Dev robust Brier,-0.0110,0.0490,5,10,0.495,0.4894,0.4784
+dl_mlp,CAMELYON17 / PHIKON,RIVA-CB (no repeat),Dev worst BAcc,-0.0050,0.0466,5,10,0.744,0.4770,0.4820
+dl_mlp,CAMELYON17 / PHIKON,RIVA-PI (no repeat),Outer worst BAcc,0.0144,0.0824,5,10,0.593,0.5500,0.5355
+dl_mlp,CAMELYON17 / PHIKON,RIVA-PI (no repeat),Outer mean BAcc,0.0266,0.0595,6,10,0.192,0.6106,0.5841
+dl_mlp,CAMELYON17 / PHIKON,RIVA-PI (no repeat),Outer robust Brier,-0.0388,0.0815,3,10,0.166,0.3512,0.3124
+dl_mlp,CAMELYON17 / PHIKON,RIVA-PI (no repeat),Outer mean Brier,-0.0143,0.0538,4,10,0.424,0.2994,0.2851
+dl_mlp,CAMELYON17 / PHIKON,RIVA-PI (no repeat),Outer AUROC,0.0096,0.0761,6,10,0.699,0.6892,0.6796
+dl_mlp,CAMELYON17 / PHIKON,RIVA-PI (no repeat),Dev robust Brier,-0.0203,0.0439,2,10,0.178,0.4894,0.4691
+dl_mlp,CAMELYON17 / PHIKON,RIVA-PI (no repeat),Dev worst BAcc,-0.0154,0.0455,3,10,0.311,0.4770,0.4924
+dl_mlp,CAMELYON17 / PHIKON,RIVA-CBPI (no repeat),Outer worst BAcc,0.0189,0.0651,6,10,0.383,0.5500,0.5311
+dl_mlp,CAMELYON17 / PHIKON,RIVA-CBPI (no repeat),Outer mean BAcc,0.0252,0.0544,7,10,0.177,0.6106,0.5854
+dl_mlp,CAMELYON17 / PHIKON,RIVA-CBPI (no repeat),Outer robust Brier,-0.0374,0.0707,2,10,0.129,0.3512,0.3138
+dl_mlp,CAMELYON17 / PHIKON,RIVA-CBPI (no repeat),Outer mean Brier,-0.0176,0.0519,3,10,0.313,0.2994,0.2818
+dl_mlp,CAMELYON17 / PHIKON,RIVA-CBPI (no repeat),Outer AUROC,-0.0049,0.0732,4,10,0.837,0.6892,0.6941
+dl_mlp,CAMELYON17 / PHIKON,RIVA-CBPI (no repeat),Dev robust Brier,-0.0203,0.0487,3,10,0.220,0.4894,0.4691
+dl_mlp,CAMELYON17 / PHIKON,RIVA-CBPI (no repeat),Dev worst BAcc,-0.0209,0.0444,4,10,0.171,0.4770,0.4979
 dl_mlp,CAMELYON17 / DINOv2,Random,Outer worst BAcc,-0.0405,0.0471,3,10,0.024,0.6334,0.6739
 dl_mlp,CAMELYON17 / DINOv2,Random,Outer mean BAcc,-0.0439,0.0293,0,10,0.001,0.6705,0.7144
 dl_mlp,CAMELYON17 / DINOv2,Random,Outer robust Brier,-0.0603,0.0532,0,10,0.006,0.2749,0.2146
@@ -1231,6 +1868,34 @@ dl_mlp,CAMELYON17 / DINOv2,RIVA-L + EB cert,Outer mean Brier,-0.0202,0.0229,1,10
 dl_mlp,CAMELYON17 / DINOv2,RIVA-L + EB cert,Outer AUROC,-0.0212,0.0292,2,10,0.047,0.7680,0.7892
 dl_mlp,CAMELYON17 / DINOv2,RIVA-L + EB cert,Dev robust Brier,-0.0501,0.0323,1,10,0.001,0.2845,0.2344
 dl_mlp,CAMELYON17 / DINOv2,RIVA-L + EB cert,Dev worst BAcc,-0.0558,0.0378,1,10,0.001,0.6583,0.7141
+dl_mlp,CAMELYON17 / DINOv2,RIVA-CBPI (balanced posterior risk),Outer worst BAcc,-0.0658,0.0549,1,10,0.004,0.6334,0.6993
+dl_mlp,CAMELYON17 / DINOv2,RIVA-CBPI (balanced posterior risk),Outer mean BAcc,-0.0610,0.0499,1,10,0.004,0.6705,0.7314
+dl_mlp,CAMELYON17 / DINOv2,RIVA-CBPI (balanced posterior risk),Outer robust Brier,-0.0848,0.0642,1,10,0.002,0.2749,0.1900
+dl_mlp,CAMELYON17 / DINOv2,RIVA-CBPI (balanced posterior risk),Outer mean Brier,-0.0758,0.0513,1,10,0.001,0.2417,0.1659
+dl_mlp,CAMELYON17 / DINOv2,RIVA-CBPI (balanced posterior risk),Outer AUROC,-0.1077,0.0450,0,10,0.000,0.7680,0.8757
+dl_mlp,CAMELYON17 / DINOv2,RIVA-CBPI (balanced posterior risk),Dev robust Brier,-0.0230,0.0506,3,10,0.185,0.2845,0.2615
+dl_mlp,CAMELYON17 / DINOv2,RIVA-CBPI (balanced posterior risk),Dev worst BAcc,-0.0544,0.0576,3,10,0.015,0.6583,0.7127
+dl_mlp,CAMELYON17 / DINOv2,RIVA-CB (no repeat),Outer worst BAcc,-0.0366,0.0539,1,10,0.060,0.6334,0.6700
+dl_mlp,CAMELYON17 / DINOv2,RIVA-CB (no repeat),Outer mean BAcc,-0.0404,0.0440,2,10,0.018,0.6705,0.7108
+dl_mlp,CAMELYON17 / DINOv2,RIVA-CB (no repeat),Outer robust Brier,-0.0586,0.0588,1,10,0.012,0.2749,0.2163
+dl_mlp,CAMELYON17 / DINOv2,RIVA-CB (no repeat),Outer mean Brier,-0.0540,0.0392,1,10,0.002,0.2417,0.1877
+dl_mlp,CAMELYON17 / DINOv2,RIVA-CB (no repeat),Outer AUROC,-0.0524,0.0346,1,10,0.001,0.7680,0.8204
+dl_mlp,CAMELYON17 / DINOv2,RIVA-CB (no repeat),Dev robust Brier,-0.0245,0.0451,3,10,0.120,0.2845,0.2600
+dl_mlp,CAMELYON17 / DINOv2,RIVA-CB (no repeat),Dev worst BAcc,-0.0404,0.0525,2,10,0.038,0.6583,0.6987
+dl_mlp,CAMELYON17 / DINOv2,RIVA-PI (no repeat),Outer worst BAcc,-0.0730,0.0593,2,10,0.004,0.6334,0.7065
+dl_mlp,CAMELYON17 / DINOv2,RIVA-PI (no repeat),Outer mean BAcc,-0.0687,0.0483,1,10,0.001,0.6705,0.7392
+dl_mlp,CAMELYON17 / DINOv2,RIVA-PI (no repeat),Outer robust Brier,-0.0875,0.0631,0,10,0.002,0.2749,0.1873
+dl_mlp,CAMELYON17 / DINOv2,RIVA-PI (no repeat),Outer mean Brier,-0.0773,0.0436,1,10,0.000,0.2417,0.1644
+dl_mlp,CAMELYON17 / DINOv2,RIVA-PI (no repeat),Outer AUROC,-0.0994,0.0437,0,10,0.000,0.7680,0.8674
+dl_mlp,CAMELYON17 / DINOv2,RIVA-PI (no repeat),Dev robust Brier,-0.0175,0.0321,4,10,0.119,0.2845,0.2670
+dl_mlp,CAMELYON17 / DINOv2,RIVA-PI (no repeat),Dev worst BAcc,-0.0471,0.0397,1,10,0.005,0.6583,0.7054
+dl_mlp,CAMELYON17 / DINOv2,RIVA-CBPI (no repeat),Outer worst BAcc,-0.0524,0.0589,2,10,0.020,0.6334,0.6858
+dl_mlp,CAMELYON17 / DINOv2,RIVA-CBPI (no repeat),Outer mean BAcc,-0.0543,0.0423,2,10,0.003,0.6705,0.7248
+dl_mlp,CAMELYON17 / DINOv2,RIVA-CBPI (no repeat),Outer robust Brier,-0.0754,0.0677,2,10,0.007,0.2749,0.1995
+dl_mlp,CAMELYON17 / DINOv2,RIVA-CBPI (no repeat),Outer mean Brier,-0.0689,0.0450,0,10,0.001,0.2417,0.1729
+dl_mlp,CAMELYON17 / DINOv2,RIVA-CBPI (no repeat),Outer AUROC,-0.0940,0.0475,0,10,0.000,0.7680,0.8620
+dl_mlp,CAMELYON17 / DINOv2,RIVA-CBPI (no repeat),Dev robust Brier,-0.0124,0.0376,4,10,0.323,0.2845,0.2721
+dl_mlp,CAMELYON17 / DINOv2,RIVA-CBPI (no repeat),Dev worst BAcc,-0.0415,0.0517,2,10,0.032,0.6583,0.6998
 dl_mlp,MHIST / PHIKON,Random,Outer worst BAcc,-0.0421,0.0406,1,10,0.010,0.5087,0.5509
 dl_mlp,MHIST / PHIKON,Random,Outer mean BAcc,-0.0421,0.0406,1,10,0.010,0.5087,0.5509
 dl_mlp,MHIST / PHIKON,Random,Outer robust Brier,-0.0603,0.0454,1,10,0.002,0.4147,0.3544
@@ -1329,6 +1994,34 @@ dl_mlp,MHIST / PHIKON,RIVA-L + EB cert,Outer mean Brier,-0.0145,0.0269,3,10,0.12
 dl_mlp,MHIST / PHIKON,RIVA-L + EB cert,Outer AUROC,-0.0150,0.0306,3,10,0.156,0.5198,0.5348
 dl_mlp,MHIST / PHIKON,RIVA-L + EB cert,Dev robust Brier,-0.0230,0.0285,2,10,0.031,0.4202,0.3973
 dl_mlp,MHIST / PHIKON,RIVA-L + EB cert,Dev worst BAcc,-0.0158,0.0278,3,10,0.106,0.4830,0.4987
+dl_mlp,MHIST / PHIKON,RIVA-CBPI (balanced posterior risk),Outer worst BAcc,-0.0211,0.0417,3,10,0.145,0.5087,0.5298
+dl_mlp,MHIST / PHIKON,RIVA-CBPI (balanced posterior risk),Outer mean BAcc,-0.0211,0.0417,3,10,0.145,0.5087,0.5298
+dl_mlp,MHIST / PHIKON,RIVA-CBPI (balanced posterior risk),Outer robust Brier,-0.0565,0.0518,2,10,0.007,0.4147,0.3582
+dl_mlp,MHIST / PHIKON,RIVA-CBPI (balanced posterior risk),Outer mean Brier,-0.0565,0.0518,2,10,0.007,0.4147,0.3582
+dl_mlp,MHIST / PHIKON,RIVA-CBPI (balanced posterior risk),Outer AUROC,-0.0409,0.0745,4,10,0.116,0.5198,0.5607
+dl_mlp,MHIST / PHIKON,RIVA-CBPI (balanced posterior risk),Dev robust Brier,-0.1036,0.0355,0,10,0.000,0.4202,0.3166
+dl_mlp,MHIST / PHIKON,RIVA-CBPI (balanced posterior risk),Dev worst BAcc,-0.0497,0.0279,0,10,0.000,0.4830,0.5327
+dl_mlp,MHIST / PHIKON,RIVA-CB (no repeat),Outer worst BAcc,-0.0314,0.0451,4,10,0.055,0.5087,0.5401
+dl_mlp,MHIST / PHIKON,RIVA-CB (no repeat),Outer mean BAcc,-0.0314,0.0451,4,10,0.055,0.5087,0.5401
+dl_mlp,MHIST / PHIKON,RIVA-CB (no repeat),Outer robust Brier,-0.0489,0.0434,3,10,0.006,0.4147,0.3658
+dl_mlp,MHIST / PHIKON,RIVA-CB (no repeat),Outer mean Brier,-0.0489,0.0434,3,10,0.006,0.4147,0.3658
+dl_mlp,MHIST / PHIKON,RIVA-CB (no repeat),Outer AUROC,-0.0413,0.0675,4,10,0.085,0.5198,0.5611
+dl_mlp,MHIST / PHIKON,RIVA-CB (no repeat),Dev robust Brier,-0.0715,0.0425,0,10,0.000,0.4202,0.3487
+dl_mlp,MHIST / PHIKON,RIVA-CB (no repeat),Dev worst BAcc,-0.0404,0.0459,1,10,0.021,0.4830,0.5234
+dl_mlp,MHIST / PHIKON,RIVA-PI (no repeat),Outer worst BAcc,-0.0410,0.0403,2,10,0.011,0.5087,0.5497
+dl_mlp,MHIST / PHIKON,RIVA-PI (no repeat),Outer mean BAcc,-0.0410,0.0403,2,10,0.011,0.5087,0.5497
+dl_mlp,MHIST / PHIKON,RIVA-PI (no repeat),Outer robust Brier,-0.0685,0.0525,1,10,0.003,0.4147,0.3462
+dl_mlp,MHIST / PHIKON,RIVA-PI (no repeat),Outer mean Brier,-0.0685,0.0525,1,10,0.003,0.4147,0.3462
+dl_mlp,MHIST / PHIKON,RIVA-PI (no repeat),Outer AUROC,-0.0716,0.0657,1,10,0.007,0.5198,0.5914
+dl_mlp,MHIST / PHIKON,RIVA-PI (no repeat),Dev robust Brier,-0.1084,0.0455,0,10,0.000,0.4202,0.3118
+dl_mlp,MHIST / PHIKON,RIVA-PI (no repeat),Dev worst BAcc,-0.0572,0.0358,0,10,0.001,0.4830,0.5402
+dl_mlp,MHIST / PHIKON,RIVA-CBPI (no repeat),Outer worst BAcc,-0.0369,0.0306,1,10,0.004,0.5087,0.5456
+dl_mlp,MHIST / PHIKON,RIVA-CBPI (no repeat),Outer mean BAcc,-0.0369,0.0306,1,10,0.004,0.5087,0.5456
+dl_mlp,MHIST / PHIKON,RIVA-CBPI (no repeat),Outer robust Brier,-0.0662,0.0321,0,10,0.000,0.4147,0.3485
+dl_mlp,MHIST / PHIKON,RIVA-CBPI (no repeat),Outer mean Brier,-0.0662,0.0321,0,10,0.000,0.4147,0.3485
+dl_mlp,MHIST / PHIKON,RIVA-CBPI (no repeat),Outer AUROC,-0.0590,0.0431,1,10,0.002,0.5198,0.5788
+dl_mlp,MHIST / PHIKON,RIVA-CBPI (no repeat),Dev robust Brier,-0.1022,0.0248,0,10,0.000,0.4202,0.3181
+dl_mlp,MHIST / PHIKON,RIVA-CBPI (no repeat),Dev worst BAcc,-0.0517,0.0275,0,10,0.000,0.4830,0.5347
 dl_mlp,MHIST / DINOv2,Random,Outer worst BAcc,-0.0200,0.0672,3,10,0.372,0.6349,0.6549
 dl_mlp,MHIST / DINOv2,Random,Outer mean BAcc,-0.0200,0.0672,3,10,0.372,0.6349,0.6549
 dl_mlp,MHIST / DINOv2,Random,Outer robust Brier,-0.0254,0.0492,2,10,0.137,0.2962,0.2708
@@ -1427,6 +2120,34 @@ dl_mlp,MHIST / DINOv2,RIVA-L + EB cert,Outer mean Brier,-0.0207,0.0313,3,10,0.06
 dl_mlp,MHIST / DINOv2,RIVA-L + EB cert,Outer AUROC,-0.0248,0.0498,4,10,0.150,0.6964,0.7212
 dl_mlp,MHIST / DINOv2,RIVA-L + EB cert,Dev robust Brier,-0.0284,0.0314,3,10,0.019,0.2774,0.2491
 dl_mlp,MHIST / DINOv2,RIVA-L + EB cert,Dev worst BAcc,-0.0184,0.0457,3,10,0.235,0.6494,0.6678
+dl_mlp,MHIST / DINOv2,RIVA-CBPI (balanced posterior risk),Outer worst BAcc,-0.0373,0.0485,3,10,0.038,0.6349,0.6722
+dl_mlp,MHIST / DINOv2,RIVA-CBPI (balanced posterior risk),Outer mean BAcc,-0.0373,0.0485,3,10,0.038,0.6349,0.6722
+dl_mlp,MHIST / DINOv2,RIVA-CBPI (balanced posterior risk),Outer robust Brier,-0.0252,0.0230,1,10,0.007,0.2962,0.2709
+dl_mlp,MHIST / DINOv2,RIVA-CBPI (balanced posterior risk),Outer mean Brier,-0.0252,0.0230,1,10,0.007,0.2962,0.2709
+dl_mlp,MHIST / DINOv2,RIVA-CBPI (balanced posterior risk),Outer AUROC,-0.0509,0.0528,1,10,0.014,0.6964,0.7473
+dl_mlp,MHIST / DINOv2,RIVA-CBPI (balanced posterior risk),Dev robust Brier,-0.0289,0.0307,2,10,0.016,0.2774,0.2486
+dl_mlp,MHIST / DINOv2,RIVA-CBPI (balanced posterior risk),Dev worst BAcc,-0.0367,0.0668,3,10,0.116,0.6494,0.6861
+dl_mlp,MHIST / DINOv2,RIVA-CB (no repeat),Outer worst BAcc,-0.0192,0.0466,5,10,0.226,0.6349,0.6541
+dl_mlp,MHIST / DINOv2,RIVA-CB (no repeat),Outer mean BAcc,-0.0192,0.0466,5,10,0.226,0.6349,0.6541
+dl_mlp,MHIST / DINOv2,RIVA-CB (no repeat),Outer robust Brier,-0.0145,0.0363,3,10,0.238,0.2962,0.2817
+dl_mlp,MHIST / DINOv2,RIVA-CB (no repeat),Outer mean Brier,-0.0145,0.0363,3,10,0.238,0.2962,0.2817
+dl_mlp,MHIST / DINOv2,RIVA-CB (no repeat),Outer AUROC,-0.0230,0.0610,5,10,0.264,0.6964,0.7194
+dl_mlp,MHIST / DINOv2,RIVA-CB (no repeat),Dev robust Brier,-0.0221,0.0309,2,10,0.050,0.2774,0.2554
+dl_mlp,MHIST / DINOv2,RIVA-CB (no repeat),Dev worst BAcc,-0.0282,0.0460,3,10,0.084,0.6494,0.6776
+dl_mlp,MHIST / DINOv2,RIVA-PI (no repeat),Outer worst BAcc,-0.0292,0.0494,3,10,0.094,0.6349,0.6641
+dl_mlp,MHIST / DINOv2,RIVA-PI (no repeat),Outer mean BAcc,-0.0292,0.0494,3,10,0.094,0.6349,0.6641
+dl_mlp,MHIST / DINOv2,RIVA-PI (no repeat),Outer robust Brier,-0.0280,0.0345,2,10,0.031,0.2962,0.2682
+dl_mlp,MHIST / DINOv2,RIVA-PI (no repeat),Outer mean Brier,-0.0280,0.0345,2,10,0.031,0.2962,0.2682
+dl_mlp,MHIST / DINOv2,RIVA-PI (no repeat),Outer AUROC,-0.0511,0.0561,2,10,0.018,0.6964,0.7475
+dl_mlp,MHIST / DINOv2,RIVA-PI (no repeat),Dev robust Brier,-0.0405,0.0312,1,10,0.003,0.2774,0.2369
+dl_mlp,MHIST / DINOv2,RIVA-PI (no repeat),Dev worst BAcc,-0.0344,0.0519,3,10,0.065,0.6494,0.6838
+dl_mlp,MHIST / DINOv2,RIVA-CBPI (no repeat),Outer worst BAcc,-0.0390,0.0551,3,10,0.052,0.6349,0.6740
+dl_mlp,MHIST / DINOv2,RIVA-CBPI (no repeat),Outer mean BAcc,-0.0390,0.0551,3,10,0.052,0.6349,0.6740
+dl_mlp,MHIST / DINOv2,RIVA-CBPI (no repeat),Outer robust Brier,-0.0277,0.0302,2,10,0.018,0.2962,0.2685
+dl_mlp,MHIST / DINOv2,RIVA-CBPI (no repeat),Outer mean Brier,-0.0277,0.0302,2,10,0.018,0.2962,0.2685
+dl_mlp,MHIST / DINOv2,RIVA-CBPI (no repeat),Outer AUROC,-0.0536,0.0623,2,10,0.024,0.6964,0.7499
+dl_mlp,MHIST / DINOv2,RIVA-CBPI (no repeat),Dev robust Brier,-0.0302,0.0336,2,10,0.019,0.2774,0.2473
+dl_mlp,MHIST / DINOv2,RIVA-CBPI (no repeat),Dev worst BAcc,-0.0432,0.0630,3,10,0.058,0.6494,0.6926
 dl_mlp,PCam / DINOv2,Random,Outer worst BAcc,-0.0290,0.0277,1,10,0.009,0.6843,0.7133
 dl_mlp,PCam / DINOv2,Random,Outer mean BAcc,-0.0290,0.0277,1,10,0.009,0.6843,0.7133
 dl_mlp,PCam / DINOv2,Random,Outer robust Brier,-0.0264,0.0253,1,10,0.009,0.2717,0.2453
@@ -1525,6 +2246,41 @@ dl_mlp,PCam / DINOv2,RIVA-L + EB cert,Outer mean Brier,-0.0465,0.0201,0,10,0.000
 dl_mlp,PCam / DINOv2,RIVA-L + EB cert,Outer AUROC,-0.0575,0.0236,0,10,0.000,0.7592,0.8166
 dl_mlp,PCam / DINOv2,RIVA-L + EB cert,Dev robust Brier,-0.0374,0.0199,0,10,0.000,0.2669,0.2294
 dl_mlp,PCam / DINOv2,RIVA-L + EB cert,Dev worst BAcc,-0.0420,0.0210,0,10,0.000,0.6902,0.7322
+dl_mlp,PCam / DINOv2,RIVA-CBPI (balanced posterior risk),Outer worst BAcc,-0.0696,0.0218,0,10,0.000,0.6843,0.7539
+dl_mlp,PCam / DINOv2,RIVA-CBPI (balanced posterior risk),Outer mean BAcc,-0.0696,0.0218,0,10,0.000,0.6843,0.7539
+dl_mlp,PCam / DINOv2,RIVA-CBPI (balanced posterior risk),Outer robust Brier,-0.0548,0.0212,0,10,0.000,0.2717,0.2169
+dl_mlp,PCam / DINOv2,RIVA-CBPI (balanced posterior risk),Outer mean Brier,-0.0548,0.0212,0,10,0.000,0.2717,0.2169
+dl_mlp,PCam / DINOv2,RIVA-CBPI (balanced posterior risk),Outer AUROC,-0.0774,0.0259,0,10,0.000,0.7592,0.8365
+dl_mlp,PCam / DINOv2,RIVA-CBPI (balanced posterior risk),Dev robust Brier,-0.0446,0.0261,0,10,0.000,0.2669,0.2223
+dl_mlp,PCam / DINOv2,RIVA-CBPI (balanced posterior risk),Dev worst BAcc,-0.0582,0.0286,0,10,0.000,0.6902,0.7485
+dl_mlp,PCam / DINOv2,RIVA-CB (no repeat),Outer worst BAcc,-0.0550,0.0181,0,10,0.000,0.6843,0.7393
+dl_mlp,PCam / DINOv2,RIVA-CB (no repeat),Outer mean BAcc,-0.0550,0.0181,0,10,0.000,0.6843,0.7393
+dl_mlp,PCam / DINOv2,RIVA-CB (no repeat),Outer robust Brier,-0.0485,0.0170,0,10,0.000,0.2717,0.2232
+dl_mlp,PCam / DINOv2,RIVA-CB (no repeat),Outer mean Brier,-0.0485,0.0170,0,10,0.000,0.2717,0.2232
+dl_mlp,PCam / DINOv2,RIVA-CB (no repeat),Outer AUROC,-0.0594,0.0169,0,10,0.000,0.7592,0.8185
+dl_mlp,PCam / DINOv2,RIVA-CB (no repeat),Dev robust Brier,-0.0431,0.0226,0,10,0.000,0.2669,0.2238
+dl_mlp,PCam / DINOv2,RIVA-CB (no repeat),Dev worst BAcc,-0.0491,0.0243,0,10,0.000,0.6902,0.7393
+dl_mlp,PCam / DINOv2,RIVA-PI (no repeat),Outer worst BAcc,-0.0713,0.0233,0,10,0.000,0.6843,0.7557
+dl_mlp,PCam / DINOv2,RIVA-PI (no repeat),Outer mean BAcc,-0.0713,0.0233,0,10,0.000,0.6843,0.7557
+dl_mlp,PCam / DINOv2,RIVA-PI (no repeat),Outer robust Brier,-0.0559,0.0196,0,10,0.000,0.2717,0.2159
+dl_mlp,PCam / DINOv2,RIVA-PI (no repeat),Outer mean Brier,-0.0559,0.0196,0,10,0.000,0.2717,0.2159
+dl_mlp,PCam / DINOv2,RIVA-PI (no repeat),Outer AUROC,-0.0770,0.0222,0,10,0.000,0.7592,0.8361
+dl_mlp,PCam / DINOv2,RIVA-PI (no repeat),Dev robust Brier,-0.0439,0.0260,0,10,0.000,0.2669,0.2229
+dl_mlp,PCam / DINOv2,RIVA-PI (no repeat),Dev worst BAcc,-0.0578,0.0287,0,10,0.000,0.6902,0.7480
+dl_mlp,PCam / DINOv2,RIVA-CBPI (no repeat),Outer worst BAcc,-0.0696,0.0217,0,10,0.000,0.6843,0.7539
+dl_mlp,PCam / DINOv2,RIVA-CBPI (no repeat),Outer mean BAcc,-0.0696,0.0217,0,10,0.000,0.6843,0.7539
+dl_mlp,PCam / DINOv2,RIVA-CBPI (no repeat),Outer robust Brier,-0.0548,0.0212,0,10,0.000,0.2717,0.2169
+dl_mlp,PCam / DINOv2,RIVA-CBPI (no repeat),Outer mean Brier,-0.0548,0.0212,0,10,0.000,0.2717,0.2169
+dl_mlp,PCam / DINOv2,RIVA-CBPI (no repeat),Outer AUROC,-0.0774,0.0259,0,10,0.000,0.7592,0.8365
+dl_mlp,PCam / DINOv2,RIVA-CBPI (no repeat),Dev robust Brier,-0.0446,0.0261,0,10,0.000,0.2669,0.2223
+dl_mlp,PCam / DINOv2,RIVA-CBPI (no repeat),Dev worst BAcc,-0.0583,0.0286,0,10,0.000,0.6902,0.7485
+dl_mlp,PCam / DINOv2,RIVA-BR (cheap channel),Outer worst BAcc,-0.0401,NA,0,1,NA,0.6843,0.7542
+dl_mlp,PCam / DINOv2,RIVA-BR (cheap channel),Outer mean BAcc,-0.0401,NA,0,1,NA,0.6843,0.7542
+dl_mlp,PCam / DINOv2,RIVA-BR (cheap channel),Outer robust Brier,-0.0350,NA,0,1,NA,0.2717,0.2141
+dl_mlp,PCam / DINOv2,RIVA-BR (cheap channel),Outer mean Brier,-0.0350,NA,0,1,NA,0.2717,0.2141
+dl_mlp,PCam / DINOv2,RIVA-BR (cheap channel),Outer AUROC,-0.0481,NA,0,1,NA,0.7592,0.8317
+dl_mlp,PCam / DINOv2,RIVA-BR (cheap channel),Dev robust Brier,-0.0159,NA,0,1,NA,0.2669,0.2148
+dl_mlp,PCam / DINOv2,RIVA-BR (cheap channel),Dev worst BAcc,-0.0301,NA,0,1,NA,0.6902,0.7553
 dl_mlp,PCam / PHIKON,Random,Outer worst BAcc,-0.0217,0.0524,4,10,0.222,0.6535,0.6753
 dl_mlp,PCam / PHIKON,Random,Outer mean BAcc,-0.0217,0.0524,4,10,0.222,0.6535,0.6753
 dl_mlp,PCam / PHIKON,Random,Outer robust Brier,-0.0346,0.0520,2,10,0.065,0.3242,0.2896
@@ -1623,6 +2379,34 @@ dl_mlp,PCam / PHIKON,RIVA-L + EB cert,Outer mean Brier,-0.0186,0.0454,3,10,0.226
 dl_mlp,PCam / PHIKON,RIVA-L + EB cert,Outer AUROC,-0.0219,0.0674,4,10,0.331,0.7102,0.7321
 dl_mlp,PCam / PHIKON,RIVA-L + EB cert,Dev robust Brier,-0.0216,0.0471,2,10,0.182,0.2957,0.2741
 dl_mlp,PCam / PHIKON,RIVA-L + EB cert,Dev worst BAcc,-0.0210,0.0489,2,10,0.207,0.6824,0.7034
+dl_mlp,PCam / PHIKON,RIVA-CBPI (balanced posterior risk),Outer worst BAcc,-0.0477,0.0568,1,10,0.026,0.6535,0.7013
+dl_mlp,PCam / PHIKON,RIVA-CBPI (balanced posterior risk),Outer mean BAcc,-0.0477,0.0568,1,10,0.026,0.6535,0.7013
+dl_mlp,PCam / PHIKON,RIVA-CBPI (balanced posterior risk),Outer robust Brier,-0.0527,0.0579,1,10,0.018,0.3242,0.2715
+dl_mlp,PCam / PHIKON,RIVA-CBPI (balanced posterior risk),Outer mean Brier,-0.0527,0.0579,1,10,0.018,0.3242,0.2715
+dl_mlp,PCam / PHIKON,RIVA-CBPI (balanced posterior risk),Outer AUROC,-0.0506,0.0690,2,10,0.046,0.7102,0.7608
+dl_mlp,PCam / PHIKON,RIVA-CBPI (balanced posterior risk),Dev robust Brier,-0.0562,0.0497,1,10,0.006,0.2957,0.2395
+dl_mlp,PCam / PHIKON,RIVA-CBPI (balanced posterior risk),Dev worst BAcc,-0.0562,0.0513,1,10,0.007,0.6824,0.7386
+dl_mlp,PCam / PHIKON,RIVA-CB (no repeat),Outer worst BAcc,-0.0133,0.0506,4,10,0.427,0.6535,0.6668
+dl_mlp,PCam / PHIKON,RIVA-CB (no repeat),Outer mean BAcc,-0.0133,0.0506,4,10,0.427,0.6535,0.6668
+dl_mlp,PCam / PHIKON,RIVA-CB (no repeat),Outer robust Brier,-0.0167,0.0511,4,10,0.327,0.3242,0.3074
+dl_mlp,PCam / PHIKON,RIVA-CB (no repeat),Outer mean Brier,-0.0167,0.0511,4,10,0.327,0.3242,0.3074
+dl_mlp,PCam / PHIKON,RIVA-CB (no repeat),Outer AUROC,-0.0159,0.0689,4,10,0.484,0.7102,0.7262
+dl_mlp,PCam / PHIKON,RIVA-CB (no repeat),Dev robust Brier,-0.0227,0.0535,3,10,0.212,0.2957,0.2730
+dl_mlp,PCam / PHIKON,RIVA-CB (no repeat),Dev worst BAcc,-0.0198,0.0555,3,10,0.289,0.6824,0.7022
+dl_mlp,PCam / PHIKON,RIVA-PI (no repeat),Outer worst BAcc,-0.0445,0.0581,1,10,0.039,0.6535,0.6980
+dl_mlp,PCam / PHIKON,RIVA-PI (no repeat),Outer mean BAcc,-0.0445,0.0581,1,10,0.039,0.6535,0.6980
+dl_mlp,PCam / PHIKON,RIVA-PI (no repeat),Outer robust Brier,-0.0515,0.0610,1,10,0.026,0.3242,0.2726
+dl_mlp,PCam / PHIKON,RIVA-PI (no repeat),Outer mean Brier,-0.0515,0.0610,1,10,0.026,0.3242,0.2726
+dl_mlp,PCam / PHIKON,RIVA-PI (no repeat),Outer AUROC,-0.0534,0.0673,2,10,0.033,0.7102,0.7636
+dl_mlp,PCam / PHIKON,RIVA-PI (no repeat),Dev robust Brier,-0.0588,0.0460,0,10,0.003,0.2957,0.2369
+dl_mlp,PCam / PHIKON,RIVA-PI (no repeat),Dev worst BAcc,-0.0561,0.0477,1,10,0.005,0.6824,0.7386
+dl_mlp,PCam / PHIKON,RIVA-CBPI (no repeat),Outer worst BAcc,-0.0477,0.0568,1,10,0.026,0.6535,0.7013
+dl_mlp,PCam / PHIKON,RIVA-CBPI (no repeat),Outer mean BAcc,-0.0477,0.0568,1,10,0.026,0.6535,0.7013
+dl_mlp,PCam / PHIKON,RIVA-CBPI (no repeat),Outer robust Brier,-0.0527,0.0579,1,10,0.018,0.3242,0.2715
+dl_mlp,PCam / PHIKON,RIVA-CBPI (no repeat),Outer mean Brier,-0.0527,0.0579,1,10,0.018,0.3242,0.2715
+dl_mlp,PCam / PHIKON,RIVA-CBPI (no repeat),Outer AUROC,-0.0506,0.0690,2,10,0.046,0.7102,0.7608
+dl_mlp,PCam / PHIKON,RIVA-CBPI (no repeat),Dev robust Brier,-0.0562,0.0497,1,10,0.006,0.2957,0.2395
+dl_mlp,PCam / PHIKON,RIVA-CBPI (no repeat),Dev worst BAcc,-0.0562,0.0513,1,10,0.007,0.6824,0.7386
 dl_mlp,CIFAR-10N / DINOv2,Random,Outer worst BAcc,-0.0493,0.0366,0,10,0.002,0.8841,0.9334
 dl_mlp,CIFAR-10N / DINOv2,Random,Outer mean BAcc,-0.0493,0.0366,0,10,0.002,0.8841,0.9334
 dl_mlp,CIFAR-10N / DINOv2,Random,Outer robust Brier,-0.0364,0.0320,0,10,0.006,0.0871,0.0507
@@ -1875,6 +2659,34 @@ dl_mlp,CAMELYON17 (expanded) / DINOv2,RIVA-L + EB cert,Outer mean Brier,-0.0289,
 dl_mlp,CAMELYON17 (expanded) / DINOv2,RIVA-L + EB cert,Outer AUROC,-0.0556,0.0348,1,10,0.001,0.7284,0.7841
 dl_mlp,CAMELYON17 (expanded) / DINOv2,RIVA-L + EB cert,Dev robust Brier,-0.0556,0.0362,1,10,0.001,0.2907,0.2351
 dl_mlp,CAMELYON17 (expanded) / DINOv2,RIVA-L + EB cert,Dev worst BAcc,-0.0576,0.0430,1,10,0.002,0.6600,0.7176
+dl_mlp,CAMELYON17 (expanded) / DINOv2,RIVA-CBPI (balanced posterior risk),Outer worst BAcc,-0.0870,0.0608,0,10,0.001,0.5956,0.6827
+dl_mlp,CAMELYON17 (expanded) / DINOv2,RIVA-CBPI (balanced posterior risk),Outer mean BAcc,-0.0759,0.0429,0,10,0.000,0.6451,0.7210
+dl_mlp,CAMELYON17 (expanded) / DINOv2,RIVA-CBPI (balanced posterior risk),Outer robust Brier,-0.0918,0.0602,0,10,0.001,0.2985,0.2067
+dl_mlp,CAMELYON17 (expanded) / DINOv2,RIVA-CBPI (balanced posterior risk),Outer mean Brier,-0.0850,0.0363,0,10,0.000,0.2599,0.1749
+dl_mlp,CAMELYON17 (expanded) / DINOv2,RIVA-CBPI (balanced posterior risk),Outer AUROC,-0.1463,0.0579,0,10,0.000,0.7284,0.8747
+dl_mlp,CAMELYON17 (expanded) / DINOv2,RIVA-CBPI (balanced posterior risk),Dev robust Brier,-0.0311,0.0659,3,10,0.169,0.2907,0.2596
+dl_mlp,CAMELYON17 (expanded) / DINOv2,RIVA-CBPI (balanced posterior risk),Dev worst BAcc,-0.0527,0.0689,2,10,0.039,0.6600,0.7126
+dl_mlp,CAMELYON17 (expanded) / DINOv2,RIVA-CB (no repeat),Outer worst BAcc,-0.0488,0.0607,1,10,0.032,0.5956,0.6444
+dl_mlp,CAMELYON17 (expanded) / DINOv2,RIVA-CB (no repeat),Outer mean BAcc,-0.0356,0.0412,2,10,0.023,0.6451,0.6807
+dl_mlp,CAMELYON17 (expanded) / DINOv2,RIVA-CB (no repeat),Outer robust Brier,-0.0639,0.0541,0,10,0.005,0.2985,0.2346
+dl_mlp,CAMELYON17 (expanded) / DINOv2,RIVA-CB (no repeat),Outer mean Brier,-0.0516,0.0316,0,10,0.001,0.2599,0.2082
+dl_mlp,CAMELYON17 (expanded) / DINOv2,RIVA-CB (no repeat),Outer AUROC,-0.0706,0.0528,1,10,0.002,0.7284,0.7990
+dl_mlp,CAMELYON17 (expanded) / DINOv2,RIVA-CB (no repeat),Dev robust Brier,-0.0243,0.0680,5,10,0.289,0.2907,0.2665
+dl_mlp,CAMELYON17 (expanded) / DINOv2,RIVA-CB (no repeat),Dev worst BAcc,-0.0320,0.0728,5,10,0.198,0.6600,0.6920
+dl_mlp,CAMELYON17 (expanded) / DINOv2,RIVA-PI (no repeat),Outer worst BAcc,-0.0586,0.0596,1,10,0.013,0.5956,0.6542
+dl_mlp,CAMELYON17 (expanded) / DINOv2,RIVA-PI (no repeat),Outer mean BAcc,-0.0404,0.0445,1,10,0.019,0.6451,0.6854
+dl_mlp,CAMELYON17 (expanded) / DINOv2,RIVA-PI (no repeat),Outer robust Brier,-0.0739,0.0565,1,10,0.003,0.2985,0.2246
+dl_mlp,CAMELYON17 (expanded) / DINOv2,RIVA-PI (no repeat),Outer mean Brier,-0.0622,0.0363,0,10,0.000,0.2599,0.1976
+dl_mlp,CAMELYON17 (expanded) / DINOv2,RIVA-PI (no repeat),Outer AUROC,-0.1021,0.0535,0,10,0.000,0.7284,0.8305
+dl_mlp,CAMELYON17 (expanded) / DINOv2,RIVA-PI (no repeat),Dev robust Brier,-0.0010,0.0684,5,10,0.963,0.2907,0.2897
+dl_mlp,CAMELYON17 (expanded) / DINOv2,RIVA-PI (no repeat),Dev worst BAcc,-0.0191,0.0656,4,10,0.381,0.6600,0.6791
+dl_mlp,CAMELYON17 (expanded) / DINOv2,RIVA-CBPI (no repeat),Outer worst BAcc,-0.0756,0.0437,0,10,0.000,0.5956,0.6712
+dl_mlp,CAMELYON17 (expanded) / DINOv2,RIVA-CBPI (no repeat),Outer mean BAcc,-0.0545,0.0342,0,10,0.001,0.6451,0.6996
+dl_mlp,CAMELYON17 (expanded) / DINOv2,RIVA-CBPI (no repeat),Outer robust Brier,-0.0851,0.0430,0,10,0.000,0.2985,0.2134
+dl_mlp,CAMELYON17 (expanded) / DINOv2,RIVA-CBPI (no repeat),Outer mean Brier,-0.0717,0.0268,0,10,0.000,0.2599,0.1882
+dl_mlp,CAMELYON17 (expanded) / DINOv2,RIVA-CBPI (no repeat),Outer AUROC,-0.1079,0.0489,0,10,0.000,0.7284,0.8364
+dl_mlp,CAMELYON17 (expanded) / DINOv2,RIVA-CBPI (no repeat),Dev robust Brier,-0.0168,0.0493,5,10,0.309,0.2907,0.2739
+dl_mlp,CAMELYON17 (expanded) / DINOv2,RIVA-CBPI (no repeat),Dev worst BAcc,-0.0314,0.0503,3,10,0.080,0.6600,0.6913
 dl_mlp,PCam (expanded) / DINOv2,Random,Outer worst BAcc,-0.0542,0.0327,0,10,0.001,0.6790,0.7332
 dl_mlp,PCam (expanded) / DINOv2,Random,Outer mean BAcc,-0.0542,0.0327,0,10,0.001,0.6790,0.7332
 dl_mlp,PCam (expanded) / DINOv2,Random,Outer robust Brier,-0.0507,0.0319,0,10,0.001,0.2798,0.2290
@@ -1973,6 +2785,34 @@ dl_mlp,PCam (expanded) / DINOv2,RIVA-L + EB cert,Outer mean Brier,-0.0460,0.0246
 dl_mlp,PCam (expanded) / DINOv2,RIVA-L + EB cert,Outer AUROC,-0.0613,0.0298,0,10,0.000,0.7479,0.8092
 dl_mlp,PCam (expanded) / DINOv2,RIVA-L + EB cert,Dev robust Brier,-0.0497,0.0270,0,10,0.000,0.2798,0.2301
 dl_mlp,PCam (expanded) / DINOv2,RIVA-L + EB cert,Dev worst BAcc,-0.0550,0.0262,0,10,0.000,0.6775,0.7326
+dl_mlp,PCam (expanded) / DINOv2,RIVA-CBPI (balanced posterior risk),Outer worst BAcc,-0.0706,0.0175,0,10,0.000,0.6790,0.7496
+dl_mlp,PCam (expanded) / DINOv2,RIVA-CBPI (balanced posterior risk),Outer mean BAcc,-0.0706,0.0175,0,10,0.000,0.6790,0.7496
+dl_mlp,PCam (expanded) / DINOv2,RIVA-CBPI (balanced posterior risk),Outer robust Brier,-0.0594,0.0180,0,10,0.000,0.2798,0.2204
+dl_mlp,PCam (expanded) / DINOv2,RIVA-CBPI (balanced posterior risk),Outer mean Brier,-0.0594,0.0180,0,10,0.000,0.2798,0.2204
+dl_mlp,PCam (expanded) / DINOv2,RIVA-CBPI (balanced posterior risk),Outer AUROC,-0.0811,0.0284,0,10,0.000,0.7479,0.8290
+dl_mlp,PCam (expanded) / DINOv2,RIVA-CBPI (balanced posterior risk),Dev robust Brier,-0.0556,0.0302,0,10,0.000,0.2798,0.2242
+dl_mlp,PCam (expanded) / DINOv2,RIVA-CBPI (balanced posterior risk),Dev worst BAcc,-0.0676,0.0296,0,10,0.000,0.6775,0.7451
+dl_mlp,PCam (expanded) / DINOv2,RIVA-CB (no repeat),Outer worst BAcc,-0.0658,0.0173,0,10,0.000,0.6790,0.7448
+dl_mlp,PCam (expanded) / DINOv2,RIVA-CB (no repeat),Outer mean BAcc,-0.0658,0.0173,0,10,0.000,0.6790,0.7448
+dl_mlp,PCam (expanded) / DINOv2,RIVA-CB (no repeat),Outer robust Brier,-0.0610,0.0183,0,10,0.000,0.2798,0.2187
+dl_mlp,PCam (expanded) / DINOv2,RIVA-CB (no repeat),Outer mean Brier,-0.0610,0.0183,0,10,0.000,0.2798,0.2187
+dl_mlp,PCam (expanded) / DINOv2,RIVA-CB (no repeat),Outer AUROC,-0.0752,0.0242,0,10,0.000,0.7479,0.8231
+dl_mlp,PCam (expanded) / DINOv2,RIVA-CB (no repeat),Dev robust Brier,-0.0516,0.0278,0,10,0.000,0.2798,0.2282
+dl_mlp,PCam (expanded) / DINOv2,RIVA-CB (no repeat),Dev worst BAcc,-0.0556,0.0281,0,10,0.000,0.6775,0.7331
+dl_mlp,PCam (expanded) / DINOv2,RIVA-PI (no repeat),Outer worst BAcc,-0.0794,0.0262,0,10,0.000,0.6790,0.7584
+dl_mlp,PCam (expanded) / DINOv2,RIVA-PI (no repeat),Outer mean BAcc,-0.0794,0.0262,0,10,0.000,0.6790,0.7584
+dl_mlp,PCam (expanded) / DINOv2,RIVA-PI (no repeat),Outer robust Brier,-0.0681,0.0266,0,10,0.000,0.2798,0.2117
+dl_mlp,PCam (expanded) / DINOv2,RIVA-PI (no repeat),Outer mean Brier,-0.0681,0.0266,0,10,0.000,0.2798,0.2117
+dl_mlp,PCam (expanded) / DINOv2,RIVA-PI (no repeat),Outer AUROC,-0.0890,0.0371,0,10,0.000,0.7479,0.8368
+dl_mlp,PCam (expanded) / DINOv2,RIVA-PI (no repeat),Dev robust Brier,-0.0578,0.0320,0,10,0.000,0.2798,0.2220
+dl_mlp,PCam (expanded) / DINOv2,RIVA-PI (no repeat),Dev worst BAcc,-0.0695,0.0328,0,10,0.000,0.6775,0.7470
+dl_mlp,PCam (expanded) / DINOv2,RIVA-CBPI (no repeat),Outer worst BAcc,-0.0706,0.0175,0,10,0.000,0.6790,0.7496
+dl_mlp,PCam (expanded) / DINOv2,RIVA-CBPI (no repeat),Outer mean BAcc,-0.0706,0.0175,0,10,0.000,0.6790,0.7496
+dl_mlp,PCam (expanded) / DINOv2,RIVA-CBPI (no repeat),Outer robust Brier,-0.0594,0.0180,0,10,0.000,0.2798,0.2204
+dl_mlp,PCam (expanded) / DINOv2,RIVA-CBPI (no repeat),Outer mean Brier,-0.0594,0.0180,0,10,0.000,0.2798,0.2204
+dl_mlp,PCam (expanded) / DINOv2,RIVA-CBPI (no repeat),Outer AUROC,-0.0811,0.0284,0,10,0.000,0.7479,0.8290
+dl_mlp,PCam (expanded) / DINOv2,RIVA-CBPI (no repeat),Dev robust Brier,-0.0556,0.0302,0,10,0.000,0.2798,0.2242
+dl_mlp,PCam (expanded) / DINOv2,RIVA-CBPI (no repeat),Dev worst BAcc,-0.0676,0.0296,0,10,0.000,0.6775,0.7451
 dl_cnn,CAMELYON17,Random,Outer worst BAcc,0.0373,0.0162,3,3,0.058,0.5388,0.5015
 dl_cnn,CAMELYON17,Random,Outer mean BAcc,0.0504,0.0134,3,3,0.023,0.5563,0.5059
 dl_cnn,CAMELYON17,Random,Outer robust Brier,0.0178,0.0025,3,3,0.006,0.2144,0.2322

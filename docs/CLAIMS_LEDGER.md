@@ -98,3 +98,13 @@ The 5 December reviews below refer to the artifacts available on that date. [Cur
 | RIVA-CBPI (class-balanced risk + Laplace-posterior-integrated risk on the RIVA-L base) improves over Original RIVA and RIVA-L | Verified | +0.0366 worst-balanced-accuracy AULC over Original RIVA (95% CI [+0.0239, +0.0493], p = 1.73e-07, 62/80) and +0.0160 over RIVA-L (CI [+0.0074, +0.0246], p = 3.76e-04, 56/80) across 8 settings x 10 seeds. [Phase 2 report](RIVA_PHASE2.md) · [Table](../paper/tables/riva_cbpi_contrasts.csv) |
 | RIVA-CBPI achieves predictive superiority over the strongest baselines | Unsupported | Tied with Entropy/Active lab (-0.0079, p = 0.112, 34/80 wins) and BADGE (-0.0035, p = 0.536, 44/80); first in 3/8 settings and at or above the best non-RIVA baseline in 3/8; mean rank 5.5/16. [Phase 2 report](RIVA_PHASE2.md) |
 | Original RIVA and RIVA-L remain unchanged | Verified | New variants are separate method ids; original and RIVA-L result files were not overwritten. [Phase 2 report](RIVA_PHASE2.md) |
+
+## RIVA Phase 3 · balanced-risk Bayes acquisition (RIVA-BR) · 29 December 2026 UTC
+
+| Claim | Status | Evidence |
+|---|---|---|
+| RIVA-BR (`riva_br_cheap`) improves over Original RIVA and RIVA-L | Verified | +0.0439 worst-balanced-accuracy AULC over Original RIVA (95% CI [+0.0300, +0.0578], p = 1.69e-08, 60/80 wins) and +0.0234 over RIVA-L (CI [+0.0120, +0.0347], p = 9.97e-05, 54/80 wins); tied with RIVA-CBPI (+0.0073, p = 0.112, 41/80 wins) across 8 pathology settings x 10 seeds. [Phase 3 evidence](evidence/riva_phase3.json) · [Contrasts](../paper/tables/riva_br_contrasts.csv) |
+| RIVA-BR (`riva_br_cheap`) achieves predictive superiority over the strongest baselines | Unsupported | Mean AULC 0.6691, mean rank 10.375/27, at or above the best non-RIVA baseline in 2/8 settings; pooled contrast vs Entropy/Active lab -0.0006 (95% CI [-0.0101, +0.0089], p = 0.90, 36/80 wins) and vs BADGE +0.0038 (CI [-0.0064, +0.0140], p = 0.46, 43/80 wins). [Phase 3 evidence](evidence/riva_phase3.json) · [AULC table](../paper/tables/riva_br_aulc.csv) |
+| Original RIVA and every earlier method remain unchanged | Verified | Phase 3 adds only new `riva_br*` method ids; earlier result JSONs and code paths are untouched. [Phase 3 report](RIVA_PHASE3.md) |
+| RIVA-BR removes repeat/reference budget waste | Measured | `riva_br_cheap` mean final unique-item rate 0.9215 and reference cost share 0.0, vs Original RIVA 0.3312 and 0.3063; mean wall time 62.0 s vs 120.2 s. [Action diagnostics](../paper/tables/riva_br_action_diagnostics.csv) |
+| RIVA-BR DL-MLP and DL-CNN confirmatory evaluation | Not completed | 25/320 DL-MLP cells and 0 DL-CNN cells for Phase 3 variants; partial cells are excluded from aggregates and this remains open. |
