@@ -11,6 +11,19 @@
 | Expanded pathology datasets improve RIVA's relative standing | Unsupported | CAMELYON17 expanded (18,200 items) RIVA acquisition AULC 0.6008 vs best baseline Entropy 0.6973 (rank 11/12) and DL-MLP 0.5956 vs 0.7032 (rank 11/12); PCam expanded (16,000 items) RIVA acquisition AULC 0.6874 vs Entropy 0.7540 (rank 10/12) and DL-MLP 0.6790 vs BALD 0.7573 (rank 10/12). [Acquisition table](../paper/tables/riva_acquisition_aulc.csv) |
 | Remote Kaggle GPU outputs were downloaded and compared with the local DL-CNN run | Blocked by workspace network allowlist | Kaggle kernel `pruthvirajpanduga/riva-dl-kernel-v3` is complete under Vault-token authentication, but `www.kaggleusercontent.com` remains blocked; DL-CNN results are the local CPU rerun under the locked configuration. |
 
+## RIVA pathology recovery programme · 29 December 2026 UTC
+
+| Claim | Status | Evidence |
+|---|---|---|
+| Original RIVA's pathology deficit reproduces from saved artifacts | Verified | First in 1/10 acquisition settings (mean rank 9.10/12) and 0/10 DL-MLP settings (mean rank 9.30/12); 0 certified and 26,926 fallback steps across 10 settings. [Diagnostics](evidence/riva_recovery_diagnostics.json) |
+| Plug-in MAP robust expected error reduction is biased toward non-positive values | Analytic and observed in replay | Convexity of post-refit risk implies non-positive plug-in gain; 64.8%-98.2% of replayed candidate actions are <= 0, and the largest exact values (0.0007-0.0064) are below realized fresh-cheap Brier improvements (0.0102-0.0247). [Recovery report](RIVA_RECOVERY.md) |
+| Stale-Hessian top-k screening selects zero-information actions | Measured | On PCam / DINOv2 seed 0 step 0, the stale-Hessian approximation scores exact best fresh item 905 as -0.001088, and the top-4 screen selects observed references; the saved first action is item 380, channel 1. [Recovery report](RIVA_RECOVERY.md) |
+| RIVA-L (Laplace branch refit, sign-safe selection, zero-information skip) improves over Original RIVA | Verified | +0.0206 worst-balanced-accuracy AULC (95% CI [+0.0114, +0.0290], p = 2.06e-05, 60/80 seeds, 7/8 settings) and -0.0121 robust Brier (p = 3.15e-04); DL-MLP +0.0196 (p = 6.19e-04, 57/80). [Recovery report](RIVA_RECOVERY.md) |
+| The sign-safe cost rule alone explains the improvement | Unsupported | `riva_safe` changes AULC by +0.0008 (95% CI [-0.0055, +0.0073], p = 0.814, 43/80 wins). [Recovery report](RIVA_RECOVERY.md) |
+| RIVA-L achieves predictive superiority over the strongest baselines | Unsupported | Trails Entropy by 0.0240 worst-balanced-accuracy AULC (p = 2.22e-05, 22/80 wins), BADGE by 0.0196 (p = 9.50e-04), and is at or above the best non-RIVA baseline in 0/8 settings; mean rank improves from 11.25/15 to 7.25/15. [Acquisition table](../paper/tables/riva_acquisition_aulc.csv) |
+| An empirical-Bernstein certificate makes look-ahead certification practical | Unsupported | `riva_lap_eb` certifies 0 steps (28,126 fallback steps across 8 settings) and produces identical AULC to `riva_lap` on every cell. [Recovery report](RIVA_RECOVERY.md) |
+| Original RIVA remains unchanged | Verified | Extensions are isolated as `riva_safe`, `riva_lap`, `riva_lap_eb`; original result files were not overwritten. [Recovery report](RIVA_RECOVERY.md) |
+
 ## Complementary partner screening · 9 December 2026 UTC
 
 | Claim | Status | Evidence |

@@ -12,6 +12,18 @@
 | Expanded-dataset encoder coverage | Limitation | Phikon feature extraction for the expanded datasets was stopped after running at ~1.1 img/s under CPU contention; expanded settings use DINOv2 only and no expanded DL-CNN or PHIKON cells exist. |
 | Remote GPU output verification | Blocked | Kaggle kernel is complete and Vault-token auth works, but `www.kaggleusercontent.com` is blocked by the workspace network allowlist; DL-CNN results are the local CPU rerun under the locked configuration. |
 
+## RIVA predictive-superiority recovery programme · 29 December 2026 UTC
+
+| Deliverable | State | Evidence or limitation |
+|---|---|---|
+| Failure attribution for Original RIVA | Verified | Plug-in robust EER non-positive bias, stale-Hessian top-k screening of zero-information actions, sign-unsafe cost ratio, and vacuous Hoeffding certificate widths derived and measured in `docs/evidence/riva_recovery_diagnostics.json`. [Report](RIVA_RECOVERY.md) |
+| Isolated variants and sweep | Verified | 240 acquisition and 240 DL-MLP cells for `riva_safe`, `riva_lap`, `riva_lap_eb` across 8 pathology settings x 10 seeds; Original RIVA result files preserved. [Report](RIVA_RECOVERY.md) |
+| Improvement over Original RIVA | Verified | RIVA-L +0.0206 acquisition and +0.0196 DL-MLP worst-balanced-accuracy AULC (p < 0.001), lower robust Brier in both heads, 60/80 and 57/80 paired wins. [Report](RIVA_RECOVERY.md) |
+| Predictive superiority over strongest baselines | Unsupported | RIVA-L trails Entropy by 0.0240 acquisition and 0.0274 DL-MLP AULC, with 0/8 settings at or above the best non-RIVA baseline; Original RIVA remains first in 1/8 settings. [Acquisition table](../paper/tables/riva_acquisition_aulc.csv) |
+| Look-ahead certificate | Unsupported | Original RIVA 0 certified / 26,926 fallback across 10 settings; `riva_lap_eb` 0 certified / 28,126 fallback across 8 settings, with no AULC change. [Report](RIVA_RECOVERY.md) |
+| Export and documentation | Verified | Recovery diagnostics JSON, tables/figures refreshed by `scripts/analyze_riva_extended.py`, `scripts/export_riva_pathology_results.py`, and `scripts/diagnose_riva_recovery.py`; report in `docs/RIVA_RECOVERY.md`. [Evidence](evidence/riva_recovery_diagnostics.json) |
+| Remaining scope | Open | DL-CNN was not rerun for the variants; expanded datasets have DINOv2 only; CIFAR-10N was excluded by pathology-only scope; CAMELYON17 has only 2-3 patient clusters per development domain. |
+
 ## Final execution prompt gates · 9 December 2026 UTC
 
 | Gate | Status | Evidence or limitation |

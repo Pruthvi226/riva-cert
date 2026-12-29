@@ -39,8 +39,11 @@ METHOD_DISPLAY = {
     "robust_eer": "Robust EER",
     "riva": "RIVA",
     "riva_no_repeat": "RIVA (no repeat)",
+    "riva_safe": "RIVA safe-cost",
+    "riva_lap": "RIVA-L (Laplace branch)",
+    "riva_lap_eb": "RIVA-L + EB cert",
 }
-EXCLUDED_BASELINES = {"riva", "riva_no_repeat"}
+EXCLUDED_BASELINES = {"riva", "riva_no_repeat", "riva_safe", "riva_lap", "riva_lap_eb"}
 HIGHER_IS_BETTER = {
     "aulc_outer_balanced_accuracy_worst": True,
     "aulc_outer_balanced_accuracy_mean": True,
@@ -427,6 +430,21 @@ def build_report(summary, config, settings, experiment_methods, dl_mlp_methods,
     acquisition_seeds = max_seeds("experiment")
     dl_mlp_seeds = max_seeds("dl_mlp")
     dl_cnn_seeds = max_seeds("dl_cnn")
+    acq_cells = sum(
+        len([m for m in experiment_methods if m in agg])
+        * len(agg["riva"]["aulc"]["aulc_outer_balanced_accuracy_worst"]["per_seed"])
+        for agg in summary["experiment"].values()
+    )
+    mlp_cells = sum(
+        len([m for m in dl_mlp_methods if m in agg])
+        * len(agg["riva"]["aulc"]["aulc_outer_balanced_accuracy_worst"]["per_seed"])
+        for agg in summary["dl_mlp"].values()
+    )
+    cnn_cells = sum(
+        len([m for m in dl_cnn_methods if m in agg])
+        * len(agg["riva"]["aulc"]["aulc_outer_balanced_accuracy_worst"]["per_seed"])
+        for agg in summary["dl_cnn"].values()
+    )
     lines = [
         "# RIVA pathology benchmark results",
         "",
@@ -438,10 +456,10 @@ def build_report(summary, config, settings, experiment_methods, dl_mlp_methods,
         "",
         f"- Configuration: `{config_path}` (SHA-256 `{sha256_file(config_path)}`).",
         f"- Summary artifact: `{summary_path}` (SHA-256 `{sha256_file(summary_path)}`).",
-        f"- Acquisition cells: {len(summary['experiment'])} settings x {len(experiment_methods)} methods "
-        f"x {acquisition_seeds} seeds = {len(summary['experiment']) * len(experiment_methods) * acquisition_seeds} result files.",
-        f"- DL-MLP cells: {len(summary['dl_mlp'])} settings x {len(dl_mlp_methods)} methods x {dl_mlp_seeds} seeds.",
-        f"- DL-CNN cells: {len(summary['dl_cnn'])} datasets x {len(dl_cnn_methods)} methods x {dl_cnn_seeds} seeds.",
+        f"- Acquisition cells: {acq_cells} result files across {len(summary['experiment'])} settings "
+        f"(up to {acquisition_seeds} seeds per method).",
+        f"- DL-MLP cells: {mlp_cells} result files across {len(summary['dl_mlp'])} settings (up to {dl_mlp_seeds} seeds per method).",
+        f"- DL-CNN cells: {cnn_cells} result files across {len(summary['dl_cnn'])} datasets (up to {dl_cnn_seeds} seeds per method).",
         "- DL-CNN provenance: local CPU rerun under the locked configuration (`runs/riva_pathology/results/dl_cnn/`); "
         "the Kaggle kernel output host remained blocked by the workspace network allowlist.",
         f"- Compact evidence export: `{evidence_path}`. Full tables: `paper/tables/riva_*.csv/.md/.tex`.",
@@ -459,7 +477,7 @@ def build_report(summary, config, settings, experiment_methods, dl_mlp_methods,
         )
     lines.extend([
         "",
-        "Acquisition surface methods (12): " + ", ".join(METHOD_DISPLAY.get(m, m) for m in experiment_methods) + ".",
+        f"Acquisition surface methods ({len(experiment_methods)}): " + ", ".join(METHOD_DISPLAY.get(m, m) for m in experiment_methods) + ".",
         "Deep-learning heads: DL-MLP uses the frozen features with a 128-unit hidden layer; "
         "DL-CNN trains a ResNet-18 end-to-end at 96 px for 6 epochs with methods "
         + ", ".join(METHOD_DISPLAY.get(m, m) for m in dl_cnn_methods) + ".",
@@ -500,7 +518,8 @@ def build_report(summary, config, settings, experiment_methods, dl_mlp_methods,
         if not contrasts:
             contrasts = paired_contrasts(aggregate, experiment_methods)
         info = best_and_rank(aggregate, experiment_methods)
-        selected = ["random", "entropy", "robust_eer", info["best_baseline_method"]]
+        selected = ["random", "entropy", "robust_eer", "riva_safe", "riva_lap", "riva_lap_eb",
+                    info["best_baseline_method"]]
         seen = []
         for baseline in selected:
             if baseline in seen or baseline not in contrasts:

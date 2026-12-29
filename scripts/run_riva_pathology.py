@@ -895,6 +895,125 @@ def _point_value(kind, lam, r0, branches):
     raise ValueError(f"unknown EER kind {kind}")
 
 
+# ---------------------------------------------------------------------------
+# RIVA extensions: Laplace posterior-predictive EER and signed-cost-safe rule
+# (isolated from Original RIVA; the original code path above is unchanged)
+# ---------------------------------------------------------------------------
+
+def _sigmoid(z):
+    return 1.0 / (1.0 + np.exp(-np.clip(z, -60.0, 60.0)))
+
+
+def _laplace_precision(x_ev, lik_ev, w, penalty):
+    """Difference-parameter precision H_Delta for the noisy marginal likelihood."""
+    delta = w[:, 0] - w[:, 1]
+    logits = x_ev @ w
+    a = _softmax2(logits)
+    b = _softmax2(logits + _safe_log(lik_ev))
+    s = a[:, 0] * a[:, 1] - b[:, 0] * b[:, 1]
+    h = (x_ev * s[:, None]).T @ x_ev + 0.5 * penalty * np.eye(x_ev.shape[1])
+    return delta, h
+
+
+def _delta_eigen(h, damping):
+    evals, evecs = np.linalg.eigh((h + h.T) / 2.0)
+    clipped = np.maximum(evals, damping)
+    return evals, evecs, clipped
+
+
+def _delta_solve(evals, evecs, clipped, rhs):
+    return (evecs * (1.0 / clipped)) @ (evecs.T @ rhs)
+
+
+def _laplace_branch_approx(x_pool, state, w, item, channel, delta, h_delta, eig, n_iter=6):
+    """Rank-one Newton branch refit in the difference parameterisation.
+
+    Approximates the observed-data objective by its quadratic Laplace surrogate around the
+    MAP and keeps the candidate observation term exact. Each Newton iteration uses the
+    updated precision H0 + gain * x x^T through Sherman-Morrison.
+    """
+    trans = state.ch["cheap"] if channel == 0 else state.ch["reference"]
+    x = x_pool[item]
+    prev = state.lik[item]
+    logits = np.array([x @ delta / 2.0, -x @ delta / 2.0])
+    q = _softmax2((logits + _safe_log(prev))[None, :])[0]
+    probs = q @ trans
+    evals, evecs, clipped = eig
+    u = _delta_solve(evals, evecs, clipped, x)
+    out = []
+    for obs in np.flatnonzero(probs > 0):
+        upd = prev * trans[:, obs]
+        m = upd.max()
+        if m <= 0:
+            continue
+        upd = upd / m
+        d = delta.copy()
+        gain = 0.0
+        for _ in range(n_iter):
+            lg = np.array([x @ d / 2.0, -x @ d / 2.0])
+            qo = _softmax2((lg + _safe_log(prev))[None, :])[0]
+            qn = _softmax2((lg + _safe_log(upd))[None, :])[0]
+            gain = max(0.0, float(qo[0] * qo[1] - qn[0] * qn[1]))
+            grad = h_delta @ (d - delta) + x * (qo[0] - qn[0])
+            v = _delta_solve(evals, evecs, clipped, grad)
+            denom = 1.0 + gain * float(x @ u)
+            step = v - (gain * float(u @ grad) / denom) * u
+            d = d - step
+            if float(np.max(np.abs(step))) < 1e-10:
+                break
+        out.append((float(probs[obs]), np.column_stack([d / 2.0, -d / 2.0]), gain))
+    return out
+
+
+def _cluster_loss_vector(g, w_model):
+    probs = _softmax2(g["x"] @ w_model)
+    loss = np.square(probs - g["onehot"]).sum(axis=1) / 2.0
+    grp = g["groups"]
+    if np.any(grp >= 0):
+        ids = np.unique(grp[grp >= 0])
+        return np.array([float(loss[grp == u].mean()) for u in ids])
+    return loss
+
+
+def _bernstein_eps(vals, log_term, range_max=1.0):
+    n = len(vals)
+    if n < 2:
+        return float("inf")
+    var = float(np.var(vals, ddof=1))
+    return float(np.sqrt(2.0 * var * log_term / n) + 7.0 * range_max * log_term / (3.0 * (n - 1)))
+
+
+def _eb_certificate_lcb(lam, dev_groups, w_current, branch_weights, log_term_eb):
+    r0_lcb = []
+    for g in dev_groups:
+        r = float(np.square(_softmax2(g["x"] @ w_current) - g["onehot"]).sum(axis=1).mean() / 2.0)
+        hw = _bernstein_eps(_cluster_loss_vector(g, w_current), log_term_eb)
+        r0_lcb.append(max(0.0, r - hw))
+    worst_ucb = -np.inf
+    for w_branch in branch_weights:
+        ub = []
+        for g in dev_groups:
+            r = float(np.square(_softmax2(g["x"] @ w_branch) - g["onehot"]).sum(axis=1).mean() / 2.0)
+            hw = _bernstein_eps(_cluster_loss_vector(g, w_branch), log_term_eb)
+            ub.append(min(1.0, r + hw))
+        worst_ucb = max(worst_ucb, _rho(np.asarray(ub), lam))
+    return float(_rho(np.asarray(r0_lcb), lam) - worst_ucb)
+
+
+def _selection_rank(point, cost, safe):
+    """Cost-normalised value for positive gains; plain value (cheapest tie-break) otherwise."""
+    if safe:
+        if point > 0:
+            return (1.0, point / cost, -cost)
+        return (0.0, point, -cost)
+    return (0.0, point / cost, -cost)
+
+
+def _desc_key(k):
+    vals = k if isinstance(k, tuple) else (k,)
+    return tuple(-v for v in vals)
+
+
 def _build_shortlist(cfg, q_all, state, perm_pool, eligible_mask):
     f = cfg["features"]
     ent = _entropy(q_all)
@@ -933,7 +1052,7 @@ def _fit_current(x_pool, state, start):
 
 
 def _choose_eer(method, cfg, x_pool, state, w, dev_groups, perm_pool, eligible_mask, remaining,
-                r0, lam, eps, cert_stats):
+                r0, lam, eps, cert_stats, name=None):
     x_ev = x_pool[state.has]
     h = _hessian(x_ev, state.lik[state.has], w, PENALTY)
     h_inv, _, neg_frac = _spectral_inverse(h, HESSIAN_DAMPING)
@@ -945,48 +1064,84 @@ def _choose_eer(method, cfg, x_pool, state, w, dev_groups, perm_pool, eligible_m
     actions = _action_table(state, shortlist, remaining, no_repeat=no_repeat)
     if not actions:
         raise RuntimeError("no affordable action in shortlist")
-    kind = "riva" if method in ("riva", "riva_no_repeat") else method
+    laplace = method in ("riva_lap", "riva_lap_eb")
+    safe = method in ("riva_safe", "riva_lap", "riva_lap_eb")
+    kind = "riva" if method in ("riva", "riva_no_repeat", "riva_safe", "riva_lap", "riva_lap_eb") else method
+    if laplace:
+        delta_hat, h_delta = _laplace_precision(x_ev, state.lik[state.has], w, PENALTY)
+        eig = _delta_eigen(h_delta, HESSIAN_DAMPING)
+    log_term_eb = None
+    if method == "riva_lap_eb" and name is not None:
+        n_bounds_eb = int(max(cfg["datasets"][name]["budgets"])) * (RERANK_TOP * 2 + 1) * len(dev_groups)
+        log_term_eb = float(np.log(2.0 * n_bounds_eb / CERT_DELTA))
 
     prelim = []
     for item, channel, cost in actions:
         trans = state.ch["cheap"] if channel == 0 else state.ch["reference"]
-        apx = _approx_branches(x_pool, state, w, item, channel, h_inv)
-        risks = [(p, _risk_vector(w_apx, dev_groups)) for p, w_apx in apx]
-        point = _point_value(kind, lam, r0, risks)
-        lcb = _certificate_lcb(lam, r0, risks, eps) if method == "riva" else -np.inf
+        if laplace:
+            branches = _laplace_branch_approx(x_pool, state, w, item, channel,
+                                              delta_hat, h_delta, eig)
+            if not branches or max(g for _, _, g in branches) <= 0.0:
+                continue
+            risks = [(p, _risk_vector(w_b, dev_groups)) for p, w_b, _ in branches]
+            point = _point_value("riva", lam, r0, risks)
+            lcb = -np.inf
+        else:
+            apx = _approx_branches(x_pool, state, w, item, channel, h_inv)
+            risks = [(p, _risk_vector(w_apx, dev_groups)) for p, w_apx in apx]
+            point = _point_value(kind, lam, r0, risks)
+            lcb = _certificate_lcb(lam, r0, risks, eps) if method == "riva" else -np.inf
         prelim.append((item, channel, cost, trans, point, lcb))
-    if method == "riva":
+    if not prelim:
+        raise RuntimeError("no informative affordable action in shortlist")
+    if method in ("riva", "riva_safe", "riva_lap", "riva_lap_eb"):
         p_lcb = [x[5] / x[2] for x in prelim]
         has_pos = any(lcb > 0 for lcb in p_lcb)
-        key = p_lcb if has_pos else [x[4] / x[2] for x in prelim]
+        if method == "riva":
+            key = p_lcb if has_pos else [x[4] / x[2] for x in prelim]
+        else:
+            key = p_lcb if has_pos else [_selection_rank(x[4], x[2], safe) for x in prelim]
     else:
         key = [x[4] / x[2] for x in prelim]
-    top_idx = sorted(range(len(prelim)), key=lambda k: (-key[k], prelim[k][0], prelim[k][1]))[:RERANK_TOP]
+    top_idx = sorted(range(len(prelim)),
+                     key=lambda k: (_desc_key(key[k]), prelim[k][0], prelim[k][1]))[:RERANK_TOP]
 
     ev_map = {int(j): state.lik[j].copy() for j in np.flatnonzero(state.has)}
     exact = []
     for k in top_idx:
         item, channel, cost, trans, _, _ = prelim[k]
-        risks = _exact_risks(x_pool, ev_map, item, w, trans, PENALTY, dev_groups)
-        point = _point_value(kind, lam, r0, risks)
+        if laplace:
+            branches = _exact_branches(x_pool, ev_map, item, w, trans, PENALTY)
+            risks = [(p, _risk_vector(w_b, dev_groups)) for p, w_b in branches]
+            point = _point_value("riva", lam, r0, risks)
+        else:
+            risks = _exact_risks(x_pool, ev_map, item, w, trans, PENALTY, dev_groups)
+            point = _point_value(kind, lam, r0, risks)
+        lcb = -np.inf
         if method == "riva":
             lcb = _certificate_lcb(lam, r0, risks, eps)
-            exact.append((item, channel, cost, point, lcb))
-        else:
-            exact.append((item, channel, cost, point, -np.inf))
+        elif method == "riva_lap_eb" and log_term_eb is not None:
+            lcb = _eb_certificate_lcb(lam, dev_groups, w, [wb for _, wb in branches],
+                                      log_term_eb)
+        exact.append((item, channel, cost, point, lcb))
 
-    if method == "riva":
+    def _exact_key(e):
+        if safe:
+            return (_selection_rank(e[3], e[2], safe), -e[0], -e[1])
+        return (e[3] / e[2], -e[0], -e[1])
+
+    if method in ("riva", "riva_lap_eb"):
         feasible = [e for e in exact if e[4] > 0]
         if feasible:
             best = max(feasible, key=lambda e: (e[4] / e[2], -e[0], -e[1]))
             cert_stats["certified_steps"] += 1
             chosen = (best[0], best[1], best[2])
         else:
-            best = max(exact, key=lambda e: (e[3] / e[2], -e[0], -e[1]))
+            best = max(exact, key=_exact_key)
             cert_stats["fallback_steps"] += 1
             chosen = (best[0], best[1], best[2])
     else:
-        best = max(exact, key=lambda e: (e[3] / e[2], -e[0], -e[1]))
+        best = max(exact, key=_exact_key)
         chosen = (best[0], best[1], best[2])
     return chosen
 
@@ -1194,12 +1349,13 @@ def _run_method(cfg, name, encoder, seed, method, base, res_dir):
         remaining = targets[target_idx] - spent
         if remaining <= 0:
             raise RuntimeError("budget checkpoint overshoot")
-        if method in ("eer_avg", "robust_eer", "riva", "riva_no_repeat"):
+        if method in ("eer_avg", "robust_eer", "riva", "riva_no_repeat",
+                      "riva_safe", "riva_lap", "riva_lap_eb"):
             eligible = ((state.n_cheap < channel["max_cheap"]) | (~state.ref_done))
             r0 = _risk_vector(w, dev_groups)
             item, chn, cost = _choose_eer(
                 method, cfg, x_pool, state, w, dev_groups, perm_pool, eligible,
-                remaining, r0, lam, eps, cert_stats)
+                remaining, r0, lam, eps, cert_stats, name=name)
         else:
             item, chn, cost = _choose_baseline(
                 method, cfg, state, x_pool, z_pool, w, seed, step_idx,
@@ -1423,6 +1579,8 @@ def do_dl_mlp(cfg, datasets=None, encoders=None, seeds=None, methods=None, devic
         budgets = [int(b) for b in cfg["datasets"][name]["budgets"]]
         encs = list(encoders) if encoders else list(cfg["datasets"][name]["encoders"])
         for enc in encs:
+            if not (wd / "features" / f"{name}__{enc}.npy").exists():
+                continue
             z_all = _load_experiment_features(cfg, name, enc, man)
             for seed in seeds:
                 for method in methods:

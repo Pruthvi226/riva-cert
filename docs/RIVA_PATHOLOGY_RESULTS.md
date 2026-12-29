@@ -4,11 +4,11 @@ Supporting report generated from measured run artifacts. Values are means over s
 
 ## Provenance and coverage
 
-- Configuration: `configs/riva_pathology.json` (SHA-256 `799c8a7be090a8edb92d5c37986c41fe72542ad8edbbea7a804ef97e091e0f98`).
-- Summary artifact: `runs/riva_pathology/results/summary.json` (SHA-256 `0b7db27c9a5d8d6f099066deb036136d74cd2c465b9939572aeb462e110fd7fc`).
-- Acquisition cells: 10 settings x 12 methods x 10 seeds = 1200 result files.
-- DL-MLP cells: 10 settings x 12 methods x 10 seeds.
-- DL-CNN cells: 4 datasets x 5 methods x 3 seeds.
+- Configuration: `configs/riva_pathology.json` (SHA-256 `5962bd052107a1104cfde9f94ebb26f857822cb3378c5637f783dadf82666f16`).
+- Summary artifact: `runs/riva_pathology/results/summary.json` (SHA-256 `4d6b99303f242cb5fb0ae6a7511d916175494e2c446c60120d250b671a66dd61`).
+- Acquisition cells: 1440 result files across 10 settings (up to 10 seeds per method).
+- DL-MLP cells: 1440 result files across 10 settings (up to 10 seeds per method).
+- DL-CNN cells: 60 result files across 4 datasets (up to 3 seeds per method).
 - DL-CNN provenance: local CPU rerun under the locked configuration (`runs/riva_pathology/results/dl_cnn/`); the Kaggle kernel output host remained blocked by the workspace network allowlist.
 - Compact evidence export: `docs/evidence/riva_pathology_2026_12_29.json`. Full tables: `paper/tables/riva_*.csv/.md/.tex`.
 
@@ -23,23 +23,23 @@ Supporting report generated from measured run artifacts. Values are means over s
 | CAMELYON17 (expanded) | DINOv2 | [0, 3, 4] | [1, 2] | [45, 90, 180, 360, 720] | synthetic |
 | PCam (expanded) | DINOv2 | [0] | [0] | [15, 40, 80, 160, 320] | clean |
 
-Acquisition surface methods (12): Random, Domain random, Entropy, Margin, Coreset, BADGE, BALD (Laplace), Active lab, EER avg, Robust EER, RIVA, RIVA (no repeat).
+Acquisition surface methods (15): Random, Domain random, Entropy, Margin, Coreset, BADGE, BALD (Laplace), Active lab, EER avg, Robust EER, RIVA, RIVA (no repeat), RIVA safe-cost, RIVA-L (Laplace branch), RIVA-L + EB cert.
 Deep-learning heads: DL-MLP uses the frozen features with a 128-unit hidden layer; DL-CNN trains a ResNet-18 end-to-end at 96 px for 6 epochs with methods Random, Entropy, Active lab, Robust EER, RIVA.
 
 ## Acquisition results
 
 | Setting | Seeds | RIVA AULC | Best non-RIVA baseline | Best AULC | RIVA - best | RIVA rank |
 |---|---|---|---|---|---|---|
-| CAMELYON17 / PHIKON | 10 | 0.5895 | BADGE | 0.5812 | 0.0083 | 1/12 |
-| CAMELYON17 / DINOv2 | 10 | 0.6371 | BADGE | 0.7196 | -0.0824 | 11/12 |
-| MHIST / PHIKON | 10 | 0.5027 | Random | 0.5352 | -0.0325 | 10/12 |
-| MHIST / DINOv2 | 10 | 0.6239 | BADGE | 0.6741 | -0.0502 | 9/12 |
-| PCam / DINOv2 | 10 | 0.6876 | Entropy | 0.7504 | -0.0628 | 10/12 |
-| PCam / PHIKON | 10 | 0.6727 | Entropy | 0.7063 | -0.0336 | 9/12 |
+| CAMELYON17 / PHIKON | 10 | 0.5895 | BADGE | 0.5812 | 0.0083 | 1/15 |
+| CAMELYON17 / DINOv2 | 10 | 0.6371 | BADGE | 0.7196 | -0.0824 | 13/15 |
+| MHIST / PHIKON | 10 | 0.5027 | Random | 0.5352 | -0.0325 | 13/15 |
+| MHIST / DINOv2 | 10 | 0.6239 | BADGE | 0.6741 | -0.0502 | 12/15 |
+| PCam / DINOv2 | 10 | 0.6876 | Entropy | 0.7504 | -0.0628 | 12/15 |
+| PCam / PHIKON | 10 | 0.6727 | Entropy | 0.7063 | -0.0336 | 12/15 |
 | CIFAR-10N / DINOv2 | 10 | 0.9095 | Entropy | 0.9640 | -0.0545 | 10/12 |
 | CIFAR-10N / PHIKON | 10 | 0.5782 | Coreset | 0.6155 | -0.0374 | 10/12 |
-| CAMELYON17 (expanded) / DINOv2 | 10 | 0.6008 | Entropy | 0.6973 | -0.0966 | 11/12 |
-| PCam (expanded) / DINOv2 | 10 | 0.6874 | Entropy | 0.7540 | -0.0665 | 10/12 |
+| CAMELYON17 (expanded) / DINOv2 | 10 | 0.6008 | Entropy | 0.6973 | -0.0966 | 14/15 |
+| PCam (expanded) / DINOv2 | 10 | 0.6874 | Entropy | 0.7540 | -0.0665 | 13/15 |
 
 Full per-method acquisition table: `paper/tables/riva_acquisition_aulc.csv` (Markdown: `riva_acquisition_aulc.md`, LaTeX: `riva_acquisition_aulc.tex`). Budget curves: `paper/tables/riva_budget_curves.csv`. Figure: `paper/figures/riva_acquisition_aulc.png`.
 
@@ -52,24 +52,42 @@ Favourable differences are RIVA minus baseline for balanced accuracy and AUROC, 
 | CAMELYON17 / PHIKON | Random | 0.0497 (8/10) | 0.009 | 0.0187 (7/10) | 0.074 |
 | CAMELYON17 / PHIKON | Entropy | 0.0171 (6/10) | 0.384 | 0.0185 (7/10) | 0.191 |
 | CAMELYON17 / PHIKON | Robust EER | 0.0214 (5/10) | 0.267 | 0.0176 (4/10) | 0.187 |
+| CAMELYON17 / PHIKON | RIVA safe-cost | 0.0142 (6/10) | 0.508 | 0.0135 (6/10) | 0.417 |
+| CAMELYON17 / PHIKON | RIVA-L (Laplace branch) | 0.0278 (7/10) | 0.145 | 0.0204 (7/10) | 0.229 |
+| CAMELYON17 / PHIKON | RIVA-L + EB cert | 0.0278 (7/10) | 0.145 | 0.0204 (7/10) | 0.229 |
 | CAMELYON17 / PHIKON | BADGE | 0.0083 (7/10) | 0.761 | 0.0137 (6/10) | 0.402 |
 | CAMELYON17 / DINOv2 | Random | -0.0238 (3/10) | 0.110 | -0.0108 (4/10) | 0.137 |
 | CAMELYON17 / DINOv2 | Entropy | -0.0820 (1/10) | 0.001 | -0.0415 (0/10) | 0.000 |
 | CAMELYON17 / DINOv2 | Robust EER | -0.0013 (4/10) | 0.761 | -0.0015 (3/10) | 0.603 |
+| CAMELYON17 / DINOv2 | RIVA safe-cost | 0.0058 (6/10) | 0.404 | 0.0047 (7/10) | 0.315 |
+| CAMELYON17 / DINOv2 | RIVA-L (Laplace branch) | -0.0057 (6/10) | 0.673 | -0.0044 (4/10) | 0.607 |
+| CAMELYON17 / DINOv2 | RIVA-L + EB cert | -0.0057 (6/10) | 0.673 | -0.0044 (4/10) | 0.607 |
 | CAMELYON17 / DINOv2 | BADGE | -0.0824 (1/10) | 0.002 | -0.0421 (1/10) | 0.001 |
 | MHIST / PHIKON | Random | -0.0325 (3/10) | 0.065 | -0.0260 (3/10) | 0.021 |
 | MHIST / PHIKON | Entropy | -0.0132 (4/10) | 0.093 | 0.0110 (6/10) | 0.265 |
 | MHIST / PHIKON | Robust EER | 0.0000 (0/10) | NA | 0.0000 (0/10) | NA |
+| MHIST / PHIKON | RIVA safe-cost | -0.0166 (2/10) | 0.006 | -0.0037 (5/10) | 0.479 |
+| MHIST / PHIKON | RIVA-L (Laplace branch) | -0.0071 (2/10) | 0.087 | -0.0049 (3/10) | 0.126 |
+| MHIST / PHIKON | RIVA-L + EB cert | -0.0071 (2/10) | 0.087 | -0.0049 (3/10) | 0.126 |
 | MHIST / DINOv2 | Random | -0.0313 (1/10) | 0.115 | -0.0128 (2/10) | 0.262 |
 | MHIST / DINOv2 | Entropy | -0.0185 (4/10) | 0.361 | -0.0004 (6/10) | 0.965 |
 | MHIST / DINOv2 | Robust EER | 0.0000 (0/10) | NA | 0.0000 (0/10) | NA |
+| MHIST / DINOv2 | RIVA safe-cost | -0.0001 (4/10) | 0.977 | -0.0064 (3/10) | 0.125 |
+| MHIST / DINOv2 | RIVA-L (Laplace branch) | -0.0237 (1/10) | 0.063 | -0.0158 (3/10) | 0.041 |
+| MHIST / DINOv2 | RIVA-L + EB cert | -0.0237 (1/10) | 0.063 | -0.0158 (3/10) | 0.041 |
 | MHIST / DINOv2 | BADGE | -0.0502 (3/10) | 0.023 | -0.0165 (2/10) | 0.110 |
 | PCam / DINOv2 | Random | -0.0307 (1/10) | 0.002 | -0.0171 (1/10) | 0.008 |
 | PCam / DINOv2 | Entropy | -0.0628 (0/10) | 0.000 | -0.0307 (0/10) | 0.000 |
 | PCam / DINOv2 | Robust EER | 0.0000 (0/10) | NA | 0.0000 (0/10) | NA |
+| PCam / DINOv2 | RIVA safe-cost | 0.0079 (7/10) | 0.329 | 0.0064 (7/10) | 0.259 |
+| PCam / DINOv2 | RIVA-L (Laplace branch) | -0.0543 (0/10) | 0.000 | -0.0298 (0/10) | 0.000 |
+| PCam / DINOv2 | RIVA-L + EB cert | -0.0543 (0/10) | 0.000 | -0.0298 (0/10) | 0.000 |
 | PCam / PHIKON | Random | -0.0215 (4/10) | 0.197 | -0.0207 (2/10) | 0.075 |
 | PCam / PHIKON | Entropy | -0.0336 (3/10) | 0.090 | -0.0162 (3/10) | 0.196 |
 | PCam / PHIKON | Robust EER | 0.0000 (0/10) | NA | 0.0000 (0/10) | NA |
+| PCam / PHIKON | RIVA safe-cost | -0.0072 (4/10) | 0.135 | -0.0059 (4/10) | 0.093 |
+| PCam / PHIKON | RIVA-L (Laplace branch) | -0.0228 (3/10) | 0.055 | -0.0183 (3/10) | 0.051 |
+| PCam / PHIKON | RIVA-L + EB cert | -0.0228 (3/10) | 0.055 | -0.0183 (3/10) | 0.051 |
 | CIFAR-10N / DINOv2 | Random | -0.0367 (0/10) | 0.009 | -0.0277 (0/10) | 0.000 |
 | CIFAR-10N / DINOv2 | Entropy | -0.0545 (0/10) | 0.001 | -0.0419 (0/10) | 0.000 |
 | CIFAR-10N / DINOv2 | Robust EER | 0.0000 (0/10) | NA | 0.0000 (0/10) | NA |
@@ -80,9 +98,15 @@ Favourable differences are RIVA minus baseline for balanced accuracy and AUROC, 
 | CAMELYON17 (expanded) / DINOv2 | Random | -0.0410 (2/10) | 0.047 | -0.0216 (2/10) | 0.058 |
 | CAMELYON17 (expanded) / DINOv2 | Entropy | -0.0966 (0/10) | 0.000 | -0.0503 (0/10) | 0.000 |
 | CAMELYON17 (expanded) / DINOv2 | Robust EER | 0.0041 (2/10) | 0.474 | 0.0037 (3/10) | 0.355 |
+| CAMELYON17 (expanded) / DINOv2 | RIVA safe-cost | -0.0066 (4/10) | 0.262 | -0.0061 (4/10) | 0.062 |
+| CAMELYON17 (expanded) / DINOv2 | RIVA-L (Laplace branch) | -0.0317 (1/10) | 0.012 | -0.0179 (3/10) | 0.017 |
+| CAMELYON17 (expanded) / DINOv2 | RIVA-L + EB cert | -0.0317 (1/10) | 0.012 | -0.0179 (3/10) | 0.017 |
 | PCam (expanded) / DINOv2 | Random | -0.0500 (0/10) | 0.001 | -0.0295 (0/10) | 0.003 |
 | PCam (expanded) / DINOv2 | Entropy | -0.0665 (0/10) | 0.000 | -0.0341 (0/10) | 0.000 |
 | PCam (expanded) / DINOv2 | Robust EER | 0.0000 (0/10) | NA | 0.0000 (0/10) | NA |
+| PCam (expanded) / DINOv2 | RIVA safe-cost | -0.0035 (4/10) | 0.581 | -0.0014 (5/10) | 0.757 |
+| PCam (expanded) / DINOv2 | RIVA-L (Laplace branch) | -0.0469 (0/10) | 0.000 | -0.0262 (0/10) | 0.001 |
+| PCam (expanded) / DINOv2 | RIVA-L + EB cert | -0.0469 (0/10) | 0.000 | -0.0262 (0/10) | 0.001 |
 
 All baselines and metrics: `paper/tables/riva_paired_contrasts.csv`.
 
@@ -92,16 +116,16 @@ All baselines and metrics: `paper/tables/riva_paired_contrasts.csv`.
 
 | Setting | Seeds | RIVA AULC | Best non-RIVA baseline | Best AULC | RIVA - best | RIVA rank |
 |---|---|---|---|---|---|---|
-| CAMELYON17 / PHIKON | 10 | 0.5500 | BALD (Laplace) | 0.5790 | -0.0291 | 3/12 |
-| CAMELYON17 / DINOv2 | 10 | 0.6334 | Entropy | 0.7168 | -0.0834 | 10/12 |
-| MHIST / PHIKON | 10 | 0.5087 | Random | 0.5509 | -0.0421 | 10/12 |
-| MHIST / DINOv2 | 10 | 0.6349 | BADGE | 0.6756 | -0.0407 | 9/12 |
-| PCam / DINOv2 | 10 | 0.6843 | Entropy | 0.7523 | -0.0679 | 10/12 |
-| PCam / PHIKON | 10 | 0.6535 | BALD (Laplace) | 0.7009 | -0.0473 | 10/12 |
+| CAMELYON17 / PHIKON | 10 | 0.5500 | BALD (Laplace) | 0.5790 | -0.0291 | 3/15 |
+| CAMELYON17 / DINOv2 | 10 | 0.6334 | Entropy | 0.7168 | -0.0834 | 12/15 |
+| MHIST / PHIKON | 10 | 0.5087 | Random | 0.5509 | -0.0421 | 13/15 |
+| MHIST / DINOv2 | 10 | 0.6349 | BADGE | 0.6756 | -0.0407 | 11/15 |
+| PCam / DINOv2 | 10 | 0.6843 | Entropy | 0.7523 | -0.0679 | 12/15 |
+| PCam / PHIKON | 10 | 0.6535 | BALD (Laplace) | 0.7009 | -0.0473 | 13/15 |
 | CIFAR-10N / DINOv2 | 10 | 0.8841 | Entropy | 0.9601 | -0.0759 | 10/12 |
 | CIFAR-10N / PHIKON | 10 | 0.5621 | Entropy | 0.6034 | -0.0413 | 10/12 |
-| CAMELYON17 (expanded) / DINOv2 | 10 | 0.5956 | Entropy | 0.7032 | -0.1076 | 11/12 |
-| PCam (expanded) / DINOv2 | 10 | 0.6790 | BALD (Laplace) | 0.7573 | -0.0783 | 10/12 |
+| CAMELYON17 (expanded) / DINOv2 | 10 | 0.5956 | Entropy | 0.7032 | -0.1076 | 14/15 |
+| PCam (expanded) / DINOv2 | 10 | 0.6790 | BALD (Laplace) | 0.7573 | -0.0783 | 13/15 |
 
 Full per-method table: `paper/tables/riva_dl_mlp_aulc.csv`.
 
@@ -118,7 +142,7 @@ Full per-method table: `paper/tables/riva_dl_cnn_aulc.csv`. Figure: `paper/figur
 
 ## Certificate diagnostics
 
-Across 120 setting/method diagnostics, `certified_steps` totalled 0 and `fallback_steps` totalled 26926. Look-ahead branch bounds were never certified; fallback was used for every RIVA look-ahead step.
+Across 144 setting/method diagnostics, `certified_steps` totalled 0 and `fallback_steps` totalled 55052. Look-ahead branch bounds were never certified; fallback was used for every RIVA look-ahead step.
 
 | Setting | Certified steps | Fallback steps | Declared bounds | Eps per budget | Clusters | Mean negative Hessian fraction |
 |---|---|---|---|---|---|---|
@@ -148,10 +172,10 @@ Paired 95% CI positive-favourable counts (acquisition): Outer worst BAcc vs Robu
 
 ## Findings
 
-- RIVA does not show general predictive superiority over the baselines on the measured grids. On the acquisition surface it ranks first (including ties) in 1 of 10 settings (CAMELYON17 / PHIKON) with mean rank 9.10/12; its paired deltas versus the best baseline are shown above.
-- With DL-MLP heads RIVA ranks first (including ties) in 0 of 10 settings (none) with mean rank 9.30/12; with end-to-end DL-CNN it ranks first in 1 of 4 datasets (MHIST) with mean rank 3.00/5.
+- RIVA does not show general predictive superiority over the baselines on the measured grids. On the acquisition surface it ranks first (including ties) in 1 of 10 settings (CAMELYON17 / PHIKON) with mean rank 11.00/15; its paired deltas versus the best baseline are shown above.
+- With DL-MLP heads RIVA ranks first (including ties) in 0 of 10 settings (none) with mean rank 11.10/15; with end-to-end DL-CNN it ranks first in 1 of 4 datasets (MHIST) with mean rank 3.00/5.
 - Expanded dataset coverage: CAMELYON17 (expanded) (18200 items: 9000 pool/2400 dev/6800 outer); PCam (expanded) (16000 items: 10000 pool/3000 dev/3000 outer). Expanded acquisition settings contribute 2 of 10 acquisition/DL-MLP settings; DL-CNN remains on the 4 base datasets.
-- The simultaneous lower-confidence-bound certificate certified 0 switch steps across 120 diagnostics; look-ahead branches were never certified and RIVA fallback was invoked for every RIVA look-ahead step.
+- The simultaneous lower-confidence-bound certificate certified 0 switch steps across 144 diagnostics; look-ahead branches were never certified and RIVA fallback was invoked for every RIVA look-ahead step.
 - These are development-protocol measurements with limited seed counts (10 acquisition, 10 DL-MLP, 3 CNN), fixed annotation channels, and outer domains equal to development domains for 4 of 6 datasets. They are not confirmatory evidence of superiority.
 
 ## Reproduction

@@ -38,8 +38,11 @@ METHOD_DISPLAY = {
     "robust_eer": "Robust EER",
     "riva": "RIVA",
     "riva_no_repeat": "RIVA (no repeat)",
+    "riva_safe": "RIVA safe-cost",
+    "riva_lap": "RIVA-L (Laplace branch)",
+    "riva_lap_eb": "RIVA-L + EB cert",
 }
-EXCLUDED_BASELINES = {"riva", "riva_no_repeat"}
+EXCLUDED_BASELINES = {"riva", "riva_no_repeat", "riva_safe", "riva_lap", "riva_lap_eb"}
 PRIMARY_METRICS = ("aulc_outer_balanced_accuracy_worst", "aulc_outer_brier_robust")
 HIGHER_IS_BETTER = {
     "aulc_outer_balanced_accuracy_worst": True,

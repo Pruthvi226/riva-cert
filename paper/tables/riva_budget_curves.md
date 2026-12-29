@@ -60,6 +60,21 @@
 | acquisition | CAMELYON17 / PHIKON | RIVA (no repeat) | 180 | 10 | 0.5072 | 0.0957 | 0.2670 | 0.0879 | 0.5646 | 0.2301 | 0.7063 |
 | acquisition | CAMELYON17 / PHIKON | RIVA (no repeat) | 360 | 10 | 0.5382 | 0.0853 | 0.2330 | 0.0663 | 0.6113 | 0.2025 | 0.7529 |
 | acquisition | CAMELYON17 / PHIKON | RIVA (no repeat) | 720 | 10 | 0.5911 | 0.0659 | 0.2036 | 0.0399 | 0.6498 | 0.1809 | 0.7906 |
+| acquisition | CAMELYON17 / PHIKON | RIVA safe-cost | 45 | 10 | 0.5043 | 0.0619 | 0.2566 | 0.0765 | 0.5591 | 0.2273 | 0.6744 |
+| acquisition | CAMELYON17 / PHIKON | RIVA safe-cost | 90 | 10 | 0.5309 | 0.1039 | 0.2482 | 0.0884 | 0.5900 | 0.2148 | 0.7160 |
+| acquisition | CAMELYON17 / PHIKON | RIVA safe-cost | 180 | 10 | 0.5692 | 0.0791 | 0.2214 | 0.0692 | 0.6201 | 0.1979 | 0.7438 |
+| acquisition | CAMELYON17 / PHIKON | RIVA safe-cost | 360 | 10 | 0.5787 | 0.0902 | 0.2083 | 0.0597 | 0.6271 | 0.1908 | 0.7452 |
+| acquisition | CAMELYON17 / PHIKON | RIVA safe-cost | 720 | 10 | 0.6005 | 0.0832 | 0.2046 | 0.0614 | 0.6429 | 0.1854 | 0.7570 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-L (Laplace branch) | 45 | 10 | 0.5043 | 0.0619 | 0.2566 | 0.0765 | 0.5591 | 0.2273 | 0.6744 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-L (Laplace branch) | 90 | 10 | 0.5055 | 0.1175 | 0.2592 | 0.0927 | 0.5835 | 0.2172 | 0.7082 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-L (Laplace branch) | 180 | 10 | 0.5450 | 0.1032 | 0.2371 | 0.0690 | 0.6158 | 0.2023 | 0.7368 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-L (Laplace branch) | 360 | 10 | 0.5607 | 0.0885 | 0.2145 | 0.0604 | 0.6200 | 0.1903 | 0.7591 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-L (Laplace branch) | 720 | 10 | 0.6042 | 0.0840 | 0.2053 | 0.0595 | 0.6509 | 0.1845 | 0.7679 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-L + EB cert | 45 | 10 | 0.5043 | 0.0619 | 0.2566 | 0.0765 | 0.5591 | 0.2273 | 0.6744 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-L + EB cert | 90 | 10 | 0.5055 | 0.1175 | 0.2592 | 0.0927 | 0.5835 | 0.2172 | 0.7082 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-L + EB cert | 180 | 10 | 0.5450 | 0.1032 | 0.2371 | 0.0690 | 0.6158 | 0.2023 | 0.7368 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-L + EB cert | 360 | 10 | 0.5607 | 0.0885 | 0.2145 | 0.0604 | 0.6200 | 0.1903 | 0.7591 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-L + EB cert | 720 | 10 | 0.6042 | 0.0840 | 0.2053 | 0.0595 | 0.6509 | 0.1845 | 0.7679 |
 | acquisition | CAMELYON17 / DINOv2 | Random | 45 | 10 | 0.6009 | 0.0559 | 0.2096 | 0.0410 | 0.6371 | 0.1889 | 0.7762 |
 | acquisition | CAMELYON17 / DINOv2 | Random | 90 | 10 | 0.6334 | 0.0420 | 0.1907 | 0.0251 | 0.6765 | 0.1722 | 0.8065 |
 | acquisition | CAMELYON17 / DINOv2 | Random | 180 | 10 | 0.6387 | 0.0578 | 0.1923 | 0.0296 | 0.6856 | 0.1679 | 0.8375 |
@@ -120,6 +135,21 @@
 | acquisition | CAMELYON17 / DINOv2 | RIVA (no repeat) | 180 | 10 | 0.6377 | 0.0616 | 0.1925 | 0.0266 | 0.6830 | 0.1657 | 0.8293 |
 | acquisition | CAMELYON17 / DINOv2 | RIVA (no repeat) | 360 | 10 | 0.6719 | 0.0503 | 0.1767 | 0.0253 | 0.7190 | 0.1478 | 0.8702 |
 | acquisition | CAMELYON17 / DINOv2 | RIVA (no repeat) | 720 | 10 | 0.7081 | 0.0436 | 0.1565 | 0.0236 | 0.7460 | 0.1333 | 0.8955 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA safe-cost | 45 | 10 | 0.6009 | 0.0559 | 0.2096 | 0.0410 | 0.6371 | 0.1889 | 0.7762 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA safe-cost | 90 | 10 | 0.6197 | 0.0652 | 0.2013 | 0.0359 | 0.6590 | 0.1785 | 0.7929 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA safe-cost | 180 | 10 | 0.6260 | 0.0703 | 0.1986 | 0.0346 | 0.6596 | 0.1738 | 0.7992 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA safe-cost | 360 | 10 | 0.6283 | 0.0637 | 0.1975 | 0.0294 | 0.6617 | 0.1727 | 0.8139 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA safe-cost | 720 | 10 | 0.6482 | 0.0510 | 0.1860 | 0.0240 | 0.7003 | 0.1568 | 0.8540 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-L (Laplace branch) | 45 | 10 | 0.6009 | 0.0559 | 0.2096 | 0.0410 | 0.6371 | 0.1889 | 0.7762 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-L (Laplace branch) | 90 | 10 | 0.6217 | 0.0368 | 0.2011 | 0.0286 | 0.6676 | 0.1758 | 0.8081 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-L (Laplace branch) | 180 | 10 | 0.6235 | 0.0386 | 0.1932 | 0.0206 | 0.6798 | 0.1640 | 0.8340 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-L (Laplace branch) | 360 | 10 | 0.6458 | 0.0565 | 0.1845 | 0.0295 | 0.6939 | 0.1601 | 0.8375 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-L (Laplace branch) | 720 | 10 | 0.6661 | 0.0354 | 0.1756 | 0.0192 | 0.7210 | 0.1474 | 0.8653 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-L + EB cert | 45 | 10 | 0.6009 | 0.0559 | 0.2096 | 0.0410 | 0.6371 | 0.1889 | 0.7762 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-L + EB cert | 90 | 10 | 0.6217 | 0.0368 | 0.2011 | 0.0286 | 0.6676 | 0.1758 | 0.8081 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-L + EB cert | 180 | 10 | 0.6235 | 0.0386 | 0.1932 | 0.0206 | 0.6798 | 0.1640 | 0.8340 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-L + EB cert | 360 | 10 | 0.6458 | 0.0565 | 0.1845 | 0.0295 | 0.6939 | 0.1601 | 0.8375 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-L + EB cert | 720 | 10 | 0.6661 | 0.0354 | 0.1756 | 0.0192 | 0.7210 | 0.1474 | 0.8653 |
 | acquisition | MHIST / PHIKON | Random | 15 | 10 | 0.4805 | 0.0381 | 0.2988 | 0.0496 | 0.4805 | 0.2988 | 0.4769 |
 | acquisition | MHIST / PHIKON | Random | 40 | 10 | 0.5138 | 0.0379 | 0.2812 | 0.0357 | 0.5138 | 0.2812 | 0.5225 |
 | acquisition | MHIST / PHIKON | Random | 80 | 10 | 0.5257 | 0.0327 | 0.2626 | 0.0268 | 0.5257 | 0.2626 | 0.5725 |
@@ -180,6 +210,21 @@
 | acquisition | MHIST / PHIKON | RIVA (no repeat) | 80 | 10 | 0.5087 | 0.0241 | 0.2819 | 0.0315 | 0.5087 | 0.2819 | 0.5485 |
 | acquisition | MHIST / PHIKON | RIVA (no repeat) | 160 | 10 | 0.5096 | 0.0160 | 0.2694 | 0.0225 | 0.5096 | 0.2694 | 0.5735 |
 | acquisition | MHIST / PHIKON | RIVA (no repeat) | 320 | 10 | 0.5158 | 0.0189 | 0.2635 | 0.0367 | 0.5158 | 0.2635 | 0.6106 |
+| acquisition | MHIST / PHIKON | RIVA safe-cost | 15 | 10 | 0.4805 | 0.0381 | 0.2988 | 0.0496 | 0.4805 | 0.2988 | 0.4769 |
+| acquisition | MHIST / PHIKON | RIVA safe-cost | 40 | 10 | 0.5006 | 0.0447 | 0.2672 | 0.0326 | 0.5006 | 0.2672 | 0.5196 |
+| acquisition | MHIST / PHIKON | RIVA safe-cost | 80 | 10 | 0.4942 | 0.0312 | 0.2705 | 0.0234 | 0.4942 | 0.2705 | 0.4947 |
+| acquisition | MHIST / PHIKON | RIVA safe-cost | 160 | 10 | 0.5255 | 0.0408 | 0.2715 | 0.0244 | 0.5255 | 0.2715 | 0.5219 |
+| acquisition | MHIST / PHIKON | RIVA safe-cost | 320 | 10 | 0.5422 | 0.0584 | 0.2683 | 0.0279 | 0.5422 | 0.2683 | 0.5480 |
+| acquisition | MHIST / PHIKON | RIVA-L (Laplace branch) | 15 | 10 | 0.4805 | 0.0381 | 0.2988 | 0.0496 | 0.4805 | 0.2988 | 0.4769 |
+| acquisition | MHIST / PHIKON | RIVA-L (Laplace branch) | 40 | 10 | 0.4928 | 0.0354 | 0.2670 | 0.0299 | 0.4928 | 0.2670 | 0.5077 |
+| acquisition | MHIST / PHIKON | RIVA-L (Laplace branch) | 80 | 10 | 0.4897 | 0.0390 | 0.2735 | 0.0353 | 0.4897 | 0.2735 | 0.4961 |
+| acquisition | MHIST / PHIKON | RIVA-L (Laplace branch) | 160 | 10 | 0.5110 | 0.0349 | 0.2717 | 0.0258 | 0.5110 | 0.2717 | 0.5182 |
+| acquisition | MHIST / PHIKON | RIVA-L (Laplace branch) | 320 | 10 | 0.5345 | 0.0443 | 0.2613 | 0.0261 | 0.5345 | 0.2613 | 0.5573 |
+| acquisition | MHIST / PHIKON | RIVA-L + EB cert | 15 | 10 | 0.4805 | 0.0381 | 0.2988 | 0.0496 | 0.4805 | 0.2988 | 0.4769 |
+| acquisition | MHIST / PHIKON | RIVA-L + EB cert | 40 | 10 | 0.4928 | 0.0354 | 0.2670 | 0.0299 | 0.4928 | 0.2670 | 0.5077 |
+| acquisition | MHIST / PHIKON | RIVA-L + EB cert | 80 | 10 | 0.4897 | 0.0390 | 0.2735 | 0.0353 | 0.4897 | 0.2735 | 0.4961 |
+| acquisition | MHIST / PHIKON | RIVA-L + EB cert | 160 | 10 | 0.5110 | 0.0349 | 0.2717 | 0.0258 | 0.5110 | 0.2717 | 0.5182 |
+| acquisition | MHIST / PHIKON | RIVA-L + EB cert | 320 | 10 | 0.5345 | 0.0443 | 0.2613 | 0.0261 | 0.5345 | 0.2613 | 0.5573 |
 | acquisition | MHIST / DINOv2 | Random | 15 | 10 | 0.5960 | 0.0600 | 0.2373 | 0.0432 | 0.5960 | 0.2373 | 0.6676 |
 | acquisition | MHIST / DINOv2 | Random | 40 | 10 | 0.6234 | 0.0549 | 0.2266 | 0.0370 | 0.6234 | 0.2266 | 0.7070 |
 | acquisition | MHIST / DINOv2 | Random | 80 | 10 | 0.6448 | 0.0629 | 0.2183 | 0.0339 | 0.6448 | 0.2183 | 0.7324 |
@@ -240,6 +285,21 @@
 | acquisition | MHIST / DINOv2 | RIVA (no repeat) | 80 | 10 | 0.6358 | 0.0436 | 0.2167 | 0.0293 | 0.6358 | 0.2167 | 0.7245 |
 | acquisition | MHIST / DINOv2 | RIVA (no repeat) | 160 | 10 | 0.6885 | 0.0263 | 0.1956 | 0.0160 | 0.6885 | 0.1956 | 0.7773 |
 | acquisition | MHIST / DINOv2 | RIVA (no repeat) | 320 | 10 | 0.6977 | 0.0217 | 0.1891 | 0.0135 | 0.6977 | 0.1891 | 0.7920 |
+| acquisition | MHIST / DINOv2 | RIVA safe-cost | 15 | 10 | 0.5960 | 0.0600 | 0.2373 | 0.0432 | 0.5960 | 0.2373 | 0.6676 |
+| acquisition | MHIST / DINOv2 | RIVA safe-cost | 40 | 10 | 0.5967 | 0.0597 | 0.2372 | 0.0432 | 0.5967 | 0.2372 | 0.6677 |
+| acquisition | MHIST / DINOv2 | RIVA safe-cost | 80 | 10 | 0.6037 | 0.0547 | 0.2325 | 0.0394 | 0.6037 | 0.2325 | 0.6791 |
+| acquisition | MHIST / DINOv2 | RIVA safe-cost | 160 | 10 | 0.6244 | 0.0579 | 0.2097 | 0.0297 | 0.6244 | 0.2097 | 0.7222 |
+| acquisition | MHIST / DINOv2 | RIVA safe-cost | 320 | 10 | 0.6541 | 0.0506 | 0.2084 | 0.0244 | 0.6541 | 0.2084 | 0.7386 |
+| acquisition | MHIST / DINOv2 | RIVA-L (Laplace branch) | 15 | 10 | 0.5960 | 0.0600 | 0.2373 | 0.0432 | 0.5960 | 0.2373 | 0.6676 |
+| acquisition | MHIST / DINOv2 | RIVA-L (Laplace branch) | 40 | 10 | 0.6330 | 0.0543 | 0.2187 | 0.0358 | 0.6330 | 0.2187 | 0.7110 |
+| acquisition | MHIST / DINOv2 | RIVA-L (Laplace branch) | 80 | 10 | 0.6313 | 0.0552 | 0.2162 | 0.0336 | 0.6313 | 0.2162 | 0.7113 |
+| acquisition | MHIST / DINOv2 | RIVA-L (Laplace branch) | 160 | 10 | 0.6400 | 0.0552 | 0.2073 | 0.0229 | 0.6400 | 0.2073 | 0.7421 |
+| acquisition | MHIST / DINOv2 | RIVA-L (Laplace branch) | 320 | 10 | 0.6851 | 0.0351 | 0.1961 | 0.0194 | 0.6851 | 0.1961 | 0.7716 |
+| acquisition | MHIST / DINOv2 | RIVA-L + EB cert | 15 | 10 | 0.5960 | 0.0600 | 0.2373 | 0.0432 | 0.5960 | 0.2373 | 0.6676 |
+| acquisition | MHIST / DINOv2 | RIVA-L + EB cert | 40 | 10 | 0.6330 | 0.0543 | 0.2187 | 0.0358 | 0.6330 | 0.2187 | 0.7110 |
+| acquisition | MHIST / DINOv2 | RIVA-L + EB cert | 80 | 10 | 0.6313 | 0.0552 | 0.2162 | 0.0336 | 0.6313 | 0.2162 | 0.7113 |
+| acquisition | MHIST / DINOv2 | RIVA-L + EB cert | 160 | 10 | 0.6400 | 0.0552 | 0.2073 | 0.0229 | 0.6400 | 0.2073 | 0.7421 |
+| acquisition | MHIST / DINOv2 | RIVA-L + EB cert | 320 | 10 | 0.6851 | 0.0351 | 0.1961 | 0.0194 | 0.6851 | 0.1961 | 0.7716 |
 | acquisition | PCam / DINOv2 | Random | 15 | 10 | 0.6443 | 0.0485 | 0.2394 | 0.0410 | 0.6443 | 0.2394 | 0.7296 |
 | acquisition | PCam / DINOv2 | Random | 40 | 10 | 0.6867 | 0.0411 | 0.2128 | 0.0265 | 0.6867 | 0.2128 | 0.7627 |
 | acquisition | PCam / DINOv2 | Random | 80 | 10 | 0.6980 | 0.0507 | 0.2087 | 0.0339 | 0.6980 | 0.2087 | 0.7718 |
@@ -300,6 +360,21 @@
 | acquisition | PCam / DINOv2 | RIVA (no repeat) | 80 | 10 | 0.7016 | 0.0312 | 0.2055 | 0.0210 | 0.7016 | 0.2055 | 0.7744 |
 | acquisition | PCam / DINOv2 | RIVA (no repeat) | 160 | 10 | 0.7005 | 0.0430 | 0.2099 | 0.0257 | 0.7005 | 0.2099 | 0.7753 |
 | acquisition | PCam / DINOv2 | RIVA (no repeat) | 320 | 10 | 0.7162 | 0.0354 | 0.2007 | 0.0214 | 0.7162 | 0.2007 | 0.7943 |
+| acquisition | PCam / DINOv2 | RIVA safe-cost | 15 | 10 | 0.6443 | 0.0485 | 0.2394 | 0.0410 | 0.6443 | 0.2394 | 0.7296 |
+| acquisition | PCam / DINOv2 | RIVA safe-cost | 40 | 10 | 0.6515 | 0.0414 | 0.2323 | 0.0299 | 0.6515 | 0.2323 | 0.7396 |
+| acquisition | PCam / DINOv2 | RIVA safe-cost | 80 | 10 | 0.6548 | 0.0368 | 0.2300 | 0.0260 | 0.6548 | 0.2300 | 0.7431 |
+| acquisition | PCam / DINOv2 | RIVA safe-cost | 160 | 10 | 0.6864 | 0.0211 | 0.2163 | 0.0160 | 0.6864 | 0.2163 | 0.7685 |
+| acquisition | PCam / DINOv2 | RIVA safe-cost | 320 | 10 | 0.7053 | 0.0266 | 0.2087 | 0.0217 | 0.7053 | 0.2087 | 0.7817 |
+| acquisition | PCam / DINOv2 | RIVA-L (Laplace branch) | 15 | 10 | 0.6443 | 0.0485 | 0.2394 | 0.0410 | 0.6443 | 0.2394 | 0.7296 |
+| acquisition | PCam / DINOv2 | RIVA-L (Laplace branch) | 40 | 10 | 0.7093 | 0.0365 | 0.2005 | 0.0217 | 0.7093 | 0.2005 | 0.7885 |
+| acquisition | PCam / DINOv2 | RIVA-L (Laplace branch) | 80 | 10 | 0.7322 | 0.0256 | 0.1895 | 0.0139 | 0.7322 | 0.1895 | 0.8107 |
+| acquisition | PCam / DINOv2 | RIVA-L (Laplace branch) | 160 | 10 | 0.7498 | 0.0180 | 0.1797 | 0.0094 | 0.7498 | 0.1797 | 0.8285 |
+| acquisition | PCam / DINOv2 | RIVA-L (Laplace branch) | 320 | 10 | 0.7659 | 0.0210 | 0.1690 | 0.0132 | 0.7659 | 0.1690 | 0.8460 |
+| acquisition | PCam / DINOv2 | RIVA-L + EB cert | 15 | 10 | 0.6443 | 0.0485 | 0.2394 | 0.0410 | 0.6443 | 0.2394 | 0.7296 |
+| acquisition | PCam / DINOv2 | RIVA-L + EB cert | 40 | 10 | 0.7093 | 0.0365 | 0.2005 | 0.0217 | 0.7093 | 0.2005 | 0.7885 |
+| acquisition | PCam / DINOv2 | RIVA-L + EB cert | 80 | 10 | 0.7322 | 0.0256 | 0.1895 | 0.0139 | 0.7322 | 0.1895 | 0.8107 |
+| acquisition | PCam / DINOv2 | RIVA-L + EB cert | 160 | 10 | 0.7498 | 0.0180 | 0.1797 | 0.0094 | 0.7498 | 0.1797 | 0.8285 |
+| acquisition | PCam / DINOv2 | RIVA-L + EB cert | 320 | 10 | 0.7659 | 0.0210 | 0.1690 | 0.0132 | 0.7659 | 0.1690 | 0.8460 |
 | acquisition | PCam / PHIKON | Random | 15 | 10 | 0.6446 | 0.0720 | 0.2522 | 0.0513 | 0.6446 | 0.2522 | 0.7076 |
 | acquisition | PCam / PHIKON | Random | 40 | 10 | 0.6782 | 0.0528 | 0.2153 | 0.0217 | 0.6782 | 0.2153 | 0.7495 |
 | acquisition | PCam / PHIKON | Random | 80 | 10 | 0.6822 | 0.0353 | 0.2157 | 0.0226 | 0.6822 | 0.2157 | 0.7537 |
@@ -360,6 +435,21 @@
 | acquisition | PCam / PHIKON | RIVA (no repeat) | 80 | 10 | 0.6755 | 0.0643 | 0.2262 | 0.0404 | 0.6755 | 0.2262 | 0.7485 |
 | acquisition | PCam / PHIKON | RIVA (no repeat) | 160 | 10 | 0.6970 | 0.0487 | 0.2137 | 0.0265 | 0.6970 | 0.2137 | 0.7674 |
 | acquisition | PCam / PHIKON | RIVA (no repeat) | 320 | 10 | 0.6942 | 0.0390 | 0.2137 | 0.0258 | 0.6942 | 0.2137 | 0.7693 |
+| acquisition | PCam / PHIKON | RIVA safe-cost | 15 | 10 | 0.6446 | 0.0720 | 0.2522 | 0.0513 | 0.6446 | 0.2522 | 0.7076 |
+| acquisition | PCam / PHIKON | RIVA safe-cost | 40 | 10 | 0.6584 | 0.0687 | 0.2378 | 0.0398 | 0.6584 | 0.2378 | 0.7290 |
+| acquisition | PCam / PHIKON | RIVA safe-cost | 80 | 10 | 0.6620 | 0.0565 | 0.2349 | 0.0299 | 0.6620 | 0.2349 | 0.7317 |
+| acquisition | PCam / PHIKON | RIVA safe-cost | 160 | 10 | 0.6852 | 0.0621 | 0.2211 | 0.0345 | 0.6852 | 0.2211 | 0.7477 |
+| acquisition | PCam / PHIKON | RIVA safe-cost | 320 | 10 | 0.6995 | 0.0519 | 0.2087 | 0.0250 | 0.6995 | 0.2087 | 0.7674 |
+| acquisition | PCam / PHIKON | RIVA-L (Laplace branch) | 15 | 10 | 0.6446 | 0.0720 | 0.2522 | 0.0513 | 0.6446 | 0.2522 | 0.7076 |
+| acquisition | PCam / PHIKON | RIVA-L (Laplace branch) | 40 | 10 | 0.6885 | 0.0437 | 0.2151 | 0.0255 | 0.6885 | 0.2151 | 0.7647 |
+| acquisition | PCam / PHIKON | RIVA-L (Laplace branch) | 80 | 10 | 0.7024 | 0.0434 | 0.2086 | 0.0236 | 0.7024 | 0.2086 | 0.7713 |
+| acquisition | PCam / PHIKON | RIVA-L (Laplace branch) | 160 | 10 | 0.7024 | 0.0379 | 0.2075 | 0.0232 | 0.7024 | 0.2075 | 0.7758 |
+| acquisition | PCam / PHIKON | RIVA-L (Laplace branch) | 320 | 10 | 0.6907 | 0.0405 | 0.2110 | 0.0283 | 0.6907 | 0.2110 | 0.7653 |
+| acquisition | PCam / PHIKON | RIVA-L + EB cert | 15 | 10 | 0.6446 | 0.0720 | 0.2522 | 0.0513 | 0.6446 | 0.2522 | 0.7076 |
+| acquisition | PCam / PHIKON | RIVA-L + EB cert | 40 | 10 | 0.6885 | 0.0437 | 0.2151 | 0.0255 | 0.6885 | 0.2151 | 0.7647 |
+| acquisition | PCam / PHIKON | RIVA-L + EB cert | 80 | 10 | 0.7024 | 0.0434 | 0.2086 | 0.0236 | 0.7024 | 0.2086 | 0.7713 |
+| acquisition | PCam / PHIKON | RIVA-L + EB cert | 160 | 10 | 0.7024 | 0.0379 | 0.2075 | 0.0232 | 0.7024 | 0.2075 | 0.7758 |
+| acquisition | PCam / PHIKON | RIVA-L + EB cert | 320 | 10 | 0.6907 | 0.0405 | 0.2110 | 0.0283 | 0.6907 | 0.2110 | 0.7653 |
 | acquisition | CIFAR-10N / DINOv2 | Random | 15 | 10 | 0.8548 | 0.0962 | 0.1088 | 0.0429 | 0.8548 | 0.1088 | 0.9587 |
 | acquisition | CIFAR-10N / DINOv2 | Random | 40 | 10 | 0.9310 | 0.0276 | 0.0562 | 0.0122 | 0.9310 | 0.0562 | 0.9852 |
 | acquisition | CIFAR-10N / DINOv2 | Random | 80 | 10 | 0.9465 | 0.0142 | 0.0436 | 0.0082 | 0.9465 | 0.0436 | 0.9904 |
@@ -540,6 +630,21 @@
 | acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA (no repeat) | 180 | 10 | 0.6107 | 0.0551 | 0.2169 | 0.0356 | 0.6635 | 0.1826 | 0.8228 |
 | acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA (no repeat) | 360 | 10 | 0.6441 | 0.0408 | 0.1949 | 0.0263 | 0.6925 | 0.1633 | 0.8597 |
 | acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA (no repeat) | 720 | 10 | 0.6839 | 0.0406 | 0.1739 | 0.0245 | 0.7261 | 0.1460 | 0.8943 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA safe-cost | 45 | 10 | 0.5714 | 0.0909 | 0.2430 | 0.0528 | 0.6015 | 0.2136 | 0.7195 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA safe-cost | 90 | 10 | 0.5999 | 0.0451 | 0.2170 | 0.0238 | 0.6511 | 0.1841 | 0.7947 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA safe-cost | 180 | 10 | 0.6046 | 0.0504 | 0.2104 | 0.0277 | 0.6527 | 0.1809 | 0.8068 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA safe-cost | 360 | 10 | 0.5998 | 0.0541 | 0.2161 | 0.0296 | 0.6473 | 0.1860 | 0.7997 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA safe-cost | 720 | 10 | 0.6279 | 0.0498 | 0.2001 | 0.0294 | 0.6791 | 0.1678 | 0.8538 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-L (Laplace branch) | 45 | 10 | 0.5714 | 0.0909 | 0.2430 | 0.0528 | 0.6015 | 0.2136 | 0.7195 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-L (Laplace branch) | 90 | 10 | 0.6184 | 0.0614 | 0.2070 | 0.0262 | 0.6623 | 0.1776 | 0.8133 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-L (Laplace branch) | 180 | 10 | 0.6250 | 0.0499 | 0.2013 | 0.0267 | 0.6706 | 0.1753 | 0.8149 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-L (Laplace branch) | 360 | 10 | 0.6434 | 0.0394 | 0.1920 | 0.0215 | 0.6952 | 0.1640 | 0.8393 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-L (Laplace branch) | 720 | 10 | 0.6345 | 0.0245 | 0.2025 | 0.0132 | 0.6915 | 0.1659 | 0.8524 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-L + EB cert | 45 | 10 | 0.5714 | 0.0909 | 0.2430 | 0.0528 | 0.6015 | 0.2136 | 0.7195 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-L + EB cert | 90 | 10 | 0.6184 | 0.0614 | 0.2070 | 0.0262 | 0.6623 | 0.1776 | 0.8133 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-L + EB cert | 180 | 10 | 0.6250 | 0.0499 | 0.2013 | 0.0267 | 0.6706 | 0.1753 | 0.8149 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-L + EB cert | 360 | 10 | 0.6434 | 0.0394 | 0.1920 | 0.0215 | 0.6952 | 0.1640 | 0.8393 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-L + EB cert | 720 | 10 | 0.6345 | 0.0245 | 0.2025 | 0.0132 | 0.6915 | 0.1659 | 0.8524 |
 | acquisition | PCam (expanded) / DINOv2 | Random | 15 | 10 | 0.6469 | 0.0683 | 0.2380 | 0.0453 | 0.6469 | 0.2380 | 0.7174 |
 | acquisition | PCam (expanded) / DINOv2 | Random | 40 | 10 | 0.7050 | 0.0266 | 0.2050 | 0.0240 | 0.7050 | 0.2050 | 0.7834 |
 | acquisition | PCam (expanded) / DINOv2 | Random | 80 | 10 | 0.7183 | 0.0273 | 0.1990 | 0.0211 | 0.7183 | 0.1990 | 0.7948 |
@@ -600,6 +705,21 @@
 | acquisition | PCam (expanded) / DINOv2 | RIVA (no repeat) | 80 | 10 | 0.6961 | 0.0407 | 0.2099 | 0.0252 | 0.6961 | 0.2099 | 0.7695 |
 | acquisition | PCam (expanded) / DINOv2 | RIVA (no repeat) | 160 | 10 | 0.7169 | 0.0278 | 0.2003 | 0.0162 | 0.7169 | 0.2003 | 0.7913 |
 | acquisition | PCam (expanded) / DINOv2 | RIVA (no repeat) | 320 | 10 | 0.7397 | 0.0288 | 0.1870 | 0.0181 | 0.7397 | 0.1870 | 0.8153 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA safe-cost | 15 | 10 | 0.6469 | 0.0683 | 0.2380 | 0.0453 | 0.6469 | 0.2380 | 0.7174 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA safe-cost | 40 | 10 | 0.6531 | 0.0692 | 0.2337 | 0.0426 | 0.6531 | 0.2337 | 0.7246 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA safe-cost | 80 | 10 | 0.6558 | 0.0419 | 0.2358 | 0.0262 | 0.6558 | 0.2358 | 0.7259 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA safe-cost | 160 | 10 | 0.6962 | 0.0429 | 0.2110 | 0.0295 | 0.6962 | 0.2110 | 0.7710 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA safe-cost | 320 | 10 | 0.7316 | 0.0335 | 0.1912 | 0.0232 | 0.7316 | 0.1912 | 0.8027 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-L (Laplace branch) | 15 | 10 | 0.6469 | 0.0683 | 0.2380 | 0.0453 | 0.6469 | 0.2380 | 0.7174 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-L (Laplace branch) | 40 | 10 | 0.6984 | 0.0304 | 0.2062 | 0.0182 | 0.6984 | 0.2062 | 0.7749 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-L (Laplace branch) | 80 | 10 | 0.7185 | 0.0236 | 0.1990 | 0.0159 | 0.7185 | 0.1990 | 0.7941 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-L (Laplace branch) | 160 | 10 | 0.7393 | 0.0302 | 0.1883 | 0.0183 | 0.7393 | 0.1883 | 0.8196 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-L (Laplace branch) | 320 | 10 | 0.7672 | 0.0162 | 0.1698 | 0.0119 | 0.7672 | 0.1698 | 0.8485 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-L + EB cert | 15 | 10 | 0.6469 | 0.0683 | 0.2380 | 0.0453 | 0.6469 | 0.2380 | 0.7174 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-L + EB cert | 40 | 10 | 0.6984 | 0.0304 | 0.2062 | 0.0182 | 0.6984 | 0.2062 | 0.7749 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-L + EB cert | 80 | 10 | 0.7185 | 0.0236 | 0.1990 | 0.0159 | 0.7185 | 0.1990 | 0.7941 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-L + EB cert | 160 | 10 | 0.7393 | 0.0302 | 0.1883 | 0.0183 | 0.7393 | 0.1883 | 0.8196 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-L + EB cert | 320 | 10 | 0.7672 | 0.0162 | 0.1698 | 0.0119 | 0.7672 | 0.1698 | 0.8485 |
 | dl_mlp | CAMELYON17 / PHIKON | Random | 45 | 10 | 0.5227 | 0.0810 | 0.3672 | 0.0758 | 0.6094 | 0.3122 | 0.6804 |
 | dl_mlp | CAMELYON17 / PHIKON | Random | 90 | 10 | 0.5567 | 0.1094 | 0.3390 | 0.0965 | 0.6147 | 0.2981 | 0.6930 |
 | dl_mlp | CAMELYON17 / PHIKON | Random | 180 | 10 | 0.5383 | 0.1321 | 0.3528 | 0.1189 | 0.6026 | 0.2993 | 0.6915 |
@@ -660,6 +780,21 @@
 | dl_mlp | CAMELYON17 / PHIKON | RIVA (no repeat) | 180 | 10 | 0.4854 | 0.1078 | 0.3813 | 0.1035 | 0.5669 | 0.3229 | 0.6545 |
 | dl_mlp | CAMELYON17 / PHIKON | RIVA (no repeat) | 360 | 10 | 0.5030 | 0.1016 | 0.3634 | 0.0747 | 0.5692 | 0.3121 | 0.6649 |
 | dl_mlp | CAMELYON17 / PHIKON | RIVA (no repeat) | 720 | 10 | 0.5116 | 0.0716 | 0.3401 | 0.0556 | 0.5795 | 0.2931 | 0.7033 |
+| dl_mlp | CAMELYON17 / PHIKON | RIVA safe-cost | 45 | 10 | 0.5227 | 0.0810 | 0.3672 | 0.0758 | 0.6094 | 0.3122 | 0.6804 |
+| dl_mlp | CAMELYON17 / PHIKON | RIVA safe-cost | 90 | 10 | 0.5496 | 0.1034 | 0.3622 | 0.0854 | 0.6109 | 0.3114 | 0.6781 |
+| dl_mlp | CAMELYON17 / PHIKON | RIVA safe-cost | 180 | 10 | 0.5427 | 0.1318 | 0.3526 | 0.1249 | 0.6086 | 0.3023 | 0.6815 |
+| dl_mlp | CAMELYON17 / PHIKON | RIVA safe-cost | 360 | 10 | 0.5317 | 0.1118 | 0.3442 | 0.0846 | 0.6068 | 0.2999 | 0.6666 |
+| dl_mlp | CAMELYON17 / PHIKON | RIVA safe-cost | 720 | 10 | 0.5507 | 0.1056 | 0.3352 | 0.0709 | 0.6109 | 0.2938 | 0.6810 |
+| dl_mlp | CAMELYON17 / PHIKON | RIVA-L (Laplace branch) | 45 | 10 | 0.5227 | 0.0810 | 0.3672 | 0.0758 | 0.6094 | 0.3122 | 0.6804 |
+| dl_mlp | CAMELYON17 / PHIKON | RIVA-L (Laplace branch) | 90 | 10 | 0.5436 | 0.1310 | 0.3618 | 0.1043 | 0.6152 | 0.3083 | 0.6666 |
+| dl_mlp | CAMELYON17 / PHIKON | RIVA-L (Laplace branch) | 180 | 10 | 0.5114 | 0.1122 | 0.3624 | 0.1005 | 0.5988 | 0.3021 | 0.6619 |
+| dl_mlp | CAMELYON17 / PHIKON | RIVA-L (Laplace branch) | 360 | 10 | 0.5236 | 0.1048 | 0.3513 | 0.0871 | 0.5889 | 0.3023 | 0.6705 |
+| dl_mlp | CAMELYON17 / PHIKON | RIVA-L (Laplace branch) | 720 | 10 | 0.5007 | 0.1002 | 0.3642 | 0.0943 | 0.5827 | 0.3033 | 0.6834 |
+| dl_mlp | CAMELYON17 / PHIKON | RIVA-L + EB cert | 45 | 10 | 0.5227 | 0.0810 | 0.3672 | 0.0758 | 0.6094 | 0.3122 | 0.6804 |
+| dl_mlp | CAMELYON17 / PHIKON | RIVA-L + EB cert | 90 | 10 | 0.5436 | 0.1310 | 0.3618 | 0.1043 | 0.6152 | 0.3083 | 0.6666 |
+| dl_mlp | CAMELYON17 / PHIKON | RIVA-L + EB cert | 180 | 10 | 0.5114 | 0.1122 | 0.3624 | 0.1005 | 0.5988 | 0.3021 | 0.6619 |
+| dl_mlp | CAMELYON17 / PHIKON | RIVA-L + EB cert | 360 | 10 | 0.5236 | 0.1048 | 0.3513 | 0.0871 | 0.5889 | 0.3023 | 0.6705 |
+| dl_mlp | CAMELYON17 / PHIKON | RIVA-L + EB cert | 720 | 10 | 0.5007 | 0.1002 | 0.3642 | 0.0943 | 0.5827 | 0.3033 | 0.6834 |
 | dl_mlp | CAMELYON17 / DINOv2 | Random | 45 | 10 | 0.6206 | 0.0707 | 0.2577 | 0.0727 | 0.6557 | 0.2343 | 0.7547 |
 | dl_mlp | CAMELYON17 / DINOv2 | Random | 90 | 10 | 0.6539 | 0.0448 | 0.2357 | 0.0559 | 0.6820 | 0.2164 | 0.7871 |
 | dl_mlp | CAMELYON17 / DINOv2 | Random | 180 | 10 | 0.6410 | 0.0486 | 0.2393 | 0.0360 | 0.6871 | 0.2074 | 0.8095 |
@@ -720,6 +855,21 @@
 | dl_mlp | CAMELYON17 / DINOv2 | RIVA (no repeat) | 180 | 10 | 0.6465 | 0.0365 | 0.2452 | 0.0322 | 0.6900 | 0.2140 | 0.7885 |
 | dl_mlp | CAMELYON17 / DINOv2 | RIVA (no repeat) | 360 | 10 | 0.6597 | 0.0457 | 0.2209 | 0.0280 | 0.7126 | 0.1896 | 0.8132 |
 | dl_mlp | CAMELYON17 / DINOv2 | RIVA (no repeat) | 720 | 10 | 0.7043 | 0.0565 | 0.1918 | 0.0328 | 0.7485 | 0.1605 | 0.8621 |
+| dl_mlp | CAMELYON17 / DINOv2 | RIVA safe-cost | 45 | 10 | 0.6206 | 0.0707 | 0.2577 | 0.0727 | 0.6557 | 0.2343 | 0.7547 |
+| dl_mlp | CAMELYON17 / DINOv2 | RIVA safe-cost | 90 | 10 | 0.5967 | 0.0547 | 0.3018 | 0.0602 | 0.6401 | 0.2651 | 0.7219 |
+| dl_mlp | CAMELYON17 / DINOv2 | RIVA safe-cost | 180 | 10 | 0.6015 | 0.0601 | 0.3255 | 0.0652 | 0.6431 | 0.2751 | 0.7098 |
+| dl_mlp | CAMELYON17 / DINOv2 | RIVA safe-cost | 360 | 10 | 0.6052 | 0.0547 | 0.3168 | 0.0651 | 0.6549 | 0.2674 | 0.7341 |
+| dl_mlp | CAMELYON17 / DINOv2 | RIVA safe-cost | 720 | 10 | 0.6604 | 0.0329 | 0.2477 | 0.0485 | 0.7018 | 0.2111 | 0.8137 |
+| dl_mlp | CAMELYON17 / DINOv2 | RIVA-L (Laplace branch) | 45 | 10 | 0.6206 | 0.0707 | 0.2577 | 0.0727 | 0.6557 | 0.2343 | 0.7547 |
+| dl_mlp | CAMELYON17 / DINOv2 | RIVA-L (Laplace branch) | 90 | 10 | 0.6190 | 0.0608 | 0.2807 | 0.0888 | 0.6671 | 0.2441 | 0.7609 |
+| dl_mlp | CAMELYON17 / DINOv2 | RIVA-L (Laplace branch) | 180 | 10 | 0.6287 | 0.0472 | 0.2646 | 0.0495 | 0.6750 | 0.2284 | 0.7746 |
+| dl_mlp | CAMELYON17 / DINOv2 | RIVA-L (Laplace branch) | 360 | 10 | 0.6291 | 0.0593 | 0.2808 | 0.0655 | 0.6786 | 0.2371 | 0.7742 |
+| dl_mlp | CAMELYON17 / DINOv2 | RIVA-L (Laplace branch) | 720 | 10 | 0.6874 | 0.0319 | 0.2164 | 0.0300 | 0.7330 | 0.1833 | 0.8375 |
+| dl_mlp | CAMELYON17 / DINOv2 | RIVA-L + EB cert | 45 | 10 | 0.6206 | 0.0707 | 0.2577 | 0.0727 | 0.6557 | 0.2343 | 0.7547 |
+| dl_mlp | CAMELYON17 / DINOv2 | RIVA-L + EB cert | 90 | 10 | 0.6190 | 0.0608 | 0.2807 | 0.0888 | 0.6671 | 0.2441 | 0.7609 |
+| dl_mlp | CAMELYON17 / DINOv2 | RIVA-L + EB cert | 180 | 10 | 0.6287 | 0.0472 | 0.2646 | 0.0495 | 0.6750 | 0.2284 | 0.7746 |
+| dl_mlp | CAMELYON17 / DINOv2 | RIVA-L + EB cert | 360 | 10 | 0.6291 | 0.0593 | 0.2808 | 0.0655 | 0.6786 | 0.2371 | 0.7742 |
+| dl_mlp | CAMELYON17 / DINOv2 | RIVA-L + EB cert | 720 | 10 | 0.6874 | 0.0319 | 0.2164 | 0.0300 | 0.7330 | 0.1833 | 0.8375 |
 | dl_mlp | MHIST / PHIKON | Random | 15 | 10 | 0.4885 | 0.0336 | 0.4263 | 0.0512 | 0.4885 | 0.4263 | 0.4904 |
 | dl_mlp | MHIST / PHIKON | Random | 40 | 10 | 0.5140 | 0.0345 | 0.3959 | 0.0329 | 0.5140 | 0.3959 | 0.5325 |
 | dl_mlp | MHIST / PHIKON | Random | 80 | 10 | 0.5453 | 0.0312 | 0.3634 | 0.0388 | 0.5453 | 0.3634 | 0.5698 |
@@ -780,6 +930,21 @@
 | dl_mlp | MHIST / PHIKON | RIVA (no repeat) | 80 | 10 | 0.5320 | 0.0452 | 0.3846 | 0.0391 | 0.5320 | 0.3846 | 0.5453 |
 | dl_mlp | MHIST / PHIKON | RIVA (no repeat) | 160 | 10 | 0.5356 | 0.0372 | 0.3644 | 0.0378 | 0.5356 | 0.3644 | 0.5629 |
 | dl_mlp | MHIST / PHIKON | RIVA (no repeat) | 320 | 10 | 0.5566 | 0.0215 | 0.3398 | 0.0226 | 0.5566 | 0.3398 | 0.5963 |
+| dl_mlp | MHIST / PHIKON | RIVA safe-cost | 15 | 10 | 0.4885 | 0.0336 | 0.4263 | 0.0512 | 0.4885 | 0.4263 | 0.4904 |
+| dl_mlp | MHIST / PHIKON | RIVA safe-cost | 40 | 10 | 0.4959 | 0.0379 | 0.4142 | 0.0408 | 0.4959 | 0.4142 | 0.5019 |
+| dl_mlp | MHIST / PHIKON | RIVA safe-cost | 80 | 10 | 0.5036 | 0.0451 | 0.4171 | 0.0473 | 0.5036 | 0.4171 | 0.5170 |
+| dl_mlp | MHIST / PHIKON | RIVA safe-cost | 160 | 10 | 0.5238 | 0.0587 | 0.4050 | 0.0467 | 0.5238 | 0.4050 | 0.5300 |
+| dl_mlp | MHIST / PHIKON | RIVA safe-cost | 320 | 10 | 0.5424 | 0.0768 | 0.3947 | 0.0582 | 0.5424 | 0.3947 | 0.5589 |
+| dl_mlp | MHIST / PHIKON | RIVA-L (Laplace branch) | 15 | 10 | 0.4885 | 0.0336 | 0.4263 | 0.0512 | 0.4885 | 0.4263 | 0.4904 |
+| dl_mlp | MHIST / PHIKON | RIVA-L (Laplace branch) | 40 | 10 | 0.4978 | 0.0474 | 0.4193 | 0.0539 | 0.4978 | 0.4193 | 0.5055 |
+| dl_mlp | MHIST / PHIKON | RIVA-L (Laplace branch) | 80 | 10 | 0.4942 | 0.0441 | 0.4259 | 0.0549 | 0.4942 | 0.4259 | 0.5025 |
+| dl_mlp | MHIST / PHIKON | RIVA-L (Laplace branch) | 160 | 10 | 0.5230 | 0.0502 | 0.3938 | 0.0497 | 0.5230 | 0.3938 | 0.5517 |
+| dl_mlp | MHIST / PHIKON | RIVA-L (Laplace branch) | 320 | 10 | 0.5290 | 0.0479 | 0.3785 | 0.0314 | 0.5290 | 0.3785 | 0.5523 |
+| dl_mlp | MHIST / PHIKON | RIVA-L + EB cert | 15 | 10 | 0.4885 | 0.0336 | 0.4263 | 0.0512 | 0.4885 | 0.4263 | 0.4904 |
+| dl_mlp | MHIST / PHIKON | RIVA-L + EB cert | 40 | 10 | 0.4978 | 0.0474 | 0.4193 | 0.0539 | 0.4978 | 0.4193 | 0.5055 |
+| dl_mlp | MHIST / PHIKON | RIVA-L + EB cert | 80 | 10 | 0.4942 | 0.0441 | 0.4259 | 0.0549 | 0.4942 | 0.4259 | 0.5025 |
+| dl_mlp | MHIST / PHIKON | RIVA-L + EB cert | 160 | 10 | 0.5230 | 0.0502 | 0.3938 | 0.0497 | 0.5230 | 0.3938 | 0.5517 |
+| dl_mlp | MHIST / PHIKON | RIVA-L + EB cert | 320 | 10 | 0.5290 | 0.0479 | 0.3785 | 0.0314 | 0.5290 | 0.3785 | 0.5523 |
 | dl_mlp | MHIST / DINOv2 | Random | 15 | 10 | 0.6000 | 0.0656 | 0.3208 | 0.0754 | 0.6000 | 0.3208 | 0.6561 |
 | dl_mlp | MHIST / DINOv2 | Random | 40 | 10 | 0.6282 | 0.0531 | 0.2992 | 0.0518 | 0.6282 | 0.2992 | 0.6927 |
 | dl_mlp | MHIST / DINOv2 | Random | 80 | 10 | 0.6355 | 0.0518 | 0.2906 | 0.0381 | 0.6355 | 0.2906 | 0.7069 |
@@ -840,6 +1005,21 @@
 | dl_mlp | MHIST / DINOv2 | RIVA (no repeat) | 80 | 10 | 0.6443 | 0.0546 | 0.2850 | 0.0489 | 0.6443 | 0.2850 | 0.7091 |
 | dl_mlp | MHIST / DINOv2 | RIVA (no repeat) | 160 | 10 | 0.6751 | 0.0389 | 0.2596 | 0.0273 | 0.6751 | 0.2596 | 0.7525 |
 | dl_mlp | MHIST / DINOv2 | RIVA (no repeat) | 320 | 10 | 0.6924 | 0.0280 | 0.2374 | 0.0251 | 0.6924 | 0.2374 | 0.7761 |
+| dl_mlp | MHIST / DINOv2 | RIVA safe-cost | 15 | 10 | 0.6000 | 0.0656 | 0.3208 | 0.0754 | 0.6000 | 0.3208 | 0.6561 |
+| dl_mlp | MHIST / DINOv2 | RIVA safe-cost | 40 | 10 | 0.5998 | 0.0654 | 0.3208 | 0.0754 | 0.5998 | 0.3208 | 0.6561 |
+| dl_mlp | MHIST / DINOv2 | RIVA safe-cost | 80 | 10 | 0.6136 | 0.0608 | 0.3164 | 0.0686 | 0.6136 | 0.3164 | 0.6743 |
+| dl_mlp | MHIST / DINOv2 | RIVA safe-cost | 160 | 10 | 0.6361 | 0.0666 | 0.2778 | 0.0408 | 0.6361 | 0.2778 | 0.7077 |
+| dl_mlp | MHIST / DINOv2 | RIVA safe-cost | 320 | 10 | 0.6474 | 0.0475 | 0.2830 | 0.0322 | 0.6474 | 0.2830 | 0.7139 |
+| dl_mlp | MHIST / DINOv2 | RIVA-L (Laplace branch) | 15 | 10 | 0.6000 | 0.0656 | 0.3208 | 0.0754 | 0.6000 | 0.3208 | 0.6561 |
+| dl_mlp | MHIST / DINOv2 | RIVA-L (Laplace branch) | 40 | 10 | 0.6343 | 0.0639 | 0.2988 | 0.0635 | 0.6343 | 0.2988 | 0.6960 |
+| dl_mlp | MHIST / DINOv2 | RIVA-L (Laplace branch) | 80 | 10 | 0.6357 | 0.0632 | 0.2939 | 0.0578 | 0.6357 | 0.2939 | 0.6962 |
+| dl_mlp | MHIST / DINOv2 | RIVA-L (Laplace branch) | 160 | 10 | 0.6556 | 0.0513 | 0.2678 | 0.0338 | 0.6556 | 0.2678 | 0.7296 |
+| dl_mlp | MHIST / DINOv2 | RIVA-L (Laplace branch) | 320 | 10 | 0.6702 | 0.0327 | 0.2567 | 0.0260 | 0.6702 | 0.2567 | 0.7477 |
+| dl_mlp | MHIST / DINOv2 | RIVA-L + EB cert | 15 | 10 | 0.6000 | 0.0656 | 0.3208 | 0.0754 | 0.6000 | 0.3208 | 0.6561 |
+| dl_mlp | MHIST / DINOv2 | RIVA-L + EB cert | 40 | 10 | 0.6343 | 0.0639 | 0.2988 | 0.0635 | 0.6343 | 0.2988 | 0.6960 |
+| dl_mlp | MHIST / DINOv2 | RIVA-L + EB cert | 80 | 10 | 0.6357 | 0.0632 | 0.2939 | 0.0578 | 0.6357 | 0.2939 | 0.6962 |
+| dl_mlp | MHIST / DINOv2 | RIVA-L + EB cert | 160 | 10 | 0.6556 | 0.0513 | 0.2678 | 0.0338 | 0.6556 | 0.2678 | 0.7296 |
+| dl_mlp | MHIST / DINOv2 | RIVA-L + EB cert | 320 | 10 | 0.6702 | 0.0327 | 0.2567 | 0.0260 | 0.6702 | 0.2567 | 0.7477 |
 | dl_mlp | PCam / DINOv2 | Random | 15 | 10 | 0.6554 | 0.0416 | 0.2944 | 0.0443 | 0.6554 | 0.2944 | 0.7310 |
 | dl_mlp | PCam / DINOv2 | Random | 40 | 10 | 0.6858 | 0.0436 | 0.2693 | 0.0386 | 0.6858 | 0.2693 | 0.7577 |
 | dl_mlp | PCam / DINOv2 | Random | 80 | 10 | 0.6904 | 0.0514 | 0.2706 | 0.0477 | 0.6904 | 0.2706 | 0.7577 |
@@ -900,6 +1080,21 @@
 | dl_mlp | PCam / DINOv2 | RIVA (no repeat) | 80 | 10 | 0.6940 | 0.0438 | 0.2657 | 0.0410 | 0.6940 | 0.2657 | 0.7626 |
 | dl_mlp | PCam / DINOv2 | RIVA (no repeat) | 160 | 10 | 0.6926 | 0.0457 | 0.2715 | 0.0443 | 0.6926 | 0.2715 | 0.7643 |
 | dl_mlp | PCam / DINOv2 | RIVA (no repeat) | 320 | 10 | 0.7101 | 0.0353 | 0.2516 | 0.0302 | 0.7101 | 0.2516 | 0.7877 |
+| dl_mlp | PCam / DINOv2 | RIVA safe-cost | 15 | 10 | 0.6554 | 0.0416 | 0.2944 | 0.0443 | 0.6554 | 0.2944 | 0.7310 |
+| dl_mlp | PCam / DINOv2 | RIVA safe-cost | 40 | 10 | 0.6606 | 0.0361 | 0.2883 | 0.0386 | 0.6606 | 0.2883 | 0.7383 |
+| dl_mlp | PCam / DINOv2 | RIVA safe-cost | 80 | 10 | 0.6592 | 0.0293 | 0.2887 | 0.0291 | 0.6592 | 0.2887 | 0.7390 |
+| dl_mlp | PCam / DINOv2 | RIVA safe-cost | 160 | 10 | 0.6830 | 0.0286 | 0.2768 | 0.0277 | 0.6830 | 0.2768 | 0.7600 |
+| dl_mlp | PCam / DINOv2 | RIVA safe-cost | 320 | 10 | 0.6989 | 0.0322 | 0.2643 | 0.0323 | 0.6989 | 0.2643 | 0.7766 |
+| dl_mlp | PCam / DINOv2 | RIVA-L (Laplace branch) | 15 | 10 | 0.6554 | 0.0416 | 0.2944 | 0.0443 | 0.6554 | 0.2944 | 0.7310 |
+| dl_mlp | PCam / DINOv2 | RIVA-L (Laplace branch) | 40 | 10 | 0.7066 | 0.0376 | 0.2544 | 0.0336 | 0.7066 | 0.2544 | 0.7819 |
+| dl_mlp | PCam / DINOv2 | RIVA-L (Laplace branch) | 80 | 10 | 0.7280 | 0.0274 | 0.2358 | 0.0223 | 0.7280 | 0.2358 | 0.8043 |
+| dl_mlp | PCam / DINOv2 | RIVA-L (Laplace branch) | 160 | 10 | 0.7468 | 0.0222 | 0.2174 | 0.0190 | 0.7468 | 0.2174 | 0.8249 |
+| dl_mlp | PCam / DINOv2 | RIVA-L (Laplace branch) | 320 | 10 | 0.7585 | 0.0202 | 0.2064 | 0.0162 | 0.7585 | 0.2064 | 0.8410 |
+| dl_mlp | PCam / DINOv2 | RIVA-L + EB cert | 15 | 10 | 0.6554 | 0.0416 | 0.2944 | 0.0443 | 0.6554 | 0.2944 | 0.7310 |
+| dl_mlp | PCam / DINOv2 | RIVA-L + EB cert | 40 | 10 | 0.7066 | 0.0376 | 0.2544 | 0.0336 | 0.7066 | 0.2544 | 0.7819 |
+| dl_mlp | PCam / DINOv2 | RIVA-L + EB cert | 80 | 10 | 0.7280 | 0.0274 | 0.2358 | 0.0223 | 0.7280 | 0.2358 | 0.8043 |
+| dl_mlp | PCam / DINOv2 | RIVA-L + EB cert | 160 | 10 | 0.7468 | 0.0222 | 0.2174 | 0.0190 | 0.7468 | 0.2174 | 0.8249 |
+| dl_mlp | PCam / DINOv2 | RIVA-L + EB cert | 320 | 10 | 0.7585 | 0.0202 | 0.2064 | 0.0162 | 0.7585 | 0.2064 | 0.8410 |
 | dl_mlp | PCam / PHIKON | Random | 15 | 10 | 0.6297 | 0.0905 | 0.3441 | 0.0897 | 0.6297 | 0.3441 | 0.6713 |
 | dl_mlp | PCam / PHIKON | Random | 40 | 10 | 0.6749 | 0.0553 | 0.2912 | 0.0477 | 0.6749 | 0.2912 | 0.7339 |
 | dl_mlp | PCam / PHIKON | Random | 80 | 10 | 0.6519 | 0.0257 | 0.3108 | 0.0210 | 0.6519 | 0.3108 | 0.7130 |
@@ -960,6 +1155,21 @@
 | dl_mlp | PCam / PHIKON | RIVA (no repeat) | 80 | 10 | 0.6708 | 0.0606 | 0.3094 | 0.0600 | 0.6708 | 0.3094 | 0.7258 |
 | dl_mlp | PCam / PHIKON | RIVA (no repeat) | 160 | 10 | 0.6541 | 0.0618 | 0.3224 | 0.0616 | 0.6541 | 0.3224 | 0.7133 |
 | dl_mlp | PCam / PHIKON | RIVA (no repeat) | 320 | 10 | 0.6727 | 0.0562 | 0.3046 | 0.0529 | 0.6727 | 0.3046 | 0.7398 |
+| dl_mlp | PCam / PHIKON | RIVA safe-cost | 15 | 10 | 0.6297 | 0.0905 | 0.3441 | 0.0897 | 0.6297 | 0.3441 | 0.6713 |
+| dl_mlp | PCam / PHIKON | RIVA safe-cost | 40 | 10 | 0.6414 | 0.0770 | 0.3346 | 0.0769 | 0.6414 | 0.3346 | 0.6824 |
+| dl_mlp | PCam / PHIKON | RIVA safe-cost | 80 | 10 | 0.6435 | 0.0681 | 0.3322 | 0.0715 | 0.6435 | 0.3322 | 0.6905 |
+| dl_mlp | PCam / PHIKON | RIVA safe-cost | 160 | 10 | 0.6584 | 0.0800 | 0.3211 | 0.0800 | 0.6584 | 0.3211 | 0.7140 |
+| dl_mlp | PCam / PHIKON | RIVA safe-cost | 320 | 10 | 0.6757 | 0.0633 | 0.3008 | 0.0597 | 0.6757 | 0.3008 | 0.7319 |
+| dl_mlp | PCam / PHIKON | RIVA-L (Laplace branch) | 15 | 10 | 0.6297 | 0.0905 | 0.3441 | 0.0897 | 0.6297 | 0.3441 | 0.6713 |
+| dl_mlp | PCam / PHIKON | RIVA-L (Laplace branch) | 40 | 10 | 0.6622 | 0.0534 | 0.3137 | 0.0509 | 0.6622 | 0.3137 | 0.7198 |
+| dl_mlp | PCam / PHIKON | RIVA-L (Laplace branch) | 80 | 10 | 0.6734 | 0.0694 | 0.3059 | 0.0678 | 0.6734 | 0.3059 | 0.7283 |
+| dl_mlp | PCam / PHIKON | RIVA-L (Laplace branch) | 160 | 10 | 0.6615 | 0.0502 | 0.3129 | 0.0474 | 0.6615 | 0.3129 | 0.7284 |
+| dl_mlp | PCam / PHIKON | RIVA-L (Laplace branch) | 320 | 10 | 0.6865 | 0.0348 | 0.2849 | 0.0377 | 0.6865 | 0.2849 | 0.7550 |
+| dl_mlp | PCam / PHIKON | RIVA-L + EB cert | 15 | 10 | 0.6297 | 0.0905 | 0.3441 | 0.0897 | 0.6297 | 0.3441 | 0.6713 |
+| dl_mlp | PCam / PHIKON | RIVA-L + EB cert | 40 | 10 | 0.6622 | 0.0534 | 0.3137 | 0.0509 | 0.6622 | 0.3137 | 0.7198 |
+| dl_mlp | PCam / PHIKON | RIVA-L + EB cert | 80 | 10 | 0.6734 | 0.0694 | 0.3059 | 0.0678 | 0.6734 | 0.3059 | 0.7283 |
+| dl_mlp | PCam / PHIKON | RIVA-L + EB cert | 160 | 10 | 0.6615 | 0.0502 | 0.3129 | 0.0474 | 0.6615 | 0.3129 | 0.7284 |
+| dl_mlp | PCam / PHIKON | RIVA-L + EB cert | 320 | 10 | 0.6865 | 0.0348 | 0.2849 | 0.0377 | 0.6865 | 0.2849 | 0.7550 |
 | dl_mlp | CIFAR-10N / DINOv2 | Random | 15 | 10 | 0.8435 | 0.0718 | 0.1197 | 0.0560 | 0.8435 | 0.1197 | 0.9419 |
 | dl_mlp | CIFAR-10N / DINOv2 | Random | 40 | 10 | 0.9172 | 0.0272 | 0.0610 | 0.0175 | 0.9172 | 0.0610 | 0.9766 |
 | dl_mlp | CIFAR-10N / DINOv2 | Random | 80 | 10 | 0.9320 | 0.0190 | 0.0526 | 0.0141 | 0.9320 | 0.0526 | 0.9836 |
@@ -1140,6 +1350,21 @@
 | dl_mlp | CAMELYON17 (expanded) / DINOv2 | RIVA (no repeat) | 180 | 10 | 0.6010 | 0.0651 | 0.2697 | 0.0422 | 0.6507 | 0.2387 | 0.7409 |
 | dl_mlp | CAMELYON17 (expanded) / DINOv2 | RIVA (no repeat) | 360 | 10 | 0.6463 | 0.0469 | 0.2340 | 0.0313 | 0.6948 | 0.2015 | 0.8042 |
 | dl_mlp | CAMELYON17 (expanded) / DINOv2 | RIVA (no repeat) | 720 | 10 | 0.6815 | 0.0309 | 0.2083 | 0.0198 | 0.7297 | 0.1759 | 0.8548 |
+| dl_mlp | CAMELYON17 (expanded) / DINOv2 | RIVA safe-cost | 45 | 10 | 0.5663 | 0.1003 | 0.3051 | 0.0796 | 0.6083 | 0.2665 | 0.6976 |
+| dl_mlp | CAMELYON17 (expanded) / DINOv2 | RIVA safe-cost | 90 | 10 | 0.5942 | 0.0641 | 0.3158 | 0.0752 | 0.6387 | 0.2711 | 0.7135 |
+| dl_mlp | CAMELYON17 (expanded) / DINOv2 | RIVA safe-cost | 180 | 10 | 0.5791 | 0.0711 | 0.3324 | 0.0650 | 0.6218 | 0.2842 | 0.6976 |
+| dl_mlp | CAMELYON17 (expanded) / DINOv2 | RIVA safe-cost | 360 | 10 | 0.6031 | 0.0542 | 0.3034 | 0.0494 | 0.6359 | 0.2707 | 0.7158 |
+| dl_mlp | CAMELYON17 (expanded) / DINOv2 | RIVA safe-cost | 720 | 10 | 0.6572 | 0.0548 | 0.2334 | 0.0341 | 0.7017 | 0.2035 | 0.8185 |
+| dl_mlp | CAMELYON17 (expanded) / DINOv2 | RIVA-L (Laplace branch) | 45 | 10 | 0.5663 | 0.1003 | 0.3051 | 0.0796 | 0.6083 | 0.2665 | 0.6976 |
+| dl_mlp | CAMELYON17 (expanded) / DINOv2 | RIVA-L (Laplace branch) | 90 | 10 | 0.6207 | 0.0568 | 0.2704 | 0.0255 | 0.6726 | 0.2286 | 0.7760 |
+| dl_mlp | CAMELYON17 (expanded) / DINOv2 | RIVA-L (Laplace branch) | 180 | 10 | 0.6299 | 0.0390 | 0.2753 | 0.0551 | 0.6694 | 0.2477 | 0.7556 |
+| dl_mlp | CAMELYON17 (expanded) / DINOv2 | RIVA-L (Laplace branch) | 360 | 10 | 0.6366 | 0.0300 | 0.2693 | 0.0518 | 0.6834 | 0.2400 | 0.7793 |
+| dl_mlp | CAMELYON17 (expanded) / DINOv2 | RIVA-L (Laplace branch) | 720 | 10 | 0.6426 | 0.0311 | 0.2400 | 0.0213 | 0.7069 | 0.2014 | 0.8263 |
+| dl_mlp | CAMELYON17 (expanded) / DINOv2 | RIVA-L + EB cert | 45 | 10 | 0.5663 | 0.1003 | 0.3051 | 0.0796 | 0.6083 | 0.2665 | 0.6976 |
+| dl_mlp | CAMELYON17 (expanded) / DINOv2 | RIVA-L + EB cert | 90 | 10 | 0.6207 | 0.0568 | 0.2704 | 0.0255 | 0.6726 | 0.2286 | 0.7760 |
+| dl_mlp | CAMELYON17 (expanded) / DINOv2 | RIVA-L + EB cert | 180 | 10 | 0.6299 | 0.0390 | 0.2753 | 0.0551 | 0.6694 | 0.2477 | 0.7556 |
+| dl_mlp | CAMELYON17 (expanded) / DINOv2 | RIVA-L + EB cert | 360 | 10 | 0.6366 | 0.0300 | 0.2693 | 0.0518 | 0.6834 | 0.2400 | 0.7793 |
+| dl_mlp | CAMELYON17 (expanded) / DINOv2 | RIVA-L + EB cert | 720 | 10 | 0.6426 | 0.0311 | 0.2400 | 0.0213 | 0.7069 | 0.2014 | 0.8263 |
 | dl_mlp | PCam (expanded) / DINOv2 | Random | 15 | 10 | 0.6517 | 0.0653 | 0.2990 | 0.0611 | 0.6517 | 0.2990 | 0.7169 |
 | dl_mlp | PCam (expanded) / DINOv2 | Random | 40 | 10 | 0.7005 | 0.0308 | 0.2606 | 0.0302 | 0.7005 | 0.2606 | 0.7753 |
 | dl_mlp | PCam (expanded) / DINOv2 | Random | 80 | 10 | 0.7134 | 0.0303 | 0.2492 | 0.0304 | 0.7134 | 0.2492 | 0.7881 |
@@ -1200,6 +1425,21 @@
 | dl_mlp | PCam (expanded) / DINOv2 | RIVA (no repeat) | 80 | 10 | 0.6850 | 0.0447 | 0.2759 | 0.0411 | 0.6850 | 0.2759 | 0.7523 |
 | dl_mlp | PCam (expanded) / DINOv2 | RIVA (no repeat) | 160 | 10 | 0.6998 | 0.0284 | 0.2615 | 0.0238 | 0.6998 | 0.2615 | 0.7760 |
 | dl_mlp | PCam (expanded) / DINOv2 | RIVA (no repeat) | 320 | 10 | 0.7273 | 0.0389 | 0.2387 | 0.0344 | 0.7273 | 0.2387 | 0.8049 |
+| dl_mlp | PCam (expanded) / DINOv2 | RIVA safe-cost | 15 | 10 | 0.6517 | 0.0653 | 0.2990 | 0.0611 | 0.6517 | 0.2990 | 0.7169 |
+| dl_mlp | PCam (expanded) / DINOv2 | RIVA safe-cost | 40 | 10 | 0.6578 | 0.0638 | 0.2944 | 0.0583 | 0.6578 | 0.2944 | 0.7218 |
+| dl_mlp | PCam (expanded) / DINOv2 | RIVA safe-cost | 80 | 10 | 0.6508 | 0.0404 | 0.3035 | 0.0341 | 0.6508 | 0.3035 | 0.7164 |
+| dl_mlp | PCam (expanded) / DINOv2 | RIVA safe-cost | 160 | 10 | 0.6885 | 0.0430 | 0.2755 | 0.0421 | 0.6885 | 0.2755 | 0.7583 |
+| dl_mlp | PCam (expanded) / DINOv2 | RIVA safe-cost | 320 | 10 | 0.7254 | 0.0358 | 0.2372 | 0.0327 | 0.7254 | 0.2372 | 0.7998 |
+| dl_mlp | PCam (expanded) / DINOv2 | RIVA-L (Laplace branch) | 15 | 10 | 0.6517 | 0.0653 | 0.2990 | 0.0611 | 0.6517 | 0.2990 | 0.7169 |
+| dl_mlp | PCam (expanded) / DINOv2 | RIVA-L (Laplace branch) | 40 | 10 | 0.6870 | 0.0380 | 0.2669 | 0.0306 | 0.6870 | 0.2669 | 0.7615 |
+| dl_mlp | PCam (expanded) / DINOv2 | RIVA-L (Laplace branch) | 80 | 10 | 0.7091 | 0.0314 | 0.2526 | 0.0262 | 0.7091 | 0.2526 | 0.7874 |
+| dl_mlp | PCam (expanded) / DINOv2 | RIVA-L (Laplace branch) | 160 | 10 | 0.7390 | 0.0262 | 0.2268 | 0.0209 | 0.7390 | 0.2268 | 0.8195 |
+| dl_mlp | PCam (expanded) / DINOv2 | RIVA-L (Laplace branch) | 320 | 10 | 0.7623 | 0.0186 | 0.2064 | 0.0160 | 0.7623 | 0.2064 | 0.8438 |
+| dl_mlp | PCam (expanded) / DINOv2 | RIVA-L + EB cert | 15 | 10 | 0.6517 | 0.0653 | 0.2990 | 0.0611 | 0.6517 | 0.2990 | 0.7169 |
+| dl_mlp | PCam (expanded) / DINOv2 | RIVA-L + EB cert | 40 | 10 | 0.6870 | 0.0380 | 0.2669 | 0.0306 | 0.6870 | 0.2669 | 0.7615 |
+| dl_mlp | PCam (expanded) / DINOv2 | RIVA-L + EB cert | 80 | 10 | 0.7091 | 0.0314 | 0.2526 | 0.0262 | 0.7091 | 0.2526 | 0.7874 |
+| dl_mlp | PCam (expanded) / DINOv2 | RIVA-L + EB cert | 160 | 10 | 0.7390 | 0.0262 | 0.2268 | 0.0209 | 0.7390 | 0.2268 | 0.8195 |
+| dl_mlp | PCam (expanded) / DINOv2 | RIVA-L + EB cert | 320 | 10 | 0.7623 | 0.0186 | 0.2064 | 0.0160 | 0.7623 | 0.2064 | 0.8438 |
 | dl_cnn | CAMELYON17 | Random | 45 | 3 | 0.4988 | 0.0030 | 0.2416 | 0.0156 | 0.5038 | 0.2293 | 0.4841 |
 | dl_cnn | CAMELYON17 | Random | 90 | 3 | 0.4992 | 0.0039 | 0.2432 | 0.0126 | 0.5039 | 0.2276 | 0.4924 |
 | dl_cnn | CAMELYON17 | Random | 180 | 3 | 0.5022 | 0.0046 | 0.2362 | 0.0170 | 0.5042 | 0.2214 | 0.5549 |
