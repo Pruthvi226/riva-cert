@@ -1,0 +1,124 @@
+| Setting | Dataset | Encoder | Method | CertifiedSteps | FallbackSteps | TotalLookAheadSteps | DeclaredBounds | Eps | Clusters | MeanNegativeHessianFraction |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| CAMELYON17 / DINOv2 | CAMELYON17 | DINOv2 | Active lab | 0 | 0 | 0 | 555120 | 2.0564, 1.6791, 1.6791 | 2, 3, 3 | NA |
+| CAMELYON17 / DINOv2 | CAMELYON17 | DINOv2 | BADGE | 0 | 0 | 0 | 555120 | 2.0564, 1.6791, 1.6791 | 2, 3, 3 | NA |
+| CAMELYON17 / DINOv2 | CAMELYON17 | DINOv2 | BALD (Laplace) | 0 | 0 | 0 | 555120 | 2.0564, 1.6791, 1.6791 | 2, 3, 3 | NA |
+| CAMELYON17 / DINOv2 | CAMELYON17 | DINOv2 | Coreset | 0 | 0 | 0 | 555120 | 2.0564, 1.6791, 1.6791 | 2, 3, 3 | NA |
+| CAMELYON17 / DINOv2 | CAMELYON17 | DINOv2 | Domain random | 0 | 0 | 0 | 555120 | 2.0564, 1.6791, 1.6791 | 2, 3, 3 | NA |
+| CAMELYON17 / DINOv2 | CAMELYON17 | DINOv2 | EER avg | 0 | 0 | 0 | 555120 | 2.0564, 1.6791, 1.6791 | 2, 3, 3 | 0.0000 |
+| CAMELYON17 / DINOv2 | CAMELYON17 | DINOv2 | Entropy | 0 | 0 | 0 | 555120 | 2.0564, 1.6791, 1.6791 | 2, 3, 3 | NA |
+| CAMELYON17 / DINOv2 | CAMELYON17 | DINOv2 | Margin | 0 | 0 | 0 | 555120 | 2.0564, 1.6791, 1.6791 | 2, 3, 3 | NA |
+| CAMELYON17 / DINOv2 | CAMELYON17 | DINOv2 | Random | 0 | 0 | 0 | 555120 | 2.0564, 1.6791, 1.6791 | 2, 3, 3 | NA |
+| CAMELYON17 / DINOv2 | CAMELYON17 | DINOv2 | RIVA | 0 | 4922 | 4922 | 555120 | 2.0564, 1.6791, 1.6791 | 2, 3, 3 | 0.0000 |
+| CAMELYON17 / DINOv2 | CAMELYON17 | DINOv2 | RIVA (no repeat) | 0 | 0 | 0 | 555120 | 2.0564, 1.6791, 1.6791 | 2, 3, 3 | 0.0000 |
+| CAMELYON17 / DINOv2 | CAMELYON17 | DINOv2 | Robust EER | 0 | 0 | 0 | 555120 | 2.0564, 1.6791, 1.6791 | 2, 3, 3 | 0.0000 |
+| CAMELYON17 / PHIKON | CAMELYON17 | PHIKON | Active lab | 0 | 0 | 0 | 555120 | 2.0564, 1.6791, 1.6791 | 2, 3, 3 | NA |
+| CAMELYON17 / PHIKON | CAMELYON17 | PHIKON | BADGE | 0 | 0 | 0 | 555120 | 2.0564, 1.6791, 1.6791 | 2, 3, 3 | NA |
+| CAMELYON17 / PHIKON | CAMELYON17 | PHIKON | BALD (Laplace) | 0 | 0 | 0 | 555120 | 2.0564, 1.6791, 1.6791 | 2, 3, 3 | NA |
+| CAMELYON17 / PHIKON | CAMELYON17 | PHIKON | Coreset | 0 | 0 | 0 | 555120 | 2.0564, 1.6791, 1.6791 | 2, 3, 3 | NA |
+| CAMELYON17 / PHIKON | CAMELYON17 | PHIKON | Domain random | 0 | 0 | 0 | 555120 | 2.0564, 1.6791, 1.6791 | 2, 3, 3 | NA |
+| CAMELYON17 / PHIKON | CAMELYON17 | PHIKON | EER avg | 0 | 0 | 0 | 555120 | 2.0564, 1.6791, 1.6791 | 2, 3, 3 | 0.0000 |
+| CAMELYON17 / PHIKON | CAMELYON17 | PHIKON | Entropy | 0 | 0 | 0 | 555120 | 2.0564, 1.6791, 1.6791 | 2, 3, 3 | NA |
+| CAMELYON17 / PHIKON | CAMELYON17 | PHIKON | Margin | 0 | 0 | 0 | 555120 | 2.0564, 1.6791, 1.6791 | 2, 3, 3 | NA |
+| CAMELYON17 / PHIKON | CAMELYON17 | PHIKON | Random | 0 | 0 | 0 | 555120 | 2.0564, 1.6791, 1.6791 | 2, 3, 3 | NA |
+| CAMELYON17 / PHIKON | CAMELYON17 | PHIKON | RIVA | 0 | 3890 | 3890 | 555120 | 2.0564, 1.6791, 1.6791 | 2, 3, 3 | 0.0000 |
+| CAMELYON17 / PHIKON | CAMELYON17 | PHIKON | RIVA (no repeat) | 0 | 0 | 0 | 555120 | 2.0564, 1.6791, 1.6791 | 2, 3, 3 | 0.0000 |
+| CAMELYON17 / PHIKON | CAMELYON17 | PHIKON | Robust EER | 0 | 0 | 0 | 555120 | 2.0564, 1.6791, 1.6791 | 2, 3, 3 | 0.0000 |
+| CAMELYON17 (expanded) / DINOv2 | CAMELYON17 (expanded) | DINOv2 | Active lab | 0 | 0 | 0 | 555120 | 2.0564, 1.6791, 1.6791 | 2, 3, 3 | NA |
+| CAMELYON17 (expanded) / DINOv2 | CAMELYON17 (expanded) | DINOv2 | BADGE | 0 | 0 | 0 | 555120 | 2.0564, 1.6791, 1.6791 | 2, 3, 3 | NA |
+| CAMELYON17 (expanded) / DINOv2 | CAMELYON17 (expanded) | DINOv2 | BALD (Laplace) | 0 | 0 | 0 | 555120 | 2.0564, 1.6791, 1.6791 | 2, 3, 3 | NA |
+| CAMELYON17 (expanded) / DINOv2 | CAMELYON17 (expanded) | DINOv2 | Coreset | 0 | 0 | 0 | 555120 | 2.0564, 1.6791, 1.6791 | 2, 3, 3 | NA |
+| CAMELYON17 (expanded) / DINOv2 | CAMELYON17 (expanded) | DINOv2 | Domain random | 0 | 0 | 0 | 555120 | 2.0564, 1.6791, 1.6791 | 2, 3, 3 | NA |
+| CAMELYON17 (expanded) / DINOv2 | CAMELYON17 (expanded) | DINOv2 | EER avg | 0 | 0 | 0 | 555120 | 2.0564, 1.6791, 1.6791 | 2, 3, 3 | 0.0000 |
+| CAMELYON17 (expanded) / DINOv2 | CAMELYON17 (expanded) | DINOv2 | Entropy | 0 | 0 | 0 | 555120 | 2.0564, 1.6791, 1.6791 | 2, 3, 3 | NA |
+| CAMELYON17 (expanded) / DINOv2 | CAMELYON17 (expanded) | DINOv2 | Margin | 0 | 0 | 0 | 555120 | 2.0564, 1.6791, 1.6791 | 2, 3, 3 | NA |
+| CAMELYON17 (expanded) / DINOv2 | CAMELYON17 (expanded) | DINOv2 | Random | 0 | 0 | 0 | 555120 | 2.0564, 1.6791, 1.6791 | 2, 3, 3 | NA |
+| CAMELYON17 (expanded) / DINOv2 | CAMELYON17 (expanded) | DINOv2 | RIVA | 0 | 4960 | 4960 | 555120 | 2.0564, 1.6791, 1.6791 | 2, 3, 3 | 0.0000 |
+| CAMELYON17 (expanded) / DINOv2 | CAMELYON17 (expanded) | DINOv2 | RIVA (no repeat) | 0 | 0 | 0 | 555120 | 2.0564, 1.6791, 1.6791 | 2, 3, 3 | 0.0000 |
+| CAMELYON17 (expanded) / DINOv2 | CAMELYON17 (expanded) | DINOv2 | Robust EER | 0 | 0 | 0 | 555120 | 2.0564, 1.6791, 1.6791 | 2, 3, 3 | 0.0000 |
+| CIFAR-10N / DINOv2 | CIFAR-10N | DINOv2 | Active lab | 0 | 0 | 0 | 82240 | 0.1225 | 500 | NA |
+| CIFAR-10N / DINOv2 | CIFAR-10N | DINOv2 | BADGE | 0 | 0 | 0 | 82240 | 0.1225 | 500 | NA |
+| CIFAR-10N / DINOv2 | CIFAR-10N | DINOv2 | BALD (Laplace) | 0 | 0 | 0 | 82240 | 0.1225 | 500 | NA |
+| CIFAR-10N / DINOv2 | CIFAR-10N | DINOv2 | Coreset | 0 | 0 | 0 | 82240 | 0.1225 | 500 | NA |
+| CIFAR-10N / DINOv2 | CIFAR-10N | DINOv2 | Domain random | 0 | 0 | 0 | 82240 | 0.1225 | 500 | NA |
+| CIFAR-10N / DINOv2 | CIFAR-10N | DINOv2 | EER avg | 0 | 0 | 0 | 82240 | 0.1225 | 500 | 0.0000 |
+| CIFAR-10N / DINOv2 | CIFAR-10N | DINOv2 | Entropy | 0 | 0 | 0 | 82240 | 0.1225 | 500 | NA |
+| CIFAR-10N / DINOv2 | CIFAR-10N | DINOv2 | Margin | 0 | 0 | 0 | 82240 | 0.1225 | 500 | NA |
+| CIFAR-10N / DINOv2 | CIFAR-10N | DINOv2 | Random | 0 | 0 | 0 | 82240 | 0.1225 | 500 | NA |
+| CIFAR-10N / DINOv2 | CIFAR-10N | DINOv2 | RIVA | 0 | 1988 | 1988 | 82240 | 0.1225 | 500 | 0.0000 |
+| CIFAR-10N / DINOv2 | CIFAR-10N | DINOv2 | RIVA (no repeat) | 0 | 0 | 0 | 82240 | 0.1225 | 500 | 0.0000 |
+| CIFAR-10N / DINOv2 | CIFAR-10N | DINOv2 | Robust EER | 0 | 0 | 0 | 82240 | 0.1225 | 500 | 0.0000 |
+| CIFAR-10N / PHIKON | CIFAR-10N | PHIKON | Active lab | 0 | 0 | 0 | 82240 | 0.1225 | 500 | NA |
+| CIFAR-10N / PHIKON | CIFAR-10N | PHIKON | BADGE | 0 | 0 | 0 | 82240 | 0.1225 | 500 | NA |
+| CIFAR-10N / PHIKON | CIFAR-10N | PHIKON | BALD (Laplace) | 0 | 0 | 0 | 82240 | 0.1225 | 500 | NA |
+| CIFAR-10N / PHIKON | CIFAR-10N | PHIKON | Coreset | 0 | 0 | 0 | 82240 | 0.1225 | 500 | NA |
+| CIFAR-10N / PHIKON | CIFAR-10N | PHIKON | Domain random | 0 | 0 | 0 | 82240 | 0.1225 | 500 | NA |
+| CIFAR-10N / PHIKON | CIFAR-10N | PHIKON | EER avg | 0 | 0 | 0 | 82240 | 0.1225 | 500 | 0.0000 |
+| CIFAR-10N / PHIKON | CIFAR-10N | PHIKON | Entropy | 0 | 0 | 0 | 82240 | 0.1225 | 500 | NA |
+| CIFAR-10N / PHIKON | CIFAR-10N | PHIKON | Margin | 0 | 0 | 0 | 82240 | 0.1225 | 500 | NA |
+| CIFAR-10N / PHIKON | CIFAR-10N | PHIKON | Random | 0 | 0 | 0 | 82240 | 0.1225 | 500 | NA |
+| CIFAR-10N / PHIKON | CIFAR-10N | PHIKON | RIVA | 0 | 1990 | 1990 | 82240 | 0.1225 | 500 | 0.0000 |
+| CIFAR-10N / PHIKON | CIFAR-10N | PHIKON | RIVA (no repeat) | 0 | 0 | 0 | 82240 | 0.1225 | 500 | 0.0000 |
+| CIFAR-10N / PHIKON | CIFAR-10N | PHIKON | Robust EER | 0 | 0 | 0 | 82240 | 0.1225 | 500 | 0.0000 |
+| MHIST / DINOv2 | MHIST | DINOv2 | Active lab | 0 | 0 | 0 | 82240 | 0.1313 | 435 | NA |
+| MHIST / DINOv2 | MHIST | DINOv2 | BADGE | 0 | 0 | 0 | 82240 | 0.1313 | 435 | NA |
+| MHIST / DINOv2 | MHIST | DINOv2 | BALD (Laplace) | 0 | 0 | 0 | 82240 | 0.1313 | 435 | NA |
+| MHIST / DINOv2 | MHIST | DINOv2 | Coreset | 0 | 0 | 0 | 82240 | 0.1313 | 435 | NA |
+| MHIST / DINOv2 | MHIST | DINOv2 | Domain random | 0 | 0 | 0 | 82240 | 0.1313 | 435 | NA |
+| MHIST / DINOv2 | MHIST | DINOv2 | EER avg | 0 | 0 | 0 | 82240 | 0.1313 | 435 | 0.0000 |
+| MHIST / DINOv2 | MHIST | DINOv2 | Entropy | 0 | 0 | 0 | 82240 | 0.1313 | 435 | NA |
+| MHIST / DINOv2 | MHIST | DINOv2 | Margin | 0 | 0 | 0 | 82240 | 0.1313 | 435 | NA |
+| MHIST / DINOv2 | MHIST | DINOv2 | Random | 0 | 0 | 0 | 82240 | 0.1313 | 435 | NA |
+| MHIST / DINOv2 | MHIST | DINOv2 | RIVA | 0 | 2412 | 2412 | 82240 | 0.1313 | 435 | 0.0000 |
+| MHIST / DINOv2 | MHIST | DINOv2 | RIVA (no repeat) | 0 | 0 | 0 | 82240 | 0.1313 | 435 | 0.0000 |
+| MHIST / DINOv2 | MHIST | DINOv2 | Robust EER | 0 | 0 | 0 | 82240 | 0.1313 | 435 | 0.0000 |
+| MHIST / PHIKON | MHIST | PHIKON | Active lab | 0 | 0 | 0 | 82240 | 0.1313 | 435 | NA |
+| MHIST / PHIKON | MHIST | PHIKON | BADGE | 0 | 0 | 0 | 82240 | 0.1313 | 435 | NA |
+| MHIST / PHIKON | MHIST | PHIKON | BALD (Laplace) | 0 | 0 | 0 | 82240 | 0.1313 | 435 | NA |
+| MHIST / PHIKON | MHIST | PHIKON | Coreset | 0 | 0 | 0 | 82240 | 0.1313 | 435 | NA |
+| MHIST / PHIKON | MHIST | PHIKON | Domain random | 0 | 0 | 0 | 82240 | 0.1313 | 435 | NA |
+| MHIST / PHIKON | MHIST | PHIKON | EER avg | 0 | 0 | 0 | 82240 | 0.1313 | 435 | 0.0000 |
+| MHIST / PHIKON | MHIST | PHIKON | Entropy | 0 | 0 | 0 | 82240 | 0.1313 | 435 | NA |
+| MHIST / PHIKON | MHIST | PHIKON | Margin | 0 | 0 | 0 | 82240 | 0.1313 | 435 | NA |
+| MHIST / PHIKON | MHIST | PHIKON | Random | 0 | 0 | 0 | 82240 | 0.1313 | 435 | NA |
+| MHIST / PHIKON | MHIST | PHIKON | RIVA | 0 | 2414 | 2414 | 82240 | 0.1313 | 435 | 0.0000 |
+| MHIST / PHIKON | MHIST | PHIKON | RIVA (no repeat) | 0 | 0 | 0 | 82240 | 0.1313 | 435 | 0.0000 |
+| MHIST / PHIKON | MHIST | PHIKON | Robust EER | 0 | 0 | 0 | 82240 | 0.1313 | 435 | 0.0000 |
+| PCam / DINOv2 | PCam | DINOv2 | Active lab | 0 | 0 | 0 | 82240 | 0.0707 | 1500 | NA |
+| PCam / DINOv2 | PCam | DINOv2 | BADGE | 0 | 0 | 0 | 82240 | 0.0707 | 1500 | NA |
+| PCam / DINOv2 | PCam | DINOv2 | BALD (Laplace) | 0 | 0 | 0 | 82240 | 0.0707 | 1500 | NA |
+| PCam / DINOv2 | PCam | DINOv2 | Coreset | 0 | 0 | 0 | 82240 | 0.0707 | 1500 | NA |
+| PCam / DINOv2 | PCam | DINOv2 | Domain random | 0 | 0 | 0 | 82240 | 0.0707 | 1500 | NA |
+| PCam / DINOv2 | PCam | DINOv2 | EER avg | 0 | 0 | 0 | 82240 | 0.0707 | 1500 | 0.0000 |
+| PCam / DINOv2 | PCam | DINOv2 | Entropy | 0 | 0 | 0 | 82240 | 0.0707 | 1500 | NA |
+| PCam / DINOv2 | PCam | DINOv2 | Margin | 0 | 0 | 0 | 82240 | 0.0707 | 1500 | NA |
+| PCam / DINOv2 | PCam | DINOv2 | Random | 0 | 0 | 0 | 82240 | 0.0707 | 1500 | NA |
+| PCam / DINOv2 | PCam | DINOv2 | RIVA | 0 | 1450 | 1450 | 82240 | 0.0707 | 1500 | 0.0000 |
+| PCam / DINOv2 | PCam | DINOv2 | RIVA (no repeat) | 0 | 0 | 0 | 82240 | 0.0707 | 1500 | 0.0000 |
+| PCam / DINOv2 | PCam | DINOv2 | Robust EER | 0 | 0 | 0 | 82240 | 0.0707 | 1500 | 0.0000 |
+| PCam / PHIKON | PCam | PHIKON | Active lab | 0 | 0 | 0 | 82240 | 0.0707 | 1500 | NA |
+| PCam / PHIKON | PCam | PHIKON | BADGE | 0 | 0 | 0 | 82240 | 0.0707 | 1500 | NA |
+| PCam / PHIKON | PCam | PHIKON | BALD (Laplace) | 0 | 0 | 0 | 82240 | 0.0707 | 1500 | NA |
+| PCam / PHIKON | PCam | PHIKON | Coreset | 0 | 0 | 0 | 82240 | 0.0707 | 1500 | NA |
+| PCam / PHIKON | PCam | PHIKON | Domain random | 0 | 0 | 0 | 82240 | 0.0707 | 1500 | NA |
+| PCam / PHIKON | PCam | PHIKON | EER avg | 0 | 0 | 0 | 82240 | 0.0707 | 1500 | 0.0000 |
+| PCam / PHIKON | PCam | PHIKON | Entropy | 0 | 0 | 0 | 82240 | 0.0707 | 1500 | NA |
+| PCam / PHIKON | PCam | PHIKON | Margin | 0 | 0 | 0 | 82240 | 0.0707 | 1500 | NA |
+| PCam / PHIKON | PCam | PHIKON | Random | 0 | 0 | 0 | 82240 | 0.0707 | 1500 | NA |
+| PCam / PHIKON | PCam | PHIKON | RIVA | 0 | 1450 | 1450 | 82240 | 0.0707 | 1500 | 0.0000 |
+| PCam / PHIKON | PCam | PHIKON | RIVA (no repeat) | 0 | 0 | 0 | 82240 | 0.0707 | 1500 | 0.0000 |
+| PCam / PHIKON | PCam | PHIKON | Robust EER | 0 | 0 | 0 | 82240 | 0.0707 | 1500 | 0.0000 |
+| PCam (expanded) / DINOv2 | PCam (expanded) | DINOv2 | Active lab | 0 | 0 | 0 | 82240 | 0.0500 | 3000 | NA |
+| PCam (expanded) / DINOv2 | PCam (expanded) | DINOv2 | BADGE | 0 | 0 | 0 | 82240 | 0.0500 | 3000 | NA |
+| PCam (expanded) / DINOv2 | PCam (expanded) | DINOv2 | BALD (Laplace) | 0 | 0 | 0 | 82240 | 0.0500 | 3000 | NA |
+| PCam (expanded) / DINOv2 | PCam (expanded) | DINOv2 | Coreset | 0 | 0 | 0 | 82240 | 0.0500 | 3000 | NA |
+| PCam (expanded) / DINOv2 | PCam (expanded) | DINOv2 | Domain random | 0 | 0 | 0 | 82240 | 0.0500 | 3000 | NA |
+| PCam (expanded) / DINOv2 | PCam (expanded) | DINOv2 | EER avg | 0 | 0 | 0 | 82240 | 0.0500 | 3000 | 0.0000 |
+| PCam (expanded) / DINOv2 | PCam (expanded) | DINOv2 | Entropy | 0 | 0 | 0 | 82240 | 0.0500 | 3000 | NA |
+| PCam (expanded) / DINOv2 | PCam (expanded) | DINOv2 | Margin | 0 | 0 | 0 | 82240 | 0.0500 | 3000 | NA |
+| PCam (expanded) / DINOv2 | PCam (expanded) | DINOv2 | Random | 0 | 0 | 0 | 82240 | 0.0500 | 3000 | NA |
+| PCam (expanded) / DINOv2 | PCam (expanded) | DINOv2 | RIVA | 0 | 1450 | 1450 | 82240 | 0.0500 | 3000 | 0.0000 |
+| PCam (expanded) / DINOv2 | PCam (expanded) | DINOv2 | RIVA (no repeat) | 0 | 0 | 0 | 82240 | 0.0500 | 3000 | 0.0000 |
+| PCam (expanded) / DINOv2 | PCam (expanded) | DINOv2 | Robust EER | 0 | 0 | 0 | 82240 | 0.0500 | 3000 | 0.0000 |
+
+Certificate diagnostics per setting and method.
