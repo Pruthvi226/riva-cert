@@ -145,4 +145,4 @@
 | PCam (expanded) / DINOv2 | PCam (expanded) | DINOv2 | RIVA | 10 | 0.6790 | 0.0344 | 0.2798 | 0.0316 | 0.6790 | 0.7479 |
 | PCam (expanded) / DINOv2 | PCam (expanded) | DINOv2 | Robust EER | 10 | 0.6790 | 0.0344 | 0.2798 | 0.0316 | 0.6790 | 0.7479 |
 
-Outer evaluation AULC with DL-MLP heads (15 methods, up to 10 seeds).
+Outer evaluation AULC with DL-MLP heads (23 methods, up to 10 seeds).

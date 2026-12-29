@@ -41,8 +41,18 @@ METHOD_DISPLAY = {
     "riva_safe": "RIVA safe-cost",
     "riva_lap": "RIVA-L (Laplace branch)",
     "riva_lap_eb": "RIVA-L + EB cert",
+    "bait": "BAIT (V-optimal)",
+    "epig": "EPIG",
+    "riva_cb": "RIVA-CB (balanced risk)",
+    "riva_pi": "RIVA-PI (posterior risk)",
+    "riva_cbpi": "RIVA-CBPI (balanced posterior risk)",
+    "riva_cb_nr": "RIVA-CB (no repeat)",
+    "riva_pi_nr": "RIVA-PI (no repeat)",
+    "riva_cbpi_nr": "RIVA-CBPI (no repeat)",
 }
-EXCLUDED_BASELINES = {"riva", "riva_no_repeat", "riva_safe", "riva_lap", "riva_lap_eb"}
+EXCLUDED_BASELINES = {"riva", "riva_no_repeat", "riva_safe", "riva_lap", "riva_lap_eb",
+                      "riva_cb", "riva_pi", "riva_cbpi", "riva_cb_nr", "riva_pi_nr",
+                      "riva_cbpi_nr"}
 PRIMARY_METRICS = ("aulc_outer_balanced_accuracy_worst", "aulc_outer_brier_robust")
 HIGHER_IS_BETTER = {
     "aulc_outer_balanced_accuracy_worst": True,

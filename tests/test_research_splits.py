@@ -2,6 +2,7 @@ import sys
 from pathlib import Path
 
 import pandas as pd
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from build_data_manifests import officehome_folds
@@ -174,3 +175,59 @@ def test_empirical_bernstein_bound_shrinks_and_certificate_is_conservative():
     assert lcb <= point + 1e-12
     for g in dev:
         assert np.all((_cluster_loss_vector(g, w) >= 0.0) & (_cluster_loss_vector(g, w) <= 1.0))
+
+
+def test_riva_phase2_paired_contrasts_respect_metric_direction():
+    import numpy as np
+    from analyze_riva_phase2 import contrast_for, paired_summary
+
+    payload = {"curves": [
+        {"budget": 0.0, "outer": {"balanced_accuracy_worst": 0.5, "brier_robust": 0.3}},
+        {"budget": 1.0, "outer": {"balanced_accuracy_worst": 0.7, "brier_robust": 0.1}},
+    ]}
+    from analyze_riva_phase2 import payload_aulc
+    assert abs(payload_aulc(payload, "aulc_outer_balanced_accuracy_worst") - 0.6) < 1e-12
+    assert abs(payload_aulc(payload, "aulc_outer_brier_robust") - 0.2) < 1e-12
+
+    # Higher-is-better: target above baseline is a positive difference.
+    values = {"riva_cbpi": {0: 0.8, 1: 0.9}, "entropy": {0: 0.7, 1: 0.8}}
+    assert contrast_for(values, "aulc_outer_balanced_accuracy_worst", "riva_cbpi", "entropy") == [
+        pytest.approx(0.1), pytest.approx(0.1)]
+    # Lower-is-better: target Brier below baseline is also a positive (favourable) difference.
+    values_brier = {"riva_cbpi": {0: 0.1, 1: 0.2}, "entropy": {0: 0.2, 1: 0.2}}
+    assert contrast_for(values_brier, "aulc_outer_brier_robust", "riva_cbpi", "entropy") == [
+        pytest.approx(0.1), pytest.approx(0.0)]
+
+    summary = paired_summary([0.1, 0.3, 0.2])
+    assert summary["wins"] == 3 and summary["n"] == 3
+    assert summary["ci_low"] < summary["mean"] < summary["ci_high"]
+    assert paired_summary([])["wins"] == 0
+
+
+def test_riva_phase2_analysis_uses_only_complete_methods():
+    from analyze_riva_phase2 import analyze
+
+    def curve(bacc, brier=0.2):
+        return {"curves": [
+            {"budget": 0.0, "outer": {"balanced_accuracy_worst": bacc - 0.1, "brier_robust": brier}},
+            {"budget": 1.0, "outer": {"balanced_accuracy_worst": bacc, "brier_robust": brier}},
+        ]}
+
+    def method(values):
+        return {seed: curve(value) for seed, value in enumerate(values)}
+
+    data = {"pcam__dinov2": {
+        "riva_cbpi": method([0.8, 0.9]),
+        "riva_lap": method([0.7, 0.8]),
+        "riva": method([0.6, 0.7]),
+        "entropy": method([0.75, 0.85]),
+        "badge": {0: curve(0.99)},  # incomplete: one seed only
+    }}
+    result = analyze(data)
+    entry = result["settings"]["pcam__dinov2"]
+    bacc = entry["metric"]["aulc_outer_balanced_accuracy_worst"]
+    assert "badge" not in entry["methods"]
+    assert bacc["best_baseline"] == "entropy"
+    assert bacc["rank"] == 1 and bacc["n_methods"] == 4
+    assert abs(bacc["delta_vs_best_baseline"] - 0.05) < 1e-9
+    assert result["pooled_contrasts"]["riva_lap"]["aulc_outer_balanced_accuracy_worst"]["mean"] == pytest.approx(0.1)

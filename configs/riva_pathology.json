@@ -1,307 +1,317 @@
 {
-  "seed": 20261228,
-  "paths": {
-    "raw": "datasets",
-    "work": "runs/riva_pathology"
+ "seed": 20261228,
+ "paths": {
+  "raw": "datasets",
+  "work": "runs/riva_pathology"
+ },
+ "features": {
+  "pca_dim": 64,
+  "l2": 1.0,
+  "shortlist_entropy": 32,
+  "shortlist_random": 16,
+  "shortlist_observed": 16,
+  "bald_samples": 32,
+  "lambda_worst": 1.0,
+  "epig_samples": 8,
+  "epig_targets": 16
+ },
+ "expanded_from": {
+  "camelyon17_expanded": "camelyon17",
+  "pcam_expanded": "pcam"
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "methods": [
+  "random",
+  "domain_random",
+  "entropy",
+  "margin",
+  "coreset",
+  "badge",
+  "bald_laplace",
+  "active_lab",
+  "eer_avg",
+  "robust_eer",
+  "riva",
+  "riva_no_repeat",
+  "riva_safe",
+  "riva_lap",
+  "riva_lap_eb",
+  "bait",
+  "epig",
+  "riva_cb",
+  "riva_pi",
+  "riva_cbpi",
+  "riva_cb_nr",
+  "riva_pi_nr",
+  "riva_cbpi_nr"
+ ],
+ "datasets": {
+  "camelyon17": {
+   "encoders": [
+    "phikon",
+    "dinov2"
+   ],
+   "primary_encoder": "phikon",
+   "inner_domains": [
+    0,
+    3,
+    4
+   ],
+   "outer_domains": [
+    1,
+    2
+   ],
+   "subset": {
+    "pool_per_patient": 250,
+    "dev_per_patient": 150,
+    "outer_per_patient": 200
+   },
+   "initial_per_domain": 15,
+   "budgets": [
+    45,
+    90,
+    180,
+    360,
+    720
+   ],
+   "channel": {
+    "kind": "synthetic",
+    "cheap": {
+     "cost": 1,
+     "tpr": 0.8,
+     "tnr": 0.85,
+     "max_votes": 5
+    },
+    "reference": {
+     "cost": 3,
+     "tpr": 0.98,
+     "tnr": 0.99
+    }
+   }
   },
-  "features": {
-    "pca_dim": 64,
-    "l2": 1.0,
-    "shortlist_entropy": 32,
-    "shortlist_random": 16,
-    "shortlist_observed": 16,
-    "bald_samples": 32,
-    "lambda_worst": 1.0
+  "mhist": {
+   "encoders": [
+    "phikon",
+    "dinov2"
+   ],
+   "primary_encoder": "phikon",
+   "inner_domains": [
+    0
+   ],
+   "outer_domains": [
+    0
+   ],
+   "subset": {},
+   "initial_per_domain": 15,
+   "budgets": [
+    15,
+    40,
+    80,
+    160,
+    320
+   ],
+   "channel": {
+    "kind": "mhist_votes",
+    "cheap": {
+     "cost": 1,
+     "max_votes": 7
+    },
+    "reference": {
+     "cost": 3
+    }
+   }
   },
-  "expanded_from": {
-    "camelyon17_expanded": "camelyon17",
-    "pcam_expanded": "pcam"
+  "pcam": {
+   "encoders": [
+    "dinov2",
+    "phikon"
+   ],
+   "primary_encoder": "dinov2",
+   "inner_domains": [
+    0
+   ],
+   "outer_domains": [
+    0
+   ],
+   "subset": {
+    "pool": 5000,
+    "dev": 1500,
+    "outer": 1500
+   },
+   "initial_per_domain": 15,
+   "budgets": [
+    15,
+    40,
+    80,
+    160,
+    320
+   ],
+   "channel": {
+    "kind": "clean",
+    "cheap": {
+     "cost": 1,
+     "max_votes": 1
+    },
+    "reference": {
+     "cost": 3
+    }
+   }
   },
-  "seeds": [
+  "cifar10n": {
+   "encoders": [
+    "dinov2",
+    "phikon"
+   ],
+   "primary_encoder": "dinov2",
+   "inner_domains": [
+    0
+   ],
+   "outer_domains": [
+    0
+   ],
+   "subset": {
+    "pool": 5000,
+    "dev": 500,
+    "outer": 5000
+   },
+   "initial_per_domain": 15,
+   "budgets": [
+    15,
+    40,
+    80,
+    160,
+    320
+   ],
+   "channel": {
+    "kind": "cifar_human",
+    "cheap": {
+     "cost": 1,
+     "max_votes": 3
+    },
+    "reference": {
+     "cost": 3
+    }
+   }
+  },
+  "camelyon17_expanded": {
+   "encoders": [
+    "dinov2"
+   ],
+   "primary_encoder": "dinov2",
+   "inner_domains": [
+    0,
+    3,
+    4
+   ],
+   "outer_domains": [
+    1,
+    2
+   ],
+   "subset": {
+    "pool_per_patient": 500,
+    "dev_per_patient": 300,
+    "outer_per_patient": 400
+   },
+   "initial_per_domain": 15,
+   "budgets": [
+    45,
+    90,
+    180,
+    360,
+    720
+   ],
+   "channel": {
+    "kind": "synthetic",
+    "cheap": {
+     "cost": 1,
+     "tpr": 0.8,
+     "tnr": 0.85,
+     "max_votes": 5
+    },
+    "reference": {
+     "cost": 3,
+     "tpr": 0.98,
+     "tnr": 0.99
+    }
+   }
+  },
+  "pcam_expanded": {
+   "encoders": [
+    "dinov2"
+   ],
+   "primary_encoder": "dinov2",
+   "inner_domains": [
+    0
+   ],
+   "outer_domains": [
+    0
+   ],
+   "subset": {
+    "pool": 10000,
+    "dev": 3000,
+    "outer": 3000
+   },
+   "initial_per_domain": 15,
+   "budgets": [
+    15,
+    40,
+    80,
+    160,
+    320
+   ],
+   "channel": {
+    "kind": "clean",
+    "cheap": {
+     "cost": 1,
+     "max_votes": 1
+    },
+    "reference": {
+     "cost": 3
+    }
+   }
+  }
+ },
+ "dl": {
+  "mlp": {
+   "hidden": 128,
+   "epochs": 400,
+   "lr": 0.01,
+   "weight_decay": 0.0001
+  },
+  "cnn": {
+   "datasets": [
+    "camelyon17",
+    "mhist",
+    "pcam",
+    "cifar10n"
+   ],
+   "methods": [
+    "random",
+    "entropy",
+    "active_lab",
+    "robust_eer",
+    "riva"
+   ],
+   "seeds": [
     0,
     1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9
-  ],
-  "methods": [
-    "random",
-    "domain_random",
-    "entropy",
-    "margin",
-    "coreset",
-    "badge",
-    "bald_laplace",
-    "active_lab",
-    "eer_avg",
-    "robust_eer",
-    "riva",
-    "riva_no_repeat",
-    "riva_safe",
-    "riva_lap",
-    "riva_lap_eb"
-  ],
-  "datasets": {
-    "camelyon17": {
-      "encoders": [
-        "phikon",
-        "dinov2"
-      ],
-      "primary_encoder": "phikon",
-      "inner_domains": [
-        0,
-        3,
-        4
-      ],
-      "outer_domains": [
-        1,
-        2
-      ],
-      "subset": {
-        "pool_per_patient": 250,
-        "dev_per_patient": 150,
-        "outer_per_patient": 200
-      },
-      "initial_per_domain": 15,
-      "budgets": [
-        45,
-        90,
-        180,
-        360,
-        720
-      ],
-      "channel": {
-        "kind": "synthetic",
-        "cheap": {
-          "cost": 1,
-          "tpr": 0.8,
-          "tnr": 0.85,
-          "max_votes": 5
-        },
-        "reference": {
-          "cost": 3,
-          "tpr": 0.98,
-          "tnr": 0.99
-        }
-      }
-    },
-    "mhist": {
-      "encoders": [
-        "phikon",
-        "dinov2"
-      ],
-      "primary_encoder": "phikon",
-      "inner_domains": [
-        0
-      ],
-      "outer_domains": [
-        0
-      ],
-      "subset": {},
-      "initial_per_domain": 15,
-      "budgets": [
-        15,
-        40,
-        80,
-        160,
-        320
-      ],
-      "channel": {
-        "kind": "mhist_votes",
-        "cheap": {
-          "cost": 1,
-          "max_votes": 7
-        },
-        "reference": {
-          "cost": 3
-        }
-      }
-    },
-    "pcam": {
-      "encoders": [
-        "dinov2",
-        "phikon"
-      ],
-      "primary_encoder": "dinov2",
-      "inner_domains": [
-        0
-      ],
-      "outer_domains": [
-        0
-      ],
-      "subset": {
-        "pool": 5000,
-        "dev": 1500,
-        "outer": 1500
-      },
-      "initial_per_domain": 15,
-      "budgets": [
-        15,
-        40,
-        80,
-        160,
-        320
-      ],
-      "channel": {
-        "kind": "clean",
-        "cheap": {
-          "cost": 1,
-          "max_votes": 1
-        },
-        "reference": {
-          "cost": 3
-        }
-      }
-    },
-    "cifar10n": {
-      "encoders": [
-        "dinov2",
-        "phikon"
-      ],
-      "primary_encoder": "dinov2",
-      "inner_domains": [
-        0
-      ],
-      "outer_domains": [
-        0
-      ],
-      "subset": {
-        "pool": 5000,
-        "dev": 500,
-        "outer": 5000
-      },
-      "initial_per_domain": 15,
-      "budgets": [
-        15,
-        40,
-        80,
-        160,
-        320
-      ],
-      "channel": {
-        "kind": "cifar_human",
-        "cheap": {
-          "cost": 1,
-          "max_votes": 3
-        },
-        "reference": {
-          "cost": 3
-        }
-      }
-    },
-    "camelyon17_expanded": {
-      "encoders": [
-        "dinov2"
-      ],
-      "primary_encoder": "dinov2",
-      "inner_domains": [
-        0,
-        3,
-        4
-      ],
-      "outer_domains": [
-        1,
-        2
-      ],
-      "subset": {
-        "pool_per_patient": 500,
-        "dev_per_patient": 300,
-        "outer_per_patient": 400
-      },
-      "initial_per_domain": 15,
-      "budgets": [
-        45,
-        90,
-        180,
-        360,
-        720
-      ],
-      "channel": {
-        "kind": "synthetic",
-        "cheap": {
-          "cost": 1,
-          "tpr": 0.8,
-          "tnr": 0.85,
-          "max_votes": 5
-        },
-        "reference": {
-          "cost": 3,
-          "tpr": 0.98,
-          "tnr": 0.99
-        }
-      }
-    },
-    "pcam_expanded": {
-      "encoders": [
-        "dinov2"
-      ],
-      "primary_encoder": "dinov2",
-      "inner_domains": [
-        0
-      ],
-      "outer_domains": [
-        0
-      ],
-      "subset": {
-        "pool": 10000,
-        "dev": 3000,
-        "outer": 3000
-      },
-      "initial_per_domain": 15,
-      "budgets": [
-        15,
-        40,
-        80,
-        160,
-        320
-      ],
-      "channel": {
-        "kind": "clean",
-        "cheap": {
-          "cost": 1,
-          "max_votes": 1
-        },
-        "reference": {
-          "cost": 3
-        }
-      }
-    }
-  },
-  "dl": {
-    "mlp": {
-      "hidden": 128,
-      "epochs": 400,
-      "lr": 0.01,
-      "weight_decay": 0.0001
-    },
-    "cnn": {
-      "datasets": [
-        "camelyon17",
-        "mhist",
-        "pcam",
-        "cifar10n"
-      ],
-      "methods": [
-        "random",
-        "entropy",
-        "active_lab",
-        "robust_eer",
-        "riva"
-      ],
-      "seeds": [
-        0,
-        1,
-        2
-      ],
-      "epochs": 6,
-      "batch_size": 64,
-      "lr": 0.0003,
-      "input_size": 96
-    }
+    2
+   ],
+   "epochs": 6,
+   "batch_size": 64,
+   "lr": 0.0003,
+   "input_size": 96
   }
+ }
 }

@@ -108,3 +108,13 @@
 | Applied science prototype | Incomplete | Real trained model, exact budgeted acquisition, benchmarked policies, leakage tests, and an end-to-end artifact-backed demo. |
 | Strong research | Incomplete | Matched multi-seed experiments, closest competitors, independent-cluster analyses, approximation benchmarks, ablations and failure analysis. |
 | Journal submission | Unready | Defensible contribution, completed literature review, valid locked evidence, manuscript and venue-specific checks. |
+
+## RIVA Phase 2 · posterior-balanced risk acquisition · 29 December 2026 UTC
+
+| Requirement | Status | Evidence |
+|---|---|---|
+| Verify baseline numbers against saved artifacts | Verified | Original RIVA 1/10 settings (mean rank 9.10/12); RIVA-L +0.0206 (CI [+0.0114, +0.0290]) over Original RIVA, -0.0240 vs Entropy. [Recovery diagnostics](evidence/riva_recovery_diagnostics.json) |
+| Counterfactual diagnosis of strongest baselines | Verified | `scripts/analyze_riva_counterfactual.py` regenerated `docs/evidence/riva_counterfactual.json` with 10 mechanism settings, 40 counterfactual states, 180 candidate rows. [Phase 2 report](RIVA_PHASE2.md) |
+| Isolated variants preserving Original RIVA and RIVA-L | Verified | `riva_cb`, `riva_pi`, `riva_cbpi`, `riva_cb_nr`, `riva_pi_nr`, `riva_cbpi_nr`, `bait`, `epig` added to driver/config; original code paths untouched. |
+| Primary variant sweep and paired evidence | Verified | 80/80 `riva_cbpi` acquisition cells complete across 8 pathology settings x 10 seeds; `paper/tables/riva_cbpi_aulc.*` (8 rows) and `paper/tables/riva_cbpi_contrasts.*` (270 rows); `docs/evidence/riva_phase2.json`. |
+| Remaining comparators, ablations and DL-MLP heads | In progress | Job `riva-p2-remaining` running BAIT/EPIG/`riva_cb`/`riva_pi`, `*_nr` ablations, and CBPI-family DL-MLP; re-summarize when complete. |

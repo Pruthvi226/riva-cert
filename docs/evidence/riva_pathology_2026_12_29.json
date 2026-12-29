@@ -3,14 +3,14 @@
  "generated": "2026-12-29",
  "provenance": {
   "config": "configs/riva_pathology.json",
-  "config_sha256": "5962bd052107a1104cfde9f94ebb26f857822cb3378c5637f783dadf82666f16",
+  "config_sha256": "2262b583bdbfbd684afa843162bcd5ee37cdf15ca68797e969aec918da5f57bc",
   "summary": "runs/riva_pathology/results/summary.json",
-  "summary_sha256": "4d6b99303f242cb5fb0ae6a7511d916175494e2c446c60120d250b671a66dd61",
+  "summary_sha256": "6914a03e6229f44b0cf0afa2e8b6d545e8c034ec2b4f39c24d21394247226360",
   "counts": {
-   "experiment_files": 1500,
-   "dl_mlp_files": 1500,
+   "experiment_files": 2300,
+   "dl_mlp_files": 2300,
    "dl_cnn_files": 60,
-   "certificate_diagnostics": 144
+   "certificate_diagnostics": 158
   },
   "dl_cnn_provenance": "local CPU rerun under the locked configuration; remote Kaggle output host blocked"
  },
@@ -30,7 +30,15 @@
    "riva_no_repeat",
    "riva_safe",
    "riva_lap",
-   "riva_lap_eb"
+   "riva_lap_eb",
+   "bait",
+   "epig",
+   "riva_cb",
+   "riva_pi",
+   "riva_cbpi",
+   "riva_cb_nr",
+   "riva_pi_nr",
+   "riva_cbpi_nr"
   ],
   "dl_mlp": [
    "random",
@@ -47,7 +55,15 @@
    "riva_no_repeat",
    "riva_safe",
    "riva_lap",
-   "riva_lap_eb"
+   "riva_lap_eb",
+   "bait",
+   "epig",
+   "riva_cb",
+   "riva_pi",
+   "riva_cbpi",
+   "riva_cb_nr",
+   "riva_pi_nr",
+   "riva_cbpi_nr"
   ],
   "dl_cnn": [
    "random",
@@ -556,10 +572,44 @@
        "std": 0.028894667637440932
       }
      }
+    },
+    "riva_cbpi": {
+     "n_seeds": 10,
+     "aulc": {
+      "aulc_outer_balanced_accuracy_worst": {
+       "mean": 0.5506694916349726,
+       "std": 0.049800876180247464
+      },
+      "aulc_outer_balanced_accuracy_mean": {
+       "mean": 0.6041107728346089,
+       "std": 0.04792935085511303
+      },
+      "aulc_outer_brier_robust": {
+       "mean": 0.2300800262120389,
+       "std": 0.04752356279734131
+      },
+      "aulc_outer_brier_mean": {
+       "mean": 0.20442506720291628,
+       "std": 0.034436933504528665
+      },
+      "aulc_outer_auroc_mean": {
+       "mean": 0.7467280883983944,
+       "std": 0.09701302088437029
+      },
+      "aulc_dev_brier_robust": {
+       "mean": 0.3667056998005497,
+       "std": 0.04128812262849752
+      },
+      "aulc_dev_balanced_accuracy_worst": {
+       "mean": 0.5067786690916531,
+       "std": 0.020122342339310737
+      }
+     }
     }
    },
    "paired_contrasts_vs_riva": {
     "active_lab": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": 0.017077956908394455,
@@ -613,6 +663,7 @@
      }
     },
     "badge": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": 0.008345978128702141,
@@ -666,6 +717,7 @@
      }
     },
     "bald_laplace": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": 0.04226067921586753,
@@ -719,6 +771,7 @@
      }
     },
     "coreset": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": 0.07324992708006112,
@@ -772,6 +825,7 @@
      }
     },
     "domain_random": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": 0.04663874289086105,
@@ -825,6 +879,7 @@
      }
     },
     "eer_avg": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": 0.05803376260264759,
@@ -878,6 +933,7 @@
      }
     },
     "entropy": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": 0.017077956908394455,
@@ -931,6 +987,7 @@
      }
     },
     "margin": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": 0.017077956908394455,
@@ -984,6 +1041,7 @@
      }
     },
     "random": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": 0.049706827528687644,
@@ -1036,7 +1094,62 @@
       }
      }
     },
+    "riva_cbpi": {
+     "reference": "riva",
+     "per_metric": {
+      "aulc_outer_balanced_accuracy_worst": {
+       "mean_riva_minus_baseline_favourable": 0.03886470048395885,
+       "std": 0.0725113644418638,
+       "wins": 7,
+       "n": 10,
+       "paired_p": 0.12433083657601068
+      },
+      "aulc_outer_balanced_accuracy_mean": {
+       "mean_riva_minus_baseline_favourable": 0.03552348012846919,
+       "std": 0.05694253450430184,
+       "wins": 8,
+       "n": 10,
+       "paired_p": 0.07998357780919518
+      },
+      "aulc_outer_brier_robust": {
+       "mean_riva_minus_baseline_favourable": 0.028012302769687414,
+       "std": 0.04199590345126261,
+       "wins": 8,
+       "n": 10,
+       "paired_p": 0.0641408508611163
+      },
+      "aulc_outer_brier_mean": {
+       "mean_riva_minus_baseline_favourable": 0.022541717391693493,
+       "std": 0.031478736635950424,
+       "wins": 8,
+       "n": 10,
+       "paired_p": 0.04981000586420269
+      },
+      "aulc_outer_auroc_mean": {
+       "mean_riva_minus_baseline_favourable": 0.038157322511012504,
+       "std": 0.1045242459738197,
+       "wins": 7,
+       "n": 10,
+       "paired_p": 0.27806270039062625
+      },
+      "aulc_dev_brier_robust": {
+       "mean_riva_minus_baseline_favourable": 0.017444848602856843,
+       "std": 0.03698533394605022,
+       "wins": 6,
+       "n": 10,
+       "paired_p": 0.17001178756098323
+      },
+      "aulc_dev_balanced_accuracy_worst": {
+       "mean_riva_minus_baseline_favourable": -0.0099794850437467,
+       "std": 0.05752345964932614,
+       "wins": 3,
+       "n": 10,
+       "paired_p": 0.5966180976985989
+      }
+     }
+    },
     "riva_lap": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": 0.027775537370284147,
@@ -1090,6 +1203,7 @@
      }
     },
     "riva_lap_eb": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": 0.027775537370284147,
@@ -1143,6 +1257,7 @@
      }
     },
     "riva_no_repeat": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": 0.046731705367062726,
@@ -1196,6 +1311,7 @@
      }
     },
     "riva_safe": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": 0.014197692045514725,
@@ -1249,6 +1365,7 @@
      }
     },
     "robust_eer": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": 0.021376607621308878,
@@ -1801,10 +1918,110 @@
        "std": 0.040523910769442756
       }
      }
+    },
+    "riva_cb": {
+     "n_seeds": 1,
+     "aulc": {
+      "aulc_outer_balanced_accuracy_worst": {
+       "mean": 0.641163653515812,
+       "std": 0.0
+      },
+      "aulc_outer_balanced_accuracy_mean": {
+       "mean": 0.6786309830045472,
+       "std": 0.0
+      },
+      "aulc_outer_brier_robust": {
+       "mean": 0.18705414272034665,
+       "std": 0.0
+      },
+      "aulc_outer_brier_mean": {
+       "mean": 0.16117866812691561,
+       "std": 0.0
+      },
+      "aulc_outer_auroc_mean": {
+       "mean": 0.8347538023633837,
+       "std": 0.0
+      },
+      "aulc_dev_brier_robust": {
+       "mean": 0.19208752654946065,
+       "std": 0.0
+      },
+      "aulc_dev_balanced_accuracy_worst": {
+       "mean": 0.7167346216827438,
+       "std": 0.0
+      }
+     }
+    },
+    "riva_pi": {
+     "n_seeds": 1,
+     "aulc": {
+      "aulc_outer_balanced_accuracy_worst": {
+       "mean": 0.6663394206490006,
+       "std": 0.0
+      },
+      "aulc_outer_balanced_accuracy_mean": {
+       "mean": 0.7176269135776979,
+       "std": 0.0
+      },
+      "aulc_outer_brier_robust": {
+       "mean": 0.18158939458225437,
+       "std": 0.0
+      },
+      "aulc_outer_brier_mean": {
+       "mean": 0.14887351652066613,
+       "std": 0.0
+      },
+      "aulc_outer_auroc_mean": {
+       "mean": 0.8852714350386461,
+       "std": 0.0
+      },
+      "aulc_dev_brier_robust": {
+       "mean": 0.2146214920584061,
+       "std": 0.0
+      },
+      "aulc_dev_balanced_accuracy_worst": {
+       "mean": 0.7275000494178576,
+       "std": 0.0
+      }
+     }
+    },
+    "riva_cbpi": {
+     "n_seeds": 10,
+     "aulc": {
+      "aulc_outer_balanced_accuracy_worst": {
+       "mean": 0.6780170572496107,
+       "std": 0.051613378420848295
+      },
+      "aulc_outer_balanced_accuracy_mean": {
+       "mean": 0.7030766495285081,
+       "std": 0.048812993052599264
+      },
+      "aulc_outer_brier_robust": {
+       "mean": 0.1683685395276136,
+       "std": 0.025540347570950996
+      },
+      "aulc_outer_brier_mean": {
+       "mean": 0.15207320552090003,
+       "std": 0.02302387455658429
+      },
+      "aulc_outer_auroc_mean": {
+       "mean": 0.8824755382988165,
+       "std": 0.024220016455939426
+      },
+      "aulc_dev_brier_robust": {
+       "mean": 0.24905086335868454,
+       "std": 0.0360716153988839
+      },
+      "aulc_dev_balanced_accuracy_worst": {
+       "mean": 0.6761694627800289,
+       "std": 0.03755432699537008
+      }
+     }
     }
    },
    "paired_contrasts_vs_riva": {
     "active_lab": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.08200417968776483,
@@ -1858,6 +2075,7 @@
      }
     },
     "badge": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.08242394536317461,
@@ -1911,6 +2129,7 @@
      }
     },
     "bald_laplace": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.06816561764959841,
@@ -1964,6 +2183,7 @@
      }
     },
     "coreset": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.07547124072562753,
@@ -2017,6 +2237,7 @@
      }
     },
     "domain_random": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.018675399779447467,
@@ -2070,6 +2291,7 @@
      }
     },
     "eer_avg": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": 0.03036797523092092,
@@ -2123,6 +2345,7 @@
      }
     },
     "entropy": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.08200417968776483,
@@ -2176,6 +2399,7 @@
      }
     },
     "margin": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.08200417968776483,
@@ -2229,6 +2453,7 @@
      }
     },
     "random": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.023806750482790462,
@@ -2281,7 +2506,116 @@
       }
      }
     },
+    "riva_cb": {
+     "reference": "riva",
+     "per_metric": {
+      "aulc_outer_balanced_accuracy_worst": {
+       "mean_riva_minus_baseline_favourable": 0.030453749851027556,
+       "std": 0.0,
+       "wins": 1,
+       "n": 1,
+       "paired_p": NaN
+      },
+      "aulc_outer_balanced_accuracy_mean": {
+       "mean_riva_minus_baseline_favourable": 0.025859985813016517,
+       "std": 0.0,
+       "wins": 1,
+       "n": 1,
+       "paired_p": NaN
+      },
+      "aulc_outer_brier_robust": {
+       "mean_riva_minus_baseline_favourable": 0.008777819348839783,
+       "std": 0.0,
+       "wins": 1,
+       "n": 1,
+       "paired_p": NaN
+      },
+      "aulc_outer_brier_mean": {
+       "mean_riva_minus_baseline_favourable": 0.003709708191189043,
+       "std": 0.0,
+       "wins": 1,
+       "n": 1,
+       "paired_p": NaN
+      },
+      "aulc_outer_auroc_mean": {
+       "mean_riva_minus_baseline_favourable": -0.024184373709180362,
+       "std": 0.0,
+       "wins": 0,
+       "n": 1,
+       "paired_p": NaN
+      },
+      "aulc_dev_brier_robust": {
+       "mean_riva_minus_baseline_favourable": -0.01872138213789168,
+       "std": 0.0,
+       "wins": 0,
+       "n": 1,
+       "paired_p": NaN
+      },
+      "aulc_dev_balanced_accuracy_worst": {
+       "mean_riva_minus_baseline_favourable": 0.0015588808573340218,
+       "std": 0.0,
+       "wins": 1,
+       "n": 1,
+       "paired_p": NaN
+      }
+     }
+    },
+    "riva_cbpi": {
+     "reference": "riva",
+     "per_metric": {
+      "aulc_outer_balanced_accuracy_worst": {
+       "mean_riva_minus_baseline_favourable": -0.04087124549536823,
+       "std": 0.06051172998148527,
+       "wins": 2,
+       "n": 10,
+       "paired_p": 0.06143072350212297
+      },
+      "aulc_outer_balanced_accuracy_mean": {
+       "mean_riva_minus_baseline_favourable": -0.02603652113836037,
+       "std": 0.0545650095814826,
+       "wins": 2,
+       "n": 10,
+       "paired_p": 0.16559354207693494
+      },
+      "aulc_outer_brier_robust": {
+       "mean_riva_minus_baseline_favourable": -0.022369665406014354,
+       "std": 0.031239499351985032,
+       "wins": 1,
+       "n": 10,
+       "paired_p": 0.049816069969990606
+      },
+      "aulc_outer_brier_mean": {
+       "mean_riva_minus_baseline_favourable": -0.014615336557980535,
+       "std": 0.028033091003575147,
+       "wins": 1,
+       "n": 10,
+       "paired_p": 0.13361333996353777
+      },
+      "aulc_outer_auroc_mean": {
+       "mean_riva_minus_baseline_favourable": -0.056399845731205434,
+       "std": 0.040221828036908616,
+       "wins": 1,
+       "n": 10,
+       "paired_p": 0.0016371535543963226
+      },
+      "aulc_dev_brier_robust": {
+       "mean_riva_minus_baseline_favourable": 0.03849027652251467,
+       "std": 0.038999132809980484,
+       "wins": 9,
+       "n": 10,
+       "paired_p": 0.012298456828553109
+      },
+      "aulc_dev_balanced_accuracy_worst": {
+       "mean_riva_minus_baseline_favourable": 0.008078770450800332,
+       "std": 0.05996083215503331,
+       "wins": 7,
+       "n": 10,
+       "paired_p": 0.6800678316449662
+      }
+     }
+    },
     "riva_lap": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.005718175867703812,
@@ -2335,6 +2669,7 @@
      }
     },
     "riva_lap_eb": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.005718175867703812,
@@ -2388,6 +2723,7 @@
      }
     },
     "riva_no_repeat": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.029331266326952765,
@@ -2440,7 +2776,62 @@
       }
      }
     },
+    "riva_pi": {
+     "reference": "riva",
+     "per_metric": {
+      "aulc_outer_balanced_accuracy_worst": {
+       "mean_riva_minus_baseline_favourable": 0.005277982717838858,
+       "std": 0.0,
+       "wins": 1,
+       "n": 1,
+       "paired_p": NaN
+      },
+      "aulc_outer_balanced_accuracy_mean": {
+       "mean_riva_minus_baseline_favourable": -0.013135944760134244,
+       "std": 0.0,
+       "wins": 0,
+       "n": 1,
+       "paired_p": NaN
+      },
+      "aulc_outer_brier_robust": {
+       "mean_riva_minus_baseline_favourable": 0.0033130712107475035,
+       "std": 0.0,
+       "wins": 1,
+       "n": 1,
+       "paired_p": NaN
+      },
+      "aulc_outer_brier_mean": {
+       "mean_riva_minus_baseline_favourable": -0.008595443415060439,
+       "std": 0.0,
+       "wins": 0,
+       "n": 1,
+       "paired_p": NaN
+      },
+      "aulc_outer_auroc_mean": {
+       "mean_riva_minus_baseline_favourable": -0.0747020063844428,
+       "std": 0.0,
+       "wins": 0,
+       "n": 1,
+       "paired_p": NaN
+      },
+      "aulc_dev_brier_robust": {
+       "mean_riva_minus_baseline_favourable": 0.0038125833710537793,
+       "std": 0.0,
+       "wins": 1,
+       "n": 1,
+       "paired_p": NaN
+      },
+      "aulc_dev_balanced_accuracy_worst": {
+       "mean_riva_minus_baseline_favourable": -0.009206546877779775,
+       "std": 0.0,
+       "wins": 0,
+       "n": 1,
+       "paired_p": NaN
+      }
+     }
+    },
     "riva_safe": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": 0.005761901058957864,
@@ -2494,6 +2885,7 @@
      }
     },
     "robust_eer": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.0012806501303855634,
@@ -3046,10 +3438,44 @@
        "std": 0.021595302769420108
       }
      }
+    },
+    "riva_cbpi": {
+     "n_seeds": 10,
+     "aulc": {
+      "aulc_outer_balanced_accuracy_worst": {
+       "mean": 0.5071988981734877,
+       "std": 0.01472730171651764
+      },
+      "aulc_outer_balanced_accuracy_mean": {
+       "mean": 0.5071988981734877,
+       "std": 0.01472730171651764
+      },
+      "aulc_outer_brier_robust": {
+       "mean": 0.28478546023631107,
+       "std": 0.028991855447857835
+      },
+      "aulc_outer_brier_mean": {
+       "mean": 0.28478546023631107,
+       "std": 0.028991855447857835
+      },
+      "aulc_outer_auroc_mean": {
+       "mean": 0.5457353542465601,
+       "std": 0.07063108957827811
+      },
+      "aulc_dev_brier_robust": {
+       "mean": 0.2423840151517842,
+       "std": 0.015794145478262824
+      },
+      "aulc_dev_balanced_accuracy_worst": {
+       "mean": 0.5084874087042638,
+       "std": 0.013957282340505578
+      }
+     }
     }
    },
    "paired_contrasts_vs_riva": {
     "active_lab": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.013161750921817466,
@@ -3103,6 +3529,7 @@
      }
     },
     "badge": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.011873780381598514,
@@ -3156,6 +3583,7 @@
      }
     },
     "bald_laplace": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.0024842704283314643,
@@ -3209,6 +3637,7 @@
      }
     },
     "coreset": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.013176107730867647,
@@ -3262,6 +3691,7 @@
      }
     },
     "domain_random": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.02095788755450461,
@@ -3315,6 +3745,7 @@
      }
     },
     "eer_avg": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": 0.0,
@@ -3368,6 +3799,7 @@
      }
     },
     "entropy": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.013161750921817466,
@@ -3421,6 +3853,7 @@
      }
     },
     "margin": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.013161750921817466,
@@ -3474,6 +3907,7 @@
      }
     },
     "random": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.03250893218257449,
@@ -3526,7 +3960,62 @@
       }
      }
     },
+    "riva_cbpi": {
+     "reference": "riva",
+     "per_metric": {
+      "aulc_outer_balanced_accuracy_worst": {
+       "mean_riva_minus_baseline_favourable": -0.004546106372865966,
+       "std": 0.027534306467242968,
+       "wins": 4,
+       "n": 10,
+       "paired_p": 0.6141966920949499
+      },
+      "aulc_outer_balanced_accuracy_mean": {
+       "mean_riva_minus_baseline_favourable": -0.004546106372865966,
+       "std": 0.027534306467242968,
+       "wins": 4,
+       "n": 10,
+       "paired_p": 0.6141966920949499
+      },
+      "aulc_outer_brier_robust": {
+       "mean_riva_minus_baseline_favourable": 0.009954525408602274,
+       "std": 0.023744971991276686,
+       "wins": 5,
+       "n": 10,
+       "paired_p": 0.21759746984618814
+      },
+      "aulc_outer_brier_mean": {
+       "mean_riva_minus_baseline_favourable": 0.009954525408602274,
+       "std": 0.023744971991276686,
+       "wins": 5,
+       "n": 10,
+       "paired_p": 0.21759746984618814
+      },
+      "aulc_outer_auroc_mean": {
+       "mean_riva_minus_baseline_favourable": -0.03724734156400468,
+       "std": 0.07014944655542737,
+       "wins": 4,
+       "n": 10,
+       "paired_p": 0.12744302260541798
+      },
+      "aulc_dev_brier_robust": {
+       "mean_riva_minus_baseline_favourable": -0.009032818353913414,
+       "std": 0.022096089233609114,
+       "wins": 3,
+       "n": 10,
+       "paired_p": 0.2283033937666649
+      },
+      "aulc_dev_balanced_accuracy_worst": {
+       "mean_riva_minus_baseline_favourable": -0.01197145737174386,
+       "std": 0.01386003235521401,
+       "wins": 1,
+       "n": 10,
+       "paired_p": 0.02317199039680659
+      }
+     }
+    },
     "riva_lap": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.007122934951717124,
@@ -3580,6 +4069,7 @@
      }
     },
     "riva_lap_eb": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.007122934951717124,
@@ -3633,6 +4123,7 @@
      }
     },
     "riva_no_repeat": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.006681095435047663,
@@ -3686,6 +4177,7 @@
      }
     },
     "riva_safe": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.016554675806608726,
@@ -3739,6 +4231,7 @@
      }
     },
     "robust_eer": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": 0.0,
@@ -4291,10 +4784,44 @@
        "std": 0.048371623779840264
       }
      }
+    },
+    "riva_cbpi": {
+     "n_seeds": 10,
+     "aulc": {
+      "aulc_outer_balanced_accuracy_worst": {
+       "mean": 0.674113595737646,
+       "std": 0.04515486797560733
+      },
+      "aulc_outer_balanced_accuracy_mean": {
+       "mean": 0.674113595737646,
+       "std": 0.04515486797560733
+      },
+      "aulc_outer_brier_robust": {
+       "mean": 0.21642649256329585,
+       "std": 0.02585946647863869
+      },
+      "aulc_outer_brier_mean": {
+       "mean": 0.21642649256329585,
+       "std": 0.02585946647863869
+      },
+      "aulc_outer_auroc_mean": {
+       "mean": 0.7566880773352465,
+       "std": 0.052672154388133816
+      },
+      "aulc_dev_brier_robust": {
+       "mean": 0.19569304834155035,
+       "std": 0.038272058195513915
+      },
+      "aulc_dev_balanced_accuracy_worst": {
+       "mean": 0.6903022517299137,
+       "std": 0.0624466803919865
+      }
+     }
     }
    },
    "paired_contrasts_vs_riva": {
     "active_lab": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.018497326803116332,
@@ -4348,6 +4875,7 @@
      }
     },
     "badge": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.05018004778099565,
@@ -4401,6 +4929,7 @@
      }
     },
     "bald_laplace": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": 0.0020760728213667034,
@@ -4454,6 +4983,7 @@
      }
     },
     "coreset": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.010211851960098373,
@@ -4507,6 +5037,7 @@
      }
     },
     "domain_random": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.034985720685613765,
@@ -4560,6 +5091,7 @@
      }
     },
     "eer_avg": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": 0.0,
@@ -4613,6 +5145,7 @@
      }
     },
     "entropy": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.018497326803116332,
@@ -4666,6 +5199,7 @@
      }
     },
     "margin": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.018497326803116332,
@@ -4719,6 +5253,7 @@
      }
     },
     "random": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.03128531173520145,
@@ -4771,7 +5306,62 @@
       }
      }
     },
+    "riva_cbpi": {
+     "reference": "riva",
+     "per_metric": {
+      "aulc_outer_balanced_accuracy_worst": {
+       "mean_riva_minus_baseline_favourable": -0.050226867473792056,
+       "std": 0.05150531774080713,
+       "wins": 3,
+       "n": 10,
+       "paired_p": 0.013059891305663263
+      },
+      "aulc_outer_balanced_accuracy_mean": {
+       "mean_riva_minus_baseline_favourable": -0.050226867473792056,
+       "std": 0.05150531774080713,
+       "wins": 3,
+       "n": 10,
+       "paired_p": 0.013059891305663263
+      },
+      "aulc_outer_brier_robust": {
+       "mean_riva_minus_baseline_favourable": -0.007882892790353637,
+       "std": 0.014234259438417197,
+       "wins": 2,
+       "n": 10,
+       "paired_p": 0.11381774003205027
+      },
+      "aulc_outer_brier_mean": {
+       "mean_riva_minus_baseline_favourable": -0.007882892790353637,
+       "std": 0.014234259438417197,
+       "wins": 2,
+       "n": 10,
+       "paired_p": 0.11381774003205027
+      },
+      "aulc_outer_auroc_mean": {
+       "mean_riva_minus_baseline_favourable": -0.05154947628368067,
+       "std": 0.04900267272173594,
+       "wins": 1,
+       "n": 10,
+       "paired_p": 0.008846419236626438
+      },
+      "aulc_dev_brier_robust": {
+       "mean_riva_minus_baseline_favourable": -0.00799709193431902,
+       "std": 0.0185635866621396,
+       "wins": 6,
+       "n": 10,
+       "paired_p": 0.20622128529033157
+      },
+      "aulc_dev_balanced_accuracy_worst": {
+       "mean_riva_minus_baseline_favourable": -0.0543743636772445,
+       "std": 0.07104695492967578,
+       "wins": 4,
+       "n": 10,
+       "paired_p": 0.0385988643119968
+      }
+     }
+    },
     "riva_lap": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.02367825839230312,
@@ -4825,6 +5415,7 @@
      }
     },
     "riva_lap_eb": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.02367825839230312,
@@ -4878,6 +5469,7 @@
      }
     },
     "riva_no_repeat": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.044949014046461386,
@@ -4931,6 +5523,7 @@
      }
     },
     "riva_safe": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.00012759311906426207,
@@ -4984,6 +5577,7 @@
      }
     },
     "robust_eer": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": 0.0,
@@ -5536,10 +6130,176 @@
        "std": 0.012076938558130636
       }
      }
+    },
+    "bait": {
+     "n_seeds": 1,
+     "aulc": {
+      "aulc_outer_balanced_accuracy_worst": {
+       "mean": 0.7170595195852055,
+       "std": 0.0
+      },
+      "aulc_outer_balanced_accuracy_mean": {
+       "mean": 0.7170595195852055,
+       "std": 0.0
+      },
+      "aulc_outer_brier_robust": {
+       "mean": 0.207965434380193,
+       "std": 0.0
+      },
+      "aulc_outer_brier_mean": {
+       "mean": 0.207965434380193,
+       "std": 0.0
+      },
+      "aulc_outer_auroc_mean": {
+       "mean": 0.7915280023374445,
+       "std": 0.0
+      },
+      "aulc_dev_brier_robust": {
+       "mean": 0.19903238605372506,
+       "std": 0.0
+      },
+      "aulc_dev_balanced_accuracy_worst": {
+       "mean": 0.7334949405679324,
+       "std": 0.0
+      }
+     }
+    },
+    "epig": {
+     "n_seeds": 1,
+     "aulc": {
+      "aulc_outer_balanced_accuracy_worst": {
+       "mean": 0.7006660405307631,
+       "std": 0.0
+      },
+      "aulc_outer_balanced_accuracy_mean": {
+       "mean": 0.7006660405307631,
+       "std": 0.0
+      },
+      "aulc_outer_brier_robust": {
+       "mean": 0.20059063908944175,
+       "std": 0.0
+      },
+      "aulc_outer_brier_mean": {
+       "mean": 0.20059063908944175,
+       "std": 0.0
+      },
+      "aulc_outer_auroc_mean": {
+       "mean": 0.7860224315980529,
+       "std": 0.0
+      },
+      "aulc_dev_brier_robust": {
+       "mean": 0.19502105136486336,
+       "std": 0.0
+      },
+      "aulc_dev_balanced_accuracy_worst": {
+       "mean": 0.714926023981577,
+       "std": 0.0
+      }
+     }
+    },
+    "riva_cb": {
+     "n_seeds": 1,
+     "aulc": {
+      "aulc_outer_balanced_accuracy_worst": {
+       "mean": 0.7584914885106006,
+       "std": 0.0
+      },
+      "aulc_outer_balanced_accuracy_mean": {
+       "mean": 0.7584914885106006,
+       "std": 0.0
+      },
+      "aulc_outer_brier_robust": {
+       "mean": 0.17127271069020966,
+       "std": 0.0
+      },
+      "aulc_outer_brier_mean": {
+       "mean": 0.17127271069020966,
+       "std": 0.0
+      },
+      "aulc_outer_auroc_mean": {
+       "mean": 0.8429704781050379,
+       "std": 0.0
+      },
+      "aulc_dev_brier_robust": {
+       "mean": 0.16639466409851583,
+       "std": 0.0
+      },
+      "aulc_dev_balanced_accuracy_worst": {
+       "mean": 0.7651823218460809,
+       "std": 0.0
+      }
+     }
+    },
+    "riva_pi": {
+     "n_seeds": 1,
+     "aulc": {
+      "aulc_outer_balanced_accuracy_worst": {
+       "mean": 0.7485096241071552,
+       "std": 0.0
+      },
+      "aulc_outer_balanced_accuracy_mean": {
+       "mean": 0.7485096241071552,
+       "std": 0.0
+      },
+      "aulc_outer_brier_robust": {
+       "mean": 0.19028916275831476,
+       "std": 0.0
+      },
+      "aulc_outer_brier_mean": {
+       "mean": 0.19028916275831476,
+       "std": 0.0
+      },
+      "aulc_outer_auroc_mean": {
+       "mean": 0.8269501959649938,
+       "std": 0.0
+      },
+      "aulc_dev_brier_robust": {
+       "mean": 0.19163581783997097,
+       "std": 0.0
+      },
+      "aulc_dev_balanced_accuracy_worst": {
+       "mean": 0.7405178293576844,
+       "std": 0.0
+      }
+     }
+    },
+    "riva_cbpi": {
+     "n_seeds": 10,
+     "aulc": {
+      "aulc_outer_balanced_accuracy_worst": {
+       "mean": 0.7528417328566152,
+       "std": 0.013758603461888959
+      },
+      "aulc_outer_balanced_accuracy_mean": {
+       "mean": 0.7528417328566152,
+       "std": 0.013758603461888959
+      },
+      "aulc_outer_brier_robust": {
+       "mean": 0.18315085451617755,
+       "std": 0.010230842870361596
+      },
+      "aulc_outer_brier_mean": {
+       "mean": 0.18315085451617755,
+       "std": 0.010230842870361596
+      },
+      "aulc_outer_auroc_mean": {
+       "mean": 0.8345509811365023,
+       "std": 0.011335640633667479
+      },
+      "aulc_dev_brier_robust": {
+       "mean": 0.1860330712876091,
+       "std": 0.012143299232115535
+      },
+      "aulc_dev_balanced_accuracy_worst": {
+       "mean": 0.7458663077562109,
+       "std": 0.013393330984301285
+      }
+     }
     }
    },
    "paired_contrasts_vs_riva": {
     "active_lab": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.06283290550618278,
@@ -5593,6 +6353,7 @@
      }
     },
     "badge": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.0445420561496722,
@@ -5645,7 +6406,62 @@
       }
      }
     },
+    "bait": {
+     "reference": "riva",
+     "per_metric": {
+      "aulc_outer_balanced_accuracy_worst": {
+       "mean_riva_minus_baseline_favourable": -0.0019108681697327379,
+       "std": 0.0,
+       "wins": 0,
+       "n": 1,
+       "paired_p": NaN
+      },
+      "aulc_outer_balanced_accuracy_mean": {
+       "mean_riva_minus_baseline_favourable": -0.0019108681697327379,
+       "std": 0.0,
+       "wins": 0,
+       "n": 1,
+       "paired_p": NaN
+      },
+      "aulc_outer_brier_robust": {
+       "mean_riva_minus_baseline_favourable": 0.005010138864833258,
+       "std": 0.0,
+       "wins": 1,
+       "n": 1,
+       "paired_p": NaN
+      },
+      "aulc_outer_brier_mean": {
+       "mean_riva_minus_baseline_favourable": 0.005010138864833258,
+       "std": 0.0,
+       "wins": 1,
+       "n": 1,
+       "paired_p": NaN
+      },
+      "aulc_outer_auroc_mean": {
+       "mean_riva_minus_baseline_favourable": -0.008259529203119453,
+       "std": 0.0,
+       "wins": 0,
+       "n": 1,
+       "paired_p": NaN
+      },
+      "aulc_dev_brier_robust": {
+       "mean_riva_minus_baseline_favourable": 0.014033172712889619,
+       "std": 0.0,
+       "wins": 1,
+       "n": 1,
+       "paired_p": NaN
+      },
+      "aulc_dev_balanced_accuracy_worst": {
+       "mean_riva_minus_baseline_favourable": -0.00855308559618495,
+       "std": 0.0,
+       "wins": 0,
+       "n": 1,
+       "paired_p": NaN
+      }
+     }
+    },
     "bald_laplace": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.05435051758220218,
@@ -5699,6 +6515,7 @@
      }
     },
     "coreset": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.033240471889825304,
@@ -5752,6 +6569,7 @@
      }
     },
     "domain_random": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.036393052805989944,
@@ -5805,6 +6623,7 @@
      }
     },
     "eer_avg": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": 0.0,
@@ -5858,6 +6677,7 @@
      }
     },
     "entropy": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.06283290550618278,
@@ -5910,7 +6730,62 @@
       }
      }
     },
+    "epig": {
+     "reference": "riva",
+     "per_metric": {
+      "aulc_outer_balanced_accuracy_worst": {
+       "mean_riva_minus_baseline_favourable": 0.014482610884709701,
+       "std": 0.0,
+       "wins": 1,
+       "n": 1,
+       "paired_p": NaN
+      },
+      "aulc_outer_balanced_accuracy_mean": {
+       "mean_riva_minus_baseline_favourable": 0.014482610884709701,
+       "std": 0.0,
+       "wins": 1,
+       "n": 1,
+       "paired_p": NaN
+      },
+      "aulc_outer_brier_robust": {
+       "mean_riva_minus_baseline_favourable": -0.002364656425917988,
+       "std": 0.0,
+       "wins": 0,
+       "n": 1,
+       "paired_p": NaN
+      },
+      "aulc_outer_brier_mean": {
+       "mean_riva_minus_baseline_favourable": -0.002364656425917988,
+       "std": 0.0,
+       "wins": 0,
+       "n": 1,
+       "paired_p": NaN
+      },
+      "aulc_outer_auroc_mean": {
+       "mean_riva_minus_baseline_favourable": -0.0027539584637278347,
+       "std": 0.0,
+       "wins": 0,
+       "n": 1,
+       "paired_p": NaN
+      },
+      "aulc_dev_brier_robust": {
+       "mean_riva_minus_baseline_favourable": 0.010021838024027924,
+       "std": 0.0,
+       "wins": 1,
+       "n": 1,
+       "paired_p": NaN
+      },
+      "aulc_dev_balanced_accuracy_worst": {
+       "mean_riva_minus_baseline_favourable": 0.010015830990170449,
+       "std": 0.0,
+       "wins": 1,
+       "n": 1,
+       "paired_p": NaN
+      }
+     }
+    },
     "margin": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.06283290550618278,
@@ -5964,6 +6839,7 @@
      }
     },
     "random": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.0307089094670146,
@@ -6016,7 +6892,116 @@
       }
      }
     },
+    "riva_cb": {
+     "reference": "riva",
+     "per_metric": {
+      "aulc_outer_balanced_accuracy_worst": {
+       "mean_riva_minus_baseline_favourable": -0.04334283709512776,
+       "std": 0.0,
+       "wins": 0,
+       "n": 1,
+       "paired_p": NaN
+      },
+      "aulc_outer_balanced_accuracy_mean": {
+       "mean_riva_minus_baseline_favourable": -0.04334283709512776,
+       "std": 0.0,
+       "wins": 0,
+       "n": 1,
+       "paired_p": NaN
+      },
+      "aulc_outer_brier_robust": {
+       "mean_riva_minus_baseline_favourable": -0.03168258482515007,
+       "std": 0.0,
+       "wins": 0,
+       "n": 1,
+       "paired_p": NaN
+      },
+      "aulc_outer_brier_mean": {
+       "mean_riva_minus_baseline_favourable": -0.03168258482515007,
+       "std": 0.0,
+       "wins": 0,
+       "n": 1,
+       "paired_p": NaN
+      },
+      "aulc_outer_auroc_mean": {
+       "mean_riva_minus_baseline_favourable": -0.059702004970712874,
+       "std": 0.0,
+       "wins": 0,
+       "n": 1,
+       "paired_p": NaN
+      },
+      "aulc_dev_brier_robust": {
+       "mean_riva_minus_baseline_favourable": -0.018604549242319607,
+       "std": 0.0,
+       "wins": 0,
+       "n": 1,
+       "paired_p": NaN
+      },
+      "aulc_dev_balanced_accuracy_worst": {
+       "mean_riva_minus_baseline_favourable": -0.04024046687433347,
+       "std": 0.0,
+       "wins": 0,
+       "n": 1,
+       "paired_p": NaN
+      }
+     }
+    },
+    "riva_cbpi": {
+     "reference": "riva",
+     "per_metric": {
+      "aulc_outer_balanced_accuracy_worst": {
+       "mean_riva_minus_baseline_favourable": -0.0652283161583138,
+       "std": 0.02326124951282331,
+       "wins": 0,
+       "n": 10,
+       "paired_p": 9.637526819341905e-06
+      },
+      "aulc_outer_balanced_accuracy_mean": {
+       "mean_riva_minus_baseline_favourable": -0.0652283161583138,
+       "std": 0.02326124951282331,
+       "wins": 0,
+       "n": 10,
+       "paired_p": 9.637526819341905e-06
+      },
+      "aulc_outer_brier_robust": {
+       "mean_riva_minus_baseline_favourable": -0.03010965401001514,
+       "std": 0.01798775783605746,
+       "wins": 1,
+       "n": 10,
+       "paired_p": 0.0004982345921811408
+      },
+      "aulc_outer_brier_mean": {
+       "mean_riva_minus_baseline_favourable": -0.03010965401001514,
+       "std": 0.01798775783605746,
+       "wins": 1,
+       "n": 10,
+       "paired_p": 0.0004982345921811408
+      },
+      "aulc_outer_auroc_mean": {
+       "mean_riva_minus_baseline_favourable": -0.067628984603323,
+       "std": 0.024801339763935764,
+       "wins": 0,
+       "n": 10,
+       "paired_p": 1.2100188813688406e-05
+      },
+      "aulc_dev_brier_robust": {
+       "mean_riva_minus_baseline_favourable": -0.021269446527479717,
+       "std": 0.02100763437897409,
+       "wins": 2,
+       "n": 10,
+       "paired_p": 0.010801999837560352
+      },
+      "aulc_dev_balanced_accuracy_worst": {
+       "mean_riva_minus_baseline_favourable": -0.048891937892717216,
+       "std": 0.028717723217998797,
+       "wins": 0,
+       "n": 10,
+       "paired_p": 0.00044229905768258354
+      }
+     }
+    },
     "riva_lap": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.05430956494241275,
@@ -6070,6 +7055,7 @@
      }
     },
     "riva_lap_eb": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.05430956494241275,
@@ -6123,6 +7109,7 @@
      }
     },
     "riva_no_repeat": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.012151122927867842,
@@ -6175,7 +7162,62 @@
       }
      }
     },
+    "riva_pi": {
+     "reference": "riva",
+     "per_metric": {
+      "aulc_outer_balanced_accuracy_worst": {
+       "mean_riva_minus_baseline_favourable": -0.03336097269168237,
+       "std": 0.0,
+       "wins": 0,
+       "n": 1,
+       "paired_p": NaN
+      },
+      "aulc_outer_balanced_accuracy_mean": {
+       "mean_riva_minus_baseline_favourable": -0.03336097269168237,
+       "std": 0.0,
+       "wins": 0,
+       "n": 1,
+       "paired_p": NaN
+      },
+      "aulc_outer_brier_robust": {
+       "mean_riva_minus_baseline_favourable": -0.012666132757044979,
+       "std": 0.0,
+       "wins": 0,
+       "n": 1,
+       "paired_p": NaN
+      },
+      "aulc_outer_brier_mean": {
+       "mean_riva_minus_baseline_favourable": -0.012666132757044979,
+       "std": 0.0,
+       "wins": 0,
+       "n": 1,
+       "paired_p": NaN
+      },
+      "aulc_outer_auroc_mean": {
+       "mean_riva_minus_baseline_favourable": -0.043681722830668734,
+       "std": 0.0,
+       "wins": 0,
+       "n": 1,
+       "paired_p": NaN
+      },
+      "aulc_dev_brier_robust": {
+       "mean_riva_minus_baseline_favourable": 0.006636604499135529,
+       "std": 0.0,
+       "wins": 1,
+       "n": 1,
+       "paired_p": NaN
+      },
+      "aulc_dev_balanced_accuracy_worst": {
+       "mean_riva_minus_baseline_favourable": -0.015575974385936942,
+       "std": 0.0,
+       "wins": 0,
+       "n": 1,
+       "paired_p": NaN
+      }
+     }
+    },
     "riva_safe": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": 0.007921634404152033,
@@ -6229,6 +7271,7 @@
      }
     },
     "robust_eer": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": 0.0,
@@ -6781,10 +7824,44 @@
        "std": 0.021020095669193793
       }
      }
+    },
+    "riva_cbpi": {
+     "n_seeds": 10,
+     "aulc": {
+      "aulc_outer_balanced_accuracy_worst": {
+       "mean": 0.7125826575898819,
+       "std": 0.017988646903322993
+      },
+      "aulc_outer_balanced_accuracy_mean": {
+       "mean": 0.7125826575898819,
+       "std": 0.017988646903322993
+      },
+      "aulc_outer_brier_robust": {
+       "mean": 0.20872504982357273,
+       "std": 0.01222323052873084
+      },
+      "aulc_outer_brier_mean": {
+       "mean": 0.20872504982357273,
+       "std": 0.01222323052873084
+      },
+      "aulc_outer_auroc_mean": {
+       "mean": 0.7780923596604293,
+       "std": 0.014899325760292296
+      },
+      "aulc_dev_brier_robust": {
+       "mean": 0.190733430314355,
+       "std": 0.007558647860317123
+      },
+      "aulc_dev_balanced_accuracy_worst": {
+       "mean": 0.7486583922086172,
+       "std": 0.00798078997446003
+      }
+     }
     }
    },
    "paired_contrasts_vs_riva": {
     "active_lab": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.03362529045006736,
@@ -6838,6 +7915,7 @@
      }
     },
     "badge": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.01756038701902234,
@@ -6891,6 +7969,7 @@
      }
     },
     "bald_laplace": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.006385449553677813,
@@ -6944,6 +8023,7 @@
      }
     },
     "coreset": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": 0.018717075950187935,
@@ -6997,6 +8077,7 @@
      }
     },
     "domain_random": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.021866137584256918,
@@ -7050,6 +8131,7 @@
      }
     },
     "eer_avg": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": 0.0,
@@ -7103,6 +8185,7 @@
      }
     },
     "entropy": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.03362529045006736,
@@ -7156,6 +8239,7 @@
      }
     },
     "margin": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.03362529045006736,
@@ -7209,6 +8293,7 @@
      }
     },
     "random": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.021525878381479957,
@@ -7261,7 +8346,62 @@
       }
      }
     },
+    "riva_cbpi": {
+     "reference": "riva",
+     "per_metric": {
+      "aulc_outer_balanced_accuracy_worst": {
+       "mean_riva_minus_baseline_favourable": -0.039903766214746186,
+       "std": 0.05616276801627709,
+       "wins": 2,
+       "n": 10,
+       "paired_p": 0.05127018050066255
+      },
+      "aulc_outer_balanced_accuracy_mean": {
+       "mean_riva_minus_baseline_favourable": -0.039903766214746186,
+       "std": 0.05616276801627709,
+       "wins": 2,
+       "n": 10,
+       "paired_p": 0.05127018050066255
+      },
+      "aulc_outer_brier_robust": {
+       "mean_riva_minus_baseline_favourable": -0.020847088980061258,
+       "std": 0.03693668689664713,
+       "wins": 3,
+       "n": 10,
+       "paired_p": 0.10795605686108098
+      },
+      "aulc_outer_brier_mean": {
+       "mean_riva_minus_baseline_favourable": -0.020847088980061258,
+       "std": 0.03693668689664713,
+       "wins": 3,
+       "n": 10,
+       "paired_p": 0.10795605686108098
+      },
+      "aulc_outer_auroc_mean": {
+       "mean_riva_minus_baseline_favourable": -0.035003945530548176,
+       "std": 0.0594273841930785,
+       "wins": 3,
+       "n": 10,
+       "paired_p": 0.09541033480579991
+      },
+      "aulc_dev_brier_robust": {
+       "mean_riva_minus_baseline_favourable": -0.012845665434395772,
+       "std": 0.026711316331560812,
+       "wins": 4,
+       "n": 10,
+       "paired_p": 0.16264337823805036
+      },
+      "aulc_dev_balanced_accuracy_worst": {
+       "mean_riva_minus_baseline_favourable": -0.04038122292699833,
+       "std": 0.051635169241310466,
+       "wins": 3,
+       "n": 10,
+       "paired_p": 0.03539240365101972
+      }
+     }
+    },
     "riva_lap": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.022791206020814036,
@@ -7315,6 +8455,7 @@
      }
     },
     "riva_lap_eb": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.022791206020814036,
@@ -7368,6 +8509,7 @@
      }
     },
     "riva_no_repeat": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.013742097098668882,
@@ -7421,6 +8563,7 @@
      }
     },
     "riva_safe": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.007190592805946194,
@@ -7474,6 +8617,7 @@
      }
     },
     "robust_eer": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": 0.0,
@@ -7931,6 +9075,7 @@
    },
    "paired_contrasts_vs_riva": {
     "active_lab": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.05452169535311463,
@@ -7984,6 +9129,7 @@
      }
     },
     "badge": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.04829261187205884,
@@ -8037,6 +9183,7 @@
      }
     },
     "bald_laplace": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.05156322712352847,
@@ -8090,6 +9237,7 @@
      }
     },
     "coreset": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.03694852408149983,
@@ -8143,6 +9291,7 @@
      }
     },
     "domain_random": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.035904870320455286,
@@ -8196,6 +9345,7 @@
      }
     },
     "eer_avg": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": 0.0,
@@ -8249,6 +9399,7 @@
      }
     },
     "entropy": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.05452169535311463,
@@ -8302,6 +9453,7 @@
      }
     },
     "margin": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.05452169535311463,
@@ -8355,6 +9507,7 @@
      }
     },
     "random": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.03666502514508303,
@@ -8408,6 +9561,7 @@
      }
     },
     "riva_no_repeat": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.019238656575434943,
@@ -8461,6 +9615,7 @@
      }
     },
     "robust_eer": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": 0.0,
@@ -8918,6 +10073,7 @@
    },
    "paired_contrasts_vs_riva": {
     "active_lab": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.022978584413505133,
@@ -8971,6 +10127,7 @@
      }
     },
     "badge": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.021585026716711354,
@@ -9024,6 +10181,7 @@
      }
     },
     "bald_laplace": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.033594572795654296,
@@ -9077,6 +10235,7 @@
      }
     },
     "coreset": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.03736303988955928,
@@ -9130,6 +10289,7 @@
      }
     },
     "domain_random": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.011508243865788758,
@@ -9183,6 +10343,7 @@
      }
     },
     "eer_avg": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": 0.0,
@@ -9236,6 +10397,7 @@
      }
     },
     "entropy": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.022978584413505133,
@@ -9289,6 +10451,7 @@
      }
     },
     "margin": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.022978584413505133,
@@ -9342,6 +10505,7 @@
      }
     },
     "random": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.016859989242631556,
@@ -9395,6 +10559,7 @@
      }
     },
     "riva_no_repeat": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.009108532926582046,
@@ -9448,6 +10613,7 @@
      }
     },
     "robust_eer": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": 0.0,
@@ -10000,10 +11166,44 @@
        "std": 0.041070921437498235
       }
      }
+    },
+    "riva_cbpi": {
+     "n_seeds": 10,
+     "aulc": {
+      "aulc_outer_balanced_accuracy_worst": {
+       "mean": 0.6705146502686545,
+       "std": 0.03381853856372904
+      },
+      "aulc_outer_balanced_accuracy_mean": {
+       "mean": 0.70475003842782,
+       "std": 0.028022985165554962
+      },
+      "aulc_outer_brier_robust": {
+       "mean": 0.179567979885464,
+       "std": 0.020228699688994687
+      },
+      "aulc_outer_brier_mean": {
+       "mean": 0.1557020330823367,
+       "std": 0.013978766948994855
+      },
+      "aulc_outer_auroc_mean": {
+       "mean": 0.8823226651983458,
+       "std": 0.012808572435245654
+      },
+      "aulc_dev_brier_robust": {
+       "mean": 0.2453844787203206,
+       "std": 0.04271885693534854
+      },
+      "aulc_dev_balanced_accuracy_worst": {
+       "mean": 0.6900109323605879,
+       "std": 0.047703822595824175
+      }
+     }
     }
    },
    "paired_contrasts_vs_riva": {
     "active_lab": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.09657850072220721,
@@ -10057,6 +11257,7 @@
      }
     },
     "badge": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.0751889820784131,
@@ -10110,6 +11311,7 @@
      }
     },
     "bald_laplace": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.08042886690578792,
@@ -10163,6 +11365,7 @@
      }
     },
     "coreset": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.07613575444528138,
@@ -10216,6 +11419,7 @@
      }
     },
     "domain_random": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.023822323465645202,
@@ -10269,6 +11473,7 @@
      }
     },
     "eer_avg": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.00772572538257994,
@@ -10322,6 +11527,7 @@
      }
     },
     "entropy": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.09657850072220721,
@@ -10375,6 +11581,7 @@
      }
     },
     "margin": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.09657850072220721,
@@ -10428,6 +11635,7 @@
      }
     },
     "random": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.04096102552695813,
@@ -10480,7 +11688,62 @@
       }
      }
     },
+    "riva_cbpi": {
+     "reference": "riva",
+     "per_metric": {
+      "aulc_outer_balanced_accuracy_worst": {
+       "mean_riva_minus_baseline_favourable": -0.06976264686162648,
+       "std": 0.04074587194705479,
+       "wins": 0,
+       "n": 10,
+       "paired_p": 0.00042500986324152737
+      },
+      "aulc_outer_balanced_accuracy_mean": {
+       "mean_riva_minus_baseline_favourable": -0.050254137946210906,
+       "std": 0.03742881059902485,
+       "wins": 0,
+       "n": 10,
+       "paired_p": 0.002155579891394944
+      },
+      "aulc_outer_brier_robust": {
+       "mean_riva_minus_baseline_favourable": -0.03819099226299054,
+       "std": 0.023616931771093547,
+       "wins": 0,
+       "n": 10,
+       "paired_p": 0.0006333122415587069
+      },
+      "aulc_outer_brier_mean": {
+       "mean_riva_minus_baseline_favourable": -0.028125958176688837,
+       "std": 0.01769365404868485,
+       "wins": 0,
+       "n": 10,
+       "paired_p": 0.0007124830678465071
+      },
+      "aulc_outer_auroc_mean": {
+       "mean_riva_minus_baseline_favourable": -0.07624955265972308,
+       "std": 0.03435443196109983,
+       "wins": 0,
+       "n": 10,
+       "paired_p": 6.195876295579977e-05
+      },
+      "aulc_dev_brier_robust": {
+       "mean_riva_minus_baseline_favourable": 0.021368324079052245,
+       "std": 0.05710961569394481,
+       "wins": 7,
+       "n": 10,
+       "paired_p": 0.26703771919093744
+      },
+      "aulc_dev_balanced_accuracy_worst": {
+       "mean_riva_minus_baseline_favourable": -0.01458168486116379,
+       "std": 0.07281353195458329,
+       "wins": 4,
+       "n": 10,
+       "paired_p": 0.5423064368233568
+      }
+     }
+    },
     "riva_lap": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.031686439403952084,
@@ -10534,6 +11797,7 @@
      }
     },
     "riva_lap_eb": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.031686439403952084,
@@ -10587,6 +11851,7 @@
      }
     },
     "riva_no_repeat": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.039291337924255786,
@@ -10640,6 +11905,7 @@
      }
     },
     "riva_safe": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.0065951483446856415,
@@ -10693,6 +11959,7 @@
      }
     },
     "robust_eer": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": 0.0040622596456276975,
@@ -11245,10 +12512,44 @@
        "std": 0.016505934118435282
       }
      }
+    },
+    "riva_cbpi": {
+     "n_seeds": 10,
+     "aulc": {
+      "aulc_outer_balanced_accuracy_worst": {
+       "mean": 0.7485741717987824,
+       "std": 0.02311177738655699
+      },
+      "aulc_outer_balanced_accuracy_mean": {
+       "mean": 0.7485741717987824,
+       "std": 0.02311177738655699
+      },
+      "aulc_outer_brier_robust": {
+       "mean": 0.18555536618958404,
+       "std": 0.01642835738545486
+      },
+      "aulc_outer_brier_mean": {
+       "mean": 0.18555536618958404,
+       "std": 0.01642835738545486
+      },
+      "aulc_outer_auroc_mean": {
+       "mean": 0.8273355467228333,
+       "std": 0.022236398157372852
+      },
+      "aulc_dev_brier_robust": {
+       "mean": 0.1894610072140108,
+       "std": 0.012422651367656024
+      },
+      "aulc_dev_balanced_accuracy_worst": {
+       "mean": 0.7424696467572378,
+       "std": 0.017215836564922826
+      }
+     }
     }
    },
    "paired_contrasts_vs_riva": {
     "active_lab": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.06651439828859727,
@@ -11302,6 +12603,7 @@
      }
     },
     "badge": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.047501314709327766,
@@ -11355,6 +12657,7 @@
      }
     },
     "bald_laplace": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.065884014097571,
@@ -11408,6 +12711,7 @@
      }
     },
     "coreset": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.04686789489013825,
@@ -11461,6 +12765,7 @@
      }
     },
     "domain_random": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.05704785204904239,
@@ -11514,6 +12819,7 @@
      }
     },
     "eer_avg": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": 0.0,
@@ -11567,6 +12873,7 @@
      }
     },
     "entropy": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.06651439828859727,
@@ -11620,6 +12927,7 @@
      }
     },
     "margin": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.06651439828859727,
@@ -11673,6 +12981,7 @@
      }
     },
     "random": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.05001368877890883,
@@ -11725,7 +13034,62 @@
       }
      }
     },
+    "riva_cbpi": {
+     "reference": "riva",
+     "per_metric": {
+      "aulc_outer_balanced_accuracy_worst": {
+       "mean_riva_minus_baseline_favourable": -0.06112856907360683,
+       "std": 0.020765956315441814,
+       "wins": 0,
+       "n": 10,
+       "paired_p": 6.473757128786224e-06
+      },
+      "aulc_outer_balanced_accuracy_mean": {
+       "mean_riva_minus_baseline_favourable": -0.06112856907360683,
+       "std": 0.020765956315441814,
+       "wins": 0,
+       "n": 10,
+       "paired_p": 6.473757128786224e-06
+      },
+      "aulc_outer_brier_robust": {
+       "mean_riva_minus_baseline_favourable": -0.030067755904275982,
+       "std": 0.016069800657770295,
+       "wins": 0,
+       "n": 10,
+       "paired_p": 0.000224340749150013
+      },
+      "aulc_outer_brier_mean": {
+       "mean_riva_minus_baseline_favourable": -0.030067755904275982,
+       "std": 0.016069800657770295,
+       "wins": 0,
+       "n": 10,
+       "paired_p": 0.000224340749150013
+      },
+      "aulc_outer_auroc_mean": {
+       "mean_riva_minus_baseline_favourable": -0.06681873296134233,
+       "std": 0.028798918018255775,
+       "wins": 0,
+       "n": 10,
+       "paired_p": 4.387392653935795e-05
+      },
+      "aulc_dev_brier_robust": {
+       "mean_riva_minus_baseline_favourable": -0.02352178951181443,
+       "std": 0.02032007847208871,
+       "wins": 1,
+       "n": 10,
+       "paired_p": 0.005231141792153357
+      },
+      "aulc_dev_balanced_accuracy_worst": {
+       "mean_riva_minus_baseline_favourable": -0.054817270655034556,
+       "std": 0.026820156016740003,
+       "wins": 0,
+       "n": 10,
+       "paired_p": 0.00011631649166032109
+      }
+     }
+    },
     "riva_lap": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.046938938875711864,
@@ -11779,6 +13143,7 @@
      }
     },
     "riva_lap_eb": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.046938938875711864,
@@ -11832,6 +13197,7 @@
      }
     },
     "riva_no_repeat": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.02248502365076067,
@@ -11885,6 +13251,7 @@
      }
     },
     "riva_safe": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": -0.0034895147608568376,
@@ -11938,6 +13305,7 @@
      }
     },
     "robust_eer": {
+     "reference": "riva",
      "per_metric": {
       "aulc_outer_balanced_accuracy_worst": {
        "mean_riva_minus_baseline_favourable": 0.0,
@@ -25471,7 +26839,7 @@
   "totals": {
    "certified_steps": 0,
    "fallback_steps": 55052,
-   "n_diagnostics": 144,
+   "n_diagnostics": 158,
    "n_with_certified_steps": 0,
    "riva_fallback_steps": 26926
   },
@@ -25636,6 +27004,38 @@
     "n_declared_bounds": 555120,
     "mean_negative_hessian_fraction": 0.0
    },
+   "camelyon17__dinov2__riva_cb": {
+    "certified_steps": 0,
+    "fallback_steps": 0,
+    "eps": [
+     2.0564422578623116,
+     1.6790780724198704,
+     1.6790780724198704
+    ],
+    "clusters": [
+     2,
+     3,
+     3
+    ],
+    "n_declared_bounds": 555120,
+    "mean_negative_hessian_fraction": 0.0
+   },
+   "camelyon17__dinov2__riva_cbpi": {
+    "certified_steps": 0,
+    "fallback_steps": 0,
+    "eps": [
+     2.0564422578623116,
+     1.6790780724198704,
+     1.6790780724198704
+    ],
+    "clusters": [
+     2,
+     3,
+     3
+    ],
+    "n_declared_bounds": 555120,
+    "mean_negative_hessian_fraction": 0.0
+   },
    "camelyon17__dinov2__riva_lap": {
     "certified_steps": 0,
     "fallback_steps": 0,
@@ -25669,6 +27069,22 @@
     "mean_negative_hessian_fraction": 0.0
    },
    "camelyon17__dinov2__riva_no_repeat": {
+    "certified_steps": 0,
+    "fallback_steps": 0,
+    "eps": [
+     2.0564422578623116,
+     1.6790780724198704,
+     1.6790780724198704
+    ],
+    "clusters": [
+     2,
+     3,
+     3
+    ],
+    "n_declared_bounds": 555120,
+    "mean_negative_hessian_fraction": 0.0
+   },
+   "camelyon17__dinov2__riva_pi": {
     "certified_steps": 0,
     "fallback_steps": 0,
     "eps": [
@@ -25863,6 +27279,22 @@
    "camelyon17__phikon__riva": {
     "certified_steps": 0,
     "fallback_steps": 3890,
+    "eps": [
+     2.0564422578623116,
+     1.6790780724198704,
+     1.6790780724198704
+    ],
+    "clusters": [
+     2,
+     3,
+     3
+    ],
+    "n_declared_bounds": 555120,
+    "mean_negative_hessian_fraction": 0.0
+   },
+   "camelyon17__phikon__riva_cbpi": {
+    "certified_steps": 0,
+    "fallback_steps": 0,
     "eps": [
      2.0564422578623116,
      1.6790780724198704,
@@ -26103,6 +27535,22 @@
    "camelyon17_expanded__dinov2__riva": {
     "certified_steps": 0,
     "fallback_steps": 4960,
+    "eps": [
+     2.0564422578623116,
+     1.6790780724198704,
+     1.6790780724198704
+    ],
+    "clusters": [
+     2,
+     3,
+     3
+    ],
+    "n_declared_bounds": 555120,
+    "mean_negative_hessian_fraction": 0.0
+   },
+   "camelyon17_expanded__dinov2__riva_cbpi": {
+    "certified_steps": 0,
+    "fallback_steps": 0,
     "eps": [
      2.0564422578623116,
      1.6790780724198704,
@@ -26604,6 +28052,18 @@
     "n_declared_bounds": 82240,
     "mean_negative_hessian_fraction": 0.0
    },
+   "mhist__dinov2__riva_cbpi": {
+    "certified_steps": 0,
+    "fallback_steps": 0,
+    "eps": [
+     0.13133390163306763
+    ],
+    "clusters": [
+     435
+    ],
+    "n_declared_bounds": 82240,
+    "mean_negative_hessian_fraction": 0.0
+   },
    "mhist__dinov2__riva_lap": {
     "certified_steps": 0,
     "fallback_steps": 0,
@@ -26784,6 +28244,18 @@
     "n_declared_bounds": 82240,
     "mean_negative_hessian_fraction": 0.0
    },
+   "mhist__phikon__riva_cbpi": {
+    "certified_steps": 0,
+    "fallback_steps": 0,
+    "eps": [
+     0.13133390163306763
+    ],
+    "clusters": [
+     435
+    ],
+    "n_declared_bounds": 82240,
+    "mean_negative_hessian_fraction": 0.0
+   },
    "mhist__phikon__riva_lap": {
     "certified_steps": 0,
     "fallback_steps": 0,
@@ -26868,6 +28340,18 @@
     "n_declared_bounds": 82240,
     "mean_negative_hessian_fraction": null
    },
+   "pcam__dinov2__bait": {
+    "certified_steps": 0,
+    "fallback_steps": 0,
+    "eps": [
+     0.07072547050580606
+    ],
+    "clusters": [
+     1500
+    ],
+    "n_declared_bounds": 82240,
+    "mean_negative_hessian_fraction": null
+   },
    "pcam__dinov2__bald_laplace": {
     "certified_steps": 0,
     "fallback_steps": 0,
@@ -26928,6 +28412,18 @@
     "n_declared_bounds": 82240,
     "mean_negative_hessian_fraction": null
    },
+   "pcam__dinov2__epig": {
+    "certified_steps": 0,
+    "fallback_steps": 0,
+    "eps": [
+     0.07072547050580606
+    ],
+    "clusters": [
+     1500
+    ],
+    "n_declared_bounds": 82240,
+    "mean_negative_hessian_fraction": null
+   },
    "pcam__dinov2__margin": {
     "certified_steps": 0,
     "fallback_steps": 0,
@@ -26964,6 +28460,30 @@
     "n_declared_bounds": 82240,
     "mean_negative_hessian_fraction": 0.0
    },
+   "pcam__dinov2__riva_cb": {
+    "certified_steps": 0,
+    "fallback_steps": 0,
+    "eps": [
+     0.07072547050580606
+    ],
+    "clusters": [
+     1500
+    ],
+    "n_declared_bounds": 82240,
+    "mean_negative_hessian_fraction": 0.0
+   },
+   "pcam__dinov2__riva_cbpi": {
+    "certified_steps": 0,
+    "fallback_steps": 0,
+    "eps": [
+     0.07072547050580606
+    ],
+    "clusters": [
+     1500
+    ],
+    "n_declared_bounds": 82240,
+    "mean_negative_hessian_fraction": 0.0
+   },
    "pcam__dinov2__riva_lap": {
     "certified_steps": 0,
     "fallback_steps": 0,
@@ -26989,6 +28509,18 @@
     "mean_negative_hessian_fraction": 0.0
    },
    "pcam__dinov2__riva_no_repeat": {
+    "certified_steps": 0,
+    "fallback_steps": 0,
+    "eps": [
+     0.07072547050580606
+    ],
+    "clusters": [
+     1500
+    ],
+    "n_declared_bounds": 82240,
+    "mean_negative_hessian_fraction": 0.0
+   },
+   "pcam__dinov2__riva_pi": {
     "certified_steps": 0,
     "fallback_steps": 0,
     "eps": [
@@ -27135,6 +28667,18 @@
    "pcam__phikon__riva": {
     "certified_steps": 0,
     "fallback_steps": 1450,
+    "eps": [
+     0.07072547050580606
+    ],
+    "clusters": [
+     1500
+    ],
+    "n_declared_bounds": 82240,
+    "mean_negative_hessian_fraction": 0.0
+   },
+   "pcam__phikon__riva_cbpi": {
+    "certified_steps": 0,
+    "fallback_steps": 0,
     "eps": [
      0.07072547050580606
     ],
@@ -27315,6 +28859,18 @@
    "pcam_expanded__dinov2__riva": {
     "certified_steps": 0,
     "fallback_steps": 1450,
+    "eps": [
+     0.05001045979726463
+    ],
+    "clusters": [
+     3000
+    ],
+    "n_declared_bounds": 82240,
+    "mean_negative_hessian_fraction": 0.0
+   },
+   "pcam_expanded__dinov2__riva_cbpi": {
+    "certified_steps": 0,
+    "fallback_steps": 0,
     "eps": [
      0.05001045979726463
     ],

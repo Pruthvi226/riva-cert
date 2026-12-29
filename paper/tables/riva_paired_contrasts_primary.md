@@ -28,6 +28,8 @@
 | acquisition | CAMELYON17 / PHIKON | RIVA-L (Laplace branch) | Outer robust Brier | 0.0204 | 0.0500 | 7 | 10 | 0.229 | 0.2021 | 0.2225 |
 | acquisition | CAMELYON17 / PHIKON | RIVA-L + EB cert | Outer worst BAcc | 0.0278 | 0.0550 | 7 | 10 | 0.145 | 0.5895 | 0.5618 |
 | acquisition | CAMELYON17 / PHIKON | RIVA-L + EB cert | Outer robust Brier | 0.0204 | 0.0500 | 7 | 10 | 0.229 | 0.2021 | 0.2225 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-CBPI (balanced posterior risk) | Outer worst BAcc | 0.0389 | 0.0725 | 7 | 10 | 0.124 | 0.5895 | 0.5507 |
+| acquisition | CAMELYON17 / PHIKON | RIVA-CBPI (balanced posterior risk) | Outer robust Brier | 0.0280 | 0.0420 | 8 | 10 | 0.064 | 0.2021 | 0.2301 |
 | acquisition | CAMELYON17 / DINOv2 | Random | Outer worst BAcc | -0.0238 | 0.0425 | 3 | 10 | 0.110 | 0.6371 | 0.6610 |
 | acquisition | CAMELYON17 / DINOv2 | Random | Outer robust Brier | -0.0108 | 0.0209 | 4 | 10 | 0.137 | 0.1907 | 0.1800 |
 | acquisition | CAMELYON17 / DINOv2 | Domain random | Outer worst BAcc | -0.0187 | 0.0734 | 3 | 10 | 0.442 | 0.6371 | 0.6558 |
@@ -56,6 +58,12 @@
 | acquisition | CAMELYON17 / DINOv2 | RIVA-L (Laplace branch) | Outer robust Brier | -0.0044 | 0.0260 | 4 | 10 | 0.607 | 0.1907 | 0.1864 |
 | acquisition | CAMELYON17 / DINOv2 | RIVA-L + EB cert | Outer worst BAcc | -0.0057 | 0.0414 | 6 | 10 | 0.673 | 0.6371 | 0.6429 |
 | acquisition | CAMELYON17 / DINOv2 | RIVA-L + EB cert | Outer robust Brier | -0.0044 | 0.0260 | 4 | 10 | 0.607 | 0.1907 | 0.1864 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-CB (balanced risk) | Outer worst BAcc | 0.0305 | 0.0000 | 1 | 1 | NA | 0.6371 | 0.6412 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-CB (balanced risk) | Outer robust Brier | 0.0088 | 0.0000 | 1 | 1 | NA | 0.1907 | 0.1871 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-PI (posterior risk) | Outer worst BAcc | 0.0053 | 0.0000 | 1 | 1 | NA | 0.6371 | 0.6663 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-PI (posterior risk) | Outer robust Brier | 0.0033 | 0.0000 | 1 | 1 | NA | 0.1907 | 0.1816 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-CBPI (balanced posterior risk) | Outer worst BAcc | -0.0409 | 0.0605 | 2 | 10 | 0.061 | 0.6371 | 0.6780 |
+| acquisition | CAMELYON17 / DINOv2 | RIVA-CBPI (balanced posterior risk) | Outer robust Brier | -0.0224 | 0.0312 | 1 | 10 | 0.050 | 0.1907 | 0.1684 |
 | acquisition | MHIST / PHIKON | Random | Outer worst BAcc | -0.0325 | 0.0489 | 3 | 10 | 0.065 | 0.5027 | 0.5352 |
 | acquisition | MHIST / PHIKON | Random | Outer robust Brier | -0.0260 | 0.0295 | 3 | 10 | 0.021 | 0.2748 | 0.2488 |
 | acquisition | MHIST / PHIKON | Domain random | Outer worst BAcc | -0.0210 | 0.0329 | 3 | 10 | 0.075 | 0.5027 | 0.5236 |
@@ -84,6 +92,8 @@
 | acquisition | MHIST / PHIKON | RIVA-L (Laplace branch) | Outer robust Brier | -0.0049 | 0.0092 | 3 | 10 | 0.126 | 0.2748 | 0.2699 |
 | acquisition | MHIST / PHIKON | RIVA-L + EB cert | Outer worst BAcc | -0.0071 | 0.0117 | 2 | 10 | 0.087 | 0.5027 | 0.5098 |
 | acquisition | MHIST / PHIKON | RIVA-L + EB cert | Outer robust Brier | -0.0049 | 0.0092 | 3 | 10 | 0.126 | 0.2748 | 0.2699 |
+| acquisition | MHIST / PHIKON | RIVA-CBPI (balanced posterior risk) | Outer worst BAcc | -0.0045 | 0.0275 | 4 | 10 | 0.614 | 0.5027 | 0.5072 |
+| acquisition | MHIST / PHIKON | RIVA-CBPI (balanced posterior risk) | Outer robust Brier | 0.0100 | 0.0237 | 5 | 10 | 0.218 | 0.2748 | 0.2848 |
 | acquisition | MHIST / DINOv2 | Random | Outer worst BAcc | -0.0313 | 0.0567 | 1 | 10 | 0.115 | 0.6239 | 0.6552 |
 | acquisition | MHIST / DINOv2 | Random | Outer robust Brier | -0.0128 | 0.0337 | 2 | 10 | 0.262 | 0.2243 | 0.2115 |
 | acquisition | MHIST / DINOv2 | Domain random | Outer worst BAcc | -0.0350 | 0.0682 | 4 | 10 | 0.139 | 0.6239 | 0.6589 |
@@ -112,6 +122,8 @@
 | acquisition | MHIST / DINOv2 | RIVA-L (Laplace branch) | Outer robust Brier | -0.0158 | 0.0210 | 3 | 10 | 0.041 | 0.2243 | 0.2085 |
 | acquisition | MHIST / DINOv2 | RIVA-L + EB cert | Outer worst BAcc | -0.0237 | 0.0353 | 1 | 10 | 0.063 | 0.6239 | 0.6476 |
 | acquisition | MHIST / DINOv2 | RIVA-L + EB cert | Outer robust Brier | -0.0158 | 0.0210 | 3 | 10 | 0.041 | 0.2243 | 0.2085 |
+| acquisition | MHIST / DINOv2 | RIVA-CBPI (balanced posterior risk) | Outer worst BAcc | -0.0502 | 0.0515 | 3 | 10 | 0.013 | 0.6239 | 0.6741 |
+| acquisition | MHIST / DINOv2 | RIVA-CBPI (balanced posterior risk) | Outer robust Brier | -0.0079 | 0.0142 | 2 | 10 | 0.114 | 0.2243 | 0.2164 |
 | acquisition | PCam / DINOv2 | Random | Outer worst BAcc | -0.0307 | 0.0221 | 1 | 10 | 0.002 | 0.6876 | 0.7183 |
 | acquisition | PCam / DINOv2 | Random | Outer robust Brier | -0.0171 | 0.0160 | 1 | 10 | 0.008 | 0.2133 | 0.1961 |
 | acquisition | PCam / DINOv2 | Domain random | Outer worst BAcc | -0.0364 | 0.0214 | 0 | 10 | 0.000 | 0.6876 | 0.7240 |
@@ -140,6 +152,16 @@
 | acquisition | PCam / DINOv2 | RIVA-L (Laplace branch) | Outer robust Brier | -0.0298 | 0.0163 | 0 | 10 | 0.000 | 0.2133 | 0.1835 |
 | acquisition | PCam / DINOv2 | RIVA-L + EB cert | Outer worst BAcc | -0.0543 | 0.0230 | 0 | 10 | 0.000 | 0.6876 | 0.7419 |
 | acquisition | PCam / DINOv2 | RIVA-L + EB cert | Outer robust Brier | -0.0298 | 0.0163 | 0 | 10 | 0.000 | 0.2133 | 0.1835 |
+| acquisition | PCam / DINOv2 | BAIT (V-optimal) | Outer worst BAcc | -0.0019 | 0.0000 | 0 | 1 | NA | 0.6876 | 0.7171 |
+| acquisition | PCam / DINOv2 | BAIT (V-optimal) | Outer robust Brier | 0.0050 | 0.0000 | 1 | 1 | NA | 0.2133 | 0.2080 |
+| acquisition | PCam / DINOv2 | EPIG | Outer worst BAcc | 0.0145 | 0.0000 | 1 | 1 | NA | 0.6876 | 0.7007 |
+| acquisition | PCam / DINOv2 | EPIG | Outer robust Brier | -0.0024 | 0.0000 | 0 | 1 | NA | 0.2133 | 0.2006 |
+| acquisition | PCam / DINOv2 | RIVA-CB (balanced risk) | Outer worst BAcc | -0.0433 | 0.0000 | 0 | 1 | NA | 0.6876 | 0.7585 |
+| acquisition | PCam / DINOv2 | RIVA-CB (balanced risk) | Outer robust Brier | -0.0317 | 0.0000 | 0 | 1 | NA | 0.2133 | 0.1713 |
+| acquisition | PCam / DINOv2 | RIVA-PI (posterior risk) | Outer worst BAcc | -0.0334 | 0.0000 | 0 | 1 | NA | 0.6876 | 0.7485 |
+| acquisition | PCam / DINOv2 | RIVA-PI (posterior risk) | Outer robust Brier | -0.0127 | 0.0000 | 0 | 1 | NA | 0.2133 | 0.1903 |
+| acquisition | PCam / DINOv2 | RIVA-CBPI (balanced posterior risk) | Outer worst BAcc | -0.0652 | 0.0233 | 0 | 10 | 0.000 | 0.6876 | 0.7528 |
+| acquisition | PCam / DINOv2 | RIVA-CBPI (balanced posterior risk) | Outer robust Brier | -0.0301 | 0.0180 | 1 | 10 | 0.000 | 0.2133 | 0.1832 |
 | acquisition | PCam / PHIKON | Random | Outer worst BAcc | -0.0215 | 0.0489 | 4 | 10 | 0.197 | 0.6727 | 0.6942 |
 | acquisition | PCam / PHIKON | Random | Outer robust Brier | -0.0207 | 0.0324 | 2 | 10 | 0.075 | 0.2296 | 0.2089 |
 | acquisition | PCam / PHIKON | Domain random | Outer worst BAcc | -0.0219 | 0.0481 | 3 | 10 | 0.184 | 0.6727 | 0.6945 |
@@ -168,6 +190,8 @@
 | acquisition | PCam / PHIKON | RIVA-L (Laplace branch) | Outer robust Brier | -0.0183 | 0.0257 | 3 | 10 | 0.051 | 0.2296 | 0.2113 |
 | acquisition | PCam / PHIKON | RIVA-L + EB cert | Outer worst BAcc | -0.0228 | 0.0327 | 3 | 10 | 0.055 | 0.6727 | 0.6955 |
 | acquisition | PCam / PHIKON | RIVA-L + EB cert | Outer robust Brier | -0.0183 | 0.0257 | 3 | 10 | 0.051 | 0.2296 | 0.2113 |
+| acquisition | PCam / PHIKON | RIVA-CBPI (balanced posterior risk) | Outer worst BAcc | -0.0399 | 0.0562 | 2 | 10 | 0.051 | 0.6727 | 0.7126 |
+| acquisition | PCam / PHIKON | RIVA-CBPI (balanced posterior risk) | Outer robust Brier | -0.0208 | 0.0369 | 3 | 10 | 0.108 | 0.2296 | 0.2087 |
 | acquisition | CIFAR-10N / DINOv2 | Random | Outer worst BAcc | -0.0367 | 0.0353 | 0 | 10 | 0.009 | 0.9095 | 0.9461 |
 | acquisition | CIFAR-10N / DINOv2 | Random | Outer robust Brier | -0.0277 | 0.0133 | 0 | 10 | 0.000 | 0.0694 | 0.0417 |
 | acquisition | CIFAR-10N / DINOv2 | Domain random | Outer worst BAcc | -0.0359 | 0.0349 | 0 | 10 | 0.010 | 0.9095 | 0.9454 |
@@ -240,6 +264,8 @@
 | acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-L (Laplace branch) | Outer robust Brier | -0.0179 | 0.0195 | 3 | 10 | 0.017 | 0.2178 | 0.1999 |
 | acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-L + EB cert | Outer worst BAcc | -0.0317 | 0.0318 | 1 | 10 | 0.012 | 0.6008 | 0.6324 |
 | acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-L + EB cert | Outer robust Brier | -0.0179 | 0.0195 | 3 | 10 | 0.017 | 0.2178 | 0.1999 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-CBPI (balanced posterior risk) | Outer worst BAcc | -0.0698 | 0.0407 | 0 | 10 | 0.000 | 0.6008 | 0.6705 |
+| acquisition | CAMELYON17 (expanded) / DINOv2 | RIVA-CBPI (balanced posterior risk) | Outer robust Brier | -0.0382 | 0.0236 | 0 | 10 | 0.001 | 0.2178 | 0.1796 |
 | acquisition | PCam (expanded) / DINOv2 | Random | Outer worst BAcc | -0.0500 | 0.0335 | 0 | 10 | 0.001 | 0.6874 | 0.7375 |
 | acquisition | PCam (expanded) / DINOv2 | Random | Outer robust Brier | -0.0295 | 0.0227 | 0 | 10 | 0.003 | 0.2156 | 0.1861 |
 | acquisition | PCam (expanded) / DINOv2 | Domain random | Outer worst BAcc | -0.0570 | 0.0238 | 0 | 10 | 0.000 | 0.6874 | 0.7445 |
@@ -268,6 +294,8 @@
 | acquisition | PCam (expanded) / DINOv2 | RIVA-L (Laplace branch) | Outer robust Brier | -0.0262 | 0.0166 | 0 | 10 | 0.001 | 0.2156 | 0.1895 |
 | acquisition | PCam (expanded) / DINOv2 | RIVA-L + EB cert | Outer worst BAcc | -0.0469 | 0.0221 | 0 | 10 | 0.000 | 0.6874 | 0.7344 |
 | acquisition | PCam (expanded) / DINOv2 | RIVA-L + EB cert | Outer robust Brier | -0.0262 | 0.0166 | 0 | 10 | 0.001 | 0.2156 | 0.1895 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-CBPI (balanced posterior risk) | Outer worst BAcc | -0.0611 | 0.0208 | 0 | 10 | 0.000 | 0.6874 | 0.7486 |
+| acquisition | PCam (expanded) / DINOv2 | RIVA-CBPI (balanced posterior risk) | Outer robust Brier | -0.0301 | 0.0161 | 0 | 10 | 0.000 | 0.2156 | 0.1856 |
 | dl_mlp | CAMELYON17 / PHIKON | Random | Outer worst BAcc | 0.0195 | 0.0466 | 6 | 10 | 0.219 | 0.5500 | 0.5305 |
 | dl_mlp | CAMELYON17 / PHIKON | Random | Outer robust Brier | -0.0117 | 0.0643 | 3 | 10 | 0.578 | 0.3512 | 0.3394 |
 | dl_mlp | CAMELYON17 / PHIKON | Domain random | Outer worst BAcc | -0.0007 | 0.0799 | 6 | 10 | 0.979 | 0.5500 | 0.5506 |

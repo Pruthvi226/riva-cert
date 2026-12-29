@@ -89,3 +89,12 @@ The 5 December reviews below refer to the artifacts available on that date. [Cur
 | Joint switch-sensitive bound combining paired differences and baseline gaps | Proven on simultaneous rectangular and paired events | PROOFS.md and audit tests |
 | Paired audit can improve sensitivity with strongly correlated cluster losses and fail under domain switching | Historical synthetic report, artifact unavailable in this session | Expected at artifacts/paired_audit/seed42_joint.json |
 | Real acquisition performance or practical audit power | Unevaluated | BLOCKERS.md |
+
+## RIVA Phase 2 · posterior-balanced risk acquisition · 29 December 2026 UTC
+
+| Claim | Status | Evidence |
+|---|---|---|
+| RIVA-L's pathology deficit tracks repeated/reference spending and weak positive discovery | Measured | Repeat cost share 0.460 (Entropy 0.052, BADGE 0.000), unique-item rate 0.529 (0.948-1.000), selected positive rate 0.352 (0.450-0.471); AULC correlates with unique rate (Spearman +0.30) and selected positive rate (+0.40), n = 1,167. [Counterfactual evidence](evidence/riva_counterfactual.json) |
+| RIVA-CBPI (class-balanced risk + Laplace-posterior-integrated risk on the RIVA-L base) improves over Original RIVA and RIVA-L | Verified | +0.0366 worst-balanced-accuracy AULC over Original RIVA (95% CI [+0.0239, +0.0493], p = 1.73e-07, 62/80) and +0.0160 over RIVA-L (CI [+0.0074, +0.0246], p = 3.76e-04, 56/80) across 8 settings x 10 seeds. [Phase 2 report](RIVA_PHASE2.md) · [Table](../paper/tables/riva_cbpi_contrasts.csv) |
+| RIVA-CBPI achieves predictive superiority over the strongest baselines | Unsupported | Tied with Entropy/Active lab (-0.0079, p = 0.112, 34/80 wins) and BADGE (-0.0035, p = 0.536, 44/80); first in 3/8 settings and at or above the best non-RIVA baseline in 3/8; mean rank 5.5/16. [Phase 2 report](RIVA_PHASE2.md) |
+| Original RIVA and RIVA-L remain unchanged | Verified | New variants are separate method ids; original and RIVA-L result files were not overwritten. [Phase 2 report](RIVA_PHASE2.md) |

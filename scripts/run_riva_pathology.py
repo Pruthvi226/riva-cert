@@ -1000,6 +1000,101 @@ def _eb_certificate_lcb(lam, dev_groups, w_current, branch_weights, log_term_eb)
     return float(_rho(np.asarray(r0_lcb), lam) - worst_ucb)
 
 
+def _balanced_weights(y):
+    y = np.asarray(y, dtype=int)
+    pos = y == 1
+    n1 = int(pos.sum())
+    n0 = int(len(y) - n1)
+    w = np.empty(len(y), dtype=float)
+    if n1 > 0 and n0 > 0:
+        w[pos] = 0.5 / n1
+        w[~pos] = 0.5 / n0
+    else:
+        w[:] = 1.0 / max(len(y), 1)
+    return w
+
+
+def _risk_vector_balanced(w, dev_groups):
+    out = []
+    for g in dev_groups:
+        probs = _softmax2(g["x"] @ w)
+        loss = np.square(probs - g["onehot"]).sum(axis=1) / 2.0
+        out.append(float(np.sum(_balanced_weights(g["y"]) * loss)))
+    return np.array(out)
+
+
+_GH_NODES, _GH_WEIGHTS = np.polynomial.hermite.hermgauss(5)
+_GH_NODES = np.sqrt(2.0) * _GH_NODES
+_GH_WEIGHTS = _GH_WEIGHTS / np.sqrt(np.pi)
+
+
+def _posterior_risk_vector(dev_groups, delta, evecs, clipped, balanced=False):
+    out = []
+    for g in dev_groups:
+        proj = g["x"] @ evecs
+        var = np.sum((proj ** 2) / clipped[None, :], axis=1)
+        z_mu = g["x"] @ delta
+        z = z_mu[:, None] + np.sqrt(np.maximum(var, 0.0))[:, None] * _GH_NODES[None, :]
+        p1 = _sigmoid(-z)
+        loss = np.sum(((p1 - g["y"][:, None]) ** 2) * _GH_WEIGHTS[None, :], axis=1)
+        if balanced:
+            out.append(float(np.sum(_balanced_weights(g["y"]) * loss)))
+        else:
+            out.append(float(loss.mean()))
+    return np.array(out)
+
+
+def _posterior_ctx(dev_groups, eig, balanced=False):
+    _, evecs, clipped = eig
+    ctx = []
+    for g in dev_groups:
+        proj = g["x"] @ evecs
+        var = np.sum((proj ** 2) / clipped[None, :], axis=1)
+        ctx.append({
+            "x": g["x"], "y": g["y"], "proj": proj, "v0": var,
+            "wc": _balanced_weights(g["y"]) if balanced else None,
+        })
+    return ctx
+
+
+def _posterior_branch_risk_approx(ctx, delta_b, q_cand, lev_cand, gain, balanced=False):
+    denom = 1.0 + gain * lev_cand
+    out = []
+    for g in ctx:
+        a = g["proj"] @ q_cand
+        var = np.maximum(g["v0"] - gain * (a * a) / denom, 0.0)
+        z_mu = g["x"] @ delta_b
+        z = z_mu[:, None] + np.sqrt(var)[:, None] * _GH_NODES[None, :]
+        p1 = _sigmoid(-z)
+        loss = np.sum(((p1 - g["y"][:, None]) ** 2) * _GH_WEIGHTS[None, :], axis=1)
+        if balanced:
+            out.append(float(np.sum(g["wc"] * loss)))
+        else:
+            out.append(float(loss.mean()))
+    return np.array(out)
+
+
+def _exact_branch_posteriors(x_pool, ev_map, item, w, trans, penalty, need_eig=False):
+    channel = np.asarray(trans, dtype=float)
+    prev = np.asarray(ev_map.get(item, np.ones(channel.shape[0])), dtype=float)
+    posterior = _softmax2((x_pool[item] @ w + _safe_log(prev))[None, :])[0]
+    probs = posterior @ channel
+    indices = sorted(set(ev_map) | {item})
+    out = []
+    for obs in np.flatnonzero(probs > 0):
+        upd = (prev / prev.max()) * channel[:, obs]
+        upd = upd / upd.max()
+        lik = np.stack([upd if j == item else ev_map[j] for j in indices])
+        wb = _safe_fit_noisy(x_pool[indices], lik, penalty, start=w)
+        delta_b = wb[:, 0] - wb[:, 1]
+        eig_b = None
+        if need_eig:
+            _, h_b = _laplace_precision(x_pool[indices], lik, wb, penalty)
+            eig_b = _delta_eigen(h_b, HESSIAN_DAMPING)
+        out.append((float(probs[obs]), wb, delta_b, eig_b))
+    return out
+
+
 def _selection_rank(point, cost, safe):
     """Cost-normalised value for positive gains; plain value (cheapest tie-break) otherwise."""
     if safe:
@@ -1060,16 +1155,32 @@ def _choose_eer(method, cfg, x_pool, state, w, dev_groups, perm_pool, eligible_m
     cert_stats["hessian_steps"] += 1
     q_all = _softmax2(x_pool @ w + _safe_log(state.lik))
     shortlist = _build_shortlist(cfg, q_all, state, perm_pool, eligible_mask)
-    no_repeat = method == "riva_no_repeat"
-    actions = _action_table(state, shortlist, remaining, no_repeat=no_repeat)
-    if not actions:
-        raise RuntimeError("no affordable action in shortlist")
-    laplace = method in ("riva_lap", "riva_lap_eb")
-    safe = method in ("riva_safe", "riva_lap", "riva_lap_eb")
-    kind = "riva" if method in ("riva", "riva_no_repeat", "riva_safe", "riva_lap", "riva_lap_eb") else method
+    no_repeat = method in ("riva_no_repeat", "riva_cb_nr", "riva_pi_nr", "riva_cbpi_nr")
+    base_variant = method[:-3] if method.endswith("_nr") else method
+    variant = base_variant in ("riva_cb", "riva_pi", "riva_cbpi")
+    use_balanced = base_variant in ("riva_cb", "riva_cbpi")
+    use_post = base_variant in ("riva_pi", "riva_cbpi")
+    laplace = method in ("riva_lap", "riva_lap_eb", "riva_cb", "riva_pi", "riva_cbpi",
+                         "riva_cb_nr", "riva_pi_nr", "riva_cbpi_nr")
+    safe = method in ("riva_safe", "riva_lap", "riva_lap_eb", "riva_cb", "riva_pi",
+                      "riva_cbpi", "riva_cb_nr", "riva_pi_nr", "riva_cbpi_nr")
+    kind = "riva" if method in ("riva", "riva_no_repeat", "riva_safe", "riva_lap",
+                                "riva_lap_eb", "riva_cb", "riva_pi", "riva_cbpi",
+                                "riva_cb_nr", "riva_pi_nr", "riva_cbpi_nr") else method
     if laplace:
         delta_hat, h_delta = _laplace_precision(x_ev, state.lik[state.has], w, PENALTY)
         eig = _delta_eigen(h_delta, HESSIAN_DAMPING)
+    r0_use = r0
+    if variant:
+        if use_post:
+            r0_use = _posterior_risk_vector(dev_groups, delta_hat, eig[1], eig[2],
+                                            balanced=use_balanced)
+        elif use_balanced:
+            r0_use = _risk_vector_balanced(w, dev_groups)
+    post_ctx = _posterior_ctx(dev_groups, eig, balanced=use_balanced) if (variant and use_post) else None
+    actions = _action_table(state, shortlist, remaining, no_repeat=no_repeat)
+    if not actions:
+        raise RuntimeError("no affordable action in shortlist")
     log_term_eb = None
     if method == "riva_lap_eb" and name is not None:
         n_bounds_eb = int(max(cfg["datasets"][name]["budgets"])) * (RERANK_TOP * 2 + 1) * len(dev_groups)
@@ -1083,8 +1194,28 @@ def _choose_eer(method, cfg, x_pool, state, w, dev_groups, perm_pool, eligible_m
                                               delta_hat, h_delta, eig)
             if not branches or max(g for _, _, g in branches) <= 0.0:
                 continue
-            risks = [(p, _risk_vector(w_b, dev_groups)) for p, w_b, _ in branches]
-            point = _point_value("riva", lam, r0, risks)
+            if variant:
+                if use_post:
+                    x_cand = x_pool[item]
+                    proj_c = eig[1].T @ x_cand
+                    q_cand = proj_c / eig[2]
+                    lev_cand = float(np.sum((proj_c ** 2) / eig[2]))
+                    risks = [
+                        (p, _posterior_branch_risk_approx(
+                            post_ctx, w_b[:, 0] - w_b[:, 1], q_cand, lev_cand, g,
+                            balanced=use_balanced))
+                        for p, w_b, g in branches
+                    ]
+                elif use_balanced:
+                    risks = [(p, _risk_vector_balanced(w_b, dev_groups))
+                             for p, w_b, _ in branches]
+                else:
+                    risks = [(p, _risk_vector(w_b, dev_groups))
+                             for p, w_b, _ in branches]
+                point = _point_value("riva", lam, r0_use, risks)
+            else:
+                risks = [(p, _risk_vector(w_b, dev_groups)) for p, w_b, _ in branches]
+                point = _point_value("riva", lam, r0, risks)
             lcb = -np.inf
         else:
             apx = _approx_branches(x_pool, state, w, item, channel, h_inv)
@@ -1094,7 +1225,9 @@ def _choose_eer(method, cfg, x_pool, state, w, dev_groups, perm_pool, eligible_m
         prelim.append((item, channel, cost, trans, point, lcb))
     if not prelim:
         raise RuntimeError("no informative affordable action in shortlist")
-    if method in ("riva", "riva_safe", "riva_lap", "riva_lap_eb"):
+    if method in ("riva", "riva_safe", "riva_lap", "riva_lap_eb",
+                  "riva_cb", "riva_pi", "riva_cbpi",
+                  "riva_cb_nr", "riva_pi_nr", "riva_cbpi_nr"):
         p_lcb = [x[5] / x[2] for x in prelim]
         has_pos = any(lcb > 0 for lcb in p_lcb)
         if method == "riva":
@@ -1111,9 +1244,24 @@ def _choose_eer(method, cfg, x_pool, state, w, dev_groups, perm_pool, eligible_m
     for k in top_idx:
         item, channel, cost, trans, _, _ = prelim[k]
         if laplace:
-            branches = _exact_branches(x_pool, ev_map, item, w, trans, PENALTY)
-            risks = [(p, _risk_vector(w_b, dev_groups)) for p, w_b in branches]
-            point = _point_value("riva", lam, r0, risks)
+            if variant:
+                branches = _exact_branch_posteriors(
+                    x_pool, ev_map, item, w, trans, PENALTY, need_eig=use_post)
+                risks = []
+                for p_b, w_b, delta_b, eig_b in branches:
+                    if use_post:
+                        rv = _posterior_risk_vector(
+                            dev_groups, delta_b, eig_b[1], eig_b[2], balanced=use_balanced)
+                    elif use_balanced:
+                        rv = _risk_vector_balanced(w_b, dev_groups)
+                    else:
+                        rv = _risk_vector(w_b, dev_groups)
+                    risks.append((p_b, rv))
+                point = _point_value("riva", lam, r0_use, risks)
+            else:
+                branches = _exact_branches(x_pool, ev_map, item, w, trans, PENALTY)
+                risks = [(p, _risk_vector(w_b, dev_groups)) for p, w_b in branches]
+                point = _point_value("riva", lam, r0, risks)
         else:
             risks = _exact_risks(x_pool, ev_map, item, w, trans, PENALTY, dev_groups)
             point = _point_value(kind, lam, r0, risks)
@@ -1242,8 +1390,108 @@ def _choose_score_action(score, state, cheap_ok, ref_ok):
     return int(k - n_pool), 1, float(ch["cost_reference"])
 
 
+def _expected_gain_by_channel(state, x_pool, w):
+    prev = state.lik
+    base = x_pool @ w
+    log_prev = _safe_log(prev)
+    qo = _softmax2(base + log_prev)
+    out = {}
+    for chn, trans in (("cheap", state.ch["cheap"]), ("reference", state.ch["reference"])):
+        probs = qo @ trans
+        eg = np.zeros(len(x_pool), dtype=float)
+        for obs in (0, 1):
+            upd = prev * trans[:, obs]
+            valid = upd.sum(axis=1) > 0
+            m = np.maximum(upd.max(axis=1, keepdims=True), 1e-300)
+            safe_upd = np.where(valid[:, None], upd / m, prev)
+            qn = _softmax2(base + _safe_log(safe_upd))
+            g = np.maximum(0.0, qo[:, 0] * qo[:, 1] - qn[:, 0] * qn[:, 1])
+            g = np.where(valid, g, 0.0)
+            eg += probs[:, obs] * g
+        out[chn] = eg
+    return out
+
+
+def _best_action_from_channel_scores(score_cheap, score_ref, state, cheap_ok, ref_ok):
+    ch = state.ch
+    best = None
+    for score, ok, cost, chn in (
+        (score_cheap, cheap_ok, float(ch["cost_cheap"]), 0),
+        (score_ref, ref_ok, float(ch["cost_reference"]), 1),
+    ):
+        vals = np.where(ok, score / max(cost, 1e-12), -np.inf)
+        k = int(np.argmax(vals))
+        if np.isfinite(vals[k]) and (best is None or vals[k] > best[0]):
+            best = (float(vals[k]), k, chn, cost)
+    if best is None:
+        raise RuntimeError("no affordable action")
+    return int(best[1]), int(best[2]), float(best[3])
+
+
+def _choose_bait(state, x_pool, w, q_all, cheap_ok, ref_ok):
+    idx = np.flatnonzero(state.has)
+    delta, h_delta = _laplace_precision(x_pool[idx], state.lik[idx], w, PENALTY)
+    _, evecs, clipped = _delta_eigen(h_delta, HESSIAN_DAMPING)
+    s_pool = q_all[:, 0] * q_all[:, 1]
+    hd = (x_pool * s_pool[:, None]).T @ x_pool + 0.5 * PENALTY * np.eye(x_pool.shape[1])
+    b_mat = evecs.T @ hd @ evecs
+    inv = 1.0 / clipped
+    m_mat = evecs @ (b_mat * inv[:, None] * inv[None, :]) @ evecs.T
+    quad = np.maximum(np.sum((x_pool @ m_mat) * x_pool, axis=1), 0.0)
+    lev = np.sum(((x_pool @ evecs) ** 2) * inv[None, :], axis=1)
+    gains = _expected_gain_by_channel(state, x_pool, w)
+    score_c = gains["cheap"] * quad / (1.0 + gains["cheap"] * lev)
+    score_r = gains["reference"] * quad / (1.0 + gains["reference"] * lev)
+    return _best_action_from_channel_scores(score_c, score_r, state, cheap_ok, ref_ok)
+
+
+def _choose_epig(cfg, state, x_pool, w, q_all, dev_groups, seed, step_idx, cheap_ok, ref_ok):
+    idx = np.flatnonzero(state.has)
+    delta, h_delta = _laplace_precision(x_pool[idx], state.lik[idx], w, PENALTY)
+    _, evecs, clipped = _delta_eigen(h_delta, HESSIAN_DAMPING)
+    rng = np.random.default_rng([int(seed), 977, int(step_idx), 0])
+    k_s = int(cfg["features"].get("epig_samples", 8))
+    z = rng.standard_normal((len(delta), k_s))
+    ds = delta[:, None] + (evecs * (1.0 / np.sqrt(clipped))[:, None]) @ z
+    dev_x = np.vstack([g["x"] for g in dev_groups]) if dev_groups else x_pool
+    t_n = int(min(cfg["features"].get("epig_targets", 16), len(dev_x)))
+    t_idx = rng.choice(len(dev_x), t_n, replace=False)
+    b = _sigmoid(-(dev_x[t_idx] @ ds))
+    a = _sigmoid(-(x_pool @ ds))
+    a0, a1 = 1.0 - a, a
+    pa1 = np.mean(a1, axis=1)
+    pa0 = 1.0 - pa1
+
+    def _mi_from_obs_prob(obs1):
+        o1 = obs1
+        o0 = 1.0 - o1
+        scores = np.zeros(len(x_pool), dtype=float)
+        for t in range(t_n):
+            b1 = b[t]
+            b0 = 1.0 - b1
+            j00 = np.mean(o0 * b0[None, :], axis=1)
+            j01 = np.mean(o0 * b1[None, :], axis=1)
+            j10 = np.mean(o1 * b0[None, :], axis=1)
+            j11 = np.mean(o1 * b1[None, :], axis=1)
+            pb1 = float(np.mean(b1))
+            pb0 = 1.0 - pb1
+            for j, pa, pb in ((j00, pa0, pb0), (j01, pa0, pb1),
+                              (j10, pa1, pb0), (j11, pa1, pb1)):
+                denom = np.maximum(pa * pb, 1e-15)
+                scores += np.where(j > 1e-15, j * np.log(np.maximum(j, 1e-15) / denom), 0.0)
+        return scores / max(t_n, 1)
+
+    trans_c = state.ch["cheap"]
+    trans_r = state.ch["reference"]
+    obs1_c = a1 * trans_c[1, 1] + a0 * trans_c[0, 1]
+    obs1_r = a1 * trans_r[1, 1] + a0 * trans_r[0, 1]
+    score_c = _mi_from_obs_prob(obs1_c)
+    score_r = _mi_from_obs_prob(obs1_r)
+    return _best_action_from_channel_scores(score_c, score_r, state, cheap_ok, ref_ok)
+
+
 def _choose_baseline(method, cfg, state, x_pool, z_pool, w, seed, step_idx,
-                     pool_domain, inner_domains, perm_pool, aux, remaining):
+                     pool_domain, inner_domains, perm_pool, aux, remaining, dev_groups=None):
     ch = state.ch
     cheap_ok = (state.n_cheap < ch["max_cheap"]) & (ch["cost_cheap"] <= remaining + 1e-12)
     ref_ok = (~state.ref_done) & (ch["cost_reference"] <= remaining + 1e-12)
@@ -1286,6 +1534,11 @@ def _choose_baseline(method, cfg, state, x_pool, z_pool, w, seed, step_idx,
         score = _bald_scores(cfg, state, x_pool, w, seed, step_idx)
     elif method == "active_lab":
         return _choose_active_lab(cfg, state, x_pool, q_all, any_ok, cheap_ok, ref_ok, perm_pool, w)
+    elif method == "bait":
+        return _choose_bait(state, x_pool, w, q_all, cheap_ok, ref_ok)
+    elif method == "epig":
+        return _choose_epig(cfg, state, x_pool, w, q_all, dev_groups, seed, step_idx,
+                            cheap_ok, ref_ok)
     else:
         raise ValueError(f"unknown method {method}")
     return _choose_score_action(score, state, cheap_ok, ref_ok)
@@ -1350,7 +1603,9 @@ def _run_method(cfg, name, encoder, seed, method, base, res_dir):
         if remaining <= 0:
             raise RuntimeError("budget checkpoint overshoot")
         if method in ("eer_avg", "robust_eer", "riva", "riva_no_repeat",
-                      "riva_safe", "riva_lap", "riva_lap_eb"):
+                      "riva_safe", "riva_lap", "riva_lap_eb",
+                      "riva_cb", "riva_pi", "riva_cbpi",
+                      "riva_cb_nr", "riva_pi_nr", "riva_cbpi_nr"):
             eligible = ((state.n_cheap < channel["max_cheap"]) | (~state.ref_done))
             r0 = _risk_vector(w, dev_groups)
             item, chn, cost = _choose_eer(
@@ -1359,7 +1614,8 @@ def _run_method(cfg, name, encoder, seed, method, base, res_dir):
         else:
             item, chn, cost = _choose_baseline(
                 method, cfg, state, x_pool, z_pool, w, seed, step_idx,
-                pool_domain, list(cfg["datasets"][name]["inner_domains"]), perm_pool, aux, remaining)
+                pool_domain, list(cfg["datasets"][name]["inner_domains"]), perm_pool, aux,
+                remaining, dev_groups=dev_groups)
         was_new = not bool(state.has[item])
         obs, cost = state.query(int(item), int(chn))
         spent += cost
@@ -1805,13 +2061,14 @@ def do_summarize(cfg):
     for (name, enc), records in sorted(by_ds_enc.items()):
         agg = _agg(records)
         summary["experiment"][f"{name}__{enc}"] = agg
-        ref = "riva"
-        if ref in records:
+        for ref in ("riva", "riva_cbpi"):
+            if ref not in records:
+                continue
             contrasts = {}
             for other in sorted(records):
                 if other == ref:
                     continue
-                entry = {"per_metric": {}}
+                entry = {"reference": ref, "per_metric": {}}
                 for name_path, higher_better in (
                     (("outer", "balanced_accuracy_worst"), True),
                     (("outer", "balanced_accuracy_mean"), True),
@@ -1827,7 +2084,7 @@ def do_summarize(cfg):
                     common = sorted(set(a) & set(b), key=int)
                     if not common:
                         continue
-                    diffs = [a[k] - b[k] if higher_better else b[k] - a[k] for k in common]  # >0 favours riva
+                    diffs = [a[k] - b[k] if higher_better else b[k] - a[k] for k in common]  # >0 favours reference
                     mean_d = float(np.mean(diffs))
                     sd = float(np.std(diffs, ddof=1)) if len(diffs) > 1 else 0.0
                     p = float(stats.ttest_1samp(diffs, 0.0).pvalue) if len(diffs) > 1 and sd > 0 else float("nan")
@@ -1839,7 +2096,7 @@ def do_summarize(cfg):
                         "paired_p": p,
                     }
                 contrasts[other] = entry
-            summary["experiment"][f"{name}__{enc}"]["paired_contrasts_vs_riva"] = contrasts
+            summary["experiment"][f"{name}__{enc}"][f"paired_contrasts_vs_{ref}"] = contrasts
 
     # certificate diagnostics
     cert = {}

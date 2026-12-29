@@ -9,9 +9,12 @@ acquisition,CAMELYON17 / DINOv2,Entropy,10,558.60,0.2242,0.00,0.0000,720.00,1.29
 acquisition,CAMELYON17 / DINOv2,Margin,10,558.60,0.2242,0.00,0.0000,720.00,1.2929
 acquisition,CAMELYON17 / DINOv2,Random,10,373.30,0.0383,165.90,0.4280,720.00,1.9302
 acquisition,CAMELYON17 / DINOv2,RIVA,10,106.30,0.8004,91.40,0.1706,720.00,7.1651
+acquisition,CAMELYON17 / DINOv2,RIVA-CB (balanced risk),1,101.00,0.8143,88.00,0.1618,720.00,7.1287
+acquisition,CAMELYON17 / DINOv2,RIVA-CBPI (balanced posterior risk),10,380.40,0.3141,83.70,0.1546,720.00,1.9273
 acquisition,CAMELYON17 / DINOv2,RIVA-L (Laplace branch),10,136.30,0.7399,94.90,0.1804,720.00,6.1488
 acquisition,CAMELYON17 / DINOv2,RIVA-L + EB cert,10,136.30,0.7399,94.90,0.1804,720.00,6.1488
 acquisition,CAMELYON17 / DINOv2,RIVA (no repeat),10,368.00,0.0000,176.00,0.4797,720.00,1.9593
+acquisition,CAMELYON17 / DINOv2,RIVA-PI (posterior risk),1,436.00,0.2297,77.00,0.1360,720.00,1.6514
 acquisition,CAMELYON17 / DINOv2,RIVA safe-cost,10,125.90,0.7712,86.70,0.1587,720.00,6.7900
 acquisition,CAMELYON17 / DINOv2,Robust EER,10,106.40,0.8003,91.30,0.1703,720.00,7.1576
 acquisition,CAMELYON17 / PHIKON,Active lab,10,700.00,0.0278,0.00,0.0000,720.00,1.0289
@@ -24,6 +27,7 @@ acquisition,CAMELYON17 / PHIKON,Entropy,10,700.00,0.0278,0.00,0.0000,720.00,1.02
 acquisition,CAMELYON17 / PHIKON,Margin,10,700.00,0.0278,0.00,0.0000,720.00,1.0289
 acquisition,CAMELYON17 / PHIKON,Random,10,373.30,0.0383,165.90,0.4280,720.00,1.9302
 acquisition,CAMELYON17 / PHIKON,RIVA,10,198.80,0.4900,143.00,0.3656,720.00,4.3788
+acquisition,CAMELYON17 / PHIKON,RIVA-CBPI (balanced posterior risk),10,350.70,0.3510,87.60,0.1647,720.00,2.1514
 acquisition,CAMELYON17 / PHIKON,RIVA-L (Laplace branch),10,286.30,0.4808,82.80,0.1503,720.00,3.0828
 acquisition,CAMELYON17 / PHIKON,RIVA-L + EB cert,10,286.30,0.4808,82.80,0.1503,720.00,3.0828
 acquisition,CAMELYON17 / PHIKON,RIVA (no repeat),10,353.80,0.0000,183.10,0.5310,720.00,2.0620
@@ -39,6 +43,7 @@ acquisition,CAMELYON17 (expanded) / DINOv2,Entropy,10,659.70,0.0838,0.00,0.0000,
 acquisition,CAMELYON17 (expanded) / DINOv2,Margin,10,659.70,0.0838,0.00,0.0000,720.00,1.0920
 acquisition,CAMELYON17 (expanded) / DINOv2,Random,10,378.10,0.0205,167.00,0.4334,720.00,1.9060
 acquisition,CAMELYON17 (expanded) / DINOv2,RIVA,10,95.20,0.8240,89.50,0.1654,720.00,7.5660
+acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-CBPI (balanced posterior risk),10,325.00,0.3725,101.20,0.1973,720.00,2.2402
 acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-L (Laplace branch),10,134.10,0.7465,93.20,0.1752,720.00,6.0134
 acquisition,CAMELYON17 (expanded) / DINOv2,RIVA-L + EB cert,10,134.10,0.7465,93.20,0.1752,720.00,6.0134
 acquisition,CAMELYON17 (expanded) / DINOv2,RIVA (no repeat),10,378.20,0.0000,170.90,0.4560,720.00,1.9120
@@ -78,6 +83,7 @@ acquisition,MHIST / DINOv2,Entropy,10,312.00,0.0250,0.00,0.0000,320.00,1.0257
 acquisition,MHIST / DINOv2,Margin,10,312.00,0.0250,0.00,0.0000,320.00,1.0257
 acquisition,MHIST / DINOv2,Random,10,164.40,0.0372,74.60,0.4378,320.00,1.9480
 acquisition,MHIST / DINOv2,RIVA,10,32.20,0.8743,31.90,0.1245,320.00,9.9394
+acquisition,MHIST / DINOv2,RIVA-CBPI (balanced posterior risk),10,237.10,0.0970,28.80,0.1113,320.00,1.3653
 acquisition,MHIST / DINOv2,RIVA-L (Laplace branch),10,60.40,0.7038,57.80,0.2836,320.00,5.3098
 acquisition,MHIST / DINOv2,RIVA-L + EB cert,10,60.40,0.7038,57.80,0.2836,320.00,5.3098
 acquisition,MHIST / DINOv2,RIVA (no repeat),10,128.20,0.0000,95.90,0.7489,320.00,2.4979
@@ -93,6 +99,7 @@ acquisition,MHIST / PHIKON,Entropy,10,283.70,0.1134,0.00,0.0000,320.00,1.1394
 acquisition,MHIST / PHIKON,Margin,10,283.70,0.1134,0.00,0.0000,320.00,1.1394
 acquisition,MHIST / PHIKON,Random,10,164.40,0.0372,74.60,0.4378,320.00,1.9480
 acquisition,MHIST / PHIKON,RIVA,10,35.50,0.8615,31.80,0.1240,320.00,9.0262
+acquisition,MHIST / PHIKON,RIVA-CBPI (balanced posterior risk),10,240.40,0.1860,12.60,0.0442,320.00,1.3427
 acquisition,MHIST / PHIKON,RIVA-L (Laplace branch),10,45.80,0.8088,40.00,0.1671,320.00,7.0157
 acquisition,MHIST / PHIKON,RIVA-L + EB cert,10,45.80,0.8088,40.00,0.1671,320.00,7.0157
 acquisition,MHIST / PHIKON,RIVA (no repeat),10,141.40,0.0000,89.30,0.6417,320.00,2.2834
@@ -100,17 +107,22 @@ acquisition,MHIST / PHIKON,RIVA safe-cost,10,36.80,0.8577,30.70,0.1187,320.00,8.
 acquisition,MHIST / PHIKON,Robust EER,10,35.50,0.8615,31.80,0.1240,320.00,9.0262
 acquisition,PCam / DINOv2,Active lab,10,320.00,0.0000,0.00,0.0000,320.00,1.0000
 acquisition,PCam / DINOv2,BADGE,10,320.00,0.0000,0.00,0.0000,320.00,1.0000
+acquisition,PCam / DINOv2,BAIT (V-optimal),1,320.00,0.0000,0.00,0.0000,320.00,1.0000
 acquisition,PCam / DINOv2,BALD (Laplace),10,320.00,0.0000,0.00,0.0000,320.00,1.0000
 acquisition,PCam / DINOv2,Coreset,10,320.00,0.0000,0.00,0.0000,320.00,1.0000
 acquisition,PCam / DINOv2,Domain random,10,166.30,0.0160,75.50,0.4477,320.00,1.9265
 acquisition,PCam / DINOv2,EER avg,10,80.00,0.5000,80.00,0.5000,320.00,4.0000
 acquisition,PCam / DINOv2,Entropy,10,320.00,0.0000,0.00,0.0000,320.00,1.0000
+acquisition,PCam / DINOv2,EPIG,1,320.00,0.0000,0.00,0.0000,320.00,1.0000
 acquisition,PCam / DINOv2,Margin,10,320.00,0.0000,0.00,0.0000,320.00,1.0000
 acquisition,PCam / DINOv2,Random,10,166.40,0.0165,75.40,0.4464,320.00,1.9248
 acquisition,PCam / DINOv2,RIVA,10,80.00,0.5000,80.00,0.5000,320.00,4.0000
+acquisition,PCam / DINOv2,RIVA-CB (balanced risk),1,320.00,0.0000,0.00,0.0000,320.00,1.0000
+acquisition,PCam / DINOv2,RIVA-CBPI (balanced posterior risk),10,320.00,0.0000,0.00,0.0000,320.00,1.0000
 acquisition,PCam / DINOv2,RIVA-L (Laplace branch),10,320.00,0.0000,0.00,0.0000,320.00,1.0000
 acquisition,PCam / DINOv2,RIVA-L + EB cert,10,320.00,0.0000,0.00,0.0000,320.00,1.0000
 acquisition,PCam / DINOv2,RIVA (no repeat),10,120.40,0.0000,99.80,0.8290,320.00,2.6579
+acquisition,PCam / DINOv2,RIVA-PI (posterior risk),1,320.00,0.0000,0.00,0.0000,320.00,1.0000
 acquisition,PCam / DINOv2,RIVA safe-cost,10,80.00,0.5000,80.00,0.5000,320.00,4.0000
 acquisition,PCam / DINOv2,Robust EER,10,80.00,0.5000,80.00,0.5000,320.00,4.0000
 acquisition,PCam / PHIKON,Active lab,10,320.00,0.0000,0.00,0.0000,320.00,1.0000
@@ -123,6 +135,7 @@ acquisition,PCam / PHIKON,Entropy,10,320.00,0.0000,0.00,0.0000,320.00,1.0000
 acquisition,PCam / PHIKON,Margin,10,320.00,0.0000,0.00,0.0000,320.00,1.0000
 acquisition,PCam / PHIKON,Random,10,166.40,0.0165,75.40,0.4464,320.00,1.9248
 acquisition,PCam / PHIKON,RIVA,10,80.00,0.5000,80.00,0.5000,320.00,4.0000
+acquisition,PCam / PHIKON,RIVA-CBPI (balanced posterior risk),10,320.00,0.0000,0.00,0.0000,320.00,1.0000
 acquisition,PCam / PHIKON,RIVA-L (Laplace branch),10,320.00,0.0000,0.00,0.0000,320.00,1.0000
 acquisition,PCam / PHIKON,RIVA-L + EB cert,10,320.00,0.0000,0.00,0.0000,320.00,1.0000
 acquisition,PCam / PHIKON,RIVA (no repeat),10,120.80,0.0000,99.60,0.8246,320.00,2.6492
@@ -138,6 +151,7 @@ acquisition,PCam (expanded) / DINOv2,Entropy,10,320.00,0.0000,0.00,0.0000,320.00
 acquisition,PCam (expanded) / DINOv2,Margin,10,320.00,0.0000,0.00,0.0000,320.00,1.0000
 acquisition,PCam (expanded) / DINOv2,Random,10,168.70,0.0077,75.00,0.4420,320.00,1.8988
 acquisition,PCam (expanded) / DINOv2,RIVA,10,80.00,0.5000,80.00,0.5000,320.00,4.0000
+acquisition,PCam (expanded) / DINOv2,RIVA-CBPI (balanced posterior risk),10,320.00,0.0000,0.00,0.0000,320.00,1.0000
 acquisition,PCam (expanded) / DINOv2,RIVA-L (Laplace branch),10,320.00,0.0000,0.00,0.0000,320.00,1.0000
 acquisition,PCam (expanded) / DINOv2,RIVA-L + EB cert,10,320.00,0.0000,0.00,0.0000,320.00,1.0000
 acquisition,PCam (expanded) / DINOv2,RIVA (no repeat),10,120.60,0.0000,99.70,0.8268,320.00,2.6536
