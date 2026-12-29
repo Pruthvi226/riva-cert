@@ -9,6 +9,7 @@ import argparse
 import csv
 import json
 import math
+import re
 from pathlib import Path
 
 import numpy as np
@@ -108,14 +109,20 @@ def _setting_label(setting):
     return f"{DATASET_DISPLAY.get(dataset, dataset)} / {ENCODER_DISPLAY.get(encoder, encoder)}"
 
 
+_RESULT_NAME = re.compile(
+    r"^(?P<dataset>.+?)__(?P<encoder>.+?)__seed(?P<seed>\d+)__(?P<method>.+)$")
+
+
 def load_results(res_dir):
     data = {}
     for path in sorted(Path(res_dir).glob("*__seed*__*.json")):
-        parts = path.stem.split("__")
-        if len(parts) != 4 or not parts[2].startswith("seed"):
+        match = _RESULT_NAME.match(path.stem)
+        if match is None:
             continue
-        dataset, encoder, seed_token, method = parts
-        seed = int(seed_token.replace("seed", ""))
+        dataset = match.group("dataset")
+        encoder = match.group("encoder")
+        seed = int(match.group("seed"))
+        method = match.group("method")
         payload = json.loads(path.read_text())
         data.setdefault(f"{dataset}__{encoder}", {}).setdefault(method, {})[seed] = payload
     return data
@@ -138,12 +145,15 @@ def contrast_for(values, metric, target, baseline):
 
 
 def analyze(data, target=TARGET):
+    target_settings = {s: m for s, m in data.items() if target in m}
+    if not target_settings:
+        return {"target": target, "settings": {}, "pooled_contrasts": {}}
+    global_complete = set.intersection(*[
+        set(_complete_methods(methods, target)) for methods in target_settings.values()])
     settings_out = {}
     pooled_diffs = {}
-    for setting, methods in sorted(data.items()):
-        if target not in methods:
-            continue
-        complete = _complete_methods(methods, target)
+    for setting, methods in sorted(target_settings.items()):
+        complete = sorted(global_complete)
         if target not in complete:
             continue
         per_metric = {}

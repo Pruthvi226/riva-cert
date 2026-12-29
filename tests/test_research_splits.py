@@ -222,11 +222,18 @@ def test_riva_phase2_analysis_uses_only_complete_methods():
         "riva": method([0.6, 0.7]),
         "entropy": method([0.75, 0.85]),
         "badge": {0: curve(0.99)},  # incomplete: one seed only
+    }, "mhist__dinov2": {
+        "riva_cbpi": method([0.8, 0.9]),
+        "riva_lap": method([0.7, 0.8]),
+        "riva": method([0.6, 0.7]),
+        "entropy": method([0.75, 0.85]),
+        "badge": method([0.7, 0.8]),  # complete here but incomplete in the other setting
     }}
     result = analyze(data)
     entry = result["settings"]["pcam__dinov2"]
     bacc = entry["metric"]["aulc_outer_balanced_accuracy_worst"]
     assert "badge" not in entry["methods"]
+    assert "badge" not in result["settings"]["mhist__dinov2"]["methods"]
     assert bacc["best_baseline"] == "entropy"
     assert bacc["rank"] == 1 and bacc["n_methods"] == 4
     assert abs(bacc["delta_vs_best_baseline"] - 0.05) < 1e-9
