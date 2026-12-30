@@ -161,6 +161,70 @@
     "cheap": {"cost": 1, "max_votes": 1},
     "reference": {"cost": 5}
    }
+  },
+  "mhist_r3": {
+   "base_dataset": "mhist",
+   "encoders": ["phikon"],
+   "primary_encoder": "phikon",
+   "inner_domains": [0],
+   "outer_domains": [0],
+   "initial_per_domain": 15,
+   "budgets": [15, 51, 87, 156, 294],
+   "shifted_domains": [0],
+   "minority_class": 1,
+   "channel": {
+    "kind": "mhist_votes",
+    "cheap": {"cost": 1, "max_votes": 7},
+    "reference": {"cost": 3}
+   }
+  },
+  "mhist_r5": {
+   "base_dataset": "mhist",
+   "encoders": ["phikon"],
+   "primary_encoder": "phikon",
+   "inner_domains": [0],
+   "outer_domains": [0],
+   "initial_per_domain": 15,
+   "budgets": [15, 50, 85, 155, 295],
+   "shifted_domains": [0],
+   "minority_class": 1,
+   "channel": {
+    "kind": "mhist_votes",
+    "cheap": {"cost": 1, "max_votes": 7},
+    "reference": {"cost": 5}
+   }
+  },
+  "cg_r3": {
+   "base_dataset": "crowdgleason",
+   "encoders": ["phikon"],
+   "primary_encoder": "phikon",
+   "inner_domains": [0],
+   "outer_domains": [0, 1],
+   "initial_per_domain": 15,
+   "budgets": [45, 93, 141, 237, 429],
+   "shifted_domains": [1],
+   "minority_class": 1,
+   "channel": {
+    "kind": "panel_votes",
+    "cheap": {"cost": 1, "max_votes": 1},
+    "reference": {"cost": 3}
+   }
+  },
+  "cg_r5": {
+   "base_dataset": "crowdgleason",
+   "encoders": ["phikon"],
+   "primary_encoder": "phikon",
+   "inner_domains": [0],
+   "outer_domains": [0, 1],
+   "initial_per_domain": 15,
+   "budgets": [45, 95, 145, 245, 445],
+   "shifted_domains": [1],
+   "minority_class": 1,
+   "channel": {
+    "kind": "panel_votes",
+    "cheap": {"cost": 1, "max_votes": 1},
+    "reference": {"cost": 5}
+   }
   }
  }
 }

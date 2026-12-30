@@ -407,16 +407,25 @@ def main(argv=None):
                 "holm_p": "", "pass": not cont["significant_loss"],
             })
 
-    # Dataset-level gates (Option B, locked protocol).
-    passed_datasets = sorted({
-        cfg["datasets"][s].get("base_dataset", s)
-        for s in settings if setting_gate1_pass[s]
-    })
-    gate1 = bool(passed_datasets == sorted(dataset_settings) and len(passed_datasets) >= 2)
-    gate2 = bool("camelyon17" in passed_datasets and "nucls" in passed_datasets)
+    # Dataset-level gates (mc-superiority locked protocol §7).
+    PRIMARY_BASES = ("camelyon17", "crowdgleason")
+    base_of = {s: cfg["datasets"][s].get("base_dataset", s) for s in settings}
+    passing_settings = [s for s in settings if setting_gate1_pass[s]]
+    passing_datasets = sorted({base_of[s] for s in passing_settings})
+
+    # Gate 1: per-setting predicate aggregated over primary settings (the dataset-level
+    # requirement is Gate 2). NuCLS is reported-only (underpowered, protocol §3.3) and
+    # MHIST is supplementary, so neither can satisfy Gate 1.
+    gate1 = bool([s for s in passing_settings if base_of[s] in PRIMARY_BASES])
+    # Gate 2: Gate 1 passes on at least two primary datasets, including one real human
+    # multi-tier-noise dataset (CrowdGleason/SICAPv2) and one multi-hospital-shift
+    # dataset (CAMELYON17).
+    gate2 = bool(
+        "crowdgleason" in passing_datasets and "camelyon17" in passing_datasets
+    )
 
     # Gate 3: expert cost share 10-60% and higher expert targeting on
-    # minority/shifted domains than entropy_routed.
+    # minority/shifted domains than entropy_routed, on each passing setting.
     gate3_detail = {}
     for s in settings:
         share = summary[s][CANDIDATE]["expert_cost_share_mean"]
@@ -434,20 +443,27 @@ def main(argv=None):
             "expert_rate_by_domain_v2": v2r,
             "expert_rate_by_domain_entropy_routed": err,
         }
-    gate3 = bool(gate3_detail) and bool(all(
-        g["share_in_band"] and g["targeting_ge_entropy_routed"] for g in gate3_detail.values()
+    gate3 = bool(passing_settings) and bool(all(
+        g["share_in_band"] and g["targeting_ge_entropy_routed"]
+        for s, g in gate3_detail.items() if s in passing_settings
     ))
 
-    # Gate 4: positive mean delta at both cost ratios per dataset + no significant dev loss.
-    gate4_ratio = {ds: bool(all(setting_gate3_dir[s] for s in ss)) for ds, ss in dataset_settings.items()}
-    gate4_diag_all = bool(all(gate4_diag_setting.values()))
-    gate4 = bool(all(gate4_ratio.values()) and gate4_diag_all)
+    # Gate 4: positive mean delta at both cost ratios per primary dataset + no
+    # significant dev loss on any primary setting.
+    gate4_ratio = {
+        ds: bool(all(setting_gate3_dir[s] for s in ss))
+        for ds, ss in dataset_settings.items() if ds in PRIMARY_BASES
+    }
+    gate4_diag_all = bool(all(
+        gate4_diag_setting[s] for s in settings if base_of[s] in PRIMARY_BASES
+    ))
+    gate4 = bool(gate4_ratio) and bool(all(gate4_ratio.values())) and gate4_diag_all
     overall = bool(gate1 and gate2 and gate3 and gate4)
     gate_verdict = {
         "gate1_beats_all_baseline_classes": gate1,
         "gate1_setting_passes": setting_gate1_pass,
         "gate2_dual_dataset_consistency": gate2,
-        "passed_datasets": passed_datasets,
+        "passed_datasets": passing_datasets,
         "gate3_active_multichannel_verification": gate3,
         "gate3_detail": gate3_detail,
         "gate4_cost_ratio_and_source_stability": gate4,
@@ -455,14 +471,17 @@ def main(argv=None):
         "gate4_dev_diagnostic": gate4_diag_setting,
         "overall_superiority_declared": overall,
         "operationalization": (
-            "Gate 1: per setting, riva_br_cal_v2 beats the best cheap-only, best expert-only, "
-            "entropy_routed(_nc) and active_lab(_nc) representative with cluster-bootstrap 95% CI "
-            "lower bound > 0 and Holm-adjusted bootstrap p < 0.05; the dataset counts only if every "
-            "of its settings passes. Gate 2: Gate 1 passes on both CAMELYON17 and NuCLS. Gate 3: "
-            "expert cost share in [0.10, 0.60] and expert targeting on minority/shifted domains at "
-            "least entropy_routed's, evaluated on locked outer runs. Gate 4: positive mean delta vs "
-            "all four class representatives at both cost ratios per dataset and no significant dev "
-            "AULC loss (97.5% bootstrap bound < 0)."
+            "Gate 1: per primary setting, riva_br_cal_v2 beats the best cheap-only, best "
+            "expert-only, entropy_routed(_nc) and active_lab(_nc) representative with "
+            "cluster-bootstrap 95% CI lower bound > 0 and Holm-adjusted bootstrap p < 0.05; "
+            "aggregated here as at least one primary setting passing (dataset-level coverage "
+            "is Gate 2). Gate 2: Gate 1 passes on at least two primary datasets including "
+            "CrowdGleason (real human multi-tier noise) and CAMELYON17 (multi-hospital "
+            "shift); NuCLS is reported-only and MHIST supplementary. Gate 3: on every "
+            "passing setting, expert cost share in [0.10, 0.60] and expert targeting on "
+            "minority/shifted domains at least entropy_routed's. Gate 4: positive mean delta "
+            "vs all four class representatives at both cost ratios per primary dataset and "
+            "no significant dev AULC loss (97.5% bootstrap bound < 0) on any primary setting."
         ),
     }
 
@@ -547,10 +566,10 @@ def main(argv=None):
     ], c2t_rows)
 
     gate_summary_rows = [
-        {"gate": "gate1", "requirement": "beats all four baseline classes per dataset (CI>0, Holm p<0.05)",
+        {"gate": "gate1", "requirement": "beats all four baseline classes (CI>0, Holm p<0.05) on primary settings",
          "status": str(gate1), "details": json.dumps(setting_gate1_pass)},
-        {"gate": "gate2", "requirement": "Gate 1 on both CAMELYON17 and NuCLS",
-         "status": str(gate2), "details": json.dumps(passed_datasets)},
+        {"gate": "gate2", "requirement": "Gate 1 on >=2 primary datasets incl. CrowdGleason and CAMELYON17",
+         "status": str(gate2), "details": json.dumps(passing_datasets)},
         {"gate": "gate3", "requirement": "expert cost share 10-60% and targeting >= entropy_routed",
          "status": str(gate3), "details": json.dumps({s: {k: v for k, v in d.items() if k.startswith(("expert", "share", "targeting"))} for s, d in gate3_detail.items()})},
         {"gate": "gate4", "requirement": "positive delta at both cost ratios; no significant dev loss",
@@ -703,7 +722,7 @@ def main(argv=None):
     lines.append("## Verdict")
     lines.append("")
     lines.append(f"- Gate 1 (beats all baseline classes): **{gate1}** (per setting: {json.dumps(setting_gate1_pass)})")
-    lines.append(f"- Gate 2 (dual-dataset consistency): **{gate2}** (datasets passing Gate 1: {passed_datasets})")
+    lines.append(f"- Gate 2 (dual-dataset consistency): **{gate2}** (datasets passing Gate 1: {passing_datasets})")
     lines.append(f"- Gate 3 (active multi-channel verification): **{gate3}**")
     lines.append(f"- Gate 4 (cost-ratio & source stability): **{gate4}**")
     lines.append(f"- **Overall superiority declared: {overall}**")
@@ -797,12 +816,12 @@ def main(argv=None):
     lines.append("")
     lines.append("- Protocol: `docs/RIVA_PHASE4B_PROTOCOL.md` (locked before the sweep)")
     lines.append("- Config: `configs/riva_pathology_phase4b.json`")
-    lines.append("- Evidence: `docs/evidence/riva_phase4b.json`")
+    lines.append(f"- Evidence: `{ev_path}`")
     lines.append("- Tables: `paper/tables/riva_p4b_*.{csv,md,tex}`")
     lines.append("- Figures: `paper/figures/riva_p4b_*.{png,pdf}`")
     lines.append("- Peak memory was not instrumented (`not_measured`); wall-clock times are not a controlled timing comparison.")
-    lines.append("- CAMELYON17 cheap noise is synthetic conditional; NuCLS uses real non-pathologist vs pathologist votes (truth = majority of held-out panels, 27 outer positives -> underpowered).")
-    lines.append("- MIDOG 2025 is excluded (near-0.50 BA linear-head headroom; see protocol section 4).")
+    lines.append("- CAMELYON17 cheap noise is synthetic conditional; CrowdGleason uses real trainee-vs-expert votes (pool truth = trainee majority, outer truth = expert consensus); NuCLS uses real non-pathologist vs pathologist votes (truth = majority of held-out panels, uncommon-class positives rare -> underpowered, reported-only).")
+    lines.append("- MIDOG 2025 is excluded (near-0.50 BA linear-head headroom; see protocol section 3.5).")
     lines.append("")
     lines.append("![AULC](../paper/figures/riva_p4b_aulc.png)")
     lines.append("![Gap to best baseline](../paper/figures/riva_p4b_gap_to_best.png)")

@@ -426,3 +426,68 @@ def test_phase4b_config_and_nucls_prepared_manifest():
         assert set(dom[r == 2].tolist()) <= outer
         assert set(dom[r != 2].tolist()) <= inner
         assert set(np.unique(z["domain"][r != 2]).tolist()).isdisjoint(set(dom[r == 2].tolist()))
+
+
+def test_phase4b_locked_budget_grid_divisible_by_expert_cost():
+    """Expert-only policies deadlock when a checkpoint gap is not divisible by the expert cost."""
+    cfg = rp.load_config("configs/riva_pathology_phase4b.json")
+    swept = {"camelyon17_r3", "camelyon17_r4", "nucls_r3", "nucls_r5",
+             "mhist_r3", "mhist_r5", "cg_r3", "cg_r5"}
+    for name, spec in cfg["datasets"].items():
+        ref_cost = float(spec["channel"]["reference"]["cost"])
+        budgets = [float(b) for b in spec["budgets"]]
+        if name in swept:
+            man_path = Path(cfg["paths"]["work"]) / "data" / spec["base_dataset"] / "manifest.npz"
+            if man_path.exists():
+                man = np.load(man_path, allow_pickle=True)
+                pool_doms = set(np.unique(man["domain"][man["role"] == 0]).tolist())
+                n_pool_inner = len(set(spec["inner_domains"]) & pool_doms)
+                assert budgets[0] == spec["initial_per_domain"] * n_pool_inner, name
+        gaps = [b - a for a, b in zip(budgets, budgets[1:])]
+        for gap in gaps:
+            assert gap > 0, name
+            assert abs(gap - round(gap / ref_cost) * ref_cost) < 1e-9, (
+                f"{name}: budget gap {gap} not divisible by expert cost {ref_cost}"
+            )
+
+
+def test_phase4b_crowdgleason_staged_manifest():
+    cfg = rp.load_config("configs/riva_pathology_phase4b.json")
+    path = Path("runs/riva_pathology_phase4b/data/crowdgleason/manifest.npz")
+    if not path.exists():
+        pytest.skip("crowdgleason manifest not staged yet")
+    z = np.load(path, allow_pickle=True)
+    r = z["role"].astype(int)
+    dom = z["domain"].astype(int)
+    grp = z["group"].astype(int)
+    lab = z["label"].astype(int)
+    spec = cfg["datasets"]["cg_r3"]
+    assert int((r == 0).sum()) == 13824 and int((r == 1).sum()) == 2327
+    assert int((r == 2).sum()) == 2926 + 2122
+    assert set(np.unique(dom[r == 2]).tolist()) == set(spec["outer_domains"])
+    assert set(np.unique(dom[r != 2]).tolist()) == set(spec["inner_domains"])
+    assert set(np.unique(lab).tolist()) <= {0, 1}
+    ids = z["item_id"].astype(str)
+    assert len(set(ids.tolist())) == len(ids)
+    assert not (set(grp[r == 0].tolist()) & set(grp[r == 2].tolist()))
+    assert not (set(grp[r == 1].tolist()) & set(grp[r == 2].tolist()))
+    votes = z["votes"].astype(int)
+    assert (votes[r == 2][dom[r == 2] == 1] < 0).all()
+    assert (votes[r == 0] >= -1).all() and (votes[r == 0] <= 1).all()
+    assert (z["vote_count"].astype(int)[r == 0] > 0).all()
+
+
+def test_phase4b_result_artifacts_spend_exact_checkpoints():
+    """Every recorded run must end each checkpoint with spend exactly equal to the budget."""
+    res = Path("runs/riva_pathology_phase4b/results")
+    cfg = rp.load_config("configs/riva_pathology_phase4b.json")
+    checked = 0
+    for path in sorted(res.glob("*__riva_br_cal_v2.json"))[:6] + sorted(res.glob("*__random_expert.json"))[:4]:
+        d = json.loads(path.read_text())
+        spec = cfg["datasets"][d["dataset"]]
+        cheap_cost = float(spec["channel"]["cheap"]["cost"])
+        ref_cost = float(spec["channel"]["reference"]["cost"])
+        for curve in d["curves"]:
+            assert abs(curve["spent"] - curve["budget"]) < 1e-6, path.name
+        checked += 1
+    assert checked >= 1, "no result artifacts found to check"
