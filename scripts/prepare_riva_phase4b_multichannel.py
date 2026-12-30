@@ -18,6 +18,7 @@ query; expert/reference = oracle truth (tpr=tnr=1) billed at reference.cost.
 import argparse
 import hashlib
 import io
+import os
 import re
 import xml.etree.ElementTree as ET
 import zipfile
@@ -156,30 +157,55 @@ def build_order(cg: dict, sicap: dict) -> tuple:
             np.concatenate(groups).astype(np.int32))
 
 
-def decode_images(names: list, out_path: Path) -> None:
+_ZIPS: dict = {}
+_MM = None
+
+
+def _decode_init(zip_names, out_path):
+    global _ZIPS, _MM
+    _ZIPS = {z: zipfile.ZipFile(DL / z) for z in zip_names}
+    _MM = np.lib.format.open_memmap(out_path, mode="r+")
+
+
+def _decode_task(task):
     from PIL import Image
+    zname, member, row = task
+    im = Image.open(io.BytesIO(_ZIPS[zname].read(member))).convert("RGB")
+    if im.size != (224, 224):
+        im = im.resize((224, 224))
+    _MM[row] = np.asarray(im, dtype=np.uint8)
+    return row
+
+
+def decode_images(names: list, out_path: Path) -> None:
+    from multiprocessing import Pool
     n = len(names)
-    mm = np.memmap(out_path, dtype=np.uint8, mode="w+", shape=(n, 224, 224, 3))
     row_of = {name: i for i, name in enumerate(names)}
-    done = 0
+    tasks = []
     for zname in ("NormalizedPatches.zip", "NormalizedSICAPv2.zip"):
         with zipfile.ZipFile(DL / zname) as z:
-            base = {Path(m).name: m for m in z.namelist() if m.lower().endswith(".jpg")}
+            base = {}
+            for m in z.namelist():
+                if not m.lower().endswith(".jpg"):
+                    continue
+                key = Path(m).name
+                base[key] = m
+                base[key[: -len(".jpg")]] = m
             hits = [nm for nm in names if nm in base]
-            print(f"[images] {zname}: {len(base)} members, matching {len(hits)}", flush=True)
-            for nm in hits:
-                im = Image.open(io.BytesIO(z.read(base[nm]))).convert("RGB")
-                if im.size != (224, 224):
-                    im = im.resize((224, 224))
-                mm[row_of[nm]] = np.asarray(im, dtype=np.uint8)
-                done += 1
-                if done % 4000 == 0:
-                    print(f"[images] {done}/{n} decoded", flush=True)
-    mm.flush()
-    missing = done < n
-    if missing:
-        raise FileNotFoundError(f"{n - done} annotation rows without images")
+            print(f"[images] {zname}: {len(base) // 2} members, matching {len(hits)}", flush=True)
+            tasks.extend((zname, base[nm], row_of[nm]) for nm in hits)
+    mm = np.lib.format.open_memmap(str(out_path), mode="w+", dtype=np.uint8, shape=(n, 224, 224, 3))
     del mm
+    workers = max(1, int(os.environ.get("RIVA_STAGE_WORKERS", str(min(12, os.cpu_count() or 1)))))
+    zip_names = ("NormalizedPatches.zip", "NormalizedSICAPv2.zip")
+    done = 0
+    with Pool(workers, initializer=_decode_init, initargs=(zip_names, str(out_path))) as pool:
+        for _ in pool.imap_unordered(_decode_task, tasks, chunksize=32):
+            done += 1
+            if done % 4000 == 0:
+                print(f"[images] {done}/{n} decoded", flush=True)
+    if done < n:
+        raise FileNotFoundError(f"{n - done} annotation rows without images")
 
 
 def main() -> None:
