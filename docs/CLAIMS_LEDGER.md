@@ -1,5 +1,16 @@
 # Claims ledger
 
+## RIVA Phase 4 multi-channel pathology · 30 December 2026 UTC
+
+| Claim | Status | Evidence |
+|---|---|---|
+| RIVA-BR-CAL demonstrates predictive superiority in multi-channel pathology annotation economics across all four pre-registered gates | Unsupported | 1320 cells complete (6 settings × 10 seeds × 22 methods). Candidate ranks: `midog25_r5` 18/22 (AULC 0.4853), `midog25_r10` 18/22 (0.4853), `camelyon17_r5` 5/22 (0.6694), `camelyon17_r10` 3/22 (0.6736), `mhist_r5` 3/22 (0.5291), `mhist_r7` 4/22 (0.5225). Gate 1 passes 0/6 settings; Gate 2/3/4 false; best overall baseline in every setting is a non-RIVA method. Significant individual wins only `camelyon17_r10` vs best expert-only (`bait_expert`, +0.0350, CI [+0.0160,+0.0463]) and `mhist_r5` vs expert-only/routed/active_lab. [Protocol](RIVA_PHASE4_MULTICHANNEL_PROTOCOL.md) · [Results](RIVA_PHASE4_MULTICHANNEL_RESULTS.md) · [Evidence](evidence/riva_phase4_multichannel.json) · [Gate table](../paper/tables/riva_p4_mc_gate.csv) |
+| Online channel calibration in RIVA-BR-CAL improves over uncalibrated RIVA-BR-MC | Unsupported / negligible | Paired delta vs `riva_br_mc` is 0.0000 in 5/6 settings (identical cheap-only allocation) and +0.0011 (CI [-0.0023,+0.0034]) on `camelyon17_r5`. [Contrast table](../paper/tables/riva_p4_mc_contrasts.csv) |
+| RIVA-BR-CAL outperforms preserved prior RIVA controls on multi-channel tasks | Observed vs Original RIVA; partial vs RIVA-L | Vs Original RIVA delta positive with bootstrap CI lower > 0 in all 6 settings (+0.0092 to +0.0656); vs RIVA-L positive CI in 5/6 settings (not significant on `midog25_r5`, +0.0052 CI [-0.0018,+0.0155]). [Contrast table](../paper/tables/riva_p4_mc_contrasts.csv) |
+| RIVA-BR-CAL allocates most cost to cheap labels while retaining empirical cheap-label accuracy | Measured | Cheap cost share 0.976-1.000 and expert cost share 0.000-0.024 for candidate across settings; empirical cheap accuracy vs ground-truth label 0.809-0.954. Original RIVA expert cost share 0.410-0.827. All 1320 cells reconcile acquisition costs to the budget checkpoints exactly (`accounting_ok=1.0` for every method/setting). [Channel table](../paper/tables/riva_p4_mc_channel_allocation.csv) |
+| Real multi-rater NuCLS data were included | Blocked | NuCLS content host (Dropbox) remains blocked; MHIST is the sole real multi-rater dataset. MHIST and MIDOG 2025 evaluation labels derive from the same recorded rater panel that supplies the cheap channel (panel-overlap limitation); CAMELYON17 cheap noise is synthetic conditional with clean labels. [Protocol](RIVA_PHASE4_MULTICHANNEL_PROTOCOL.md#6-documented-limitations--deviations) |
+| Phase 4 multi-channel results are complete and pre-registered | Verified | Protocol locked before formal sweep; 1320 result cells loaded and analyzed by `scripts/analyze_riva_phase4_multichannel.py`, producing evidence JSON, 7 CSV/MD/TeX tables and 4 PNG/PDF figures. Peak memory not measured; wall-clock times were recorded under shared-host CPU contention and are not a controlled timing comparison. [Results](RIVA_PHASE4_MULTICHANNEL_RESULTS.md) |
+
 ## RIVA pathology benchmark · 29 December 2026 UTC
 
 | Claim | Status | Evidence |

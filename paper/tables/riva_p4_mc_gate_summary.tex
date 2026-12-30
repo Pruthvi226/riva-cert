@@ -1,0 +1,11 @@
+\begin{tabular}{llll}
+\toprule
+Gate & Requirement & Status & Details \\
+\midrule
+gate1\_per\_setting & all 4 baseline classes beaten (CI low > 0, Holm p < 0.05) & {'midog25\_r5': False, 'midog25\_r10': False, 'camelyon17\_r5': False, 'camelyon17\_r10': False, 'mhist\_r5': False, 'mhist\_r7': False} & 0/6 settings pass \\
+gate2\_real\_noise\_and\_domain\_shift & >=2 primary datasets incl. MHIST and CAMELYON17/MIDOG & False & passed datasets=[] \\
+gate3\_cost\_ratio\_robustness & mean delta >= 0 vs all 4 class reps at both ratios of counted datasets & False & {"camelyon17": {"settings": ["camelyon17\_r5", "camelyon17\_r10"], "both\_ratios\_positive\_all\_reps": false, "per\_setting\_positive\_all\_reps": {"camelyon17\_r5": false, "camelyon17\_r10": true}}, "mhist": {"settings": ["mhist\_r5", "mhist\_r7"], "both\_ratios\_positive\_all\_reps": false, "per\_setting\_positive\_all\_reps": {"mhist\_r5": false, "mhist\_r7": false}}, "midog25": {"settings": ["midog25\_r5", "midog25\_r10"], "both\_ratios\_positive\_all\_reps": false, "per\_setting\_positive\_all\_reps": {"midog25\_r5": false, "midog25\_r10": false}}} \\
+gate4\_source\_degradation\_diagnostic & no significant dev-source loss (diagnostic) & False & {"midog25\_r5": false, "midog25\_r10": false, "camelyon17\_r5": true, "camelyon17\_r10": true, "mhist\_r5": true, "mhist\_r7": true} \\
+overall\_superiority\_declared & all gates hold (gate4 diagnostic) & False &  \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,54 @@
+\begin{tabular}{llllllllllll}
+\toprule
+Gate & Dataset & Setting & Comparison & Baseline & Delta & CI low & CI high & Boot p & Holm p & Pass & Diagnostic only \\
+\midrule
+gate1 & midog25 & midog25\_r5 & cheap\_only & entropy\_cheap & -0.0128 & -0.0205 & -0.0090 & 0.0000 & 0.0000 & False &  \\
+gate1 & midog25 & midog25\_r5 & expert\_only & entropy\_expert & -0.0115 & -0.0194 & -0.0071 & 0.0000 & 0.0000 & False &  \\
+gate1 & midog25 & midog25\_r5 & routed & entropy\_routed & -0.0120 & -0.0194 & -0.0075 & 0.0000 & 0.0000 & False &  \\
+gate1 & midog25 & midog25\_r5 & active\_lab & active\_lab & -0.0128 & -0.0205 & -0.0090 & 0.0000 & 0.0000 & False &  \\
+gate4\_dev\_diagnostic & midog25 & midog25\_r5 & cheap\_only & entropy\_cheap & -0.0114 & -0.0239 & -0.0113 & 0.0000 &  & False & yes \\
+gate4\_dev\_diagnostic & midog25 & midog25\_r5 & expert\_only & entropy\_expert & -0.0052 & -0.0191 & -0.0033 & 0.0020 &  & False & yes \\
+gate4\_dev\_diagnostic & midog25 & midog25\_r5 & routed & entropy\_routed & -0.0053 & -0.0186 & -0.0032 & 0.0010 &  & False & yes \\
+gate4\_dev\_diagnostic & midog25 & midog25\_r5 & active\_lab & active\_lab & -0.0114 & -0.0239 & -0.0113 & 0.0000 &  & False & yes \\
+gate1 & midog25 & midog25\_r10 & cheap\_only & entropy\_cheap & -0.0128 & -0.0205 & -0.0090 & 0.0000 & 0.0000 & False &  \\
+gate1 & midog25 & midog25\_r10 & expert\_only & entropy\_expert & -0.0088 & -0.0171 & -0.0023 & 0.0070 & 0.0070 & False &  \\
+gate1 & midog25 & midog25\_r10 & routed & entropy\_routed & -0.0123 & -0.0197 & -0.0079 & 0.0000 & 0.0000 & False &  \\
+gate1 & midog25 & midog25\_r10 & active\_lab & active\_lab & -0.0128 & -0.0205 & -0.0090 & 0.0000 & 0.0000 & False &  \\
+gate4\_dev\_diagnostic & midog25 & midog25\_r10 & cheap\_only & entropy\_cheap & -0.0114 & -0.0239 & -0.0113 & 0.0000 &  & False & yes \\
+gate4\_dev\_diagnostic & midog25 & midog25\_r10 & expert\_only & entropy\_expert & 0.0044 & -0.0106 & 0.0130 & 1.0000 &  & True & yes \\
+gate4\_dev\_diagnostic & midog25 & midog25\_r10 & routed & entropy\_routed & -0.0085 & -0.0209 & -0.0069 & 0.0000 &  & False & yes \\
+gate4\_dev\_diagnostic & midog25 & midog25\_r10 & active\_lab & active\_lab & -0.0114 & -0.0239 & -0.0113 & 0.0000 &  & False & yes \\
+gate1 & camelyon17 & camelyon17\_r5 & cheap\_only & entropy\_cheap & 0.0055 & -0.0100 & 0.0189 & 0.5120 & 1.0000 & False &  \\
+gate1 & camelyon17 & camelyon17\_r5 & expert\_only & entropy\_expert & -0.0036 & -0.0145 & 0.0102 & 0.7070 & 1.0000 & False &  \\
+gate1 & camelyon17 & camelyon17\_r5 & routed & entropy\_routed & -0.0026 & -0.0167 & 0.0089 & 0.5690 & 1.0000 & False &  \\
+gate1 & camelyon17 & camelyon17\_r5 & active\_lab & active\_lab & 0.0055 & -0.0100 & 0.0189 & 0.5120 & 1.0000 & False &  \\
+gate4\_dev\_diagnostic & camelyon17 & camelyon17\_r5 & cheap\_only & entropy\_cheap & 0.0935 & 0.0217 & 0.0952 & 0.0020 &  & True & yes \\
+gate4\_dev\_diagnostic & camelyon17 & camelyon17\_r5 & expert\_only & entropy\_expert & 0.0401 & -0.0063 & 0.0619 & 0.1300 &  & True & yes \\
+gate4\_dev\_diagnostic & camelyon17 & camelyon17\_r5 & routed & entropy\_routed & 0.0710 & 0.0100 & 0.0755 & 0.0100 &  & True & yes \\
+gate4\_dev\_diagnostic & camelyon17 & camelyon17\_r5 & active\_lab & active\_lab & 0.0935 & 0.0217 & 0.0952 & 0.0020 &  & True & yes \\
+gate1 & camelyon17 & camelyon17\_r10 & cheap\_only & entropy\_cheap & 0.0097 & -0.0065 & 0.0238 & 0.2580 & 0.7740 & False &  \\
+gate1 & camelyon17 & camelyon17\_r10 & expert\_only & bait\_expert & 0.0350 & 0.0160 & 0.0463 & 0.0000 & 0.0000 & True &  \\
+gate1 & camelyon17 & camelyon17\_r10 & routed & entropy\_routed & 0.0035 & -0.0131 & 0.0163 & 0.7270 & 0.7740 & False &  \\
+gate1 & camelyon17 & camelyon17\_r10 & active\_lab & active\_lab & 0.0097 & -0.0065 & 0.0238 & 0.2580 & 0.7740 & False &  \\
+gate4\_dev\_diagnostic & camelyon17 & camelyon17\_r10 & cheap\_only & entropy\_cheap & 0.0916 & 0.0223 & 0.0942 & 0.0020 &  & True & yes \\
+gate4\_dev\_diagnostic & camelyon17 & camelyon17\_r10 & expert\_only & bait\_expert & 0.0359 & -0.0008 & 0.0740 & 0.0580 &  & True & yes \\
+gate4\_dev\_diagnostic & camelyon17 & camelyon17\_r10 & routed & entropy\_routed & 0.0758 & 0.0152 & 0.0856 & 0.0040 &  & True & yes \\
+gate4\_dev\_diagnostic & camelyon17 & camelyon17\_r10 & active\_lab & active\_lab & 0.0916 & 0.0223 & 0.0942 & 0.0020 &  & True & yes \\
+gate1 & mhist & mhist\_r5 & cheap\_only & random\_cheap & -0.0002 & -0.0070 & 0.0070 & 0.9520 & 0.9520 & False &  \\
+gate1 & mhist & mhist\_r5 & expert\_only & random\_expert & 0.0119 & 0.0048 & 0.0196 & 0.0010 & 0.0020 & True &  \\
+gate1 & mhist & mhist\_r5 & routed & entropy\_routed & 0.0112 & 0.0044 & 0.0182 & 0.0000 & 0.0000 & True &  \\
+gate1 & mhist & mhist\_r5 & active\_lab & active\_lab & 0.0146 & 0.0079 & 0.0214 & 0.0000 & 0.0000 & True &  \\
+gate4\_dev\_diagnostic & mhist & mhist\_r5 & cheap\_only & random\_cheap & 0.0077 & -0.0025 & 0.0176 & 0.1310 &  & True & yes \\
+gate4\_dev\_diagnostic & mhist & mhist\_r5 & expert\_only & random\_expert & 0.0199 & 0.0093 & 0.0307 & 0.0000 &  & True & yes \\
+gate4\_dev\_diagnostic & mhist & mhist\_r5 & routed & entropy\_routed & 0.0150 & 0.0050 & 0.0250 & 0.0030 &  & True & yes \\
+gate4\_dev\_diagnostic & mhist & mhist\_r5 & active\_lab & active\_lab & 0.0197 & 0.0102 & 0.0297 & 0.0000 &  & True & yes \\
+gate1 & mhist & mhist\_r7 & cheap\_only & random\_cheap & -0.0069 & -0.0138 & 0.0004 & 0.0620 & 0.1240 & False &  \\
+gate1 & mhist & mhist\_r7 & expert\_only & bait\_expert & 0.0082 & 0.0009 & 0.0154 & 0.0280 & 0.0880 & False &  \\
+gate1 & mhist & mhist\_r7 & routed & entropy\_routed & 0.0057 & -0.0011 & 0.0128 & 0.1110 & 0.1240 & False &  \\
+gate1 & mhist & mhist\_r7 & active\_lab & active\_lab & 0.0080 & 0.0013 & 0.0147 & 0.0220 & 0.0880 & False &  \\
+gate4\_dev\_diagnostic & mhist & mhist\_r7 & cheap\_only & random\_cheap & 0.0047 & -0.0053 & 0.0149 & 0.3550 &  & True & yes \\
+gate4\_dev\_diagnostic & mhist & mhist\_r7 & expert\_only & bait\_expert & 0.0186 & 0.0079 & 0.0299 & 0.0010 &  & True & yes \\
+gate4\_dev\_diagnostic & mhist & mhist\_r7 & routed & entropy\_routed & 0.0151 & 0.0054 & 0.0250 & 0.0040 &  & True & yes \\
+gate4\_dev\_diagnostic & mhist & mhist\_r7 & active\_lab & active\_lab & 0.0167 & 0.0074 & 0.0264 & 0.0010 &  & True & yes \\
+\bottomrule
+\end{tabular}

@@ -385,14 +385,45 @@ def _build_encoder(encoder):
     return model, featurize, size
 
 
-def do_extract(cfg, datasets, encoders=None, device="cpu"):
+def _extract_slice(args):
     import torch
-    torch.set_num_threads(int(os.environ.get("RIVA_TORCH_THREADS", "4")))
-    wd = work_dir(cfg)
-    (wd / "features").mkdir(parents=True, exist_ok=True)
+    name, wd, enc, start, end, device = args
+    torch.set_num_threads(int(os.environ.get("RIVA_TORCH_THREADS", "1")))
     mean = torch.tensor([0.485, 0.456, 0.406]).view(1, 3, 1, 1)
     std = torch.tensor([0.229, 0.224, 0.225]).view(1, 3, 1, 1)
-    models = {}
+    model, feat_fn, size = _build_encoder(enc)
+    model.to(device)
+    images = np.load(wd / "data" / name / "images.npy", mmap_mode="r")
+    bs = 64 if enc == "phikon" else 128
+    n = end - start
+    feats = None
+    t0 = time.time()
+    done = 0
+    with torch.no_grad():
+        for s in range(start, end, bs):
+            e = min(s + bs, end)
+            batch = np.asarray(images[s:e]).astype(np.float32) / 255.0
+            x = torch.from_numpy(batch).permute(0, 3, 1, 2)
+            if x.shape[-1] != size or x.shape[-2] != size:
+                x = torch.nn.functional.interpolate(x, size=(size, size), mode="bilinear", align_corners=False)
+            x = (x - mean) / std
+            x = x.to(device)
+            f = feat_fn(x).detach().cpu().numpy().astype(np.float32)
+            if feats is None:
+                feats = np.zeros((n, f.shape[1]), dtype=np.float32)
+            feats[done:done + len(f)] = f
+            done += len(f)
+            if (done // bs) % 20 == 0:
+                rate = done / max(time.time() - t0, 1e-6)
+                print(f"[extract] {name}/{enc}[{start}:{end}]: {done}/{n} ({rate:.1f} img/s)", flush=True)
+    return feats
+
+
+def do_extract(cfg, datasets, encoders=None, device="cpu"):
+    import concurrent.futures
+    wd = work_dir(cfg)
+    (wd / "features").mkdir(parents=True, exist_ok=True)
+    workers = max(1, int(os.environ.get("RIVA_EXTRACT_WORKERS", "1")))
     for name in datasets:
         if encoders is None:
             enc_list = cfg["datasets"][name]["encoders"]
@@ -407,32 +438,16 @@ def do_extract(cfg, datasets, encoders=None, device="cpu"):
             if out.exists():
                 print(f"[extract] {name}/{enc}: exists, skipping", flush=True)
                 continue
-            if enc not in models:
-                model, feat_fn, size = _build_encoder(enc)
-                model.to(device)
-                models[enc] = (model, feat_fn, size)
-            model, feat_fn, size = models[enc]
-            images = np.load(wd / "data" / name / "images.npy", mmap_mode="r")
-            feats = None
             t0 = time.time()
-            bs = 64 if enc == "phikon" else 128
-            done = 0
-            with torch.no_grad():
-                for start in range(0, n, bs):
-                    batch = np.asarray(images[start:start + bs]).astype(np.float32) / 255.0
-                    x = torch.from_numpy(batch).permute(0, 3, 1, 2)
-                    if x.shape[-1] != size or x.shape[-2] != size:
-                        x = torch.nn.functional.interpolate(x, size=(size, size), mode="bilinear", align_corners=False)
-                    x = (x - mean) / std
-                    x = x.to(device)
-                    f = feat_fn(x).detach().cpu().numpy().astype(np.float32)
-                    if feats is None:
-                        feats = np.zeros((n, f.shape[1]), dtype=np.float32)
-                    feats[start:start + len(f)] = f
-                    done += len(f)
-                    if (start // bs) % 20 == 0:
-                        rate = done / max(time.time() - t0, 1e-6)
-                        print(f"[extract] {name}/{enc}: {done}/{n} ({rate:.1f} img/s)", flush=True)
+            if workers > 1 and n >= 2 * workers:
+                bounds = np.linspace(0, n, workers + 1).astype(int)
+                chunks = [(name, wd, enc, int(bounds[i]), int(bounds[i + 1]), device)
+                          for i in range(workers)]
+                with concurrent.futures.ProcessPoolExecutor(max_workers=workers) as ex:
+                    parts = list(ex.map(_extract_slice, chunks))
+                feats = np.concatenate(parts, axis=0)
+            else:
+                feats = _extract_slice((name, wd, enc, 0, n, device))
             np.save(out, feats)
             print(f"[extract] {name}/{enc}: saved {feats.shape} in {time.time()-t0:.1f}s", flush=True)
 
@@ -489,10 +504,22 @@ def _auroc(probs, y):
     return float(roc_auc_score(y, probs[:, 1]))
 
 
+def _conditional_params(cond, y, domain):
+    key = (int(y), int(domain))
+    if key in cond["by_cell"]:
+        return cond["by_cell"][key]
+    if int(domain) in cond["by_domain"]:
+        return cond["by_domain"][int(domain)]
+    if int(y) in cond["by_class"]:
+        return cond["by_class"][int(y)]
+    return cond["default"]
+
+
 def _channel_info(cfg, name, man):
     spec = cfg["datasets"][name]["channel"]
     kind = spec["kind"]
     dev = man["role"] == 1
+    conditional = None
     if kind == "synthetic":
         c, r = spec["cheap"], spec["reference"]
         tpr_c, tnr_c = float(c["tpr"]), float(c["tnr"])
@@ -513,13 +540,65 @@ def _channel_info(cfg, name, man):
         tnr_c = float(((1.0 - rate[y == 0]).sum() + 1.0) / (n_neg + 2.0))
         tpr_r = tnr_r = 1.0
         source = "beta1_smoothed_single_vote_accuracy_estimated_on_dev_eval_labels"
+    elif kind == "panel_votes":
+        votes = np.asarray(man["votes"], dtype=float)
+        valid = votes >= 0
+        rate_all = np.where(
+            valid.any(axis=1),
+            (np.where(valid, votes, 0.0) == 1).sum(axis=1)
+            / np.maximum(valid.sum(axis=1), 1),
+            0.5,
+        )
+        y = man["label"][dev].astype(int)
+        rate = rate_all[dev]
+        n_pos = int((y == 1).sum())
+        n_neg = int((y == 0).sum())
+        tpr_c = float((np.where(y == 1, rate, 0.0).sum() + 1.0) / (n_pos + 2.0))
+        tnr_c = float((np.where(y == 0, 1.0 - rate, 0.0).sum() + 1.0) / (n_neg + 2.0))
+        tpr_r = tnr_r = 1.0
+        source = "beta1_smoothed_single_panel_vote_accuracy_estimated_on_dev_eval_labels"
+    elif kind == "synthetic_conditional":
+        c, r = spec["cheap"], spec["reference"]
+        by_class = {int(k): (float(v["tpr"]), float(v["tnr"]))
+                    for k, v in c.get("by_class", {}).items()}
+        by_domain = {int(k): (float(v["tpr"]), float(v["tnr"]))
+                     for k, v in c.get("by_domain", {}).items()}
+        by_cell = {}
+        for key, v in c.get("by_cell", {}).items():
+            k, d = (int(x) for x in str(key).split(","))
+            by_cell[(k, d)] = (float(v["tpr"]), float(v["tnr"]))
+        if "default" in c:
+            default = (float(c["default"]["tpr"]), float(c["default"]["tnr"]))
+        elif "tpr" in c and "tnr" in c:
+            default = (float(c["tpr"]), float(c["tnr"]))
+        else:
+            raise KeyError("synthetic_conditional requires default tpr/tnr")
+        conditional = {"default": default, "by_class": by_class,
+                       "by_domain": by_domain, "by_cell": by_cell}
+        if c.get("marginal_tpr") is not None:
+            tpr_c, tnr_c = float(c["marginal_tpr"]), float(c["marginal_tnr"])
+        else:
+            pool = man["role"] == 0
+            y_p = man["label"][pool].astype(int)
+            d_p = man["domain"][pool].astype(int)
+            tpr_vals, tnr_vals = [], []
+            for yi, di in zip(y_p.tolist(), d_p.tolist()):
+                tpr_i, tnr_i = _conditional_params(conditional, yi, di)
+                if yi == 1:
+                    tpr_vals.append(tpr_i)
+                else:
+                    tnr_vals.append(tnr_i)
+            tpr_c = float(np.mean(tpr_vals)) if tpr_vals else default[0]
+            tnr_c = float(np.mean(tnr_vals)) if tnr_vals else default[1]
+        tpr_r, tnr_r = float(r["tpr"]), float(r["tnr"])
+        source = "configured_class_domain_conditional_channel"
     else:
         raise ValueError(f"unknown channel kind {kind}")
 
     def _mat(tpr, tnr):
         return np.array([[tnr, 1.0 - tnr], [1.0 - tpr, tpr]], dtype=float)
 
-    return {
+    out = {
         "kind": kind,
         "cheap": _mat(tpr_c, tnr_c),
         "reference": _mat(tpr_r, tnr_r),
@@ -532,11 +611,17 @@ def _channel_info(cfg, name, man):
         "cost_reference": float(spec["reference"]["cost"]),
         "estimate_source": source,
     }
+    if conditional is not None:
+        out["conditional"] = conditional
+    return out
 
 
 def _load_experiment_features(cfg, name, encoder, man):
     wd = work_dir(cfg)
     path = wd / "features" / f"{name}__{encoder}.npy"
+    if not path.exists():
+        base_name = cfg["datasets"].get(name, {}).get("base_dataset", name)
+        path = wd / "features" / f"{base_name}__{encoder}.npy"
     if not path.exists():
         raise FileNotFoundError(f"run extract for {name} ({encoder}) first")
     feats = np.load(path).astype(np.float64)
@@ -571,6 +656,9 @@ class _Oracle:
             base = np.concatenate([np.ones(k, dtype=int), np.zeros(7 - k, dtype=int)])
         elif self.kind == "cifar_human":
             base = np.asarray(self.man["votes"][g], dtype=int).copy()
+        elif self.kind == "panel_votes":
+            row = np.asarray(self.man["votes"][g], dtype=int)
+            base = row[row >= 0].copy()
         else:
             base = np.zeros(0, dtype=int)
         if len(base):
@@ -587,12 +675,21 @@ class _Oracle:
             p1 = self.ch["cheap_tpr"] if y == 1 else 1.0 - self.ch["cheap_tnr"]
             rng = np.random.default_rng([self.seed, 1013, int(item), 0, int(repeat)])
             return int(rng.random() < p1)
-        return int(self._sequence(item)[repeat])
+        if self.kind == "synthetic_conditional":
+            dom = int(self.man["domain"][g])
+            tpr_i, tnr_i = _conditional_params(self.ch["conditional"], y, dom)
+            p1 = tpr_i if y == 1 else 1.0 - tnr_i
+            rng = np.random.default_rng([self.seed, 1013, int(item), 0, int(repeat)])
+            return int(rng.random() < p1)
+        seq = self._sequence(item)
+        if int(repeat) >= len(seq):
+            raise RuntimeError("cheap channel votes exhausted for item")
+        return int(seq[int(repeat)])
 
     def observe_reference(self, item):
         g = int(self.pool_idx[item])
         y = int(self.man["label"][g])
-        if self.kind == "synthetic":
+        if self.kind in ("synthetic", "synthetic_conditional"):
             p1 = self.ch["reference_tpr"] if y == 1 else 1.0 - self.ch["reference_tnr"]
             rng = np.random.default_rng([self.seed, 1019, int(item)])
             return int(rng.random() < p1)
@@ -618,17 +715,19 @@ class _State:
     def ref_left(self):
         return ~self.ref_done
 
-    def query(self, item, channel):
+    def query(self, item, channel, trans=None):
         if channel == 0:
             rep = int(self.n_cheap[item])
             obs = self.oracle.observe_cheap(item, rep)
-            trans = self.ch["cheap"]
+            if trans is None:
+                trans = self.ch["cheap"]
             self.n_cheap[item] += 1
             self.cheap_hist.setdefault(int(item), []).append(int(obs))
             cost = self.ch["cost_cheap"]
         else:
             obs = self.oracle.observe_reference(item)
-            trans = self.ch["reference"]
+            if trans is None:
+                trans = self.ch["reference"]
             self.ref_done[item] = True
             self.ref_obs[int(item)] = int(obs)
             cost = self.ch["cost_reference"]
@@ -639,6 +738,105 @@ class _State:
         self.lik[item] = new / m
         self.has[item] = True
         return int(obs), float(cost)
+
+
+CAL_PRIOR_CLASS = 6.0
+CAL_PRIOR_DOMAIN = 4.0
+
+
+def _channel_calibration_tables(state):
+    """Paired cheap/reference observations for class- and domain-conditional channel noise."""
+    mg = np.asarray(state.ch["cheap"], dtype=float)
+    pd = getattr(state, "pool_domain", None)
+    c_cls = np.zeros((2, 2), dtype=float)
+    c_dom = {}
+    for item, ref in state.ref_obs.items():
+        obs_list = state.cheap_hist.get(int(item), [])
+        if not obs_list:
+            continue
+        k = int(ref)
+        dom = int(pd[int(item)]) if pd is not None else 0
+        for obs in obs_list:
+            o = int(obs)
+            c_cls[k, o] += 1.0
+            key = (dom, k, o)
+            c_dom[key] = c_dom.get(key, 0.0) + 1.0
+    return {"mg": mg, "c_cls": c_cls, "c_dom": c_dom}
+
+
+def _calib_matrices(tables, domains, exclude=None):
+    """Hierarchical Dirichlet-shrunk M[domain][k, obs] = P(cheap obs | true class k)."""
+    mg = tables["mg"]
+    c_cls = tables["c_cls"].copy()
+    c_dom = dict(tables["c_dom"])
+    if exclude is not None:
+        k0, d0, obs_list = exclude
+        for o in obs_list:
+            o = int(o)
+            if c_cls[k0, o] > 0:
+                c_cls[k0, o] -= 1.0
+            key = (int(d0), int(k0), o)
+            if c_dom.get(key, 0.0) > 0:
+                c_dom[key] = c_dom[key] - 1.0
+    M_cls = np.empty((2, 2))
+    for k in (0, 1):
+        n = float(c_cls[k].sum())
+        M_cls[k] = (c_cls[k] + CAL_PRIOR_CLASS * mg[k]) / (n + CAL_PRIOR_CLASS)
+    out = {}
+    for d in domains:
+        M = np.empty((2, 2))
+        for k in (0, 1):
+            cnt = np.array([c_dom.get((int(d), k, 0), 0.0),
+                            c_dom.get((int(d), k, 1), 0.0)])
+            n = float(cnt.sum())
+            M[k] = (cnt + CAL_PRIOR_DOMAIN * M_cls[k]) / (n + CAL_PRIOR_DOMAIN)
+        out[int(d)] = M
+    return out
+
+
+def _calibrated_trans_for_item(state, item, n_pool):
+    """Cross-fitted conditional cheap-channel matrix for one candidate item."""
+    tables = _channel_calibration_tables(state)
+    pd = getattr(state, "pool_domain", None)
+    dom = int(pd[item]) if pd is not None else 0
+    exclude = None
+    ref = state.ref_obs.get(int(item))
+    obs_list = state.cheap_hist.get(int(item), [])
+    if ref is not None and obs_list:
+        exclude = (int(ref), dom, obs_list)
+    return _calib_matrices(tables, [dom], exclude=exclude)[dom]
+
+
+def _calibrated_trans_by_item(state, n_pool):
+    """Per-item conditional cheap-channel matrices with leave-one-pair-out cross-fitting."""
+    tables = _channel_calibration_tables(state)
+    pd = getattr(state, "pool_domain", None)
+    domains = np.zeros(n_pool, dtype=int) if pd is None else np.asarray(pd, dtype=int)
+    uniq = sorted(int(d) for d in np.unique(domains))
+    base = _calib_matrices(tables, uniq, exclude=None)
+    T = np.empty((n_pool, 2, 2), dtype=float)
+    for d in uniq:
+        T[domains == d] = base[d][None, :, :]
+    for item, ref in state.ref_obs.items():
+        item = int(item)
+        obs_list = state.cheap_hist.get(item, [])
+        if not obs_list:
+            continue
+        k0 = int(ref)
+        d0 = int(domains[item])
+        T[item] = _calib_matrices(tables, [d0], exclude=(k0, d0, obs_list))[d0]
+    return T
+
+
+def _cheap_reliability(state):
+    agree = 0
+    pairs = 0
+    for item, ref in state.ref_obs.items():
+        for v in state.cheap_hist.get(int(item), []):
+            pairs += 1
+            agree += int(int(v) == int(ref))
+    prior_mean = 0.5 * (float(state.ch["cheap_tpr"]) + float(state.ch["cheap_tnr"]))
+    return float((agree + 8.0 * prior_mean) / (pairs + 8.0))
 
 
 def _prepare_domains(cfg, name, man, x_all):
@@ -671,17 +869,52 @@ def _risk_vector(w, dev_groups):
     ])
 
 
+def _macro_f1(probs, y):
+    yhat = (probs[:, 1] >= 0.5).astype(int)
+    y = y.astype(int)
+    vals = []
+    for c in (0, 1):
+        tp = np.sum((y == c) & (yhat == c))
+        fp = np.sum((y != c) & (yhat == c))
+        fn = np.sum((y == c) & (yhat != c))
+        denom = 2 * tp + fp + fn
+        vals.append(float(2 * tp / denom) if denom > 0 else 0.0)
+    return float(np.mean(vals))
+
+
+def _ece(probs, y, n_bins=10):
+    p = probs[:, 1].astype(float)
+    y = y.astype(float)
+    edges = np.linspace(0.0, 1.0, n_bins + 1)
+    ece = 0.0
+    n = len(y)
+    for i in range(n_bins):
+        lo, hi = edges[i], edges[i + 1]
+        if i == n_bins - 1:
+            m = (p >= lo) & (p <= hi)
+        else:
+            m = (p >= lo) & (p < hi)
+        if m.any():
+            ece += float(m.sum()) / n * abs(float(p[m].mean()) - float(y[m].mean()))
+    return float(ece)
+
+
 def _metrics_from_probs(groups, probs_list, lam):
     per = {}
-    bs, accs, aurocs = [], [], []
+    bs, accs, aurocs, f1s, eces = [], [], [], [], []
     for g, probs in zip(groups, probs_list):
         b = _norm_brier(probs, g["y"])
         ba = _balanced_accuracy(probs, g["y"])
         auc = _auroc(probs, g["y"])
-        per[str(g["domain"])] = {"brier": b, "balanced_accuracy": ba, "auroc": auc, "n": int(len(g["y"]))}
+        f1 = _macro_f1(probs, g["y"])
+        ece = _ece(probs, g["y"])
+        per[str(g["domain"])] = {"brier": b, "balanced_accuracy": ba, "auroc": auc,
+                                 "macro_f1": f1, "ece": ece, "n": int(len(g["y"]))}
         bs.append(b)
         accs.append(ba)
         aurocs.append(auc)
+        f1s.append(f1)
+        eces.append(ece)
     ba_arr = np.array(accs, dtype=float)
     return {
         "per_domain": per,
@@ -693,11 +926,40 @@ def _metrics_from_probs(groups, probs_list, lam):
         "balanced_accuracy_robust": float((1.0 - lam) * np.mean(ba_arr) + lam * np.min(ba_arr)),
         "auroc_mean": float(np.mean(aurocs)),
         "auroc_worst": float(np.min(aurocs)),
+        "macro_f1_mean": float(np.mean(f1s)),
+        "macro_f1_worst": float(np.min(f1s)),
+        "ece_mean": float(np.mean(eces)),
+        "ece_worst": float(np.max(eces)),
     }
 
 
 def _metrics_for_groups(w, groups, lam):
     return _metrics_from_probs(groups, [_softmax2(g["x"] @ w) for g in groups], lam)
+
+
+def _cluster_stats(w, groups, lam):
+    """Per-cluster sufficient statistics for patient/slide-clustered bootstrap."""
+    out = []
+    for g in groups:
+        probs = _softmax2(g["x"] @ w)
+        y = g["y"].astype(int)
+        pred = (probs[:, 1] >= 0.5).astype(int)
+        brier = np.square(probs - np.eye(2)[y]).sum(axis=1) / 2.0
+        grp = g["groups"].astype(int)
+        if not np.any(grp >= 0):
+            grp = np.arange(len(y))
+        for c in sorted(int(x) for x in np.unique(grp)):
+            m = grp == c
+            out.append({
+                "domain": int(g["domain"]),
+                "cluster": int(c),
+                "n0": int((y[m] == 0).sum()),
+                "n1": int((y[m] == 1).sum()),
+                "correct0": int(((y[m] == 0) & (pred[m] == 0)).sum()),
+                "correct1": int(((y[m] == 1) & (pred[m] == 1)).sum()),
+                "brier_sum": float(brier[m].sum()),
+            })
+    return out
 
 
 def _certificate_eps(cfg, name, dev_groups):
@@ -926,14 +1188,16 @@ def _delta_solve(evals, evecs, clipped, rhs):
     return (evecs * (1.0 / clipped)) @ (evecs.T @ rhs)
 
 
-def _laplace_branch_approx(x_pool, state, w, item, channel, delta, h_delta, eig, n_iter=6):
+def _laplace_branch_approx(x_pool, state, w, item, channel, delta, h_delta, eig, n_iter=6,
+                           trans=None):
     """Rank-one Newton branch refit in the difference parameterisation.
 
     Approximates the observed-data objective by its quadratic Laplace surrogate around the
     MAP and keeps the candidate observation term exact. Each Newton iteration uses the
     updated precision H0 + gain * x x^T through Sherman-Morrison.
     """
-    trans = state.ch["cheap"] if channel == 0 else state.ch["reference"]
+    if trans is None:
+        trans = state.ch["cheap"] if channel == 0 else state.ch["reference"]
     x = x_pool[item]
     prev = state.lik[item]
     logits = np.array([x @ delta / 2.0, -x @ delta / 2.0])
@@ -1156,6 +1420,109 @@ def _posterior_branch_risk_probit(ctx, delta_b, q_cand, lev_cand, gain, balanced
     return np.array(out)
 
 
+# ---------------------------------------------------------------------------
+# Phase 4 isolated variants of RIVA-BR (Stage 3). Each variant adds exactly one
+# objective-preserving component to riva_br_cheap and is selected by its own
+# method name; existing variants are untouched.
+#   riva_br_bal : class-balanced cross-entropy (decision-aligned) target matrix
+#   riva_br_epi : k-NN density-gated gain (down-weight low-density artefacts)
+#   riva_br_lse : smooth log-sum-exp minimax aggregation
+#   riva_br_div : patient/slide group repulsion
+# ---------------------------------------------------------------------------
+
+_POOL_DENSITY_CACHE = {}
+
+
+def _logsumexp_max(r, tau):
+    r = np.asarray(r, dtype=float)
+    if r.size <= 1:
+        return float(r[0]) if r.size else 0.0
+    m = float(np.max(r))
+    return float(m + np.log(np.mean(np.exp(tau * (r - m)))) / tau)
+
+
+def _rho_lse(r, lam, tau=BR_SOFTMAX_BETA):
+    r = np.asarray(r, dtype=float)
+    return float((1.0 - lam) * np.mean(r) + lam * _logsumexp_max(r, tau))
+
+
+def _ce_loss_gh(mu, sd, y):
+    z = mu[:, None] + sd[:, None] * _GH_NODES[None, :]
+    loss = np.logaddexp(0.0, z) - y[:, None] * z
+    return loss @ _GH_WEIGHTS
+
+
+def _ce_g1g2(mu, sd, y):
+    z = mu[:, None] + sd[:, None] * _GH_NODES[None, :]
+    p = _sigmoid(z)
+    g1 = (p - y[:, None]) @ _GH_WEIGHTS
+    g2 = (p * (1.0 - p)) @ _GH_WEIGHTS
+    return g1, g2
+
+
+def _posterior_risk_vector_ce(dev_groups, delta, eig, balanced=True):
+    _, evecs, clipped = eig
+    out = []
+    for g in dev_groups:
+        proj = g["x"] @ evecs
+        var = np.sum((proj ** 2) / clipped[None, :], axis=1)
+        mu = g["x"] @ delta
+        sd = np.sqrt(np.maximum(var, 1e-18))
+        loss = _ce_loss_gh(mu, sd, g["y"])
+        if balanced:
+            out.append(float(np.sum(_balanced_weights(g["y"]) * loss)))
+        else:
+            out.append(float(np.mean(loss)))
+    return np.array(out)
+
+
+def _posterior_branch_risk_ce(ctx, delta_b, q_cand, lev_cand, gain, balanced=True):
+    denom = 1.0 + gain * lev_cand
+    out = []
+    for g in ctx:
+        a = g["proj"] @ q_cand
+        var = np.maximum(g["v0"] - gain * (a * a) / denom, 0.0)
+        mu = g["x"] @ delta_b
+        sd = np.sqrt(np.maximum(var, 1e-18))
+        loss = _ce_loss_gh(mu, sd, g["y"])
+        if balanced:
+            out.append(float(np.sum(g["wc"] * loss)))
+        else:
+            out.append(float(np.mean(loss)))
+    return np.array(out)
+
+
+def _pool_density_weights(x_pool):
+    """Inverse k-NN radius weight relative to the dense core of the pool.
+
+    Local density estimate f_i ~ 1 / d_i (5-NN radius); relative to the 90th
+    percentile radius q90, w_i = min(1, q90 / d_i) in (0, 1]. Units cancel
+    (scale invariant) and the 90% densest items receive full weight.
+    """
+    z = x_pool[:, :-1]
+    key = (z.shape, float(np.sum(z)), float(z[0, 0]), float(z[-1, -1]))
+    if key not in _POOL_DENSITY_CACHE:
+        from sklearn.neighbors import NearestNeighbors
+        nn = NearestNeighbors(n_neighbors=6, metric="euclidean").fit(z)
+        d = nn.kneighbors(z)[0][:, -1]
+        q90 = float(np.percentile(d, 90.0))
+        _POOL_DENSITY_CACHE[key] = np.minimum(1.0, q90 / np.maximum(d, 1e-12))
+    return _POOL_DENSITY_CACHE[key]
+
+
+def _group_repulsion_weights(state, n_pool):
+    """Patient/slide repulsion: weight = 1 / (1 + number of labelled items in the group)."""
+    pg = getattr(state, "pool_group", None)
+    if pg is None:
+        return np.ones(n_pool, dtype=float)
+    lab = np.flatnonzero(state.has)
+    if lab.size == 0:
+        return np.ones(n_pool, dtype=float)
+    _, codes = np.unique(pg, return_inverse=True)
+    counts = np.bincount(codes[lab])
+    return 1.0 / (1.0 + counts[codes].astype(float))
+
+
 def _choose_riva_br(method, cfg, x_pool, state, w, dev_groups, perm_pool,
                     eligible_mask, remaining, lam):
     variant = method[len("riva_br"):]
@@ -1163,8 +1530,14 @@ def _choose_riva_br(method, cfg, x_pool, state, w, dev_groups, perm_pool,
     probit = variant in ("_probit",)
     unbal = variant in ("_unbal",)
     shortlist_mode = variant in ("_short",)
-    direct_screen = variant in ("_screen", "_screen_nr", "_cheap")
-    cheap_only = variant in ("_cheap",)
+    loss_ce = variant in ("_bal",)
+    smooth_max = variant in ("_lse",)
+    density_gate = variant in ("_epi",)
+    group_repulse = variant in ("_div",)
+    direct_screen = variant in ("_screen", "_screen_nr", "_cheap",
+                                "_bal", "_epi", "_lse", "_div", "_mc", "_cal")
+    cheap_only = variant in ("_cheap", "_bal", "_epi", "_lse", "_div")
+    calibrated = variant in ("_cal",)
     balanced = not unbal
 
     x_ev = x_pool[state.has]
@@ -1174,12 +1547,17 @@ def _choose_riva_br(method, cfg, x_pool, state, w, dev_groups, perm_pool,
     inv = 1.0 / clipped
     sigma = (evecs * inv[None, :]) @ evecs.T
 
+    rho_use = (lambda rv: _rho_lse(rv, lam)) if smooth_max else (lambda rv: _rho(rv, lam))
     post_ctx = _posterior_ctx(dev_groups, eig, balanced=balanced)
-    if probit:
+    if loss_ce:
+        r0_vec = _posterior_risk_vector_ce(dev_groups, delta_hat, eig, balanced=balanced)
+    elif probit:
         r0_vec = _posterior_risk_vector_probit(dev_groups, delta_hat, eig, balanced=balanced)
     else:
         r0_vec = _posterior_risk_vector(dev_groups, delta_hat, evecs, clipped, balanced=balanced)
-    r0 = _rho(r0_vec, lam)
+    r0 = rho_use(r0_vec)
+    dens_w = _pool_density_weights(x_pool) if density_gate else None
+    rep_w = _group_repulsion_weights(state, len(x_pool)) if group_repulse else None
 
     zt = BR_SOFTMAX_BETA * (r0_vec - np.max(r0_vec))
     ew = np.exp(zt)
@@ -1191,7 +1569,9 @@ def _choose_riva_br(method, cfg, x_pool, state, w, dev_groups, perm_pool,
         mu = gctx["x"] @ delta_hat
         var = gctx["v0"]
         sd = np.sqrt(np.maximum(var, 1e-18))
-        if probit:
+        if loss_ce:
+            g1, g2 = _ce_g1g2(mu, sd, gctx["y"])
+        elif probit:
             g1, g2 = _probit_g1g2(mu, sd, gctx["y"])
         else:
             g1, g2 = _brier_g1g2(mu, sd, gctx["y"])
@@ -1210,6 +1590,7 @@ def _choose_riva_br(method, cfg, x_pool, state, w, dev_groups, perm_pool,
     sl = None
     if shortlist_mode:
         sl = set(_build_shortlist(cfg, q_old, state, perm_pool, eligible_mask))
+    T_cal = _calibrated_trans_by_item(state, len(x_pool)) if calibrated else None
 
     cand_idx, cand_ch, cand_cost, cand_red = [], [], [], []
     chans = ((0, state.ch["cheap"]),) if cheap_only else ((0, state.ch["cheap"]), (1, state.ch["reference"]))
@@ -1228,14 +1609,23 @@ def _choose_riva_br(method, cfg, x_pool, state, w, dev_groups, perm_pool,
             idx = np.array([i for i in idx if int(i) in sl], dtype=int)
         if len(idx) == 0:
             continue
-        probs = q_old @ trans
+        per_item = calibrated and channel == 0
+        if per_item:
+            T_idx = T_cal[idx]
+            probs = np.einsum("mk,mko->mo", q_old[idx], T_idx)
+        else:
+            T_idx = None
+            probs = q_old[idx] @ trans
         e_alpha = np.zeros(len(idx))
         e_alpha2 = np.zeros(len(idx))
         e_c = np.zeros(len(idx))
         for obs in range(2):
-            if probs[idx, obs].max() <= 0:
+            if probs[:, obs].max() <= 0:
                 continue
-            upd = state.lik[idx] * trans[:, obs][None, :]
+            if per_item:
+                upd = state.lik[idx] * T_idx[:, :, obs]
+            else:
+                upd = state.lik[idx] * trans[:, obs][None, :]
             mx = upd.max(axis=1, keepdims=True)
             valid = mx[:, 0] > 0
             upd = upd / np.where(mx > 0, mx, 1.0)
@@ -1246,7 +1636,7 @@ def _choose_riva_br(method, cfg, x_pool, state, w, dev_groups, perm_pool,
             denom = 1.0 + gain * lev[idx]
             alpha = np.where(valid, (q_old[idx, 0] - qn[:, 0]) / denom, 0.0)
             cterm = gain / denom
-            p_o = np.where(valid, probs[idx, obs], 0.0)
+            p_o = np.where(valid, probs[:, obs], 0.0)
             e_alpha += p_o * alpha
             e_alpha2 += p_o * alpha * alpha
             e_c += p_o * cterm
@@ -1264,6 +1654,13 @@ def _choose_riva_br(method, cfg, x_pool, state, w, dev_groups, perm_pool,
     red_all = np.concatenate(cand_red)
     flag = (red_all > 0).astype(float)
     val = np.where(red_all > 0, red_all / cost_all, red_all)
+    if density_gate or group_repulse:
+        wcand = np.ones(len(idx_all), dtype=float)
+        if density_gate:
+            wcand *= dens_w[idx_all]
+        if group_repulse:
+            wcand *= rep_w[idx_all]
+        val = np.where(val > 0, val * wcand, val / np.maximum(wcand, 1e-12))
     screen_top = BR_DIRECT_SCREEN_TOP if direct_screen else BR_SCREEN_TOP
     order = np.lexsort((ch_all, idx_all, cost_all, -val, -flag))[:screen_top]
 
@@ -1272,8 +1669,9 @@ def _choose_riva_br(method, cfg, x_pool, state, w, dev_groups, perm_pool,
         item = int(idx_all[k])
         channel = int(ch_all[k])
         cost = float(cost_all[k])
+        trans_item = T_cal[item] if (calibrated and channel == 0) else None
         branches = _laplace_branch_approx(
-            x_pool, state, w, item, channel, delta_hat, h_delta, eig)
+            x_pool, state, w, item, channel, delta_hat, h_delta, eig, trans=trans_item)
         if not branches or max(g for _, _, g in branches) <= 0.0:
             continue
         proj_c = evecs.T @ x_pool[item]
@@ -1282,14 +1680,21 @@ def _choose_riva_br(method, cfg, x_pool, state, w, dev_groups, perm_pool,
         risks = []
         for p_b, w_b, g_b in branches:
             delta_b = w_b[:, 0] - w_b[:, 1]
-            if probit:
+            if loss_ce:
+                rv = _posterior_branch_risk_ce(
+                    post_ctx, delta_b, q_cand, lev_cand, g_b, balanced=balanced)
+            elif probit:
                 rv = _posterior_branch_risk_probit(
                     post_ctx, delta_b, q_cand, lev_cand, g_b, balanced=balanced)
             else:
                 rv = _posterior_branch_risk_approx(
                     post_ctx, delta_b, q_cand, lev_cand, g_b, balanced=balanced)
             risks.append((p_b, rv))
-        point = float(r0 - sum(p_b * _rho(rv, lam) for p_b, rv in risks))
+        point = float(r0 - sum(p_b * rho_use(rv) for p_b, rv in risks))
+        if density_gate:
+            point = point * dens_w[item] if point > 0 else point / max(dens_w[item], 1e-12)
+        if group_repulse:
+            point = point * rep_w[item] if point > 0 else point / max(rep_w[item], 1e-12)
         prelim.append((item, channel, cost, point))
     if not prelim:
         raise RuntimeError("no informative affordable action for RIVA-BR")
@@ -1299,18 +1704,28 @@ def _choose_riva_br(method, cfg, x_pool, state, w, dev_groups, perm_pool,
     exact_top = BR_DIRECT_EXACT_TOP if direct_screen else BR_EXACT_TOP
     exact = []
     for item, channel, cost, _ in prelim[:exact_top]:
-        trans = state.ch["cheap"] if channel == 0 else state.ch["reference"]
+        if calibrated and channel == 0:
+            trans = T_cal[item]
+        else:
+            trans = state.ch["cheap"] if channel == 0 else state.ch["reference"]
         branches = _exact_branch_posteriors(
             x_pool, ev_map, item, w, trans, PENALTY, need_eig=True)
         risks = []
         for p_b, w_b, delta_b, eig_b in branches:
-            if probit:
+            if loss_ce:
+                rv = _posterior_risk_vector_ce(
+                    dev_groups, delta_b, eig_b, balanced=balanced)
+            elif probit:
                 rv = _posterior_risk_vector_probit(dev_groups, delta_b, eig_b, balanced=balanced)
             else:
                 rv = _posterior_risk_vector(dev_groups, delta_b, eig_b[1], eig_b[2],
                                             balanced=balanced)
             risks.append((p_b, rv))
-        point = float(r0 - sum(p_b * _rho(rv, lam) for p_b, rv in risks))
+        point = float(r0 - sum(p_b * rho_use(rv) for p_b, rv in risks))
+        if density_gate:
+            point = point * dens_w[item] if point > 0 else point / max(dens_w[item], 1e-12)
+        if group_repulse:
+            point = point * rep_w[item] if point > 0 else point / max(rep_w[item], 1e-12)
         exact.append((item, channel, cost, point))
     if not exact:
         raise RuntimeError("no exact branch for RIVA-BR")
@@ -1749,23 +2164,65 @@ def _choose_epig(cfg, state, x_pool, w, q_all, dev_groups, seed, step_idx, cheap
     return _best_action_from_channel_scores(score_c, score_r, state, cheap_ok, ref_ok)
 
 
+_BASELINE_BASES = {"random", "domain_random", "entropy", "margin", "coreset", "badge",
+                   "bald", "bald_laplace", "bait", "epig", "active_lab"}
+
+
+def _parse_baseline_method(method):
+    """Split a baseline name into (base_method, channel_policy)."""
+    if method == "bait_channel":
+        return "bait", None
+    for suffix, policy in (("_cheap", "cheap"), ("_expert", "expert")):
+        if method.endswith(suffix):
+            base = method[: -len(suffix)]
+            if base in _BASELINE_BASES:
+                return ("bald_laplace" if base == "bald" else base), policy
+    return method, None
+
+
+def _choose_entropy_routed(cfg, state, x_pool, q_all, cheap_ok, ref_ok):
+    ent = _entropy(q_all)
+    routed_cfg = cfg.get("features", {}).get("routed", {})
+    thr_ent = float(routed_cfg.get("entropy_threshold", 0.60))
+    thr_rel = float(routed_cfg.get("reliability_threshold", 0.60))
+    reliable = _cheap_reliability(state)
+    escalate = (ent >= thr_ent) | (reliable < thr_rel)
+    desired = np.where(escalate, 1, 0)
+    ok_mat = np.vstack([cheap_ok, ref_ok])
+    rows = np.arange(len(ent))
+    use_chn = np.where(ok_mat[desired, rows], desired, 1 - desired)
+    ok = ok_mat[use_chn, rows]
+    if not ok.any():
+        raise RuntimeError("no affordable action")
+    costs = np.where(use_chn == 1, state.ch["cost_reference"], state.ch["cost_cheap"])
+    vals = np.where(ok, ent / costs, -np.inf)
+    k = int(np.argmax(vals))
+    chn = int(use_chn[k])
+    return k, chn, float(state.ch["cost_cheap"] if chn == 0 else state.ch["cost_reference"])
+
+
 def _choose_baseline(method, cfg, state, x_pool, z_pool, w, seed, step_idx,
                      pool_domain, inner_domains, perm_pool, aux, remaining, dev_groups=None):
+    base_method, chan_policy = _parse_baseline_method(method)
     ch = state.ch
     cheap_ok = (state.n_cheap < ch["max_cheap"]) & (ch["cost_cheap"] <= remaining + 1e-12)
     ref_ok = (~state.ref_done) & (ch["cost_reference"] <= remaining + 1e-12)
+    if chan_policy == "cheap":
+        ref_ok = np.zeros_like(ref_ok)
+    elif chan_policy == "expert":
+        cheap_ok = np.zeros_like(cheap_ok)
     any_ok = cheap_ok | ref_ok
     if not any_ok.any():
         raise RuntimeError("no eligible items")
     n_pool = len(x_pool)
-    if method == "random":
+    if base_method == "random":
         rng = np.random.default_rng([int(seed), 811, int(step_idx), 0])
         idx = np.flatnonzero(any_ok)
         item = int(idx[rng.integers(len(idx))])
         chans = ([0] if cheap_ok[item] else []) + ([1] if ref_ok[item] else [])
         chn = int(chans[rng.integers(len(chans))])
         return item, chn, float(ch["cost_cheap"] if chn == 0 else ch["cost_reference"])
-    if method == "domain_random":
+    if base_method == "domain_random":
         rng = np.random.default_rng([int(seed), 823, int(step_idx), 0])
         doms = [int(d) for d in inner_domains if np.any(any_ok & (pool_domain == int(d)))]
         if not doms:
@@ -1778,24 +2235,26 @@ def _choose_baseline(method, cfg, state, x_pool, z_pool, w, seed, step_idx,
         chans = ([0] if cheap_ok[item] else []) + ([1] if ref_ok[item] else [])
         chn = int(chans[rng.integers(len(chans))])
         return item, chn, float(ch["cost_cheap"] if chn == 0 else ch["cost_reference"])
-    q_all = None if method in ("coreset", "badge") else _softmax2(x_pool @ w + _safe_log(state.lik))
-    if method == "entropy":
+    q_all = None if base_method in ("coreset", "badge") else _softmax2(x_pool @ w + _safe_log(state.lik))
+    if base_method == "entropy_routed":
+        return _choose_entropy_routed(cfg, state, x_pool, q_all, cheap_ok, ref_ok)
+    if base_method == "entropy":
         score = _entropy(q_all)
-    elif method == "margin":
+    elif base_method == "margin":
         score = 2.0 * np.minimum(q_all[:, 1], q_all[:, 0])
-    elif method == "coreset":
+    elif base_method == "coreset":
         min2 = aux["coreset_min2"]
         score = np.sqrt(np.maximum(np.where(np.isfinite(min2), min2, 0.0), 0.0))
-    elif method == "badge":
+    elif base_method == "badge":
         min2 = aux["badge_min2"]
         score = np.zeros(n_pool) if min2 is None else np.sqrt(np.maximum(min2, 0.0))
-    elif method == "bald_laplace":
+    elif base_method == "bald_laplace":
         score = _bald_scores(cfg, state, x_pool, w, seed, step_idx)
-    elif method == "active_lab":
+    elif base_method == "active_lab":
         return _choose_active_lab(cfg, state, x_pool, q_all, any_ok, cheap_ok, ref_ok, perm_pool, w)
-    elif method == "bait":
+    elif base_method == "bait":
         return _choose_bait(state, x_pool, w, q_all, cheap_ok, ref_ok)
-    elif method == "epig":
+    elif base_method == "epig":
         return _choose_epig(cfg, state, x_pool, w, q_all, dev_groups, seed, step_idx,
                             cheap_ok, ref_ok)
     else:
@@ -1810,6 +2269,8 @@ def _run_method(cfg, name, encoder, seed, method, base, res_dir):
      targets, pool_domain, perm_pool, lam, eps, n_bounds, log_term, clusters) = base
     n_pool = len(x_pool)
     state = _State(channel, oracle, n_pool)
+    state.pool_group = man["group"][np.flatnonzero(man["role"] == 0)].astype(int)
+    state.pool_domain = np.asarray(pool_domain, dtype=int)
     acq_items, acq_channels, acq_obs, acq_costs = [], [], [], []
     spent = 0.0
     for i in initial:
@@ -1821,16 +2282,17 @@ def _run_method(cfg, name, encoder, seed, method, base, res_dir):
         acq_costs.append(float(cost))
     if abs(spent - targets[0]) > 1e-9:
         raise ValueError(f"initial budget {spent} does not match first budget {targets[0]}")
-    model_free = method in ("random", "domain_random", "coreset")
+    base_method, _ = _parse_baseline_method(method)
+    model_free = base_method in ("random", "domain_random", "coreset")
     w = None if model_free else _fit_current(x_pool, state, None)
     warm = w
     aux = {"coreset_min2": None, "badge_min2": None}
-    if method == "coreset":
+    if base_method == "coreset":
         min2 = np.full(n_pool, np.inf)
         for j in initial:
             min2 = np.minimum(min2, np.maximum(2.0 - 2.0 * (z_pool @ z_pool[int(j)]), 0.0))
         aux["coreset_min2"] = min2
-    elif method == "badge":
+    elif base_method == "badge":
         q0 = _softmax2(x_pool @ w + _safe_log(state.lik))
         for j in dict.fromkeys(int(i) for i in initial):
             _badge_update(aux, x_pool, q0, j)
@@ -1850,8 +2312,12 @@ def _run_method(cfg, name, encoder, seed, method, base, res_dir):
                 "n_evidence_items": int(state.has.sum()),
                 "n_cheap_votes": int(state.n_cheap.sum()),
                 "n_reference": int(state.ref_done.sum()),
+                "n_cal_pairs": int(sum(
+                    1 for i, r in state.ref_obs.items() if state.cheap_hist.get(int(i)))),
                 "dev": _metrics_for_groups(w, dev_groups, lam),
                 "outer": _metrics_for_groups(w, outer_groups, lam),
+                "dev_clusters": _cluster_stats(w, dev_groups, lam),
+                "outer_clusters": _cluster_stats(w, outer_groups, lam),
                 "certified_steps": cert_stats["certified_steps"],
                 "fallback_steps": cert_stats["fallback_steps"],
             })
@@ -1867,7 +2333,9 @@ def _run_method(cfg, name, encoder, seed, method, base, res_dir):
                       "riva_cb_nr", "riva_pi_nr", "riva_cbpi_nr",
                       "riva_br", "riva_br_nr", "riva_br_probit",
                       "riva_br_unbal", "riva_br_short",
-                      "riva_br_screen", "riva_br_screen_nr", "riva_br_cheap"):
+                      "riva_br_screen", "riva_br_screen_nr", "riva_br_cheap",
+                      "riva_br_bal", "riva_br_epi", "riva_br_lse", "riva_br_div",
+                      "riva_br_mc", "riva_br_cal"):
             eligible = ((state.n_cheap < channel["max_cheap"]) | (~state.ref_done))
             r0 = _risk_vector(w, dev_groups)
             item, chn, cost = _choose_eer(
@@ -1879,7 +2347,11 @@ def _run_method(cfg, name, encoder, seed, method, base, res_dir):
                 pool_domain, list(cfg["datasets"][name]["inner_domains"]), perm_pool, aux,
                 remaining, dev_groups=dev_groups)
         was_new = not bool(state.has[item])
-        obs, cost = state.query(int(item), int(chn))
+        if method == "riva_br_cal" and int(chn) == 0:
+            trans_cal = _calibrated_trans_for_item(state, int(item), n_pool)
+            obs, cost = state.query(int(item), int(chn), trans=trans_cal)
+        else:
+            obs, cost = state.query(int(item), int(chn))
         spent += cost
         acq_items.append(int(item))
         acq_channels.append(int(chn))
@@ -1889,10 +2361,10 @@ def _run_method(cfg, name, encoder, seed, method, base, res_dir):
             w = None
         else:
             w = _fit_current(x_pool, state, w)
-        if was_new and method == "coreset":
+        if was_new and base_method == "coreset":
             aux["coreset_min2"] = np.minimum(
                 aux["coreset_min2"], np.maximum(2.0 - 2.0 * (z_pool @ z_pool[int(item)]), 0.0))
-        elif was_new and method == "badge":
+        elif was_new and base_method == "badge":
             q_now = _softmax2(x_pool @ w + _safe_log(state.lik))
             _badge_update(aux, x_pool, q_now, int(item))
         step_idx += 1
@@ -1945,7 +2417,8 @@ def _run_spec(cfg, name, encoder, seed, methods, force=False):
                or not (res_dir / f"{name}__{encoder}__seed{seed}__{m}.npz").exists()]
     if not pending:
         return []
-    man = dict(np.load(wd / "data" / name / "manifest.npz", allow_pickle=True))
+    base_name = cfg["datasets"][name].get("base_dataset", name)
+    man = dict(np.load(wd / "data" / base_name / "manifest.npz", allow_pickle=True))
     z_all = _load_experiment_features(cfg, name, encoder, man)
     x_all = np.column_stack([z_all, np.ones(len(z_all))])
     channel = _channel_info(cfg, name, man)

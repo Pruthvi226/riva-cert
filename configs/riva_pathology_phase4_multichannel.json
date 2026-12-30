@@ -1,0 +1,188 @@
+{
+  "seed": 20261228,
+  "paths": {
+    "raw": "datasets",
+    "work": "runs/riva_pathology_phase4_mc",
+    "source_work": "runs/riva_pathology"
+  },
+  "features": {
+    "pca_dim": 64,
+    "l2": 1.0,
+    "shortlist_entropy": 32,
+    "shortlist_random": 16,
+    "shortlist_observed": 16,
+    "bald_samples": 32,
+    "lambda_worst": 1.0,
+    "epig_samples": 8,
+    "epig_targets": 16,
+    "routed": {
+      "entropy_threshold": 0.60,
+      "reliability_threshold": 0.55
+    }
+  },
+  "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+  "methods": [
+    "random_cheap", "random_expert",
+    "entropy_cheap", "entropy_expert",
+    "margin_cheap", "margin_expert",
+    "badge_cheap", "badge_expert",
+    "bald_cheap", "bald_expert",
+    "bait_cheap", "bait_expert",
+    "epig_cheap", "epig_expert",
+    "entropy_routed",
+    "active_lab",
+    "bait_channel",
+    "riva",
+    "riva_lap",
+    "riva_br_cheap",
+    "riva_br_mc",
+    "riva_br_cal"
+  ],
+  "datasets": {
+    "midog25": {
+      "encoders": ["phikon"],
+      "primary_encoder": "phikon",
+      "image_size": 224,
+      "inner_domains": [0, 1, 2, 3, 4],
+      "outer_domains": [5, 6],
+      "subset": {
+        "pool_per_domain": 500,
+        "dev_per_domain": 120,
+        "outer_per_domain": 300,
+        "dev_group_fraction": 0.25
+      },
+      "initial_per_domain": 5,
+      "budgets": [25, 75, 125, 225, 425],
+      "shifted_domains": [4],
+      "minority_class": 1
+    },
+    "midog25_r5": {
+      "base_dataset": "midog25",
+      "encoders": ["phikon"],
+      "primary_encoder": "phikon",
+      "inner_domains": [0, 1, 2, 3, 4],
+      "outer_domains": [5, 6],
+      "initial_per_domain": 5,
+      "budgets": [25, 75, 125, 225, 425],
+      "shifted_domains": [4],
+      "minority_class": 1,
+      "channel": {
+        "kind": "panel_votes",
+        "cheap": {"cost": 1, "max_votes": 2},
+        "reference": {"cost": 5}
+      }
+    },
+    "midog25_r10": {
+      "base_dataset": "midog25",
+      "encoders": ["phikon"],
+      "primary_encoder": "phikon",
+      "inner_domains": [0, 1, 2, 3, 4],
+      "outer_domains": [5, 6],
+      "initial_per_domain": 5,
+      "budgets": [25, 75, 125, 225, 425],
+      "shifted_domains": [4],
+      "minority_class": 1,
+      "channel": {
+        "kind": "panel_votes",
+        "cheap": {"cost": 1, "max_votes": 2},
+        "reference": {"cost": 10}
+      }
+    },
+    "camelyon17_r5": {
+      "base_dataset": "camelyon17",
+      "encoders": ["dinov2"],
+      "primary_encoder": "dinov2",
+      "inner_domains": [0, 3, 4],
+      "outer_domains": [1, 2],
+      "initial_per_domain": 15,
+      "budgets": [45, 95, 145, 245, 445],
+      "shifted_domains": [3],
+      "minority_class": 1,
+      "channel": {
+        "kind": "synthetic_conditional",
+        "cheap": {
+          "cost": 1,
+          "max_votes": 1,
+          "default": {"tpr": 0.70, "tnr": 0.85},
+          "by_cell": {
+            "0,0": {"tpr": 0.92, "tnr": 0.92},
+            "1,0": {"tpr": 0.90, "tnr": 0.90},
+            "0,1": {"tpr": 0.60, "tnr": 0.85},
+            "1,1": {"tpr": 0.55, "tnr": 0.82},
+            "0,2": {"tpr": 0.60, "tnr": 0.85},
+            "1,2": {"tpr": 0.55, "tnr": 0.82},
+            "0,3": {"tpr": 0.72, "tnr": 0.86},
+            "1,3": {"tpr": 0.52, "tnr": 0.84},
+            "0,4": {"tpr": 0.82, "tnr": 0.89},
+            "1,4": {"tpr": 0.60, "tnr": 0.87}
+          }
+        },
+        "reference": {"cost": 5, "tpr": 1.0, "tnr": 1.0}
+      }
+    },
+    "camelyon17_r10": {
+      "base_dataset": "camelyon17",
+      "encoders": ["dinov2"],
+      "primary_encoder": "dinov2",
+      "inner_domains": [0, 3, 4],
+      "outer_domains": [1, 2],
+      "initial_per_domain": 15,
+      "budgets": [45, 95, 145, 245, 445],
+      "shifted_domains": [3],
+      "minority_class": 1,
+      "channel": {
+        "kind": "synthetic_conditional",
+        "cheap": {
+          "cost": 1,
+          "max_votes": 1,
+          "default": {"tpr": 0.70, "tnr": 0.85},
+          "by_cell": {
+            "0,0": {"tpr": 0.92, "tnr": 0.92},
+            "1,0": {"tpr": 0.90, "tnr": 0.90},
+            "0,1": {"tpr": 0.60, "tnr": 0.85},
+            "1,1": {"tpr": 0.55, "tnr": 0.82},
+            "0,2": {"tpr": 0.60, "tnr": 0.85},
+            "1,2": {"tpr": 0.55, "tnr": 0.82},
+            "0,3": {"tpr": 0.72, "tnr": 0.86},
+            "1,3": {"tpr": 0.52, "tnr": 0.84},
+            "0,4": {"tpr": 0.82, "tnr": 0.89},
+            "1,4": {"tpr": 0.60, "tnr": 0.87}
+          }
+        },
+        "reference": {"cost": 10, "tpr": 1.0, "tnr": 1.0}
+      }
+    },
+    "mhist_r5": {
+      "base_dataset": "mhist",
+      "encoders": ["phikon"],
+      "primary_encoder": "phikon",
+      "inner_domains": [0],
+      "outer_domains": [0],
+      "initial_per_domain": 15,
+      "budgets": [15, 50, 85, 155, 295],
+      "shifted_domains": [0],
+      "minority_class": 1,
+      "channel": {
+        "kind": "mhist_votes",
+        "cheap": {"cost": 1, "max_votes": 7},
+        "reference": {"cost": 5}
+      }
+    },
+    "mhist_r7": {
+      "base_dataset": "mhist",
+      "encoders": ["phikon"],
+      "primary_encoder": "phikon",
+      "inner_domains": [0],
+      "outer_domains": [0],
+      "initial_per_domain": 15,
+      "budgets": [15, 50, 85, 155, 295],
+      "shifted_domains": [0],
+      "minority_class": 1,
+      "channel": {
+        "kind": "mhist_votes",
+        "cheap": {"cost": 1, "max_votes": 7},
+        "reference": {"cost": 7}
+      }
+    }
+  }
+}
