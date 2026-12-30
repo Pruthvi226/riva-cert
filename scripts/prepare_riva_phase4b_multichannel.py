@@ -158,13 +158,16 @@ def build_order(cg: dict, sicap: dict) -> tuple:
 
 
 _ZIPS: dict = {}
-_MM = None
+_FD = None
+_OFF = 0
+_ROW_BYTES = 224 * 224 * 3
 
 
-def _decode_init(zip_names, out_path):
-    global _ZIPS, _MM
+def _decode_init(zip_names, out_path, data_offset):
+    global _ZIPS, _FD, _OFF
     _ZIPS = {z: zipfile.ZipFile(DL / z) for z in zip_names}
-    _MM = np.lib.format.open_memmap(out_path, mode="r+")
+    _FD = os.open(out_path, os.O_RDWR)
+    _OFF = data_offset
 
 
 def _decode_task(task):
@@ -173,14 +176,23 @@ def _decode_task(task):
     im = Image.open(io.BytesIO(_ZIPS[zname].read(member))).convert("RGB")
     if im.size != (224, 224):
         im = im.resize((224, 224))
-    _MM[row] = np.asarray(im, dtype=np.uint8)
+    arr = np.ascontiguousarray(np.asarray(im, dtype=np.uint8))
+    os.pwrite(_FD, arr.tobytes(), _OFF + row * _ROW_BYTES)
     return row
+
+
+def _header_offset(path: Path, shape: tuple) -> int:
+    header = {"descr": "|u1", "fortran_order": False, "shape": shape}
+    with open(path, "wb") as f:
+        np.lib.format.write_array_header_1_0(f, header)
+        off = f.tell()
+        f.truncate(off + int(np.prod(shape)))
+    return off
 
 
 def decode_images(names: list, out_path: Path) -> None:
     from multiprocessing import Pool
     n = len(names)
-    row_of = {name: i for i, name in enumerate(names)}
     tasks = []
     for zname in ("NormalizedPatches.zip", "NormalizedSICAPv2.zip"):
         with zipfile.ZipFile(DL / zname) as z:
@@ -191,15 +203,14 @@ def decode_images(names: list, out_path: Path) -> None:
                 key = Path(m).name
                 base[key] = m
                 base[key[: -len(".jpg")]] = m
-            hits = [nm for nm in names if nm in base]
-            print(f"[images] {zname}: {len(base) // 2} members, matching {len(hits)}", flush=True)
-            tasks.extend((zname, base[nm], row_of[nm]) for nm in hits)
-    mm = np.lib.format.open_memmap(str(out_path), mode="w+", dtype=np.uint8, shape=(n, 224, 224, 3))
-    del mm
+            rows = [(i, nm) for i, nm in enumerate(names) if nm in base]
+            print(f"[images] {zname}: {len(base) // 2} members, matching {len(rows)}", flush=True)
+            tasks.extend((zname, base[nm], i) for i, nm in rows)
+    off = _header_offset(out_path, (n, 224, 224, 3))
     workers = max(1, int(os.environ.get("RIVA_STAGE_WORKERS", str(min(12, os.cpu_count() or 1)))))
     zip_names = ("NormalizedPatches.zip", "NormalizedSICAPv2.zip")
     done = 0
-    with Pool(workers, initializer=_decode_init, initargs=(zip_names, str(out_path))) as pool:
+    with Pool(workers, initializer=_decode_init, initargs=(zip_names, str(out_path), off)) as pool:
         for _ in pool.imap_unordered(_decode_task, tasks, chunksize=32):
             done += 1
             if done % 4000 == 0:
