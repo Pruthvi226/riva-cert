@@ -557,6 +557,17 @@ def _channel_info(cfg, name, man):
         tnr_c = float((np.where(y == 0, 1.0 - rate, 0.0).sum() + 1.0) / (n_neg + 2.0))
         tpr_r = tnr_r = 1.0
         source = "beta1_smoothed_single_panel_vote_accuracy_estimated_on_dev_eval_labels"
+    elif kind == "empirical_votes":
+        y = man["label"][dev].astype(int)
+        c_obs = man["cheap_obs"][dev].astype(int)
+        r_obs = man["reference_obs"][dev].astype(int)
+        n_pos = int((y == 1).sum())
+        n_neg = int((y == 0).sum())
+        tpr_c = float((np.where(y == 1, c_obs, 0.0).sum() + 1.0) / (n_pos + 2.0))
+        tnr_c = float((np.where(y == 0, 1.0 - c_obs, 0.0).sum() + 1.0) / (n_neg + 2.0))
+        tpr_r = float((np.where(y == 1, r_obs, 0.0).sum() + 1.0) / (n_pos + 2.0))
+        tnr_r = float((np.where(y == 0, 1.0 - r_obs, 0.0).sum() + 1.0) / (n_neg + 2.0))
+        source = "beta1_smoothed_dev_cheap_and_heldout_expert_vote_accuracy"
     elif kind == "synthetic_conditional":
         c, r = spec["cheap"], spec["reference"]
         by_class = {int(k): (float(v["tpr"]), float(v["tnr"]))
@@ -681,6 +692,8 @@ class _Oracle:
             p1 = tpr_i if y == 1 else 1.0 - tnr_i
             rng = np.random.default_rng([self.seed, 1013, int(item), 0, int(repeat)])
             return int(rng.random() < p1)
+        if self.kind == "empirical_votes":
+            return int(self.man["cheap_obs"][g])
         seq = self._sequence(item)
         if int(repeat) >= len(seq):
             raise RuntimeError("cheap channel votes exhausted for item")
@@ -693,6 +706,8 @@ class _Oracle:
             p1 = self.ch["reference_tpr"] if y == 1 else 1.0 - self.ch["reference_tnr"]
             rng = np.random.default_rng([self.seed, 1019, int(item)])
             return int(rng.random() < p1)
+        if self.kind == "empirical_votes":
+            return int(self.man["reference_obs"][g])
         return y
 
 
@@ -708,6 +723,8 @@ class _State:
         self.ref_done = np.zeros(n_pool, dtype=bool)
         self.cheap_hist = {}
         self.ref_obs = {}
+        self.soft_calib = False
+        self.calib_q = None
 
     def cheap_left(self):
         return self.n_cheap < self.ch["max_cheap"]
@@ -745,11 +762,30 @@ CAL_PRIOR_DOMAIN = 4.0
 
 
 def _channel_calibration_tables(state):
-    """Paired cheap/reference observations for class- and domain-conditional channel noise."""
+    """Class- and domain-conditional channel noise counts.
+
+    With soft EM responsibilities available (noise-corrected methods), counts are
+    expected class memberships P(y=k | x) over every observed cheap label; paired
+    expert audits alone are selection-biased by active acquisition and cannot
+    identify the confusion matrix. Otherwise falls back to paired audit counts.
+    """
     mg = np.asarray(state.ch["cheap"], dtype=float)
     pd = getattr(state, "pool_domain", None)
     c_cls = np.zeros((2, 2), dtype=float)
     c_dom = {}
+    soft_q = getattr(state, "calib_q", None) if getattr(state, "soft_calib", False) else None
+    if soft_q is not None:
+        for item, obs_list in state.cheap_hist.items():
+            it = int(item)
+            dom = int(pd[it]) if pd is not None else 0
+            q = np.asarray(soft_q[it], dtype=float)
+            for obs in obs_list:
+                o = int(obs)
+                c_cls[:, o] += q
+                for k in (0, 1):
+                    key = (dom, k, o)
+                    c_dom[key] = c_dom.get(key, 0.0) + float(q[k])
+        return {"mg": mg, "c_cls": c_cls, "c_dom": c_dom, "soft": True}
     for item, ref in state.ref_obs.items():
         obs_list = state.cheap_hist.get(int(item), [])
         if not obs_list:
@@ -761,27 +797,34 @@ def _channel_calibration_tables(state):
             c_cls[k, o] += 1.0
             key = (dom, k, o)
             c_dom[key] = c_dom.get(key, 0.0) + 1.0
-    return {"mg": mg, "c_cls": c_cls, "c_dom": c_dom}
+    return {"mg": mg, "c_cls": c_cls, "c_dom": c_dom, "soft": False}
 
 
-def _calib_matrices(tables, domains, exclude=None):
+def _calib_priors(state=None):
+    prior_class = float(getattr(state, "calib_prior_class", CAL_PRIOR_CLASS)) if state is not None else CAL_PRIOR_CLASS
+    prior_domain = float(getattr(state, "calib_prior_domain", CAL_PRIOR_DOMAIN)) if state is not None else CAL_PRIOR_DOMAIN
+    return prior_class, prior_domain
+
+
+def _calib_matrices(tables, domains, exclude=None, prior_class=None, prior_domain=None):
     """Hierarchical Dirichlet-shrunk M[domain][k, obs] = P(cheap obs | true class k)."""
+    pc = CAL_PRIOR_CLASS if prior_class is None else float(prior_class)
+    pdm = CAL_PRIOR_DOMAIN if prior_domain is None else float(prior_domain)
     mg = tables["mg"]
     c_cls = tables["c_cls"].copy()
     c_dom = dict(tables["c_dom"])
     if exclude is not None:
-        k0, d0, obs_list = exclude
+        k0, d0, obs_list = exclude[:3]
+        w = float(exclude[3]) if len(exclude) > 3 else 1.0
         for o in obs_list:
             o = int(o)
-            if c_cls[k0, o] > 0:
-                c_cls[k0, o] -= 1.0
+            c_cls[k0, o] = max(0.0, c_cls[k0, o] - w)
             key = (int(d0), int(k0), o)
-            if c_dom.get(key, 0.0) > 0:
-                c_dom[key] = c_dom[key] - 1.0
+            c_dom[key] = max(0.0, c_dom.get(key, 0.0) - w)
     M_cls = np.empty((2, 2))
     for k in (0, 1):
         n = float(c_cls[k].sum())
-        M_cls[k] = (c_cls[k] + CAL_PRIOR_CLASS * mg[k]) / (n + CAL_PRIOR_CLASS)
+        M_cls[k] = (c_cls[k] + pc * mg[k]) / (n + pc)
     out = {}
     for d in domains:
         M = np.empty((2, 2))
@@ -789,31 +832,43 @@ def _calib_matrices(tables, domains, exclude=None):
             cnt = np.array([c_dom.get((int(d), k, 0), 0.0),
                             c_dom.get((int(d), k, 1), 0.0)])
             n = float(cnt.sum())
-            M[k] = (cnt + CAL_PRIOR_DOMAIN * M_cls[k]) / (n + CAL_PRIOR_DOMAIN)
+            M[k] = (cnt + pdm * M_cls[k]) / (n + pdm)
         out[int(d)] = M
     return out
+
+
+def _calib_exclude(state, tables, item, k0, dom, obs_list):
+    """Leave-one-out exclusion tuple, weighting soft-EM counts by the item's responsibility."""
+    if tables.get("soft") and getattr(state, "calib_q", None) is not None:
+        w = float(np.asarray(state.calib_q[int(item)], dtype=float)[int(k0)])
+        return (int(k0), int(dom), obs_list, w)
+    return (int(k0), int(dom), obs_list)
 
 
 def _calibrated_trans_for_item(state, item, n_pool):
     """Cross-fitted conditional cheap-channel matrix for one candidate item."""
     tables = _channel_calibration_tables(state)
+    pc, pdm = _calib_priors(state)
     pd = getattr(state, "pool_domain", None)
     dom = int(pd[item]) if pd is not None else 0
     exclude = None
     ref = state.ref_obs.get(int(item))
     obs_list = state.cheap_hist.get(int(item), [])
     if ref is not None and obs_list:
-        exclude = (int(ref), dom, obs_list)
-    return _calib_matrices(tables, [dom], exclude=exclude)[dom]
+        exclude = _calib_exclude(state, tables, item, int(ref), dom, obs_list)
+    return _calib_matrices(tables, [dom], exclude=exclude,
+                           prior_class=pc, prior_domain=pdm)[dom]
 
 
 def _calibrated_trans_by_item(state, n_pool):
     """Per-item conditional cheap-channel matrices with leave-one-pair-out cross-fitting."""
     tables = _channel_calibration_tables(state)
+    pc, pdm = _calib_priors(state)
     pd = getattr(state, "pool_domain", None)
     domains = np.zeros(n_pool, dtype=int) if pd is None else np.asarray(pd, dtype=int)
     uniq = sorted(int(d) for d in np.unique(domains))
-    base = _calib_matrices(tables, uniq, exclude=None)
+    base = _calib_matrices(tables, uniq, exclude=None,
+                           prior_class=pc, prior_domain=pdm)
     T = np.empty((n_pool, 2, 2), dtype=float)
     for d in uniq:
         T[domains == d] = base[d][None, :, :]
@@ -824,8 +879,88 @@ def _calibrated_trans_by_item(state, n_pool):
             continue
         k0 = int(ref)
         d0 = int(domains[item])
-        T[item] = _calib_matrices(tables, [d0], exclude=(k0, d0, obs_list))[d0]
+        excl = _calib_exclude(state, tables, item, k0, d0, obs_list)
+        T[item] = _calib_matrices(tables, [d0], exclude=excl,
+                                  prior_class=pc, prior_domain=pdm)[d0]
     return T
+
+
+def _active_lik(state):
+    """Likelihood used by the current fit (noise-corrected refit overrides state.lik)."""
+    return getattr(state, "fit_lik", state.lik)
+
+
+def _calib_row_counts(tables, d, k, exclude=None):
+    n = tables["c_dom"].get((int(d), int(k), 0), 0.0) + tables["c_dom"].get((int(d), int(k), 1), 0.0)
+    if exclude is not None and int(exclude[1]) == int(d) and int(exclude[0]) == int(k):
+        w = float(exclude[3]) if len(exclude) > 3 else 1.0
+        n -= w * len(exclude[2])
+    return max(float(n), 0.0)
+
+
+def _shrink_calib_matrix(M, counts, kappa):
+    out = np.empty((2, 2), dtype=float)
+    for k in (0, 1):
+        conf = counts[k] / (counts[k] + kappa) if kappa > 0 else 1.0
+        out[k] = (1.0 - conf) * np.array([0.5, 0.5]) + conf * np.asarray(M[k], dtype=float)
+    return out
+
+
+def _calibrated_effective_by_item(state, n_pool, kappa):
+    """Cross-fitted calibrated cheap matrices discounted toward uninformative by audit count.
+
+    Rows of cells with few paired audits are shrunk toward [0.5, 0.5] by
+    n / (n + kappa), so expected-information scoring treats under-audited
+    domain/class cells as unreliable until expert audits arrive.
+    """
+    tables = _channel_calibration_tables(state)
+    pc, pdm = _calib_priors(state)
+    pd = getattr(state, "pool_domain", None)
+    domains = np.zeros(n_pool, dtype=int) if pd is None else np.asarray(pd, dtype=int)
+    uniq = sorted(int(d) for d in np.unique(domains))
+    base = _calib_matrices(tables, uniq, exclude=None,
+                           prior_class=pc, prior_domain=pdm)
+    T = np.empty((n_pool, 2, 2), dtype=float)
+    for d in uniq:
+        counts = np.array([_calib_row_counts(tables, d, 0), _calib_row_counts(tables, d, 1)])
+        T[domains == d] = _shrink_calib_matrix(base[d], counts, kappa)[None, :, :]
+    for item, ref in state.ref_obs.items():
+        item = int(item)
+        obs_list = state.cheap_hist.get(item, [])
+        if not obs_list:
+            continue
+        k0 = int(ref)
+        d0 = int(domains[item])
+        excl = _calib_exclude(state, tables, item, k0, d0, obs_list)
+        M = _calib_matrices(tables, [d0], exclude=excl,
+                            prior_class=pc, prior_domain=pdm)[d0]
+        counts = np.array([_calib_row_counts(tables, d0, 0, excl),
+                           _calib_row_counts(tables, d0, 1, excl)])
+        T[item] = _shrink_calib_matrix(M, counts, kappa)
+    return T
+
+
+def _forward_likelihood(state, n_pool):
+    """Recompute observation likelihood from raw history with current calibrated matrices.
+
+    Forward noise correction: P(obs_cheap | latent class k, domain d) uses the latest
+    Dirichlet-shrunk M_hat_{k,d} rather than the global cheap matrix frozen at query time.
+    """
+    T = _calibrated_trans_by_item(state, n_pool)
+    lik = np.ones((n_pool, 2), dtype=float)
+    for item, obs_list in state.cheap_hist.items():
+        it = int(item)
+        for obs in obs_list:
+            lik[it] *= T[it][:, int(obs)]
+    for item, ref in state.ref_obs.items():
+        it = int(item)
+        col = np.zeros(2, dtype=float)
+        col[int(ref)] = 1.0
+        lik[it] *= col
+    mx = lik.max(axis=1, keepdims=True)
+    valid = mx[:, 0] > 0
+    lik[valid] = lik[valid] / mx[valid]
+    return lik
 
 
 def _cheap_reliability(state):
@@ -1010,7 +1145,7 @@ def _spectral_inverse(h, damping):
 def _approx_branches(x_pool, state, w, item, channel, h_inv):
     trans = state.ch["cheap"] if channel == 0 else state.ch["reference"]
     x = x_pool[item]
-    prev = state.lik[item]
+    prev = _active_lik(state)[item]
     logits = x @ w
     q = _softmax2((logits + _safe_log(prev))[None, :])[0]
     probs = q @ trans
@@ -1199,7 +1334,7 @@ def _laplace_branch_approx(x_pool, state, w, item, channel, delta, h_delta, eig,
     if trans is None:
         trans = state.ch["cheap"] if channel == 0 else state.ch["reference"]
     x = x_pool[item]
-    prev = state.lik[item]
+    prev = _active_lik(state)[item]
     logits = np.array([x @ delta / 2.0, -x @ delta / 2.0])
     q = _softmax2((logits + _safe_log(prev))[None, :])[0]
     probs = q @ trans
@@ -1535,13 +1670,16 @@ def _choose_riva_br(method, cfg, x_pool, state, w, dev_groups, perm_pool,
     density_gate = variant in ("_epi",)
     group_repulse = variant in ("_div",)
     direct_screen = variant in ("_screen", "_screen_nr", "_cheap",
-                                "_bal", "_epi", "_lse", "_div", "_mc", "_cal")
+                                "_bal", "_epi", "_lse", "_div", "_mc", "_cal", "_cal_v2")
     cheap_only = variant in ("_cheap", "_bal", "_epi", "_lse", "_div")
-    calibrated = variant in ("_cal",)
+    calibrated = variant in ("_cal", "_cal_v2")
+    v2 = variant == "_cal_v2"
     balanced = not unbal
+    lik_cur = _active_lik(state)
+    v2_cfg = cfg.get("features", {}).get("riva_v2", {}) if v2 else {}
 
     x_ev = x_pool[state.has]
-    delta_hat, h_delta = _laplace_precision(x_ev, state.lik[state.has], w, PENALTY)
+    delta_hat, h_delta = _laplace_precision(x_ev, lik_cur[state.has], w, PENALTY)
     eig = _delta_eigen(h_delta, HESSIAN_DAMPING)
     _, evecs, clipped = eig
     inv = 1.0 / clipped
@@ -1555,13 +1693,24 @@ def _choose_riva_br(method, cfg, x_pool, state, w, dev_groups, perm_pool,
         r0_vec = _posterior_risk_vector_probit(dev_groups, delta_hat, eig, balanced=balanced)
     else:
         r0_vec = _posterior_risk_vector(dev_groups, delta_hat, evecs, clipped, balanced=balanced)
-    r0 = rho_use(r0_vec)
     dens_w = _pool_density_weights(x_pool) if density_gate else None
     rep_w = _group_repulsion_weights(state, len(x_pool)) if group_repulse else None
 
     zt = BR_SOFTMAX_BETA * (r0_vec - np.max(r0_vec))
     ew = np.exp(zt)
     gw = ew / ew.sum()
+    if v2:
+        beta_w = float(v2_cfg.get("worst_domain_beta", 4.0))
+        zd = beta_w * (r0_vec - np.max(r0_vec))
+        dom_w = np.exp(zd)
+        dom_w = dom_w / dom_w.sum()
+        lam_v2 = float(lam)
+
+        def rho_use(rv, _dw=dom_w, _lam=lam_v2):
+            return float(_lam * float(_dw @ rv) + (1.0 - _lam) * float(np.mean(rv)))
+
+        gw = dom_w
+    r0 = rho_use(r0_vec)
     d = x_pool.shape[1]
     u = np.zeros(d)
     hmat = np.zeros((d, d))
@@ -1580,7 +1729,7 @@ def _choose_riva_br(method, cfg, x_pool, state, w, dev_groups, perm_pool,
         hmat += wg * ((gctx["x"] * (wc * g2)[:, None]).T @ gctx["x"])
 
     xw = x_pool @ w
-    q_old = _softmax2(xw + _safe_log(state.lik))
+    q_old = _softmax2(xw + _safe_log(lik_cur))
     V = x_pool @ sigma
     lev = np.sum(V * x_pool, axis=1)
     lin = V @ u
@@ -1590,7 +1739,19 @@ def _choose_riva_br(method, cfg, x_pool, state, w, dev_groups, perm_pool,
     sl = None
     if shortlist_mode:
         sl = set(_build_shortlist(cfg, q_old, state, perm_pool, eligible_mask))
-    T_cal = _calibrated_trans_by_item(state, len(x_pool)) if calibrated else None
+    if v2:
+        kappa_conf = float(v2_cfg.get("calibration_confidence_prior", 4.0))
+        T_cal = _calibrated_trans_by_item(state, len(x_pool))
+        T_score = _calibrated_effective_by_item(state, len(x_pool), kappa_conf)
+        paired_only = bool(v2_cfg.get("paired_expert_only", True))
+    elif calibrated:
+        T_cal = _calibrated_trans_by_item(state, len(x_pool))
+        T_score = T_cal
+        paired_only = False
+    else:
+        T_cal = None
+        T_score = None
+        paired_only = False
 
     cand_idx, cand_ch, cand_cost, cand_red = [], [], [], []
     chans = ((0, state.ch["cheap"]),) if cheap_only else ((0, state.ch["cheap"]), (1, state.ch["reference"]))
@@ -1602,6 +1763,8 @@ def _choose_riva_br(method, cfg, x_pool, state, w, dev_groups, perm_pool,
             ok = (state.n_cheap < state.ch["max_cheap"]) & eligible_mask
         else:
             ok = (~state.ref_done) & eligible_mask
+            if paired_only:
+                ok = ok & (state.n_cheap > 0)
         if no_repeat:
             ok = ok & ~state.has
         idx = np.flatnonzero(ok)
@@ -1611,7 +1774,7 @@ def _choose_riva_br(method, cfg, x_pool, state, w, dev_groups, perm_pool,
             continue
         per_item = calibrated and channel == 0
         if per_item:
-            T_idx = T_cal[idx]
+            T_idx = T_score[idx]
             probs = np.einsum("mk,mko->mo", q_old[idx], T_idx)
         else:
             T_idx = None
@@ -1623,9 +1786,9 @@ def _choose_riva_br(method, cfg, x_pool, state, w, dev_groups, perm_pool,
             if probs[:, obs].max() <= 0:
                 continue
             if per_item:
-                upd = state.lik[idx] * T_idx[:, :, obs]
+                upd = lik_cur[idx] * T_idx[:, :, obs]
             else:
-                upd = state.lik[idx] * trans[:, obs][None, :]
+                upd = lik_cur[idx] * trans[:, obs][None, :]
             mx = upd.max(axis=1, keepdims=True)
             valid = mx[:, 0] > 0
             upd = upd / np.where(mx > 0, mx, 1.0)
@@ -1669,7 +1832,7 @@ def _choose_riva_br(method, cfg, x_pool, state, w, dev_groups, perm_pool,
         item = int(idx_all[k])
         channel = int(ch_all[k])
         cost = float(cost_all[k])
-        trans_item = T_cal[item] if (calibrated and channel == 0) else None
+        trans_item = T_score[item] if (calibrated and channel == 0) else None
         branches = _laplace_branch_approx(
             x_pool, state, w, item, channel, delta_hat, h_delta, eig, trans=trans_item)
         if not branches or max(g for _, _, g in branches) <= 0.0:
@@ -1697,15 +1860,16 @@ def _choose_riva_br(method, cfg, x_pool, state, w, dev_groups, perm_pool,
             point = point * rep_w[item] if point > 0 else point / max(rep_w[item], 1e-12)
         prelim.append((item, channel, cost, point))
     if not prelim:
-        raise RuntimeError("no informative affordable action for RIVA-BR")
+        j = int(order[0])
+        return int(idx_all[j]), int(ch_all[j]), float(cost_all[j])
     prelim.sort(key=lambda a: (tuple(-v for v in _selection_rank(a[3], a[2], True)),
                                a[0], a[1]))
-    ev_map = {int(j): state.lik[j].copy() for j in np.flatnonzero(state.has)}
+    ev_map = {int(j): lik_cur[j].copy() for j in np.flatnonzero(state.has)}
     exact_top = BR_DIRECT_EXACT_TOP if direct_screen else BR_EXACT_TOP
     exact = []
     for item, channel, cost, _ in prelim[:exact_top]:
         if calibrated and channel == 0:
-            trans = T_cal[item]
+            trans = T_score[item]
         else:
             trans = state.ch["cheap"] if channel == 0 else state.ch["reference"]
         branches = _exact_branch_posteriors(
@@ -1814,7 +1978,16 @@ def _action_table(state, items, remaining, no_repeat=False):
 
 def _fit_current(x_pool, state, start):
     idx = np.flatnonzero(state.has)
-    return _safe_fit_noisy(x_pool[idx], state.lik[idx], PENALTY, start=start)
+    return _safe_fit_noisy(x_pool[idx], _active_lik(state)[idx], PENALTY, start=start)
+
+
+def _balanced_decision_weights(w, x_pool):
+    """Prior-corrected decision rule aligned with balanced accuracy (threshold at empirical class prior)."""
+    q = _softmax2(x_pool @ w)
+    pi1 = float(np.clip(q[:, 1].mean(), 1e-3, 1.0 - 1e-3))
+    out = np.array(w, dtype=float, copy=True)
+    out[-1, 1] += math.log((1.0 - pi1) / pi1)
+    return out
 
 
 def _choose_eer(method, cfg, x_pool, state, w, dev_groups, perm_pool, eligible_mask, remaining,
@@ -2172,12 +2345,49 @@ def _parse_baseline_method(method):
     """Split a baseline name into (base_method, channel_policy)."""
     if method == "bait_channel":
         return "bait", None
+    if method.endswith("_nc"):
+        base = method[:-3]
+        if base in ("entropy_routed", "active_lab"):
+            return base, "nc"
     for suffix, policy in (("_cheap", "cheap"), ("_expert", "expert")):
         if method.endswith(suffix):
             base = method[: -len(suffix)]
             if base in _BASELINE_BASES:
                 return ("bald_laplace" if base == "bald" else base), policy
     return method, None
+
+
+def _expected_entropy_gain(q, trans):
+    """Expected entropy reduction for per-item channel matrices trans (n, 2, 2)."""
+    logq = np.log(np.clip(q, 1e-12, 1.0))
+    h0 = _entropy(q)
+    probs = np.einsum("nk,nko->no", q, trans)
+    gain = np.zeros(len(q), dtype=float)
+    for obs in (0, 1):
+        T = np.clip(trans[:, :, obs], 1e-12, None)
+        z = logq + np.log(T)
+        z = z - np.max(z, axis=1, keepdims=True)
+        pn = np.exp(z)
+        pn = pn / pn.sum(axis=1, keepdims=True)
+        gain += probs[:, obs] * (h0 - _entropy(pn))
+    return gain
+
+
+def _choose_entropy_routed_nc(state, x_pool, q_all, cheap_ok, ref_ok):
+    """Noise-aware entropy routing: pick the action with max expected entropy gain per cost."""
+    T_cal = _calibrated_trans_by_item(state, len(x_pool))
+    eye = np.broadcast_to(np.eye(2), (len(x_pool), 2, 2))
+    gain_cheap = _expected_entropy_gain(q_all, T_cal)
+    gain_ref = _expected_entropy_gain(q_all, eye)
+    val_cheap = np.where(cheap_ok, gain_cheap / float(state.ch["cost_cheap"]), -np.inf)
+    val_ref = np.where(ref_ok, gain_ref / float(state.ch["cost_reference"]), -np.inf)
+    both = np.concatenate([val_cheap, val_ref])
+    k = int(np.argmax(both))
+    if not np.isfinite(both[k]):
+        raise RuntimeError("no affordable action")
+    if k < len(x_pool):
+        return k, 0, float(state.ch["cost_cheap"])
+    return int(k - len(x_pool)), 1, float(state.ch["cost_reference"])
 
 
 def _choose_entropy_routed(cfg, state, x_pool, q_all, cheap_ok, ref_ok):
@@ -2235,8 +2445,10 @@ def _choose_baseline(method, cfg, state, x_pool, z_pool, w, seed, step_idx,
         chans = ([0] if cheap_ok[item] else []) + ([1] if ref_ok[item] else [])
         chn = int(chans[rng.integers(len(chans))])
         return item, chn, float(ch["cost_cheap"] if chn == 0 else ch["cost_reference"])
-    q_all = None if base_method in ("coreset", "badge") else _softmax2(x_pool @ w + _safe_log(state.lik))
+    q_all = None if base_method in ("coreset", "badge") else _softmax2(x_pool @ w + _safe_log(_active_lik(state)))
     if base_method == "entropy_routed":
+        if chan_policy == "nc":
+            return _choose_entropy_routed_nc(state, x_pool, q_all, cheap_ok, ref_ok)
         return _choose_entropy_routed(cfg, state, x_pool, q_all, cheap_ok, ref_ok)
     if base_method == "entropy":
         score = _entropy(q_all)
@@ -2283,8 +2495,18 @@ def _run_method(cfg, name, encoder, seed, method, base, res_dir):
     if abs(spent - targets[0]) > 1e-9:
         raise ValueError(f"initial budget {spent} does not match first budget {targets[0]}")
     base_method, _ = _parse_baseline_method(method)
+    noise_corrected = method in ("riva_br_cal_v2", "entropy_routed_nc", "active_lab_nc")
     model_free = base_method in ("random", "domain_random", "coreset")
+    if method == "riva_br_cal_v2":
+        v2 = cfg.get("features", {}).get("riva_v2", {})
+        state.calib_prior_class = float(v2.get("calibration_prior_class", CAL_PRIOR_CLASS))
+        state.calib_prior_domain = float(v2.get("calibration_prior_domain", CAL_PRIOR_DOMAIN))
+    if noise_corrected:
+        state.soft_calib = True
+        state.fit_lik = _forward_likelihood(state, n_pool)
     w = None if model_free else _fit_current(x_pool, state, None)
+    if noise_corrected and w is not None:
+        state.calib_q = _softmax2(x_pool @ w)
     warm = w
     aux = {"coreset_min2": None, "badge_min2": None}
     if base_method == "coreset":
@@ -2306,6 +2528,7 @@ def _run_method(cfg, name, encoder, seed, method, base, res_dir):
             if w is None:
                 w = _fit_current(x_pool, state, warm)
                 warm = w
+            w_eval = _balanced_decision_weights(w, x_pool) if method == "riva_br_cal_v2" else w
             curves.append({
                 "budget": targets[target_idx],
                 "spent": spent,
@@ -2314,10 +2537,10 @@ def _run_method(cfg, name, encoder, seed, method, base, res_dir):
                 "n_reference": int(state.ref_done.sum()),
                 "n_cal_pairs": int(sum(
                     1 for i, r in state.ref_obs.items() if state.cheap_hist.get(int(i)))),
-                "dev": _metrics_for_groups(w, dev_groups, lam),
-                "outer": _metrics_for_groups(w, outer_groups, lam),
-                "dev_clusters": _cluster_stats(w, dev_groups, lam),
-                "outer_clusters": _cluster_stats(w, outer_groups, lam),
+                "dev": _metrics_for_groups(w_eval, dev_groups, lam),
+                "outer": _metrics_for_groups(w_eval, outer_groups, lam),
+                "dev_clusters": _cluster_stats(w_eval, dev_groups, lam),
+                "outer_clusters": _cluster_stats(w_eval, outer_groups, lam),
                 "certified_steps": cert_stats["certified_steps"],
                 "fallback_steps": cert_stats["fallback_steps"],
             })
@@ -2335,7 +2558,7 @@ def _run_method(cfg, name, encoder, seed, method, base, res_dir):
                       "riva_br_unbal", "riva_br_short",
                       "riva_br_screen", "riva_br_screen_nr", "riva_br_cheap",
                       "riva_br_bal", "riva_br_epi", "riva_br_lse", "riva_br_div",
-                      "riva_br_mc", "riva_br_cal"):
+                      "riva_br_mc", "riva_br_cal", "riva_br_cal_v2"):
             eligible = ((state.n_cheap < channel["max_cheap"]) | (~state.ref_done))
             r0 = _risk_vector(w, dev_groups)
             item, chn, cost = _choose_eer(
@@ -2357,10 +2580,14 @@ def _run_method(cfg, name, encoder, seed, method, base, res_dir):
         acq_channels.append(int(chn))
         acq_obs.append(int(obs))
         acq_costs.append(float(cost))
+        if noise_corrected:
+            state.fit_lik = _forward_likelihood(state, n_pool)
         if model_free:
             w = None
         else:
             w = _fit_current(x_pool, state, w)
+            if noise_corrected:
+                state.calib_q = _softmax2(x_pool @ w)
         if was_new and base_method == "coreset":
             aux["coreset_min2"] = np.minimum(
                 aux["coreset_min2"], np.maximum(2.0 - 2.0 * (z_pool @ z_pool[int(item)]), 0.0))

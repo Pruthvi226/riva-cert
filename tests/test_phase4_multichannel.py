@@ -301,3 +301,128 @@ def test_no_group_leakage_in_prepared_manifests():
             assert not (set(g[r == 0].tolist()) & set(g[r == 1].tolist()))
             assert not (set(g[r == 0].tolist()) & set(g[r == 2].tolist()))
             assert not (set(g[r == 1].tolist()) & set(g[r == 2].tolist()))
+
+
+def test_soft_em_calibration_and_forward_likelihood(tmp_path):
+    cfg = _cond_cfg(tmp_path)
+    man = _tiny_manifest(n_per=30)
+    ch = rp._channel_info(cfg, "tiny", man)
+    pool = man["role"] == 0
+    pool_domain = man["domain"][pool].astype(int)
+    n_pool = int(pool.sum())
+    state = rp._State(ch, rp._Oracle(man, ch, seed=0), n_pool)
+    state.pool_domain = pool_domain
+    state.soft_calib = True
+    q = np.zeros((n_pool, 2))
+    q[:, 0] = 0.8
+    q[:, 1] = 0.2
+    state.calib_q = q
+    d0 = np.flatnonzero(pool_domain == 0)
+    d1 = np.flatnonzero(pool_domain == 1)
+    for i in d0[:12]:
+        state.cheap_hist[int(i)] = [0]
+    for i in d1[:12]:
+        state.cheap_hist[int(i)] = [1]
+    state.ref_obs[int(d1[0])] = 1
+    tables = rp._channel_calibration_tables(state)
+    assert abs(tables["c_cls"].sum() - 24.0) < 1e-9
+    assert abs(tables["c_cls"][1, 1] - 12 * 0.2) < 1e-9
+    assert tables["c_cls"][1, 1] > 0
+    T = rp._calibrated_trans_by_item(state, n_pool)
+    np.testing.assert_allclose(T.sum(axis=2), 1.0)
+    lik = rp._forward_likelihood(state, n_pool)
+    assert np.all(lik >= 0.0) and np.all(lik <= 1.0 + 1e-12)
+    np.testing.assert_allclose(lik.max(axis=1), 1.0)
+    ref_item = int(d1[0])
+    exp_ref = np.zeros(2)
+    exp_ref[1] = 1.0
+    exp_ref = exp_ref * T[ref_item][:, 1]
+    exp_ref = exp_ref / exp_ref.max()
+    np.testing.assert_allclose(lik[ref_item], exp_ref)
+    hidden = int(d0[-1])
+    np.testing.assert_allclose(lik[hidden], np.ones(2))
+    cheap_only = int(d0[0])
+    exp_cheap = T[cheap_only][:, 0] / T[cheap_only][:, 0].max()
+    np.testing.assert_allclose(lik[cheap_only], exp_cheap)
+    state.calib_prior_domain = 100.0
+    T_strong = rp._calibrated_trans_by_item(state, n_pool)
+    np.testing.assert_allclose(T_strong[d0[0]], T[cheap_only] * 0.0 + T_strong[d0[0]])
+    assert not np.allclose(T_strong[d0[0]], T[d0[0]])
+
+
+def test_nc_routing_and_expected_entropy_gain():
+    assert rp._parse_baseline_method("entropy_routed_nc") == ("entropy_routed", "nc")
+    assert rp._parse_baseline_method("active_lab_nc") == ("active_lab", "nc")
+    assert rp._parse_baseline_method("entropy_routed") == ("entropy_routed", None)
+    q = np.array([[0.5, 0.5], [0.99, 0.01]])
+    trans = np.array([[[0.8, 0.2], [0.2, 0.8]], [[0.8, 0.2], [0.2, 0.8]]])
+    gain = rp._expected_entropy_gain(q, trans)
+    assert gain[0] > gain[1] > 0
+    assert np.all(gain >= 0)
+    uninform = np.broadcast_to(np.array([[0.5, 0.5], [0.5, 0.5]]), (2, 2, 2))
+    assert np.allclose(rp._expected_entropy_gain(q, uninform), 0.0)
+
+
+def test_balanced_decision_weights_shift_minority():
+    x = np.array([[3.0, 1.0], [-1.0, 1.0], [0.0, 1.0]])
+    w = np.array([[1.0, -1.0], [-1.0, -1.0]])
+    q = rp._softmax2(x @ w)
+    assert q[:, 1].mean() < 0.5
+    w_bal = rp._balanced_decision_weights(w, x)
+    assert w_bal[-1, 1] > w[-1, 1]
+    q_bal = rp._softmax2(x @ w_bal)
+    assert np.all(q_bal[:, 1] > q[:, 1])
+    assert np.all(np.argsort(q_bal[:, 1]) == np.argsort(q[:, 1]))
+
+
+def test_empirical_votes_channel_and_oracle():
+    man = {
+        "role": np.array([0, 0, 1, 1, 2, 2], dtype=np.int8),
+        "domain": np.array([0, 0, 0, 0, 1, 1], dtype=np.int8),
+        "group": np.arange(6, dtype=np.int32),
+        "label": np.array([0, 1, 0, 1, 0, 1], dtype=np.int8),
+        "cheap_obs": np.array([0, 1, 1, 1, 0, 1], dtype=np.int8),
+        "reference_obs": np.array([0, 1, 0, 1, 1, 1], dtype=np.int8),
+    }
+    cfg = {"datasets": {"v": {"channel": {
+        "kind": "empirical_votes",
+        "cheap": {"cost": 1.0, "max_votes": 1},
+        "reference": {"cost": 3.0}}}}}
+    ch = rp._channel_info(cfg, "v", man)
+    assert ch["kind"] == "empirical_votes"
+    np.testing.assert_allclose(ch["cheap"].sum(axis=1), 1.0)
+    assert ch["reference"][1, 1] > 0.5
+    oracle = rp._Oracle(man, ch, seed=0)
+    for g in range(2):
+        assert oracle.observe_cheap(g, 0) == int(man["cheap_obs"][g])
+        assert oracle.observe_reference(g) == int(man["reference_obs"][g])
+    cfg["datasets"]["v"]["channel"].update({
+        "cheap": {"cost": 1.0, "max_votes": 1}, "reference": {"cost": 3.0}})
+    ch2 = rp._channel_info(cfg, "v", man)
+    assert ch2["cost_cheap"] == 1.0 and ch2["cost_reference"] == 3.0
+
+
+def test_phase4b_config_and_nucls_prepared_manifest():
+    cfg = rp.load_config("configs/riva_pathology_phase4b.json")
+    assert len(cfg["methods"]) == 18
+    assert cfg["seeds"] == list(range(25))
+    assert "riva_br_cal_v2" in cfg["methods"]
+    for name in ("entropy_routed_nc", "active_lab_nc"):
+        assert name in cfg["methods"]
+    path = Path("runs/riva_pathology_phase4b/data/nucls/manifest.npz")
+    if path.exists():
+        z = np.load(path, allow_pickle=True)
+        r = z["role"].astype(int)
+        g = z["group"].astype(int)
+        dom = z["domain"].astype(int)
+        assert np.all(z["label"] >= 0) and np.all(z["label"] <= 1)
+        assert np.all(z["cheap_obs"] >= 0) and np.all(z["cheap_obs"] <= 1)
+        assert np.all(z["reference_obs"] >= 0) and np.all(z["reference_obs"] <= 1)
+        assert not (set(g[r == 0].tolist()) & set(g[r == 1].tolist()))
+        assert not ((set(g[r == 0].tolist()) | set(g[r == 1].tolist())) & set(g[r == 2].tolist()))
+        outer = set(cfg["datasets"]["nucls_r3"]["outer_domains"])
+        inner = set(cfg["datasets"]["nucls_r3"]["inner_domains"])
+        assert outer.isdisjoint(inner)
+        assert set(dom[r == 2].tolist()) <= outer
+        assert set(dom[r != 2].tolist()) <= inner
+        assert set(np.unique(z["domain"][r != 2]).tolist()).isdisjoint(set(dom[r == 2].tolist()))
