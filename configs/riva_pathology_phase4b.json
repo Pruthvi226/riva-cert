@@ -201,7 +201,7 @@
    "inner_domains": [0],
    "outer_domains": [0, 1],
    "initial_per_domain": 15,
-   "budgets": [45, 93, 141, 237, 429],
+   "budgets": [15, 93, 141, 237, 429],
    "shifted_domains": [1],
    "minority_class": 1,
    "channel": {
@@ -217,7 +217,7 @@
    "inner_domains": [0],
    "outer_domains": [0, 1],
    "initial_per_domain": 15,
-   "budgets": [45, 95, 145, 245, 445],
+   "budgets": [15, 95, 145, 245, 445],
    "shifted_domains": [1],
    "minority_class": 1,
    "channel": {

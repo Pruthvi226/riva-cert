@@ -2,8 +2,13 @@
 
 Locked 2026-12-30 before any locked outer-split evaluation on branch
 `research/pathology-phase4b-mc-superiority`. Configuration: `configs/riva_pathology_phase4b.json`,
-SHA-256 `c55dc07dede79dfbe1bc29efcacd47fa1bfa7145c74ddb58454d06a421c8e0b1` (verified before every
-locked sweep launch; any change forces a re-lock and a dated amendment note below).
+SHA-256 `59a45640b7f71126ffe3ed899fb5f297f8ac59f256a2d6119f774406806cd191` (verified before every
+locked sweep launch; any change forces a re-lock and a dated amendment note below). Amendment A1
+(2026-12-30, before any `cg_*` outer evaluation; CAMELYON17/MHIST/NUCLS settings unchanged) updates
+the SHA from `c55dc07d…` and corrects two pre-sweep defects found by the locked staging tests:
+`cg_r3`/`cg_r5` first checkpoint `45 → 15` to equal the protocol's 15 initial cheap labels in the
+single pool domain, and CrowdGleason outer test excludes the 120 patches from 42 source-split WSIs
+that also occur in pool/dev (leakage-safe, deterministic slide hashing).
 Prior methods (`Original RIVA`, `riva_lap`, `riva_br_cheap`, `riva_br_cal`, and all Phase 1–4
 results) are kept semantically identical. This protocol supersedes the Option B gate set of the
 same document (git history preserves it) and keeps its dataset/method specifications.
@@ -41,10 +46,13 @@ slide groups, B = 2000) with 95% percentile CIs and Holm-adjusted one-sided p-va
    - Manifest (`runs/riva_pathology_phase4b/data/crowdgleason/`): pool = CrowdGleason train
      (13,824 patches, 742 WSIs; oracle truth = majority vote `MV >= 1`), dev-eval = CrowdGleason
      val (2,327 patches, 100 WSIs; same truth rule; used for channel-accuracy estimation and
-     RIVA's worst-domain risk vectors), outer = CrowdGleason curated test (2,926 patches, 262
-     WSIs; oracle truth = expert-consensus `ground truth` column, never queried) **plus**
-     SICAPv2 external test (2,122 patches, 31 slides; truth = one-hot G4|G5|G4C binary, strictly
-     external, zero WSI overlap). Domains: 0 = CrowdGleason, 1 = SICAPv2 (the shifted domain).
+     RIVA's worst-domain risk vectors), outer = CrowdGleason curated test patches from WSIs
+     disjoint from pool/dev (2,806 patches, 190 WSIs; 120 patches from 42 source-split WSIs
+     overlapping pool/dev excluded for leakage safety; oracle truth = expert-consensus
+     `ground truth` column, never queried) **plus** SICAPv2 external test (2,122 patches,
+     31 slides; truth = one-hot G4|G5|G4C binary, strictly external, zero WSI overlap).
+     Domains: 0 = CrowdGleason, 1 = SICAPv2 (the shifted domain). Slide group IDs are stable
+     63-bit BLAKE2b digests.
    - Channels (`panel_votes`): cheap = one binarized trainee marker grade (`markerX >= 1`),
      sampled per query from the patch's marker votes (mean 2.2 markers/patch, 7 annotators);
      expert/reference = oracle truth (tpr = tnr = 1) billed at cost 3 (`_r3`) or 5 (`_r5`).
@@ -130,6 +138,13 @@ minimax acquisition and channel allocation, not noise-robust training alone.
   dev worst-domain BA AULC, and (c) concentrate expert queries on the shifted external domain
   (domain 1) and minority class above availability. Failure = explicit negative report for that
   dataset; the sweep may still run but gates cannot pass without it.
+- **CrowdGleason dev gate measured 2026-12-30 (seeds 0–4, `cg_r3`, dev splits only, before the
+  outer sweep finished): FAIL.** `riva_br_cal_v2` dev AULC 0.5334 vs `riva_br_cheap` 0.5883 and
+  `riva_br_cal` 0.5827 — (b) fails. Expert cost share 0.348 — (a) passes. Minority-class expert
+  rate 0.174 vs 0.423 availability — (c) fails. The CrowdGleason pool contains a single domain
+  (domain 0), so the domain-1 enrichment part of (c) is not measurable on dev. Per the rule
+  above, CrowdGleason is an explicit negative and cannot satisfy the Phase 4B gates; its locked
+  outer sweep is reported for completeness only.
 
 ## 7. Pre-registered acceptance gates (Multi-Channel Pathology Predictive Superiority)
 

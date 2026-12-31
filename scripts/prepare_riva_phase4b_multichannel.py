@@ -92,6 +92,11 @@ def wsi_group_sicap(name: str) -> str:
     return left.rsplit("_", 3)[0]
 
 
+def group_id(wsi: str) -> int:
+    digest = hashlib.blake2b(wsi.encode("utf-8"), digest_size=8).digest()
+    return int.from_bytes(digest, "little") & ((1 << 63) - 1)
+
+
 def load_cg() -> dict:
     import pandas as pd
     out = {}
@@ -106,12 +111,14 @@ def load_cg() -> dict:
             else:
                 grade = df["MV"].to_numpy(dtype=np.int8)
             names = df["Patch filename"].to_numpy().astype(str)
+            wsis = np.array([wsi_group_cg(n) for n in names], dtype=str)
             out[split] = {
                 "names": names,
                 "votes": bin_votes,
                 "label": (grade >= 1).astype(np.int8),
-                "group": np.array([hash(wsi_group_cg(n)) % (2**31) for n in names], dtype=np.int32),
+                "group": np.array([group_id(w) for w in wsis], dtype=np.int64),
                 "grade": grade,
+                "wsi": wsis,
             }
     return out
 
@@ -120,33 +127,46 @@ def load_sicap() -> dict:
     rows = _xlsx_rows(DL / "NormalizedSICAPv2_Annotations.zip", "Test.xlsx")
     header = rows[0]
     assert header == ["image_name", "NC", "G3", "G4", "G5", "G4C"], header
-    names, labels, groups = [], [], []
+    names, labels, groups, wsis = [], [], [], []
     for r in rows[1:]:
         name = r[0]
         onehot = [int(v) for v in r[1:6]]
         labels.append(1 if (onehot[2] or onehot[3] or onehot[4]) else 0)
         names.append(name)
-        groups.append(hash(wsi_group_sicap(name)) % (2**31))
+        wsi = wsi_group_sicap(name)
+        wsis.append(wsi)
+        groups.append(group_id(wsi))
     votes = np.full((len(names), 7), -1, dtype=np.int8)
     return {
         "names": np.array(names, dtype=str),
         "votes": votes,
         "label": np.array(labels, dtype=np.int8),
-        "group": np.array(groups, dtype=np.int32),
+        "group": np.array(groups, dtype=np.int64),
+        "wsi": np.array(wsis, dtype=str),
     }
 
 
 def build_order(cg: dict, sicap: dict) -> tuple:
     names, votes, labels, roles, domains, groups = [], [], [], [], [], []
+    pool_dev_wsi = set(cg["train"]["wsi"].tolist()) | set(cg["val"]["wsi"].tolist())
     for split, role, dom in (("train", 0, 0), ("val", 1, 0), ("test", 2, 0)):
         d = cg[split]
-        names.extend(d["names"])
-        votes.append(d["votes"])
-        labels.append(d["label"])
-        roles.extend([role] * len(d["label"]))
-        domains.extend([dom] * len(d["label"]))
-        groups.append(d["group"])
-    names.extend(sicap["names"])
+        keep = np.ones(len(d["label"]), dtype=bool)
+        if split == "test":
+            keep = np.array([w not in pool_dev_wsi for w in d["wsi"].tolist()], dtype=bool)
+            dropped_wsi = set(d["wsi"][~keep].tolist())
+            print(f"[cg] outer test: dropped {int((~keep).sum())} patches from "
+                  f"{len(dropped_wsi)} source-split WSIs also present in pool/dev", flush=True)
+        names.extend(d["names"][keep].tolist())
+        votes.append(d["votes"][keep])
+        labels.append(d["label"][keep])
+        n_keep = int(keep.sum())
+        roles.extend([role] * n_keep)
+        domains.extend([dom] * n_keep)
+        groups.append(d["group"][keep])
+    assert not (set(sicap["wsi"].tolist()) & pool_dev_wsi)
+    assert not (set(sicap["wsi"].tolist()) & set(cg["test"]["wsi"].tolist()))
+    names.extend(sicap["names"].tolist())
     votes.append(sicap["votes"])
     labels.append(sicap["label"])
     roles.extend([2] * len(sicap["label"]))
@@ -154,7 +174,7 @@ def build_order(cg: dict, sicap: dict) -> tuple:
     groups.append(sicap["group"])
     return (names, np.concatenate(votes), np.concatenate(labels),
             np.array(roles, dtype=np.int8), np.array(domains, dtype=np.int16),
-            np.concatenate(groups).astype(np.int32))
+            np.concatenate(groups).astype(np.int64))
 
 
 _ZIPS: dict = {}
@@ -173,7 +193,9 @@ def _decode_init(zip_names, out_path, data_offset):
 def _decode_task(task):
     from PIL import Image
     zname, member, row = task
-    im = Image.open(io.BytesIO(_ZIPS[zname].read(member))).convert("RGB")
+    im = Image.open(io.BytesIO(_ZIPS[zname].read(member)))
+    im.draft("RGB", (224, 224))
+    im = im.convert("RGB")
     if im.size != (224, 224):
         im = im.resize((224, 224))
     arr = np.ascontiguousarray(np.asarray(im, dtype=np.uint8))
@@ -183,11 +205,18 @@ def _decode_task(task):
 
 def _header_offset(path: Path, shape: tuple) -> int:
     header = {"descr": "|u1", "fortran_order": False, "shape": shape}
+    buf = io.BytesIO()
+    np.lib.format.write_array_header_1_0(buf, header)
+    data = buf.getvalue()
+    total = len(data) + int(np.prod(shape))
+    if path.exists() and path.stat().st_size == total:
+        with open(path, "rb") as f:
+            if f.read(len(data)) == data:
+                return len(data)
     with open(path, "wb") as f:
-        np.lib.format.write_array_header_1_0(f, header)
-        off = f.tell()
-        f.truncate(off + int(np.prod(shape)))
-    return off
+        f.write(data)
+        f.truncate(total)
+    return len(data)
 
 
 def decode_images(names: list, out_path: Path) -> None:
@@ -206,15 +235,31 @@ def decode_images(names: list, out_path: Path) -> None:
             rows = [(i, nm) for i, nm in enumerate(names) if nm in base]
             print(f"[images] {zname}: {len(base) // 2} members, matching {len(rows)}", flush=True)
             tasks.extend((zname, base[nm], i) for i, nm in rows)
+    if len(tasks) < n:
+        raise FileNotFoundError(f"{n - len(tasks)} annotation rows without images")
     off = _header_offset(out_path, (n, 224, 224, 3))
     workers = max(1, int(os.environ.get("RIVA_STAGE_WORKERS", str(min(12, os.cpu_count() or 1)))))
     zip_names = ("NormalizedPatches.zip", "NormalizedSICAPv2.zip")
-    done = 0
-    with Pool(workers, initializer=_decode_init, initargs=(zip_names, str(out_path), off)) as pool:
-        for _ in pool.imap_unordered(_decode_task, tasks, chunksize=32):
-            done += 1
-            if done % 4000 == 0:
-                print(f"[images] {done}/{n} decoded", flush=True)
+    done_file = out_path.with_suffix(".done")
+    done_rows = set()
+    if done_file.exists():
+        done_rows = {int(x) for x in done_file.read_text().split()}
+    pending = [t for t in tasks if t[2] not in done_rows]
+    done = len(done_rows)
+    print(f"[images] {done}/{n} already decoded, {len(pending)} to go", flush=True)
+    if pending:
+        with open(done_file, "a") as df:
+            with Pool(workers, initializer=_decode_init, initargs=(zip_names, str(out_path), off)) as pool:
+                next_print = (done // 4000 + 1) * 4000
+                for row in pool.imap_unordered(_decode_task, pending, chunksize=32):
+                    df.write(f"{row}\n")
+                    done += 1
+                    if done % 500 == 0 or done >= next_print:
+                        df.flush()
+                    if done >= next_print:
+                        print(f"[images] {done}/{n} decoded", flush=True)
+                        next_print = (done // 4000 + 1) * 4000
+            df.flush()
     if done < n:
         raise FileNotFoundError(f"{n - done} annotation rows without images")
 
@@ -251,6 +296,7 @@ def main() -> None:
         "votes": votes.astype(np.int8),
     }
     np.savez(DATA_OUT / "manifest.npz", **man)
+    (DATA_OUT / "images.done").unlink(missing_ok=True)
     print(f"[stage] manifest rows={len(labels)} elapsed={perf_counter() - t0:.0f}s", flush=True)
 
 

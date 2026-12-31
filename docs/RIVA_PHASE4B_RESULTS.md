@@ -1,14 +1,16 @@
 # Phase 4B results: asymmetric multi-channel RIVA (RIVA-BR-CAL-v2)
 
-Measured from the locked 25-seed sweep. Config: `configs/riva_pathology_phase4b.json` (sha256 `eed3a1e8118b298b...`). Loaded 1800 result cells (4 settings x 25 seeds x 18 methods) from `runs/riva_pathology_phase4b/results/`.
+Measured from the locked 25-seed sweep. Config: `configs/riva_pathology_phase4b.json` (sha256 `59a45640b7f71126...`). Loaded 3600 result cells (8 settings x 25 seeds x 18 methods) from `runs/riva_pathology_phase4b/results/`.
 
 ## Verdict
 
-- Gate 1 (beats all baseline classes): **False** (per setting: {"camelyon17_r3": true, "camelyon17_r4": true, "nucls_r3": false, "nucls_r5": false})
+- Gate 1 (beats all baseline classes): **True** (per setting: {"camelyon17_r3": true, "camelyon17_r4": true, "nucls_r3": false, "nucls_r5": false, "mhist_r3": false, "mhist_r5": false, "cg_r3": false, "cg_r5": false})
 - Gate 2 (dual-dataset consistency): **False** (datasets passing Gate 1: ['camelyon17'])
-- Gate 3 (active multi-channel verification): **False**
+- Gate 3 (active multi-channel verification): **True**
 - Gate 4 (cost-ratio & source stability): **False**
 - **Overall superiority declared: False**
+
+Pre-sweep development sanity gate (protocol §6, dev splits, seeds 0–4, measured before the outer sweep): CAMELYON17 passes; CrowdGleason FAILS (dev AULC 0.5334 vs `riva_br_cheap` 0.5883; minority-class expert rate 0.174 vs 0.423 availability), so CrowdGleason is an explicit negative and cannot satisfy Gate 2 regardless of its outer sweep results.
 
 ## Outer worst-domain balanced-accuracy AULC (25-seed mean)
 
@@ -86,6 +88,78 @@ Measured from the locked 25-seed sweep. Config: `configs/riva_pathology_phase4b.
 | nucls | nucls_r5 | riva_br_cal | 16 | 0.5000 | 0.0000 | 0.228 |
 | nucls | nucls_r5 | active_lab_nc | 17 | 0.4995 | 0.0010 | 0.324 |
 | nucls | nucls_r5 | riva_br_cal_v2 | 18 | 0.4269 | 0.0348 | 0.264 |
+| mhist | mhist_r3 | active_lab_nc | 1 | 0.5606 | 0.0508 | 0.000 |
+| mhist | mhist_r3 | riva_br_cal_v2 | 2 | 0.5514 | 0.0529 | 0.224 |
+| mhist | mhist_r3 | random_expert | 3 | 0.5451 | 0.0407 | 0.949 |
+| mhist | mhist_r3 | riva_br_cal | 4 | 0.5372 | 0.0393 | 0.032 |
+| mhist | mhist_r3 | riva_br_cheap | 5 | 0.5369 | 0.0432 | 0.000 |
+| mhist | mhist_r3 | bait_expert | 6 | 0.5348 | 0.0426 | 0.949 |
+| mhist | mhist_r3 | entropy_routed_nc | 7 | 0.5331 | 0.0405 | 0.941 |
+| mhist | mhist_r3 | riva | 8 | 0.5328 | 0.0479 | 0.296 |
+| mhist | mhist_r3 | random_cheap | 9 | 0.5318 | 0.0238 | 0.000 |
+| mhist | mhist_r3 | riva_lap | 10 | 0.5310 | 0.0446 | 0.369 |
+| mhist | mhist_r3 | entropy_expert | 11 | 0.5245 | 0.0351 | 0.949 |
+| mhist | mhist_r3 | badge_expert | 12 | 0.5226 | 0.0350 | 0.949 |
+| mhist | mhist_r3 | badge_cheap | 13 | 0.5220 | 0.0295 | 0.000 |
+| mhist | mhist_r3 | entropy_routed | 14 | 0.5203 | 0.0161 | 0.000 |
+| mhist | mhist_r3 | entropy_cheap | 15 | 0.5179 | 0.0196 | 0.000 |
+| mhist | mhist_r3 | active_lab | 16 | 0.5178 | 0.0196 | 0.000 |
+| mhist | mhist_r3 | bait_cheap | 17 | 0.5175 | 0.0156 | 0.000 |
+| mhist | mhist_r3 | bait_channel | 18 | 0.5175 | 0.0156 | 0.000 |
+| mhist | mhist_r5 | active_lab_nc | 1 | 0.5602 | 0.0506 | 0.000 |
+| mhist | mhist_r5 | riva_br_cal_v2 | 2 | 0.5488 | 0.0438 | 0.148 |
+| mhist | mhist_r5 | riva_br_cal | 3 | 0.5393 | 0.0446 | 0.014 |
+| mhist | mhist_r5 | riva_br_cheap | 4 | 0.5375 | 0.0429 | 0.000 |
+| mhist | mhist_r5 | random_expert | 5 | 0.5357 | 0.0434 | 0.949 |
+| mhist | mhist_r5 | bait_expert | 6 | 0.5349 | 0.0507 | 0.949 |
+| mhist | mhist_r5 | random_cheap | 7 | 0.5319 | 0.0230 | 0.000 |
+| mhist | mhist_r5 | riva_lap | 8 | 0.5316 | 0.0497 | 0.474 |
+| mhist | mhist_r5 | entropy_routed_nc | 9 | 0.5297 | 0.0383 | 0.917 |
+| mhist | mhist_r5 | riva | 10 | 0.5292 | 0.0509 | 0.410 |
+| mhist | mhist_r5 | entropy_expert | 11 | 0.5255 | 0.0412 | 0.949 |
+| mhist | mhist_r5 | entropy_routed | 12 | 0.5230 | 0.0203 | 0.000 |
+| mhist | mhist_r5 | badge_cheap | 13 | 0.5219 | 0.0295 | 0.000 |
+| mhist | mhist_r5 | badge_expert | 14 | 0.5195 | 0.0358 | 0.949 |
+| mhist | mhist_r5 | entropy_cheap | 15 | 0.5179 | 0.0196 | 0.000 |
+| mhist | mhist_r5 | active_lab | 16 | 0.5179 | 0.0196 | 0.000 |
+| mhist | mhist_r5 | bait_cheap | 17 | 0.5175 | 0.0152 | 0.000 |
+| mhist | mhist_r5 | bait_channel | 18 | 0.5175 | 0.0152 | 0.000 |
+| crowdgleason | cg_r3 | riva_br_cheap | 1 | 0.5012 | 0.0143 | 0.000 |
+| crowdgleason | cg_r3 | active_lab_nc | 2 | 0.4977 | 0.0153 | 0.000 |
+| crowdgleason | cg_r3 | riva_br_cal | 3 | 0.4964 | 0.0173 | 0.083 |
+| crowdgleason | cg_r3 | badge_cheap | 4 | 0.4953 | 0.0251 | 0.000 |
+| crowdgleason | cg_r3 | riva_lap | 5 | 0.4906 | 0.0245 | 0.741 |
+| crowdgleason | cg_r3 | entropy_expert | 6 | 0.4889 | 0.0306 | 0.965 |
+| crowdgleason | cg_r3 | riva | 7 | 0.4883 | 0.0349 | 0.743 |
+| crowdgleason | cg_r3 | badge_expert | 8 | 0.4882 | 0.0257 | 0.965 |
+| crowdgleason | cg_r3 | bait_channel | 9 | 0.4866 | 0.0221 | 0.003 |
+| crowdgleason | cg_r3 | entropy_cheap | 10 | 0.4860 | 0.0313 | 0.000 |
+| crowdgleason | cg_r3 | active_lab | 11 | 0.4860 | 0.0313 | 0.000 |
+| crowdgleason | cg_r3 | bait_cheap | 12 | 0.4854 | 0.0228 | 0.000 |
+| crowdgleason | cg_r3 | entropy_routed_nc | 13 | 0.4847 | 0.0295 | 0.963 |
+| crowdgleason | cg_r3 | random_cheap | 14 | 0.4841 | 0.0292 | 0.000 |
+| crowdgleason | cg_r3 | random_expert | 15 | 0.4755 | 0.0259 | 0.965 |
+| crowdgleason | cg_r3 | entropy_routed | 16 | 0.4745 | 0.0368 | 0.000 |
+| crowdgleason | cg_r3 | riva_br_cal_v2 | 17 | 0.4693 | 0.0249 | 0.341 |
+| crowdgleason | cg_r3 | bait_expert | 18 | 0.4661 | 0.0344 | 0.965 |
+| crowdgleason | cg_r5 | riva_br_cheap | 1 | 0.5038 | 0.0123 | 0.000 |
+| crowdgleason | cg_r5 | riva_br_cal | 2 | 0.4998 | 0.0159 | 0.026 |
+| crowdgleason | cg_r5 | active_lab_nc | 3 | 0.4987 | 0.0157 | 0.000 |
+| crowdgleason | cg_r5 | badge_cheap | 4 | 0.4949 | 0.0242 | 0.000 |
+| crowdgleason | cg_r5 | entropy_routed_nc | 5 | 0.4929 | 0.0280 | 0.951 |
+| crowdgleason | cg_r5 | entropy_expert | 6 | 0.4897 | 0.0286 | 0.966 |
+| crowdgleason | cg_r5 | riva_lap | 7 | 0.4890 | 0.0294 | 0.820 |
+| crowdgleason | cg_r5 | badge_expert | 8 | 0.4884 | 0.0277 | 0.966 |
+| crowdgleason | cg_r5 | riva | 9 | 0.4880 | 0.0339 | 0.827 |
+| crowdgleason | cg_r5 | bait_cheap | 10 | 0.4858 | 0.0232 | 0.000 |
+| crowdgleason | cg_r5 | bait_channel | 11 | 0.4858 | 0.0232 | 0.000 |
+| crowdgleason | cg_r5 | entropy_cheap | 12 | 0.4855 | 0.0314 | 0.000 |
+| crowdgleason | cg_r5 | active_lab | 13 | 0.4855 | 0.0314 | 0.000 |
+| crowdgleason | cg_r5 | random_cheap | 14 | 0.4842 | 0.0292 | 0.000 |
+| crowdgleason | cg_r5 | random_expert | 15 | 0.4793 | 0.0287 | 0.966 |
+| crowdgleason | cg_r5 | riva_br_cal_v2 | 16 | 0.4767 | 0.0257 | 0.258 |
+| crowdgleason | cg_r5 | entropy_routed | 17 | 0.4696 | 0.0304 | 0.000 |
+| crowdgleason | cg_r5 | bait_expert | 18 | 0.4675 | 0.0368 | 0.966 |
 
 ## Paired contrasts vs baseline class representatives
 
@@ -107,6 +181,22 @@ Measured from the locked 25-seed sweep. Config: `configs/riva_pathology_phase4b.
 | nucls_r5 | expert_only | random_expert | -0.0731 | [-0.1097, -0.0759] | 0.0005 | 0.002 | False |
 | nucls_r5 | routed | entropy_routed | -0.0731 | [-0.1097, -0.0759] | 0.0005 | 0.002 | False |
 | nucls_r5 | active_lab | active_lab | -0.0731 | [-0.1097, -0.0759] | 0.0005 | 0.002 | False |
+| mhist_r3 | cheap_only | random_cheap | 0.0196 | [0.0146, 0.0243] | 0.0005 | 0.002 | True |
+| mhist_r3 | expert_only | random_expert | 0.0063 | [0.0014, 0.0117] | 0.016 | 0.016 | True |
+| mhist_r3 | routed | entropy_routed_nc | 0.0183 | [0.0135, 0.0234] | 0.0005 | 0.002 | True |
+| mhist_r3 | active_lab | active_lab_nc | -0.0092 | [-0.0142, -0.0044] | 0.0005 | 0.002 | False |
+| mhist_r5 | cheap_only | random_cheap | 0.0168 | [0.0124, 0.0217] | 0.0005 | 0.002 | True |
+| mhist_r5 | expert_only | random_expert | 0.0131 | [0.0081, 0.0183] | 0.0005 | 0.002 | True |
+| mhist_r5 | routed | entropy_routed_nc | 0.0191 | [0.0147, 0.0237] | 0.0005 | 0.002 | True |
+| mhist_r5 | active_lab | active_lab_nc | -0.0114 | [-0.0159, -0.0066] | 0.0005 | 0.002 | False |
+| cg_r3 | cheap_only | badge_cheap | -0.0260 | [-0.0353, -0.0179] | 0.0005 | 0.002 | False |
+| cg_r3 | expert_only | entropy_expert | -0.0196 | [-0.0295, -0.0135] | 0.0005 | 0.002 | False |
+| cg_r3 | routed | entropy_routed_nc | -0.0154 | [-0.0260, -0.0072] | 0.0005 | 0.002 | False |
+| cg_r3 | active_lab | active_lab_nc | -0.0285 | [-0.0378, -0.0217] | 0.0005 | 0.002 | False |
+| cg_r5 | cheap_only | badge_cheap | -0.0183 | [-0.0266, -0.0098] | 0.0005 | 0.002 | False |
+| cg_r5 | expert_only | entropy_expert | -0.0130 | [-0.0226, -0.0061] | 0.0005 | 0.002 | False |
+| cg_r5 | routed | entropy_routed_nc | -0.0162 | [-0.0253, -0.0098] | 0.0005 | 0.002 | False |
+| cg_r5 | active_lab | active_lab_nc | -0.0220 | [-0.0304, -0.0162] | 0.0005 | 0.002 | False |
 
 ## Data and channel prevalence (measured from prepared manifests)
 
@@ -120,6 +210,14 @@ Measured from the locked 25-seed sweep. Config: `configs/riva_pathology_phase4b.
 | nucls | role 0 | 185 | 4 | 1 | 11 | 0.984 | 0.951 |
 | nucls | role 1 | 257 | 4 | 1 | 43 | 0.988 | 0.825 |
 | nucls | role 2 | 472 | 27 | 1 | 96 | 0.945 | 0.769 |
+| mhist | all | 3152 | 990 | n/a | n/a | n/a | n/a |
+| mhist | role 0 | 1740 | 504 | n/a | n/a | n/a | n/a |
+| mhist | role 1 | 435 | 126 | n/a | n/a | n/a | n/a |
+| mhist | role 2 | 977 | 360 | n/a | n/a | n/a | n/a |
+| crowdgleason | all | 21079 | 8582 | n/a | n/a | n/a | n/a |
+| crowdgleason | role 0 | 13824 | 5850 | n/a | n/a | n/a | n/a |
+| crowdgleason | role 1 | 2327 | 998 | n/a | n/a | n/a | n/a |
+| crowdgleason | role 2 | 4928 | 1734 | n/a | n/a | n/a | n/a |
 
 CAMELYON17 channels are synthetic conditional draws (noise matrices in the config), so observed channel labels are not stored in its manifest; NuCLS channels come from real non-pathologist (NP) and pathologist (JP.1-3) votes.
 
@@ -165,6 +263,42 @@ NuCLS used only the staged Evaluation table `datasets/nucls_multirater/eval_ptru
 | nucls_r5 | bait_channel | 0.938 | 0.062 | 2.2 | 0.000 | nan | 0.986 |
 | nucls_r5 | entropy_expert | 0.167 | 0.833 | 30.0 | 0.016 | nan | 0.988 |
 | nucls_r5 | entropy_cheap | 1.000 | 0.000 | 0.0 | nan | nan | 0.988 |
+| mhist_r3 | riva_br_cal_v2 | 0.776 | 0.224 | 21.9 | 0.399 | 1.000 | 0.822 |
+| mhist_r3 | riva_br_cal | 0.968 | 0.032 | 3.1 | 0.097 | 1.000 | 0.809 |
+| mhist_r3 | riva_br_cheap | 1.000 | 0.000 | 0.0 | nan | nan | 0.813 |
+| mhist_r3 | entropy_routed | 1.000 | 0.000 | 0.0 | nan | nan | 0.804 |
+| mhist_r3 | entropy_routed_nc | 0.059 | 0.941 | 92.2 | 0.376 | 1.000 | 0.829 |
+| mhist_r3 | active_lab | 1.000 | 0.000 | 0.0 | nan | nan | 0.810 |
+| mhist_r3 | bait_channel | 1.000 | 0.000 | 0.0 | 1.000 | 1.000 | 0.797 |
+| mhist_r3 | entropy_expert | 0.051 | 0.949 | 93.0 | 0.366 | 1.000 | 0.827 |
+| mhist_r3 | entropy_cheap | 1.000 | 0.000 | 0.0 | nan | nan | 0.810 |
+| mhist_r5 | riva_br_cal_v2 | 0.852 | 0.148 | 8.8 | 0.418 | 1.000 | 0.819 |
+| mhist_r5 | riva_br_cal | 0.986 | 0.014 | 0.8 | 0.171 | 1.000 | 0.814 |
+| mhist_r5 | riva_br_cheap | 1.000 | 0.000 | 0.0 | nan | nan | 0.813 |
+| mhist_r5 | entropy_routed | 1.000 | 0.000 | 0.0 | nan | nan | 0.811 |
+| mhist_r5 | entropy_routed_nc | 0.083 | 0.917 | 54.1 | 0.350 | 1.000 | 0.819 |
+| mhist_r5 | active_lab | 1.000 | 0.000 | 0.0 | nan | nan | 0.810 |
+| mhist_r5 | bait_channel | 1.000 | 0.000 | 0.0 | nan | nan | 0.797 |
+| mhist_r5 | entropy_expert | 0.051 | 0.949 | 56.0 | 0.345 | 1.000 | 0.827 |
+| mhist_r5 | entropy_cheap | 1.000 | 0.000 | 0.0 | nan | nan | 0.810 |
+| cg_r3 | riva_br_cal_v2 | 0.659 | 0.341 | 48.7 | 0.428 | 0.000 | 0.907 |
+| cg_r3 | riva_br_cal | 0.917 | 0.083 | 11.8 | 0.516 | 0.000 | 0.910 |
+| cg_r3 | riva_br_cheap | 1.000 | 0.000 | 0.0 | nan | nan | 0.910 |
+| cg_r3 | entropy_routed | 1.000 | 0.000 | 0.0 | nan | nan | 0.899 |
+| cg_r3 | entropy_routed_nc | 0.037 | 0.963 | 137.7 | 0.452 | 0.000 | 0.902 |
+| cg_r3 | active_lab | 1.000 | 0.000 | 0.0 | nan | nan | 0.892 |
+| cg_r3 | bait_channel | 0.997 | 0.003 | 0.5 | 0.889 | 0.000 | 0.899 |
+| cg_r3 | entropy_expert | 0.035 | 0.965 | 138.0 | 0.448 | 0.000 | 0.896 |
+| cg_r3 | entropy_cheap | 1.000 | 0.000 | 0.0 | nan | nan | 0.892 |
+| cg_r5 | riva_br_cal_v2 | 0.742 | 0.258 | 22.9 | 0.445 | 0.000 | 0.900 |
+| cg_r5 | riva_br_cal | 0.974 | 0.026 | 2.3 | 0.401 | 0.000 | 0.908 |
+| cg_r5 | riva_br_cheap | 1.000 | 0.000 | 0.0 | nan | nan | 0.910 |
+| cg_r5 | entropy_routed | 1.000 | 0.000 | 0.0 | nan | nan | 0.899 |
+| cg_r5 | entropy_routed_nc | 0.049 | 0.951 | 84.7 | 0.426 | 0.000 | 0.907 |
+| cg_r5 | active_lab | 1.000 | 0.000 | 0.0 | nan | nan | 0.891 |
+| cg_r5 | bait_channel | 1.000 | 0.000 | 0.0 | nan | nan | 0.900 |
+| cg_r5 | entropy_expert | 0.034 | 0.966 | 86.0 | 0.440 | 0.000 | 0.896 |
+| cg_r5 | entropy_cheap | 1.000 | 0.000 | 0.0 | nan | nan | 0.891 |
 
 ## Source degradation diagnostic (dev inner domains)
 
@@ -186,17 +320,33 @@ NuCLS used only the staged Evaluation table `datasets/nucls_multirater/eval_ptru
 | nucls_r5 | expert_only | random_expert | -0.0547 | [-0.0729, -0.0421] | True |
 | nucls_r5 | routed | entropy_routed | -0.0547 | [-0.0730, -0.0421] | True |
 | nucls_r5 | active_lab | active_lab | -0.0547 | [-0.0730, -0.0421] | True |
+| mhist_r3 | cheap_only | random_cheap | 0.0320 | [0.0244, 0.0395] | False |
+| mhist_r3 | expert_only | random_expert | 0.0222 | [0.0142, 0.0299] | False |
+| mhist_r3 | routed | entropy_routed_nc | 0.0273 | [0.0197, 0.0350] | False |
+| mhist_r3 | active_lab | active_lab_nc | 0.0069 | [-0.0009, 0.0145] | False |
+| mhist_r5 | cheap_only | random_cheap | 0.0308 | [0.0231, 0.0384] | False |
+| mhist_r5 | expert_only | random_expert | 0.0286 | [0.0204, 0.0364] | False |
+| mhist_r5 | routed | entropy_routed_nc | 0.0270 | [0.0191, 0.0344] | False |
+| mhist_r5 | active_lab | active_lab_nc | 0.0070 | [-0.0000, 0.0143] | False |
+| cg_r3 | cheap_only | badge_cheap | -0.0232 | [-0.0310, -0.0140] | True |
+| cg_r3 | expert_only | entropy_expert | -0.0220 | [-0.0299, -0.0123] | True |
+| cg_r3 | routed | entropy_routed_nc | -0.0046 | [-0.0122, 0.0047] | False |
+| cg_r3 | active_lab | active_lab_nc | -0.0346 | [-0.0419, -0.0251] | True |
+| cg_r5 | cheap_only | badge_cheap | -0.0265 | [-0.0345, -0.0173] | True |
+| cg_r5 | expert_only | entropy_expert | -0.0192 | [-0.0277, -0.0097] | True |
+| cg_r5 | routed | entropy_routed_nc | -0.0104 | [-0.0177, -0.0018] | True |
+| cg_r5 | active_lab | active_lab_nc | -0.0371 | [-0.0451, -0.0274] | True |
 
 ## Deliverables and limitations
 
 - Protocol: `docs/RIVA_PHASE4B_PROTOCOL.md` (locked before the sweep)
 - Config: `configs/riva_pathology_phase4b.json`
-- Evidence: `docs/evidence/riva_phase4b.json`
+- Evidence: `/vercel/sandbox/repo/docs/evidence/riva_phase4b.json`
 - Tables: `paper/tables/riva_p4b_*.{csv,md,tex}`
 - Figures: `paper/figures/riva_p4b_*.{png,pdf}`
 - Peak memory was not instrumented (`not_measured`); wall-clock times are not a controlled timing comparison.
-- CAMELYON17 cheap noise is synthetic conditional; NuCLS uses real non-pathologist vs pathologist votes (truth = majority of held-out panels, 27 outer positives -> underpowered).
-- MIDOG 2025 is excluded (near-0.50 BA linear-head headroom; see protocol section 4).
+- CAMELYON17 cheap noise is synthetic conditional; CrowdGleason uses real trainee-vs-expert votes (pool truth = trainee majority, outer truth = expert consensus); NuCLS uses real non-pathologist vs pathologist votes (truth = majority of held-out panels, uncommon-class positives rare -> underpowered, reported-only).
+- MIDOG 2025 is excluded (near-0.50 BA linear-head headroom; see protocol section 3.5).
 
 ![AULC](../paper/figures/riva_p4b_aulc.png)
 ![Gap to best baseline](../paper/figures/riva_p4b_gap_to_best.png)

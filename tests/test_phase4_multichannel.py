@@ -463,7 +463,7 @@ def test_phase4b_crowdgleason_staged_manifest():
     lab = z["label"].astype(int)
     spec = cfg["datasets"]["cg_r3"]
     assert int((r == 0).sum()) == 13824 and int((r == 1).sum()) == 2327
-    assert int((r == 2).sum()) == 2926 + 2122
+    assert int((r == 2).sum()) == 2806 + 2122
     assert set(np.unique(dom[r == 2]).tolist()) == set(spec["outer_domains"])
     assert set(np.unique(dom[r != 2]).tolist()) == set(spec["inner_domains"])
     assert set(np.unique(lab).tolist()) <= {0, 1}

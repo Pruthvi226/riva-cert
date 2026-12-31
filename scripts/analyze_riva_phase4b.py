@@ -652,9 +652,10 @@ def main(argv=None):
                label="RIVA-BR-CAL-v2" if i == 0 else None)
         ax.bar(xg[i] + width / 2, ers, width, color="#c5cbe3",
                label="Entropy-routed" if i == 0 else None)
-        ax.text(xg[i], -0.06, s, ha="center", fontsize=8, rotation=15)
+    ax.set_xticks(xg)
+    ax.set_xticklabels(settings, rotation=15, fontsize=8)
     ax.set_ylabel("Expert cost share (final budget)")
-    ax.set_ylim(-0.02, 1.0)
+    ax.set_ylim(0.0, 1.0)
     ax.set_title("Phase 4B: expert allocation share")
     ax.legend(fontsize=8)
     ax.grid(axis="y", alpha=0.3)
@@ -726,6 +727,12 @@ def main(argv=None):
     lines.append(f"- Gate 3 (active multi-channel verification): **{gate3}**")
     lines.append(f"- Gate 4 (cost-ratio & source stability): **{gate4}**")
     lines.append(f"- **Overall superiority declared: {overall}**")
+    lines.append("")
+    lines.append("Pre-sweep development sanity gate (protocol §6, dev splits, seeds 0–4, measured "
+                 "before the outer sweep): CAMELYON17 passes; CrowdGleason FAILS (dev AULC 0.5334 "
+                 "vs `riva_br_cheap` 0.5883; minority-class expert rate 0.174 vs 0.423 "
+                 "availability), so CrowdGleason is an explicit negative and cannot satisfy "
+                 "Gate 2 regardless of its outer sweep results.")
     lines.append("")
     lines.append("## Outer worst-domain balanced-accuracy AULC (25-seed mean)")
     lines.append("")

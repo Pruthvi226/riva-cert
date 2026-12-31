@@ -419,11 +419,29 @@ def _extract_slice(args):
     return feats
 
 
+def _extract_block(args):
+    from pathlib import Path
+    name, wd, enc, start, end, device, parts_dir = args
+    parts = Path(parts_dir)
+    part = parts / f"{start:06d}.npy"
+    if part.exists():
+        rows = np.load(part, mmap_mode="r").shape[0]
+        if rows == end - start:
+            return str(part)
+        part.unlink()
+    arr = _extract_slice((name, Path(wd), enc, start, end, device))
+    tmp = parts / f"{start:06d}.tmp.npy"
+    np.save(tmp, arr)
+    os.replace(tmp, part)
+    return str(part)
+
+
 def do_extract(cfg, datasets, encoders=None, device="cpu"):
     import concurrent.futures
     wd = work_dir(cfg)
     (wd / "features").mkdir(parents=True, exist_ok=True)
     workers = max(1, int(os.environ.get("RIVA_EXTRACT_WORKERS", "1")))
+    block = max(1, int(os.environ.get("RIVA_EXTRACT_BLOCK", "256")))
     for name in datasets:
         if encoders is None:
             enc_list = cfg["datasets"][name]["encoders"]
@@ -440,14 +458,55 @@ def do_extract(cfg, datasets, encoders=None, device="cpu"):
                 continue
             t0 = time.time()
             if workers > 1 and n >= 2 * workers:
-                bounds = np.linspace(0, n, workers + 1).astype(int)
-                chunks = [(name, wd, enc, int(bounds[i]), int(bounds[i + 1]), device)
-                          for i in range(workers)]
-                with concurrent.futures.ProcessPoolExecutor(max_workers=workers) as ex:
-                    parts = list(ex.map(_extract_slice, chunks))
-                feats = np.concatenate(parts, axis=0)
+                parts_dir = wd / "features" / f".parts_{name}__{enc}"
+                parts_dir.mkdir(parents=True, exist_ok=True)
+                bounds = [(s, min(s + block, n)) for s in range(0, n, block)]
+                pending = [b for b in bounds if not (parts_dir / f"{b[0]:06d}.npy").exists()]
+                stall = 0
+                while pending:
+                    done_before = len(bounds) - len(pending)
+                    ex = concurrent.futures.ProcessPoolExecutor(
+                        max_workers=min(workers, len(pending)))
+                    try:
+                        args = [(name, str(wd), enc, s, e, device, str(parts_dir))
+                                for s, e in pending]
+                        futs = [ex.submit(_extract_block, a) for a in args]
+                        for fut in concurrent.futures.as_completed(futs):
+                            fut.result()
+                    except Exception as exc:
+                        print(f"[extract] {name}/{enc}: pool interrupted ({exc}); "
+                              "keeping completed blocks", flush=True)
+                    finally:
+                        ex.shutdown(wait=False, cancel_futures=True)
+                    pending = [b for b in bounds if not (parts_dir / f"{b[0]:06d}.npy").exists()]
+                    if len(bounds) - len(pending) == done_before:
+                        stall += 1
+                        if stall >= 3:
+                            raise RuntimeError(
+                                f"extract stalled for {name}/{enc} with {len(pending)} blocks left")
+                    else:
+                        stall = 0
+                feats = np.concatenate(
+                    [np.load(parts_dir / f"{s:06d}.npy") for s, _ in bounds], axis=0)
             else:
-                feats = _extract_slice((name, wd, enc, 0, n, device))
+                parts_dir = wd / "features" / f".parts_{name}__{enc}"
+                parts_dir.mkdir(parents=True, exist_ok=True)
+                bounds = [(s, min(s + block, n)) for s in range(0, n, block)]
+                for s, e in bounds:
+                    part = parts_dir / f"{s:06d}.npy"
+                    if part.exists():
+                        rows = np.load(part, mmap_mode="r").shape[0]
+                        if rows == e - s:
+                            continue
+                        part.unlink()
+                    tmp = parts_dir / f"{s:06d}.tmp.npy"
+                    np.save(tmp, _extract_slice((name, wd, enc, s, e, device)))
+                    os.replace(tmp, part)
+                    done = len([1 for s2, _ in bounds if (parts_dir / f"{s2:06d}.npy").exists()])
+                    print(f"[extract] {name}/{enc}: block {done}/{len(bounds)} "
+                          f"({time.time()-t0:.0f}s)", flush=True)
+                feats = np.concatenate(
+                    [np.load(parts_dir / f"{s:06d}.npy") for s, _ in bounds], axis=0)
             np.save(out, feats)
             print(f"[extract] {name}/{enc}: saved {feats.shape} in {time.time()-t0:.1f}s", flush=True)
 
