@@ -130,3 +130,15 @@
 | Action and runtime diagnostics | Verified | `paper/tables/riva_br_action_diagnostics.*`; `riva_br_cheap` unique rate 0.9215 and reference share 0.0 vs Original RIVA 0.3312 and 0.3063. |
 | DL-MLP confirmation | Verified | 320/320 DL-MLP cells (4 variants x 8 settings x 10 seeds); `riva_br_cheap` mean 0.6728, mean rank 5.25/23, 2/8 settings at or above best baseline; vs Entropy/Active lab +0.0084 (95% CI [-0.0005, +0.0172], p = 0.063, 45/80 wins). [DL-MLP table](../paper/tables/riva_dl_mlp_aulc.csv) |
 | DL-CNN confirmation | Incomplete | 0 DL-CNN cells for Phase 3 variants. [Final report](reports/RIVA_PATHOLOGY_FINAL_RESEARCH_REPORT.md) |
+
+## RIVA Phase 4B · asymmetric multi-channel predictive superiority · 31 December 2026 UTC
+
+| Requirement | Status | Evidence |
+|---|---|---|
+| Locked protocol and leakage-safe data preparation | Verified | Config SHA-256 `59a45640…` (Amendment A1) preregistered in [protocol](RIVA_PHASE4B_PROTOCOL.md); CrowdGleason staging decode 21,079 rows with zero train/val-outer WSI overlap (outer 2,806 CG + 2,122 SICAPv2); `crowdgleason__phikon.npy` (21079, 1280) verified. |
+| Complete locked outer sweep | Verified | 3,600/3,600 cells (8 settings x 25 seeds x 18 methods) loaded by `scripts/analyze_riva_phase4b.py`; every candidate cell reconciles acquisition cost exactly (`accounting_ok=1.0`). [Evidence](evidence/riva_phase4b.json) |
+| Gate 1 — beats all four baseline classes per setting | Partly supported | Passes both CAMELYON17 ratios (rank 1/18, AULC 0.7451 / 0.7369, all class deltas CI > 0, Holm p = 0.002); fails NuCLS (rank 18/18), MHIST (rank 2/18 behind `active_lab_nc`) and CrowdGleason (rank 17/18, 16/18). [Contrasts](../paper/tables/riva_p4b_contrasts.csv) |
+| Gates 2–4 and overall superiority verdict | Unsupported (explicit negative) | Gate 2 dual-dataset false (only CAMELYON17); Gate 3 true on Gate-1-passing settings; Gate 4 false (CrowdGleason primary-base deltas negative); `overall_superiority_declared: false`. [Gate table](../paper/tables/riva_p4b_gate_summary.csv) · [Results](RIVA_PHASE4B_RESULTS.md) |
+| Dataset-specific evidence recorded honestly | Verified | MHIST mixed (beats cheap/expert/routed classes, loses to `active_lab_nc` -0.0092 / -0.0114, Holm p = 0.002); CrowdGleason explicit negative incl. pre-sweep dev gate FAIL; NuCLS degenerate at slide-grouped splits (pool 4/185 positives). [Claims ledger](CLAIMS_LEDGER.md) |
+| Reproducibility and audit trail | Verified | Tables `paper/tables/riva_p4b_*` and figures `paper/figures/riva_p4b_*.{png,pdf}` regenerated and visually inspected; earlier-phase methods and artifacts untouched; `pytest -q` 55 passed on final code (commit `bfc1824`). |
+
